@@ -1,0 +1,98 @@
+@use "sass:math";
+
+// Layouts of the deck prosperita-ceskeho-prumyslu that only it uses. Sizes in
+// design px of the 1920 × 1080 slide, as in web-core _slides.scss.
+@function u($px) {
+    @return math.div($px, 19.2) * 1cqw;
+}
+
+$accent: #1f5264;
+$muted: #6c757d;
+$red: #f4465b;
+
+// Headlines quoted as clippings: two rows of three.
+.slide .pcp-clips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: u(40) u(48);
+    margin: u(16) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: u(28) u(32);
+        background: #f6f7f8;
+        border-left: u(8) solid #c6ccd2;
+        font-size: u(20);
+        color: $muted;
+
+        &:nth-child(odd) { transform: rotate(-0.8deg); }
+        &:nth-child(even) { transform: rotate(0.6deg); }
+    }
+
+    strong {
+        display: block;
+        margin-bottom: u(14);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(30);
+        line-height: 1.25;
+        color: #3a3a45;
+    }
+
+    u {
+        text-decoration-color: $red;
+        text-decoration-thickness: u(4);
+        text-underline-offset: u(6);
+    }
+}
+
+// Four findings: a large figure over a bold claim and a sentence.
+.slide .pcp-findings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: u(48);
+    margin: u(24) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: u(24);
+
+    h3 {
+        margin: 0 0 u(20);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(64);
+        font-weight: 800;
+        text-transform: none;
+        color: $accent;
+    }
+
+    strong {
+        display: block;
+        margin-bottom: u(12);
+        font-size: u(28);
+        line-height: 1.25;
+    }
+
+    li:last-child h3 {
+        color: $red;
+    }
+}
+
+// Cards that name the deck's three groups get the group's colour as a square:
+// exportní jádro (transport violet), energeticky nejnáročnější, ostatní.
+.pcp-groups .slide__cards dt {
+    display: flex;
+    align-items: center;
+    gap: u(16);
+
+    &::before {
+        content: "";
+        flex: none;
+        width: u(30);
+        height: u(30);
+        border-radius: u(6);
+    }
+
+    &:nth-of-type(1)::before { background: #8546af; }
+    &:nth-of-type(2)::before { background: #f4465b; }
+    &:nth-of-type(3)::before { background: #b5b8bd; }
+}
