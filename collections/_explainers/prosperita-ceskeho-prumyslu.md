@@ -217,18 +217,25 @@ Ostatní obory
 {% include slide.html
   title="72 % emisí průmyslu kryjí povolenky zdarma"
   lead="V roce 2025 bylo **72 % emisí z průmyslu** pokryto tzv. bezplatnou alokací ETS. Průmysl za tyto povolenky neplatí."
+  chart-title="Ověřené emise a povolenky zdarma průmyslových zařízení v Česku"
+  chart-note="(mil. t CO₂, 2013–2025)"
   chart="zdarma-podil"
   wide="true"
-  source="Procesní činnosti 21–99 + průmyslové spalovací zdroje. Zdroj: Evropská komise, registr Unie EU ETS (2025)"
+  source="Procesní činnosti 21–99 + průmyslové spalovací zdroje. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
 %}
 
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
   lead="**Cement a ocel** pokryjí povolenkami zdarma skoro 90 % emisí, **sklo a keramika** přes 80 %, **chemie** zhruba polovinu"
-  chart-title="Podíl ověřených emisí krytý povolenkami zdarma"
-  chart-note="(2025)"
-  chart="zdarma-obory"
-  source="Průmyslová zařízení v Česku. Ocel = hutě (C24); cement = výroba slínku a vápna; sklo a keramika = zbytek C23; chemie vč. rafinerií. Zdroj: Evropská komise, registr Unie EU ETS (2025)"
+  chart-title="Ověřené emise a povolenky zdarma"
+  chart-note="(mil. t CO₂, 2013–2025; číslo nad rokem 2025 = podíl emisí krytý povolenkami zdarma)"
+  panels="
+zdarma-ocel: Výroba oceli |
+zdarma-cement: Výroba cementu |
+zdarma-sklo: Sklo a keramika |
+zdarma-chemie: Chemikálie
+"
+  source="Průmyslová zařízení v Česku. Ocel = hutě (C24); cement = výroba slínku a vápna; sklo a keramika = zbytek C23; chemie vč. rafinerií. Každý obor má vlastní měřítko. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
 %}
 
 {% include slide.html

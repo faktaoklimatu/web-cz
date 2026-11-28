@@ -1667,41 +1667,46 @@
     });
   };
 
-  // Industrial installations in the EU ETS: share of emissions covered by
-  // free allocation, as one split bar (povolenky_zdarma, deck S15).
-  const ALLOC_YEAR = 2025;
+  // Industrial installations in the EU ETS, 2013–2025, in the look of the ETS
+  // overview: Kuba's registry_installations (out/ of his pipeline, the input
+  // of povolenky_zdarma) summed by year, for all of industry or one sector.
+  async function etsYears(sektor) {
+    const rows = (await sheet("registry_installations")).filter((d) => !sektor || d.sektor === sektor);
+    return d3.rollups(rows, (v) => ({ e: d3.sum(v, (d) => num(d.verified_em)) / 1e6, a: d3.sum(v, (d) => num(d.free_alloc)) / 1e6 }), (d) => +d.year)
+      .map(([year, t]) => ({ year, ...t })).sort((a, b) => a.year - b.year);
+  }
+
+  function etsYearChart(svg, data, W, H, o) {
+    const m = { top: o.top, right: 10, bottom: o.bottom || 50, left: 56 };
+    const x = d3.scaleBand().domain(data.map((d) => d.year)).range([m.left, W - m.right]).padding(0.26);
+    const y = d3.scaleLinear().domain([0, o.max]).nice().range([H - m.bottom, m.top]);
+    yAxis(svg, y, m.left, W - m.left - m.right, { ticks: y.ticks(o.ticks || 5) });
+    xAxis(svg, x, H - m.bottom, { ticks: o.years, format: d3.format("d") });
+    etsBars(svg, svg.append("g"), data, x, y, { title: o.title });
+    const last = data[data.length - 1];
+    txt(svg, x(last.year) + x.bandwidth() / 2, y(Math.max(last.e, last.a)) - 24, pct((last.a / last.e) * 100),
+      { anchor: "middle", bold: true, size: o.share || FS.label });
+  }
+
+  // Deck S15: all industrial installations.
   CHARTS["zdarma-podil"] = async (el) => {
-    const r = (await sheet("povolenky_zdarma")).find((d) => d.sektor === "Průmysl celkem");
-    const free = +r.zdarma_mt;
-    const emis = +r.emise_mt;
+    const data = await etsYears();
     const { svg, W, H } = canvas(el);
-    const x = d3.scaleLinear().domain([0, emis]).range([0, W]);
-    const bh = Math.min(H - 60, 110);
-    rect(svg, x(0), x(free), 0, bh, ETS.emissions);
-    rect(svg, x(free), x(emis), 0, bh, ETS.uncovered);
-    txt(svg, x(0) + 20, bh / 2, `Povolenky zdarma: ${fmt(free, 1)} mil. t (${pct((free / emis) * 100)})`, { color: "white", bold: true, size: 30 });
-    txt(svg, x(emis) - 20, bh / 2, `Zbytek: ${fmt(emis - free, 1)} mil. t`, { anchor: "end", color: "white", bold: true, size: 30 });
-    txt(svg, 0, bh + 40, `Ověřené emise průmyslových zařízení v Česku v EU ETS, ${ALLOC_YEAR}: ${fmt(emis, 1)} mil. t CO₂`, { size: FS.label, color: C.grey });
+    etsYearChart(svg, data, W, H, { top: 70, max: d3.max(data, (d) => Math.max(d.e, d.a)), title: "Průmysl", share: 30 });
+    etsLegend(svg, svg.append("g"), 56, 14, { size: FS.small });
   };
 
-  // Free allocation as a share of verified emissions by ETS sector (deck S16).
-  CHARTS["zdarma-obory"] = async (el) => {
-    const data = (await sheet("povolenky_zdarma"))
-      .filter((d) => d.sektor !== "Průmysl celkem")
-      .map((d) => ({ name: d.sektor, v: +d.podil_zdarma }))
-      .sort((a, b) => b.v - a.v);
-    const { svg, W, H } = canvas(el);
-    const lw = LW;
-    const y = rows(data.length, 0, H, 0.4, 56);
-    const x = d3.scaleLinear().domain([0, 100]).range([lw, W - 120]);
-    data.forEach((d, i) => {
-      const cy = y(i) + y.bandwidth() / 2;
-      txt(svg, lw - 14, cy, d.name, { anchor: "end", bold: true, color: C.energy });
-      rect(svg, x(0), x(100), y(i), y.bandwidth(), "#eceef0");
-      rect(svg, x(0), x(d.v), y(i), y.bandwidth(), ETS.emissions);
-      txt(svg, x(100) + 16, cy, pct(d.v), { size: 34, bold: true });
-    });
-  };
+  // Deck S16: one panel per sector, each on its own scale.
+  const ETS_SECTORS = { "zdarma-ocel": "Výroba oceli", "zdarma-cement": "Výroba cementu", "zdarma-sklo": "Sklo a keramika", "zdarma-chemie": "Chemikálie" };
+  Object.entries(ETS_SECTORS).forEach(([key, sektor], i) => {
+    CHARTS[key] = async (el) => {
+      const data = await etsYears(sektor);
+      const { svg, W, H } = canvas(el);
+      etsYearChart(svg, data, W, H, { top: 50, bottom: 110, max: d3.max(data, (d) => Math.max(d.e, d.a)), title: sektor, years: [2013, 2019, 2025], ticks: 4 });
+      // One legend for the four panels, drawn across them from the first.
+      if (i === 0) etsLegend(svg, svg.append("g"), 0, H - 20, { size: FS.small, gap: 48 });
+    };
+  });
 
   // Cement plants and the area within 200 km of them: cement travels short.
   const CEMENT_PLANTS = [
