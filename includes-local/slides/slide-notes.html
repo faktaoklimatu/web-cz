@@ -1,0 +1,10 @@
+{%- comment -%}
+  Speaker notes under a slide (slide.html, slide-cover.html, slide-section.html):
+  the site's expandable toggle with Markdown content.
+{%- endcomment -%}
+{%- if include.notes %}
+{%- assign slide_notes = slide_notes | plus: 1 %}
+<div class="slide-notes">
+{% include expandable.html id-prefix="poznamky" counter=slide_notes title=site.data.lang.text.slides.notes content=include.notes %}
+</div>
+{%- endif %}

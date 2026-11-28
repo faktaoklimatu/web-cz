@@ -1,0 +1,66 @@
+{%- comment -%}
+  One content slide of the slides layout. Text parameters are Markdown.
+
+  title        heading of the slide (required)
+  lead         one-line takeaway under the heading
+  chart        key of the one chart (the page script draws [data-chart="key"])
+  chart-title  bold heading above the chart; chart-note adds a grey remark to it
+  wide         "true" lets the one chart use the full width (a table), not 4/5
+  panels       several charts side by side: "key: subtitle | key: subtitle"
+  cols         panel widths as CSS grid columns, e.g. "1fr 1.15fr 0.85fr";
+               without panels, the columns of the cards
+  body         other content (Markdown), e.g. a list of points
+  stats        key figures in a row under the lead, a Markdown definition list:
+               Label
+               : Value
+  cards        boxes under the charts, a Markdown definition list:
+               Heading
+               : Text
+  source       line at the foot of the slide
+  notes        speaker notes and sources (Markdown), a toggle under the slide
+{%- endcomment -%}
+{%- if include.panels %}
+{%- assign panels = include.panels | split: "|" %}
+{%- capture cols %}repeat({{ panels | size }}, 1fr){% endcapture %}
+{%- endif %}
+{%- comment %} The panel widths sit on the slide, so the cards below line up with the charts. {% endcomment %}
+<section class="slide{% if include.class %} {{ include.class }}{% endif %}"{% if include.panels or include.cols %} style="--cols: {{ include.cols | default: cols }}"{% endif %}>
+<h2 class="slide__title">{{ include.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h2>
+{%- if include.lead %}
+<div class="slide__lead">{{ include.lead | markdownify }}</div>
+{%- endif %}
+{%- if include.stats %}
+<div class="slide__stats">{{ include.stats | markdownify }}</div>
+{%- endif %}
+{%- if include.chart or include.panels or include.body %}
+<div class="slide__body">
+{%- if include.chart-title %}
+<h3 class="slide-chart__title">{{ include.chart-title | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+{%- if include.chart-note %} <small>{{ include.chart-note }}</small>{% endif %}</h3>
+{%- endif %}
+{%- if include.chart %}
+<div class="slide-chart{% if include.wide %} slide-chart--wide{% endif %}" data-chart="{{ include.chart }}"></div>
+{%- endif %}
+{%- if include.panels %}
+<div class="slide__panels">
+{%- for panel in panels %}
+{%- assign pkey = panel | split: ":" | first | strip %}
+{%- assign subtitle = panel | remove_first: pkey | remove_first: ":" | strip %}
+<div class="slide__panel">
+<div class="slide-chart__subtitle">{{ subtitle | markdownify }}</div>
+<div class="slide-chart" data-chart="{{ pkey }}"></div>
+</div>
+{%- endfor %}
+</div>
+{%- endif %}
+{{ include.body | markdownify }}
+</div>
+{%- endif %}
+{%- if include.cards %}
+<div class="slide__cards">{{ include.cards | markdownify }}</div>
+{%- endif %}
+{%- if include.source %}
+<div class="slide__source">{{ include.source | markdownify }}</div>
+{%- endif %}
+</section>
+{% include slide-notes.html notes=include.notes %}

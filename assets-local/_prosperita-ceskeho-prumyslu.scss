@@ -1,7 +1,7 @@
 @use "sass:math";
 
 // Layouts of the deck prosperita-ceskeho-prumyslu that only it uses. Sizes in
-// design px of the 1920 × 1080 slide, as in web-core _slides.scss.
+// design px of the 1920 × 1080 slide, as in _slides.scss.
 @function u($px) {
     @return math.div($px, 19.2) * 1cqw;
 }

@@ -2,7 +2,7 @@
 // (collections/_explainers/prosperita-ceskeho-prumyslu.md).
 //
 // Every chart draws into a .slide-chart div of a slide. A slide is a 1920 × 1080
-// design canvas scaled to the page (web-core _slides.scss), so each SVG gets the
+// design canvas scaled to the page (assets-local/_slides.scss), so each SVG gets the
 // container's size in design pixels as its viewBox: text set to 22 here is 22 px
 // on the canvas, and the drawing scales with the slide without a redraw.
 //

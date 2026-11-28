@@ -1,0 +1,28 @@
+{%- comment -%}
+  Opening (or closing) slide of the slides layout: the deck's title on white.
+  Text parameters are Markdown.
+
+  logo      image path of the logo (default: the site's), "none" for no logo
+  title     the deck's title in bold (required)
+  subtitle  its continuation, same size in regular weight
+  byline    author and occasion at the foot, e.g. "**Name,** event 2026"
+  aside     remarks in a column right of the title (Markdown list)
+  class     extra class, e.g. slide--answers for a closing slide
+  notes     speaker notes, a toggle under the slide
+{%- endcomment -%}
+<section class="slide slide--title{% if include.class %} {{ include.class }}{% endif %}{% if include.aside %} slide--aside{% endif %}">
+{%- unless include.logo == "none" %}
+<img class="slide__logo" src="{{ include.logo | default: '/assets-local/logo-navbar.svg' }}" alt="{{ site.title }}">
+{%- endunless %}
+<h2>{{ include.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h2>
+{%- if include.subtitle %}
+<div class="slide__subtitle">{{ include.subtitle | markdownify }}</div>
+{%- endif %}
+{%- if include.byline %}
+<div class="slide__byline">{{ include.byline | markdownify }}</div>
+{%- endif %}
+{%- if include.aside %}
+<div class="slide__aside">{{ include.aside | markdownify }}</div>
+{%- endif %}
+</section>
+{% include slide-notes.html notes=include.notes %}
