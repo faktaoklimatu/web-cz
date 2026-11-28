@@ -6,10 +6,12 @@
 // container's size in design pixels as its viewBox: text set to 22 here is 22 px
 // on the canvas, and the drawing scales with the slide without a redraw.
 //
-// Data: one CSV per sheet of the deck's workbook (CZ_ETS_prumysl_data_v13.xlsx;
-// files named v25-… come from v25),
-// saved as is — a few lines describing the table, an empty line, the table.
-// A newer export can replace a file one to one.
+// Data: the slides' charts read the CSVs of data-analysis, branch
+// segmentace-prumyslu, scripts/segmentace-prumyslu/data_slajdy/ (lowercase
+// names with underscores), copied here unchanged; a newer export replaces them
+// one to one. The older sk-/s##- files are sheets of the deck's workbook
+// (CZ_ETS_prumysl_data_v13.xlsx): a few lines describing the table, an empty
+// line, the table.
 (function () {
   "use strict";
 
@@ -96,14 +98,14 @@
   function sheet(name) {
     if (!files.has(name)) {
       files.set(name, d3.text(DIR + name + ".csv").then((text) => {
-        const lines = text.split(/\r?\n/);
+        const lines = text.trimEnd().split(/\r?\n/);
         const blank = lines.findIndex((line) => !line.replace(/[",\s]/g, ""));
         return d3.csvParse(lines.slice(blank + 1).join("\n"));
       }));
     }
     return files.get(name);
   }
-  const num = (v) => (v == null || v === "" ? null : +v);
+  const num = (v) => (v == null || v === "" || v === "NA" ? null : +v);
 
   // ── Formatting ───────────────────────────────────────────────────────────
   const fmt = (v, d = 0) => v.toLocaleString("cs-CZ", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -484,8 +486,8 @@
 
   // 4 — change of output
   CHARTS.vyvoj = async (el) => {
-    const data = (await sheet("s04-vyvoj"))
-      .map((d) => ({ nace: d.NACE, name: d.obor, v: +d.zmena_vyroby_2015_2025 * 100 }))
+    const data = (await sheet("vyroba_zmena"))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct }))
       .sort((a, b) => b.v - a.v);
     const { svg, W, H } = canvas(el);
     const lw = LW;
@@ -503,21 +505,12 @@
     legend(svg, GROUPS, W - 600, H - 120, { vertical: true });
   };
 
-  // Energy vs. labour share of costs, ČSÚ supply and use tables 2024 + 2025
-  // (v25 S06): energy = CPA 05, 06, 19, 35; costs = intermediate consumption
-  // + compensation of employees. Bubble = value added 2025.
-  async function sutCosts() {
-    const [costs, size] = await Promise.all([sheet("v25-s06-naklady-sut"), sheet("s03-velikost")]);
-    const hph = new Map(size.map((d) => [d.NACE, +d.HPH_2025_mil_EUR]));
-    return costs.filter((d) => d.NACE !== "C").map((d) => ({
-      nace: d.NACE, name: d.obor, hph: hph.get(d.NACE),
-      prace: (+d.nahrady_zamestnancum_mil_Kc / +d.celkove_naklady_mil_Kc) * 100,
-      energie: (+d.nakupy_energie_mil_Kc / +d.celkove_naklady_mil_Kc) * 100,
-    }));
-  }
-
+  // Energy vs. labour share of costs, ČSÚ supply and use tables 2024–25
+  // (deck S11). Bubble = value added.
   CHARTS.naklady = async (el) => {
-    const data = await sutCosts();
+    const data = (await sheet("naklady_energie_prace")).filter((d) => d.nace !== "C").map((d) => ({
+      nace: d.nace, name: d.obor, hph: +d.hph_mld_kc, prace: +d.prace_pct, energie: +d.energie_pct,
+    }));
     const { svg, W, H } = canvas(el);
     const m = { top: 60, right: 20, bottom: 90, left: 70 };
     const x = d3.scaleLinear().domain([8, 31]).range([m.left, W - m.right]);
@@ -537,7 +530,7 @@
     data.slice().sort((a, b) => b.hph - a.hph).forEach((d) => {
       g.append("circle").datum(d).attr("cx", x(d.prace)).attr("cy", y(d.energie)).attr("r", r(d.hph))
         .attr("fill", groupColor(d.nace)).attr("fill-opacity", 0.85).attr("stroke", "white").attr("stroke-width", 2)
-        .call(hover, (d) => `<strong>${d.name}</strong><br>Mzdy: ${pct(d.prace, 1)} nákladů<br>Energie: ${pct(d.energie, 1)} nákladů<br>HPH 2025: ${fmt(d.hph / 1000, 1)} mld. €`);
+        .call(hover, (d) => `<strong>${d.name}</strong><br>Mzdy: ${pct(d.prace, 1)} nákladů<br>Energie: ${pct(d.energie, 1)} nákladů<br>HPH: ${fmt(d.hph)} mld. Kč`);
     });
     data.forEach((d) => {
       const strong = group(d.nace) === "energy";
@@ -547,28 +540,30 @@
   };
 
   // 6 — energy intensity and main energy carrier
+  // Carriers as named in energie_skladba.csv (palivo), in stacking order.
   const CARRIERS = [
-    ["elektrina_TJ", "Elektřina", "elektřina", "#0d80d8"],
-    ["plyn_TJ", "Zemní plyn", "plyn", "#fab519"],
-    ["uhli_koks_TJ", "Uhlí a koks", "uhlí a koks", "#3a3a45"],
-    ["koks_vysokopec_plyn_TJ", "Koksárenský a vysokopecní plyn", "koksárenský plyn", "#8a949c"],
-    ["nafta_surovina_TJ", "Nafta (surovina)", "nafta", "#d8bf9a"],
-    ["ostatni_ropne_TJ", "Ostatní ropné produkty", "ropné prod.", "#9a7350"],
-    ["teplo_TJ", "Teplo", "teplo", "#8546af"],
-    ["biomasa_TJ", "Biomasa", "biomasa", "#00aa95"],
-    ["odpady_TJ", "Odpady", "odpady", "#d3d7db"],
+    ["Elektřina", "#0d80d8"],
+    ["Zemní plyn", "#fab519"],
+    ["Uhlí a koks", "#3a3a45"],
+    ["Koksárenský a vysokopecní plyn", "#8a949c"],
+    ["Ostatní ropné produkty", "#9a7350"],
+    ["Teplo", "#8546af"],
+    ["Biomasa", "#00aa95"],
+    ["Odpady", "#d3d7db"],
   ];
   const DARK_CARRIERS = ["#0d80d8", "#3a3a45", "#9a7350", "#8546af", "#00aa95"];
+  const CARRIER_SHORT = { "Zemní plyn": "plyn", "Ostatní ropné produkty": "ropné prod.", "Koksárenský a vysokopecní plyn": "koksárenský plyn" };
 
+  // Intensity and main carrier from energie_narocnost (energy use only), the
+  // mix from energie_skladba (gross use without naphtha feedstock).
   async function energyRows() {
-    return (await sheet("s06-energie")).map((d) => {
-      const parts = CARRIERS.map(([key]) => +d[key]);
-      const total = d3.sum(parts);
-      const main = d3.maxIndex(parts);
+    const [intensity, mix] = await Promise.all([sheet("energie_narocnost"), sheet("energie_skladba")]);
+    return intensity.map((d) => {
+      const own = mix.filter((m) => m.nace === d.nace);
       return {
-        nace: d.NACE, name: d.obor, tj: +d.TJ_na_mil_EUR_HPH, total,
-        shares: parts.map((p) => (p / total) * 100),
-        main: CARRIERS[main][2], mainShare: (parts[main] / total) * 100,
+        nace: d.nace, name: d.obor, tj: +d.tj_na_mil_eur,
+        shares: CARRIERS.map(([name]) => +(own.find((m) => m.palivo === name)?.podil ?? 0)),
+        main: CARRIER_SHORT[d.hlavni_palivo] || d.hlavni_palivo.toLowerCase(), mainShare: +d.hlavni_podil,
       };
     }).sort((a, b) => b.tj - a.tj);
   }
@@ -667,15 +662,15 @@
     legend(svg, [{ label: "dovoz z EU", color: C.cz }, { label: "dovoz z mimo EU", color: C.energy }], W - 280, H - 70, { vertical: true });
   };
 
-  // Energy and ETS costs as % of total costs (v25 S17): energy from the
-  // supply and use tables, ETS costs over SBS costs.
+  // Energy and ETS costs as % of total costs (deck S17). Indirect = grid
+  // electricity after compensation; direct = net, steel at the best estimate.
   CHARTS["naklady-ets"] = async (el) => {
-    const raw = await sheet("v25-s17-naklady-podil");
+    const raw = await sheet("naklady_ets");
     const data = raw.map((d) => ({
-      nace: d.NACE, name: d.NACE === "C" ? "Průmysl celkem" : d.obor,
-      energy: +d["nakupy_energie_%_nakladu_SUT_2024-25"], indirect: +d["neprime_ETS_%_nakladu_SBS_2024"],
-      direct: num(d["prime_ETS_%_nakladu_SBS_2024"]),
-    }));
+      nace: d.nace, name: d.nace === "C" ? "Průmysl celkem" : d.obor,
+      energy: +d.energie, indirect: +d.nepr_ets,
+      direct: num(d.nace === "C24" ? d.prime_ets_nejlepsi : d.prime_ets),
+    })).sort((a, b) => (a.nace === "C") - (b.nace === "C") || b.energy - a.energy);
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const head = 70;
@@ -945,9 +940,9 @@
   const label = (name, values) => `${name} ${sgn(change(values.map((p) => p.v)))} %`;
 
   CHARTS["auta-vyroba"] = async (el) => {
-    const d = await sheet("s16-auta");
-    const cz = d.map((r) => ({ year: +r.rok, v: +r["vyroba_CZ_2015=100"] }));
-    const de = d.map((r) => ({ year: +r.rok, v: +r["vyroba_DE_2015=100"] }));
+    const d = (await sheet("vyroba_index")).filter((r) => r.nace === "C29");
+    const of = (zeme) => d.filter((r) => r.zeme === zeme).map((r) => ({ year: +r.rok, v: +r.index }));
+    const [cz, de] = [of("CZ"), of("DE")];
     indexChart(el, [
       { name: "Česko", values: cz, color: C.cz, label: label("Česko", cz) },
       { name: "Německo", values: de, color: C.other, dots: false, width: 4, label: label("Německo", de) },
@@ -963,11 +958,21 @@
       { name: "Výroba na pracujícího", values: out, color: C.core, label: ["Výroba na", label("pracujícího", out)] },
     ], { domain: [95, top], ticks: d3.range(100, top + 1, 20), right: 230 });
   }
-  CHARTS["auta-prace"] = async (el) => laborChart(el, await sheet("s16-auta"));
+  // Both in current prices from nama_10_a64 (mzdy_produktivita, deck S19).
+  CHARTS["auta-prace"] = async (el) => {
+    const d = (await sheet("mzdy_produktivita")).filter((r) => r.nace === "C29");
+    const cost = d.map((r) => ({ year: +r.rok, v: +r.naklady_prace }));
+    const out = d.map((r) => ({ year: +r.rok, v: +r.hph_na_prac }));
+    const top = Math.ceil(d3.max(cost, (p) => p.v) / 20) * 20;
+    indexChart(el, [
+      { name: "Náklady práce na zaměstnance", values: cost, color: C.energy, label: ["Náklady práce na", label("zaměstnance", cost)] },
+      { name: "Přidaná hodnota na pracujícího", values: out, color: C.core, label: ["Přidaná hodnota", label("na pracujícího", out)] },
+    ], { domain: [95, top], ticks: d3.range(100, top + 1, 20), right: 230 });
+  };
   CHARTS["stroje-prace"] = async (el) => laborChart(el, await sheet("s17-stroje"));
 
   CHARTS["auta-cina"] = async (el) => {
-    const data = (await sheet("s16-cina")).map((d) => ({ year: +d.rok, v: +d.dovoz_aut_HS8703_z_Ciny_do_EU_mil_EUR / 1000 }));
+    const data = (await sheet("dovoz_aut_cina")).map((d) => ({ year: +d.rok, v: +d.dovoz_mld_eur }));
     const { svg, W, H } = canvas(el);
     const m = { top: 30, right: 10, bottom: 52, left: 54 };
     const x = d3.scaleBand().domain(data.map((d) => d.year)).range([m.left, W - m.right]).padding(0.22);
@@ -1293,7 +1298,6 @@
     "Zemní plyn": "#e57473",
     "Uhlí a koks": "#923255",
     "Koksárenský a vysokopecní plyn": "#b98a9b",
-    "Nafta (surovina)": "#eaa7b0",
     "Ostatní ropné produkty": "#cb435c",
     "Teplo": "#f3a65a",
     "Biomasa": "#d1ae7f",
@@ -1307,12 +1311,12 @@
     const legendH = plain ? 150 : 90;
     const y = rows(data.length, 40, H - legendH, 0.22);
     const bw = y.bandwidth();
-    const colors = CARRIERS.map((c) => (plain ? ENERGY_2[c[1]] : c[3]));
+    const colors = CARRIERS.map(([name, color]) => (plain ? ENERGY_2[name] : color));
     // The copy is a wide slide: the mix keeps the 4/5 width of the others
     // (_slides.scss) and the intensity runs on to the right edge.
     const Wm = plain ? W * 0.8 : W;
     const xm = d3.scaleLinear().domain([0, 100]).range([lw + 10, lw + 0.66 * (Wm - lw)]);
-    const xi = (plain ? d3.scaleLinear().domain([0, 120]) : d3.scaleLog().domain([0.5, 150])).range([lw + 0.74 * (Wm - lw), W - 50]);
+    const xi = (plain ? d3.scaleLinear().domain([0, 70]) : d3.scaleLog().domain([0.5, 150])).range([lw + 0.74 * (Wm - lw), W - 50]);
     const x0 = xi.domain()[0];
     txt(svg, xm(0), 10, "Skladba užité energie (%)", { size: FS.small, color: C.grey });
     // The copy's unit goes under its axis: the header alone has to fit the
@@ -1320,7 +1324,7 @@
     txt(svg, xi(x0), 10, "Energetická náročnost" + (plain ? "" : " (TJ na mil. € HPH, log.)"), { size: FS.small, color: C.grey });
     if (plain) {
       const ay = y.range()[1];
-      xAxis(svg, xi, ay, { ticks: d3.range(0, 121, 20), format: (v) => fmt(v), grid: ay - 30 });
+      xAxis(svg, xi, ay, { ticks: d3.range(0, 71, 10), format: (v) => fmt(v), grid: ay - 30 });
       txt(svg, (xi.range()[0] + xi.range()[1]) / 2, ay + 56, "TJ na mil. € HPH", { anchor: "middle", size: FS.small, color: C.grey });
     }
     data.forEach((d, i) => {
@@ -1328,7 +1332,7 @@
       txt(svg, lw - 14, cy, d.name, { anchor: "end", size: FS.small + 1 });
       let acc = 0;
       d.shares.forEach((s, k) => {
-        const name = CARRIERS[k][1];
+        const name = CARRIERS[k][0];
         const color = colors[k];
         rect(svg, xm(acc), xm(acc + s), y(i), bw, color)
           .call(hover, () => `<strong>${d.name}</strong><br>${name}: ${pct(s, 1)}`);
@@ -1340,7 +1344,7 @@
       rect(svg, xi(x0), xi(d.tj), y(i), bw, plain ? ENERGY_2["Energetická náročnost"] : groupColor(d.nace));
       txt(svg, xi(d.tj) + 8, cy, fmtTJ(d.tj), { size: FS.small });
     });
-    legend(svg, CARRIERS.map(([, name], k) => ({ label: name, color: colors[k] })), 20, H - 62,
+    legend(svg, CARRIERS.map(([name], k) => ({ label: name, color: colors[k] })), 20, H - 62,
       { columns: 5, columnWidths: [270, 200, 200, 360], size: FS.small, lineHeight: 36 });
   };
   CHARTS["priloha-energie"] = energyMix(true); // dataviz fuel colours, as slide 13
@@ -1507,7 +1511,8 @@
     let layout;
     return async (side) => {
       if (layout && layout.side === side) return layout.root;
-      const data = await sizeRows();
+      const data = (await sheet("obory_2025"))
+        .map((d) => ({ nace: d.nace, name: d.obor, share: +d.podil_hph, emp: +d.pracujici_tis }));
       const groups = d3.groups(data, (d) => group(d.nace)).map(([key, children]) => ({ key, children }));
       const root = d3.hierarchy({ children: groups }).sum((d) => d.share || 0);
       d3.voronoiTreemap()
@@ -1556,12 +1561,11 @@
   // Small multiples: output index of the 18 branches, Czechia in its group's
   // colour, Germany grey; one y scale for all panels.
   CHARTS["cz-de"] = async (el) => {
-    const raw = await sheet("v25-s11-cz-de");
-    const years = d3.range(2015, 2026);
-    const series = (r) => years.map((yr) => ({ year: yr, v: +r[yr] }));
-    const de = new Map(raw.filter((r) => r.zeme === "DE").map((r) => [r.NACE, series(r)]));
-    const data = raw.filter((r) => r.zeme === "CZ")
-      .map((r) => ({ nace: r.NACE, name: r.obor, cz: series(r), de: de.get(r.NACE) }))
+    const raw = await sheet("vyroba_index");
+    const series = (zeme, nace) => raw.filter((r) => r.zeme === zeme && r.nace === nace)
+      .map((r) => ({ year: +r.rok, v: +r.index })).sort((a, b) => a.year - b.year);
+    const data = [...new Map(raw.map((r) => [r.nace, r.obor]))]
+      .map(([nace, name]) => ({ nace, name, cz: series("CZ", nace), de: series("DE", nace) }))
       .sort((a, b) => b.cz[b.cz.length - 1].v - a.cz[a.cz.length - 1].v);
     const { svg, W, H } = canvas(el);
     const cols = 6;
@@ -1598,30 +1602,28 @@
     txt(svg, W - 10, legendY, "2015 → 2025, index 2015 = 100; čísla = změna v %", { anchor: "end", size: FS.small, color: C.grey });
   };
 
-  // Energy mix of the six most energy-intensive branches, the other twelve as
-  // one row (summed TJ, so weighted by their actual use). Carriers merged into
-  // seven: coal with coke-oven and blast-furnace gas, oil with naphtha feedstock.
+  // Energy mix of the six most energy-intensive branches and the other twelve
+  // as one row (energie_skladba_6, deck S13), carriers as the file names them.
   // Colours: the fuels of faktaoklimatu/dataviz (tokens/roles.yml).
   const MIX = [
-    { keys: ["uhli_koks_TJ", "koks_vysokopec_plyn_TJ"], name: "Uhlí, koks a koksárenské plyny", color: "#923255" },
-    { keys: ["nafta_surovina_TJ", "ostatni_ropne_TJ"], name: "Ropa a ropné produkty", color: "#cb435c" },
-    { keys: ["plyn_TJ"], name: "Zemní plyn", color: "#e57473" },
-    { keys: ["elektrina_TJ"], name: "Elektřina", color: "#0994c4" },
-    { keys: ["teplo_TJ"], name: "Teplo", color: "#f3a65a" },
-    { keys: ["biomasa_TJ"], name: "Biomasa", color: "#d1ae7f" },
-    { keys: ["odpady_TJ"], name: "Odpady", color: "#d3d7db" },
+    { name: "Uhlí, koks a koksárenské plyny", color: "#923255" },
+    { name: "Ropa a ropné produkty", color: "#cb435c" },
+    { name: "Zemní plyn", color: "#e57473" },
+    { name: "Elektřina", color: "#0994c4" },
+    { name: "Teplo", color: "#f3a65a" },
+    { name: "Biomasa", color: "#d1ae7f" },
+    { name: "Odpady", color: "#d3d7db" },
+    { name: "Ostatní", color: "#eceef0" },
   ];
   const MIX_TOP = ["C24", "C20", "C17", "C23", "C16", "C10-12"];
   CHARTS["mix-paliv"] = async (el) => {
-    const raw = await sheet("s06-energie");
-    const parts = (rs) => MIX.map((c) => d3.sum(rs, (r) => d3.sum(c.keys, (k) => +r[k])));
-    const rowOf = (name, nace, rs) => {
-      const p = parts(rs);
-      const total = d3.sum(p);
-      return { name, nace, shares: p.map((v) => (v / total) * 100) };
-    };
-    const data = MIX_TOP.map((n) => raw.find((r) => r.NACE === n)).map((r) => rowOf(r.obor, r.NACE, [r]))
-      .concat([rowOf("Ostatních 12 oborů", null, raw.filter((r) => !MIX_TOP.includes(r.NACE)))]);
+    const raw = await sheet("energie_skladba_6");
+    const rowOf = (radek, name) => ({
+      name, nace: radek === "ostatni" ? null : radek,
+      shares: MIX.map((c) => +(raw.find((r) => r.radek === radek && r.zdroj === c.name)?.podil ?? 0)),
+    });
+    const data = MIX_TOP.map((n) => rowOf(n, raw.find((r) => r.radek === n).obor))
+      .concat([rowOf("ostatni", "Ostatních 12 oborů")]);
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const y = rows(data.length, 70, H, 0.3, 48);
@@ -1644,11 +1646,12 @@
   };
 
   // Industrial installations in the EU ETS: share of emissions covered by
-  // free allocation in the last year, as one split bar (v25 S35).
+  // free allocation, as one split bar (povolenky_zdarma, deck S15).
+  const ALLOC_YEAR = 2025;
   CHARTS["zdarma-podil"] = async (el) => {
-    const r = (await sheet("v25-s35-povolenky")).at(-1);
-    const free = (+r.povolenky_zdarma_procesni_t + +r.povolenky_zdarma_spalovaci_prum_t) / 1e6;
-    const emis = (+r.emise_procesni_t + +r.emise_spalovaci_prum_t) / 1e6;
+    const r = (await sheet("povolenky_zdarma")).find((d) => d.sektor === "Průmysl celkem");
+    const free = +r.zdarma_mt;
+    const emis = +r.emise_mt;
     const { svg, W, H } = canvas(el);
     const x = d3.scaleLinear().domain([0, emis]).range([0, W]);
     const bh = Math.min(H - 60, 110);
@@ -1656,14 +1659,15 @@
     rect(svg, x(free), x(emis), 0, bh, ETS.uncovered);
     txt(svg, x(0) + 20, bh / 2, `Povolenky zdarma: ${fmt(free, 1)} mil. t (${pct((free / emis) * 100)})`, { color: "white", bold: true, size: 30 });
     txt(svg, x(emis) - 20, bh / 2, `Zbytek: ${fmt(emis - free, 1)} mil. t`, { anchor: "end", color: "white", bold: true, size: 30 });
-    txt(svg, 0, bh + 40, `Ověřené emise průmyslových zařízení v Česku v EU ETS, ${r.rok}: ${fmt(emis, 1)} mil. t CO₂`, { size: FS.label, color: C.grey });
+    txt(svg, 0, bh + 40, `Ověřené emise průmyslových zařízení v Česku v EU ETS, ${ALLOC_YEAR}: ${fmt(emis, 1)} mil. t CO₂`, { size: FS.label, color: C.grey });
   };
 
-  // Free allocation as a share of verified emissions by branch, 2021–2025.
+  // Free allocation as a share of verified emissions by ETS sector (deck S16).
   CHARTS["zdarma-obory"] = async (el) => {
-    const data = (await sheet("v25-s35-zdarma-obory"))
-      .filter((d) => ENERGY.includes(d.NACE))
-      .map((d) => ({ nace: d.NACE, name: d.obor, v: +d["podil_zdarma_%"] }));
+    const data = (await sheet("povolenky_zdarma"))
+      .filter((d) => d.sektor !== "Průmysl celkem")
+      .map((d) => ({ name: d.sektor, v: +d.podil_zdarma }))
+      .sort((a, b) => b.v - a.v);
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const y = rows(data.length, 0, H, 0.4, 56);
