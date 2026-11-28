@@ -233,11 +233,11 @@ $c-slide-section: #1f5264;
 
 }
 
-// .slide--side: one square chart on the left, the cards as a column on its
-// right (the title, lead and source keep the full width).
+// .slide--side: the chart on the left three quarters, the cards as a column
+// on the last quarter (the title, lead and source keep the full width).
 .slide--side {
     display: grid;
-    grid-template-columns: u(760) 1fr;
+    grid-template-columns: 3fr 1fr;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: u(72);
 
@@ -246,10 +246,8 @@ $c-slide-section: #1f5264;
     }
 
     > .slide__body > .slide-chart {
-        flex: none;
+        flex: 1 1 0;
         width: 100%;
-        aspect-ratio: 1;
-        max-height: 100%;
     }
 
     > .slide__cards {

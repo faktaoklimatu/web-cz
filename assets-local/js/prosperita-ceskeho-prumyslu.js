@@ -1500,7 +1500,7 @@
 
   // ── Deck v2 (Ohrožují ceny energií a povolenek český průmysl?) ─────────
 
-  // Voronoi treemap of value added 2025 in a square, cells grouped by the
+  // Voronoi treemap of value added 2025 filling the chart's box, cells grouped by the
   // deck's three groups (thick white borders between groups): grey first,
   // then the same layout in the groups' colours. A fixed seed keeps the
   // layout the same on both slides and on every load.
@@ -1509,26 +1509,25 @@
   }
   const voronoiLayout = (() => {
     let layout;
-    return async (side) => {
-      if (layout && layout.side === side) return layout.root;
+    return async (W, H) => {
+      if (layout && layout.W === W && layout.H === H) return layout.root;
       const data = (await sheet("obory_2025"))
         .map((d) => ({ nace: d.nace, name: d.obor, share: +d.podil_hph, emp: +d.pracujici_tis }));
       const groups = d3.groups(data, (d) => group(d.nace)).map(([key, children]) => ({ key, children }));
       const root = d3.hierarchy({ children: groups }).sum((d) => d.share || 0);
       d3.voronoiTreemap()
-        .clip([[0, 0], [0, side], [side, side], [side, 0]])
+        .clip([[0, 0], [0, H], [W, H], [W, 0]])
         .prng(seeded(7))
         .convergenceRatio(0.001)
         .maxIterationCount(200)(root);
-      layout = { side, root };
+      layout = { W, H, root };
       return root;
     };
   })();
 
   const voronoi = (coloured) => async (el) => {
     const { svg, W, H } = canvas(el);
-    const side = Math.min(W, H);
-    const root = await voronoiLayout(side);
+    const root = await voronoiLayout(W, H);
     const path = (d) => "M" + d.polygon.join("L") + "Z";
     root.leaves().forEach((leaf) => {
       const d = leaf.data;
@@ -1544,7 +1543,8 @@
       const d = leaf.data;
       const fill = coloured ? groupColor(d.nace) : "#c6ccd2";
       const ink = d3.lab(fill).l < 62 ? "white" : C.text;
-      const [cx, cy] = d3.polygonCentroid(leaf.polygon);
+      let [cx, cy] = d3.polygonCentroid(leaf.polygon);
+      cx = Math.max(48, Math.min(W - 48, cx)); // thin cells on the edge
       const area = Math.abs(d3.polygonArea(leaf.polygon));
       const size = area > 60000 ? 28 : area > 20000 ? 23 : area > 9000 ? 19 : 16;
       const words = d.name.split(" ");
