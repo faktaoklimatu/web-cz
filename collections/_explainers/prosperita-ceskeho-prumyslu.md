@@ -138,6 +138,7 @@ Ostatní
 {% include slide.html
   title="Většina oborů průmyslu roste"
   lead="Změna objemu výroby 2015 → 2025. Index průmyslové výroby měří objem produkce bez vlivu cen; neměří přidanou hodnotu ani zisk."
+  class="slide--side"
   chart="vyvoj"
   cards="
 Hutě −25 %

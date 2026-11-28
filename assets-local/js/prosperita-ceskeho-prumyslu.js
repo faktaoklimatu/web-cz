@@ -64,6 +64,8 @@
     { label: "strojírenství, elektro a auta – exportní jádro", color: C.core },
     { label: "ostatní", color: C.other },
   ];
+  const GROUP_KEYS = ["energy", "core", "other"]; // order of GROUPS
+  const byGroup = (data) => GROUP_KEYS.map((key, k) => ({ ...GROUPS[k], items: data.filter((d) => group(d.nace) === key) }));
   const GROUPS_SHORT = [
     { label: "energeticky náročné", color: C.energy },
     { label: "strojírenství a automotive", color: C.core },
@@ -484,25 +486,33 @@
     legend(svg, GROUPS, W - 600, H - 120, { vertical: true });
   };
 
-  // 4 — change of output
+  // 4 — change of output, the three groups under each other
   CHARTS.vyvoj = async (el) => {
     const data = (await sheet("vyroba_zmena"))
       .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct }))
       .sort((a, b) => b.v - a.v);
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const y = rows(data.length, 0, H);
-    const x = d3.scaleLinear().domain([-30, 82]).range([lw + 20, W - 120]);
-    vline(svg, x(0), 0, H, { color: C.grey });
-    data.forEach((d, i) => {
-      const cy = y(i) + y.bandwidth() / 2;
-      const strong = group(d.nace) === "energy";
-      txt(svg, lw - 14, cy, d.name, { anchor: "end", bold: strong, color: strong ? C.energy : C.text });
-      rect(svg, x(0), x(d.v), y(i), y.bandwidth(), groupColor(d.nace));
-      const neg = d.v < 0 || +Math.abs(d.v).toFixed(0) === 0;
-      txt(svg, x(d.v) + (neg ? -10 : 10), cy, sgn(d.v) + " %", { anchor: neg ? "end" : "start", size: FS.value });
+    const head = 40;
+    const gap = 20;
+    const blocks = byGroup(data);
+    const step = Math.min((H - blocks.length * head - (blocks.length - 1) * gap) / data.length, ROW_MAX);
+    const bh = Math.min(BAR, step * 0.7);
+    const x = d3.scaleLinear().domain([-30, 82]).range([lw + 100, W - 120]);
+    let top = 0;
+    blocks.forEach((b) => {
+      legend(svg, [b], 0, top + head / 2 - 4, { size: FS.label });
+      const y0 = top + head;
+      vline(svg, x(0), y0, y0 + b.items.length * step, { color: C.grey });
+      b.items.forEach((d, i) => {
+        const cy = y0 + i * step + step / 2;
+        txt(svg, lw - 14, cy, d.name, { anchor: "end" });
+        rect(svg, x(0), x(d.v), cy - bh / 2, bh, b.color);
+        const neg = d.v < 0 || +Math.abs(d.v).toFixed(0) === 0;
+        txt(svg, x(d.v) + (neg ? -10 : 10), cy, sgn(d.v) + " %", { anchor: neg ? "end" : "start", size: FS.value });
+      });
+      top = y0 + b.items.length * step + gap;
     });
-    legend(svg, GROUPS, W - 600, H - 120, { vertical: true });
   };
 
   // Energy vs. labour share of costs, ČSÚ supply and use tables 2024–25
@@ -1520,6 +1530,11 @@
         .prng(seeded(7))
         .convergenceRatio(0.001)
         .maxIterationCount(200)(root);
+      // Mirror the layout so the energy-intensive group sits top right.
+      const [ex, ey] = d3.polygonCentroid(root.children.find((g) => g.data.key === "energy").polygon);
+      const fx = ex < W / 2;
+      const fy = ey > H / 2;
+      root.each((n) => { n.polygon = n.polygon.map(([px, py]) => [fx ? W - px : px, fy ? H - py : py]); });
       layout = { W, H, root };
       return root;
     };
@@ -1546,7 +1561,7 @@
       let [cx, cy] = d3.polygonCentroid(leaf.polygon);
       cx = Math.max(48, Math.min(W - 48, cx)); // thin cells on the edge
       const area = Math.abs(d3.polygonArea(leaf.polygon));
-      const size = area > 60000 ? 28 : area > 20000 ? 23 : area > 9000 ? 19 : 16;
+      const size = 20;
       const words = d.name.split(" ");
       const name = words.length > 1 && d.name.length * size * 0.55 > Math.sqrt(area) * 0.9
         ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")]
@@ -1558,8 +1573,9 @@
   CHARTS["treemap-sedy"] = voronoi(false);
   CHARTS["treemap-barevny"] = voronoi(true);
 
-  // Small multiples: output index of the 18 branches, Czechia in its group's
-  // colour, Germany grey; one y scale for all panels.
+  // Small multiples: output index of the 18 branches in the three groups, each
+  // headed by its legend entry; Czechia dark grey, Germany dashed light grey;
+  // one y scale for all panels.
   CHARTS["cz-de"] = async (el) => {
     const raw = await sheet("vyroba_index");
     const series = (zeme, nace) => raw.filter((r) => r.zeme === zeme && r.nace === nace)
@@ -1569,27 +1585,33 @@
       .sort((a, b) => b.cz[b.cz.length - 1].v - a.cz[a.cz.length - 1].v);
     const { svg, W, H } = canvas(el);
     const cols = 6;
-    const rowsN = Math.ceil(data.length / cols);
+    const blocks = byGroup(data).map((b) => ({ ...b, rows: Math.ceil(b.items.length / cols) }));
+    const rowsN = d3.sum(blocks, (b) => b.rows);
     const gx = 36;
-    const gy = 30;
+    const gy = 18;
+    const head = 34;
     const pw = (W - 60 - gx * (cols - 1)) / cols;
-    const ph = (H - 70 - gy * (rowsN - 1)) / rowsN;
-    const legendY = H - 22;
-    legend(svg, [{ label: "Česko", color: C.cz, kind: "line" }, { label: "Německo", color: C.other, kind: "line" }], 60, legendY, { size: FS.small });
-    data.forEach((d, i) => {
-      const x0 = 60 + (i % cols) * (pw + gx);
-      const y0 = Math.floor(i / cols) * (ph + gy);
+    const ph = (H - 50 - blocks.length * head - gy * (rowsN - 1)) / rowsN;
+    const legendY = H - 16;
+    legend(svg, [{ label: "Česko", color: C.text, kind: "line" }, { label: "Německo", color: C.other, kind: "dash" }], 60, legendY, { size: FS.small });
+    const cells = [];
+    let top = 0;
+    blocks.forEach((b) => {
+      legend(svg, [b], 0, top + head / 2 - 6, { size: FS.small });
+      b.items.forEach((d, j) => cells.push({ d, i: j, x0: 60 + (j % cols) * (pw + gx), y0: top + head + Math.floor(j / cols) * (ph + gy) }));
+      top += head + b.rows * (ph + gy);
+    });
+    cells.forEach(({ d, i, x0, y0 }) => {
       const g = svg.append("g").attr("transform", `translate(${x0},${y0})`);
       const top = 34;
       const x = d3.scaleLinear().domain([2015, 2025]).range([0, pw - 70]);
       const y = d3.scaleLinear().domain([60, 180]).range([ph, top]);
-      const strong = group(d.nace) === "energy";
-      const color = groupColor(d.nace) === C.other ? C.cz : groupColor(d.nace);
-      txt(g, 0, 12, d.name, { size: FS.small, bold: true, color: strong ? C.energy : C.text });
+      const color = C.text;
+      txt(g, 0, 12, d.name, { size: FS.small, bold: true });
       hline(g, y(100), 0, pw - 70, { color: C.light, width: 1.5 });
       if (i % cols === 0) [60, 100, 140, 180].forEach((t) => txt(g, -10, y(t), fmt(t), { anchor: "end", size: FS.small - 4, color: C.grey }));
       const line = d3.line().x((p) => x(p.year)).y((p) => y(p.v));
-      g.append("path").datum(d.de).attr("d", line).attr("fill", "none").attr("stroke", C.other).attr("stroke-width", 3);
+      g.append("path").datum(d.de).attr("d", line).attr("fill", "none").attr("stroke", C.other).attr("stroke-width", 3).attr("stroke-dasharray", "8 6");
       g.append("path").datum(d.cz).attr("d", line).attr("fill", "none").attr("stroke", color).attr("stroke-width", 4);
       const last = (s) => s[s.length - 1].v;
       const [ycz, yde] = [y(last(d.cz)), y(last(d.de))];
