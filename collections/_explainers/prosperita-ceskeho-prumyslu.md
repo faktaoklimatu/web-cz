@@ -65,9 +65,9 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
   title="Krátká odpověď: pro většinu oborů ne"
   lead="Průmysl není jeden. Čtyři zjištění, ke kterým nás data dovedla."
   body="
-1. ### 17 z 18
+1. ### 16 z 18
    **Většina oborů roste – a rychleji než v Německu.**
-   V 17 z 18 oborů si česká výroba za deset let vedla lépe než německá. Výjimkou jsou hutě.
+   V 16 z 18 oborů si česká výroba za deset let vedla lépe než německá. Výjimkou jsou hutě a ostatní doprava.
 2. ### do 5 %
    **Energie je pro většinu oborů menší náklad, než se říká.**
    Výrazně víc za ni platí jen hutě, chemie a výroba cementu, skla a keramiky.
@@ -156,7 +156,7 @@ Papír +34 %
   chart-note="(2015 = 100)"
   chart="cz-de"
   wide="true"
-  source="Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy sbs_ovw_act 2021)."
+  source="Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy HPH 2021)."
 %}
 
 {% include slide-section.html
@@ -187,24 +187,24 @@ Co je energetická náročnost
 Strategická otázka pro čtyři obory
 : Pro hutě, chemii, papír a cement, sklo, keramiku je cena energie strategická otázka, pro ostatní jedna z mnoha položek.
 "
-  source="Hrubé užití energie vč. koksu do vysokých pecí a surovin pro chemii. Zdroj: Eurostat env_ac_pefasu (2023), nama_10_a64"
+  source="Čisté užití energie pro energetické účely: bez surovin pro chemii a bez energie vyrobené v oboru. Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
 %}
 
 {% include slide.html
   title="Každý náročný obor běží na něčem jiném – a potřebuje jiné řešení"
   lead="Šest energeticky nejnáročnějších oborů, ostatní dohromady"
   chart-title="Skladba užité energie podle zdroje"
-  chart-note="(% hrubého užití, 2023)"
+  chart-note="(% užití energie, 2023)"
   chart="mix-paliv"
   wide="true"
   cards="
 Chemie
-: Ropa a nafta tu nejsou jen palivo, ale surovina pro plasty a další chemikálie.
+: Graf počítá jen energii, ne surovinu pro plasty a další chemikálie. I tak chemie jede na uhlí, ropné produkty, teplo, plyn i elektřinu.
 
 Ostatní obory
 : Jedou hlavně na elektřinu a plyn. Rozpad všech 18 oborů je v příloze.
 "
-  source="Vč. vstupů do koksoven a surovin pro chemii. Zdroj: Eurostat env_ac_pefasu (2023)"
+  source="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Zdroj: Eurostat env_ac_pefasu (2023)"
 %}
 
 {% include slide-section.html
@@ -223,18 +223,18 @@ Ostatní obory
 
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
-  lead="**Cement, sklo, keramika a hutě** dostávají přes 80 % povolenek zdarma, **papír a chemie** zhruba polovinu"
+  lead="**Cement a ocel** pokryjí povolenkami zdarma skoro 90 % emisí, **sklo a keramika** přes 80 %, **chemie** zhruba polovinu"
   chart-title="Podíl ověřených emisí krytý povolenkami zdarma"
-  chart-note="(průměr 2021–2025)"
+  chart-note="(2025)"
   chart="zdarma-obory"
-  source="Zdroj: Evropská komise, registr Unie EU ETS; zařízení přiřazená k oborům CZ-NACE"
+  source="Průmyslová zařízení v Česku. Ocel = hutě (C24); cement = výroba slínku a vápna; sklo a keramika = zbytek C23; chemie vč. rafinerií. Zdroj: Evropská komise, registr Unie EU ETS (2025)"
 %}
 
 {% include slide.html
   title="Hlavní náklad je energie, ne povolenky"
   lead="Podíl na celkových nákladech oboru. Povolenky tvoří zlomek toho, co obory platí za energii."
   chart="naklady-ets"
-  source="\*(ověřené emise − povolenky zdarma) × 65 €/t; — obor bez zařízení v ETS. Povolenky v ceně elektřiny: horní odhad bez kompenzace. ¹ horní odhad vč. elektráren a kotelen podniků; ² nejlepší odhad. Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+  source="\*(ověřené emise − povolenky zdarma) × 65 €/t; — obor bez zařízení v ETS. Povolenky v ceně elektřiny: elektřina ze sítě × 0,85 t/MWh × 65 €/t po odečtení kompenzace (horní odhad). ¹ horní odhad vč. elektráren a kotelen podniků; ² nejlepší odhad. Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
 %}
 
 {% include slide-section.html
@@ -262,13 +262,13 @@ auta-prace: Česká produktivita: auta (2015 = 100)
 "
   cards="
 Čína vyrábí to, co vyvážíme my
-: Dovoz čínských aut do EU vzrostl za deset let ze 0,1 na 13,8 mld. €. Česko má exportní koš nejpodobnější Číně v EU (ECB).
+: Dovoz čínských aut do EU vzrostl za deset let ze 0,1 na 13,9 mld. €. Česko má exportní koš nejpodobnější Číně v EU (ECB).
 
 Hlavní zákazník slábne
 : Do Německa míří asi 30 % českého vývozu. Výroba aut je tam o 20 % pod rokem 2015, u strojů o 12 %.
 
 Mzdy předbíhají produktivitu
-: V autech vzrostly od 2015 náklady práce na zaměstnance o 116 %, výroba na pracujícího o 43 %. U strojů +93 % proti +17 %. **Páky:** hlavně EU – obchodní politika a pravidla pro dovoz; doma inovace, automatizace a produktivita.
+: V autech vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů +93 % proti +64 %. **Páky:** hlavně EU – obchodní politika a pravidla pro dovoz; doma inovace, automatizace a produktivita.
 "
   source="Zdroj: Eurostat sts_inpr_a, nama_10_a64, nama_10_a64_e, Comext DS-059341; ECB Economic Bulletin 6/2026; MZV"
 %}
@@ -286,7 +286,7 @@ Povolenky přímo
 : 0,0 %
 
 Zdarma
-: 93 %
+: 90 %
 "
   chart="cement-mapa"
   cols="1fr 1fr 1fr 1fr"
@@ -316,10 +316,10 @@ Energie
 : 15,5 % nákladů
 
 Povolenky přímo
-: +0,1 %
+: +0,2 %
 
 Zdarma
-: 84 %
+: 87 %
 "
   body="
 | Kdo vyrábí | Co | Kam míří |
@@ -357,10 +357,10 @@ Energie
 : 14,9 % nákladů
 
 Povolenky přímo
-: +1,0 %\*
+: +1,7 %\*
 
 Zdarma
-: 45 %
+: 52 %
 "
   body="
 | Segment | Trend | Co ho tlačí |
@@ -424,5 +424,5 @@ Kde leží páky
   chart-note="(hrubé užití energie 2023)"
   chart="priloha-energie"
   wide="true"
-  source="Hrubé užití vč. vstupů do koksoven, vysokých pecí a surovin pro chemii; rafinerie vynechány. Zdroj: Eurostat env_ac_pefasu (2023)"
+  source="Hrubé užití energie bez nafty jako suroviny, vč. vstupů do koksoven a vysokých pecí; rafinerie vynechány. Náročnost jen pro energetické účely (env_ac_pefa04). Zdroj: Eurostat env_ac_pefasu (2023)"
 %}
