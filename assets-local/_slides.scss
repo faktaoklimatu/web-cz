@@ -250,12 +250,21 @@ $c-slide-section: #1f5264;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: u($gutter);
+    // A definite height (16:9 of the width), so the 1fr row takes the rest;
+    // with the aspect ratio alone the grid sizes it to its content.
+    height: 56.25cqw;
 
+    // Fixed rows, so a slide without a lead keeps the chart in the tall row.
     > .slide__title, > .slide__lead, > .slide__source {
         grid-column: 1 / -1;
     }
 
+    > .slide__title { grid-row: 1; }
+    > .slide__lead { grid-row: 2; }
+    > .slide__source { grid-row: 4; }
+
     > .slide__body {
+        grid-row: 3;
         grid-column: 1 / span 9;
 
         > .slide-chart {
@@ -265,6 +274,7 @@ $c-slide-section: #1f5264;
     }
 
     > .slide__cards {
+        grid-row: 3;
         grid-column: 10 / span 3;
         align-self: start;
         margin-top: u(56);

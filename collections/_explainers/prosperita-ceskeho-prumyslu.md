@@ -119,7 +119,7 @@ Auta jsou víc než jedna dlaždice
 
 {% include slide.html
   title="Jak se v tom vyznat? Sledujeme dvě skupiny oborů"
-  lead="Tytéž obory, barevně podle skupin"
+  lead="&nbsp;"
   class="slide--side pcp-groups"
   chart="treemap-barevny"
   cards="
@@ -168,7 +168,7 @@ Papír +34 %
 
 {% include slide.html
   title="Energie a mzdy: podíl na celkových nákladech"
-  lead="Podíl energie a mezd na celkových nákladech (součet 2024–2025; bublina = přidaná hodnota)"
+  lead="Lidská práce, energie a kapitál se považují za hlavní nákladové položky pro každou firmu"
   chart="naklady"
   source="Celkové náklady = mezispotřeba + náhrady zaměstnancům. Zdroj: ČSÚ, tabulky dodávek a užití 2024–2025 (2025 předběžně)"
 %}
@@ -176,8 +176,6 @@ Papír +34 %
 {% include slide.html
   title="Čtyři obory potřebují na každé euro přidané hodnoty mnohem víc energie než ostatní"
   lead="Spotřeba energie na milion eur hrubé přidané hodnoty"
-  chart-title="Energetická náročnost a hlavní zdroj energie"
-  chart-note="(TJ na mil. € HPH, 2023, log. škála)"
   class="slide--side"
   chart="energie"
   cards="
@@ -191,8 +189,7 @@ Strategická otázka pro čtyři obory
 %}
 
 {% include slide.html
-  title="Každý náročný obor běží na něčem jiném – a potřebuje jiné řešení"
-  lead="Šest energeticky nejnáročnějších oborů, ostatní dohromady"
+  title="Každý náročný obor potřebuje jiné řešení"
   chart-title="Skladba užité energie podle zdroje"
   chart-note="(% užití energie, 2023)"
   class="slide--side"
@@ -216,8 +213,6 @@ Ostatní obory
 {% include slide.html
   title="72 % emisí průmyslu kryjí povolenky zdarma"
   lead="V roce 2025 bylo **72 % emisí z průmyslu** pokryto tzv. bezplatnou alokací ETS. Průmysl za tyto povolenky neplatí."
-  chart-title="Ověřené emise a povolenky zdarma průmyslových zařízení v Česku"
-  chart-note="(mil. t CO₂, 2013–2025)"
   chart="zdarma-podil"
   wide="true"
   source="Procesní činnosti 21–99 + průmyslové spalovací zdroje. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
@@ -226,8 +221,6 @@ Ostatní obory
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
   lead="**Cement a ocel** pokryjí povolenkami zdarma skoro 90 % emisí, **sklo a keramika** přes 80 %, **chemie** zhruba polovinu"
-  chart-title="Ověřené emise a povolenky zdarma"
-  chart-note="(mil. t CO₂, 2013–2025; číslo nad rokem 2025 = podíl emisí krytý povolenkami zdarma)"
   panels="
 zdarma-ocel: Výroba oceli |
 zdarma-cement: Výroba cementu |
@@ -239,7 +232,7 @@ zdarma-chemie: Chemikálie
 
 {% include slide.html
   title="Hlavní náklad je energie, ne povolenky"
-  lead="Podíl na celkových nákladech oboru. Povolenky tvoří zlomek toho, co obory platí za energii."
+  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets"
   cards="

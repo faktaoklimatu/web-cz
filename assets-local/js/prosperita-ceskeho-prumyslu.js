@@ -501,7 +501,7 @@
     const x = d3.scaleLinear().domain([-30, 82]).range([lw + 100, W - 120]);
     let top = 0;
     blocks.forEach((b) => {
-      legend(svg, [b], 0, top + head / 2 - 4, { size: FS.label });
+      txt(svg, 0, top + head / 2 - 4, b.label, { bold: true, size: FS.label + 3, color: b.color === C.other ? C.text : b.color });
       const y0 = top + head;
       vline(svg, x(0), y0, y0 + b.items.length * step, { color: C.grey });
       b.items.forEach((d, i) => {
@@ -688,7 +688,7 @@
     const xb = d3.scaleLinear().domain([0, 17]).range([lw + 10, W - 330]);
     const xc = W - 20;
     const hs = { size: FS.small, color: C.grey, top: true };
-    lines(svg, xb(0), 8, ["Nákupy energie (šedě) a z toho povolenky v ceně elektřiny", "(červeně), % celkových nákladů oboru"], hs);
+    lines(svg, xb(0), 8, ["Nákupy energie (šedě), z toho povolenky v ceně elektřiny (červeně),", "a přímé náklady povolenek (modrošedě), % celkových nákladů oboru"], hs);
     lines(svg, xc, 8, ["Povolenky přímo", "% nákladů"], { ...hs, anchor: "end" });
     const marks = { C24: "²", C20: "¹" };
     data.forEach((d, i) => {
@@ -699,8 +699,11 @@
       rect(svg, xb(0), xb(d.energy), y(i), bw, "#dfe2e5");
       const red = rect(svg, xb(0), xb(d.indirect), y(i), bw, C.energy);
       red.call(hover, () => `<strong>${d.name}</strong><br>Nákupy energie: ${pct(d.energy, 1)} nákladů<br>z toho povolenky v ceně elektřiny: ${pct(d.indirect, 1)}`);
+      const end = d.energy + Math.max(0, d.direct || 0);
+      if (d.direct > 0) rect(svg, xb(d.energy), xb(end), y(i), bw, ETS.uncovered)
+        .call(hover, () => `<strong>${d.name}</strong><br>Přímé náklady povolenek: ${pct(d.direct, 1)} nákladů`);
       const label = [[pct(d.energy, 1), { bold: total }], [`  (z toho ${fmt(d.indirect, 1)})`, { color: C.energy }]];
-      txt(svg, xb(d.energy) + 10, cy, label, { size: FS.value });
+      txt(svg, xb(end) + 10, cy, label, { size: FS.value });
       let direct = "—";
       let color = C.light;
       if (d.direct != null) {
@@ -1567,6 +1570,11 @@
       const list = name.map((t) => [t, { bold: true }]).concat(area > 5000 ? [[pct(d.share, 1)]] : []);
       lines(g, cx, cy, list.map(([t, o]) => [[t, o || {}]]), { anchor: "middle", size, color: ink });
     });
+    if (coloured) {
+      const cement = root.leaves().find((l) => l.data.nace === "C23");
+      txt(svg, 0, -26, "Exportní jádro", { bold: true, size: 30, color: C.core });
+      txt(svg, d3.polygonCentroid(cement.polygon)[0], -26, "Energeticky nejnáročnější", { bold: true, size: 30, color: C.energy, anchor: "middle" });
+    }
   };
   CHARTS["treemap-sedy"] = voronoi(false);
   CHARTS["treemap-barevny"] = voronoi(true);
@@ -1582,8 +1590,12 @@
       .map(([nace, name]) => ({ nace, name, cz: series("CZ", nace), de: series("DE", nace) }))
       .sort((a, b) => b.cz[b.cz.length - 1].v - a.cz[a.cz.length - 1].v);
     const { svg, W, H } = canvas(el);
-    const cols = 6;
-    const blocks = byGroup(data).map((b) => ({ ...b, rows: Math.ceil(b.items.length / cols) }));
+    const cols = 5;
+    const top5 = (await sheet("obory_2025")).filter((d) => group(d.nace) === "other")
+      .sort((a, b) => b.podil_hph - a.podil_hph).slice(0, 5).map((d) => d.nace);
+    const blocks = byGroup(data).map((b) => (b.color === C.other
+      ? { ...b, label: "ostatní – pět největších podle přidané hodnoty", items: b.items.filter((d) => top5.includes(d.nace)) } : b))
+      .map((b) => ({ ...b, rows: Math.ceil(b.items.length / cols) }));
     const rowsN = d3.sum(blocks, (b) => b.rows);
     const gx = 36;
     const gy = 18;
@@ -1646,7 +1658,8 @@
       .concat([rowOf("ostatni", "Ostatních 12 oborů")]);
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const y = rows(data.length, 100, H, 0.3, 48);
+    // Seven rows only: they fill the height rather than keep the deck's bar thickness.
+    const y = d3.scaleBand().domain(d3.range(data.length)).range([100, H]).paddingInner(0.35);
     const bw = y.bandwidth();
     const x = d3.scaleLinear().domain([0, 100]).range([lw, W - 10]);
     legend(svg, MIX.map((c) => ({ label: c.name, color: c.color })), 0, 14, { size: FS.small, columns: 4, columnWidth: W / 4, lineHeight: 36 });
