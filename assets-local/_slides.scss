@@ -18,8 +18,9 @@
 $c-slide-text: #3a3a45;
 $c-slide-muted: #6c757d;
 $c-slide-dark: #004c6b;
-$c-slide-accent: #1f5264;
+$c-slide-accent: #212529;
 $c-slide-tint: #ecfffe;
+$c-slide-section: #1f5264;
 
 .slides-metadata {
     display: flex;
@@ -435,13 +436,13 @@ $c-slide-tint: #ecfffe;
     padding-right: u(108);
     text-align: left;
     background: $c-slide-tint;
-    color: $c-slide-accent;
+    color: $c-slide-section;
 
     .slide__letter {
         width: u(144);
         height: u(144);
         border-radius: 50%;
-        background: $c-slide-accent;
+        background: $c-slide-section;
         color: white;
         font-family: "Inter", system-ui, sans-serif;
         font-size: u(80);
@@ -456,7 +457,7 @@ $c-slide-tint: #ecfffe;
         font-size: u(88);
         font-weight: 700;
         text-transform: none;
-        color: $c-slide-accent;
+        color: $c-slide-section;
     }
 
     .slide__subtitle {
