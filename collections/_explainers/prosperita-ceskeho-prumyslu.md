@@ -168,9 +168,7 @@ Papír +34 %
 
 {% include slide.html
   title="Energie a mzdy: podíl na celkových nákladech"
-  lead="**Auta** platí za energii zhruba 1 % nákladů, **hutě a chemie** kolem 15 %"
-  chart-title="Podíl energie a mezd na celkových nákladech"
-  chart-note="(součet 2024–2025; bublina = přidaná hodnota)"
+  lead="Podíl energie a mezd na celkových nákladech (součet 2024–2025; bublina = přidaná hodnota)"
   chart="naklady"
   source="Celkové náklady = mezispotřeba + náhrady zaměstnancům. Zdroj: ČSÚ, tabulky dodávek a užití 2024–2025 (2025 předběžně)"
 %}
@@ -180,6 +178,7 @@ Papír +34 %
   lead="Spotřeba energie na milion eur hrubé přidané hodnoty"
   chart-title="Energetická náročnost a hlavní zdroj energie"
   chart-note="(TJ na mil. € HPH, 2023, log. škála)"
+  class="slide--side"
   chart="energie"
   cards="
 Co je energetická náročnost
@@ -196,8 +195,8 @@ Strategická otázka pro čtyři obory
   lead="Šest energeticky nejnáročnějších oborů, ostatní dohromady"
   chart-title="Skladba užité energie podle zdroje"
   chart-note="(% užití energie, 2023)"
+  class="slide--side"
   chart="mix-paliv"
-  wide="true"
   cards="
 Chemie
 : Graf počítá jen energii, ne surovinu pro plasty a další chemikálie. I tak chemie jede na uhlí, ropné produkty, teplo, plyn i elektřinu.
@@ -241,8 +240,16 @@ zdarma-chemie: Chemikálie
 {% include slide.html
   title="Hlavní náklad je energie, ne povolenky"
   lead="Podíl na celkových nákladech oboru. Povolenky tvoří zlomek toho, co obory platí za energii."
+  class="slide--side"
   chart="naklady-ets"
-  source="\*(ověřené emise − povolenky zdarma) × 65 €/t; — obor bez zařízení v ETS. Povolenky v ceně elektřiny: elektřina ze sítě × 0,85 t/MWh × 65 €/t po odečtení kompenzace (horní odhad). ¹ horní odhad vč. elektráren a kotelen podniků; ² nejlepší odhad. Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+  cards="
+Povolenky v ceně elektřiny
+: Elektřina ze sítě × 0,85 t/MWh × 65 €/t, po odečtení kompenzace. Horní odhad.
+
+Povolenky přímo
+: (Ověřené emise − povolenky zdarma) × 65 €/t. Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+"
+  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
 %}
 
 {% include slide-section.html
@@ -408,6 +415,7 @@ Kde leží páky
 %}
 
 {% include slide-cover.html
+  logo="none"
   class="slide--answers"
   title="Ohrožují ceny energií a povolenek český průmysl?"
   subtitle="Plošná opatření míjí cíl. Každý segment potřebuje jiné řešení – a konkurenci s Čínou a strategická odvětví je potřeba řešit na úrovni EU."

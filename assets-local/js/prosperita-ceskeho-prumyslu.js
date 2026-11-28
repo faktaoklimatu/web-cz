@@ -543,8 +543,8 @@
         .call(hover, (d) => `<strong>${d.name}</strong><br>Mzdy: ${pct(d.prace, 1)} nákladů<br>Energie: ${pct(d.energie, 1)} nákladů<br>HPH: ${fmt(d.hph)} mld. Kč`);
     });
     data.forEach((d) => {
-      const strong = group(d.nace) === "energy";
-      bubbleLabel(svg, x(d.prace), y(d.energie), r(d.hph), d.name, pos[d.nace] || "t", { size: FS.small, bold: strong, color: strong ? C.energy : C.text });
+      const strong = group(d.nace) !== "other";
+      bubbleLabel(svg, x(d.prace), y(d.energie), r(d.hph), d.name, pos[d.nace] || "t", { size: FS.small, bold: strong, color: strong ? groupColor(d.nace) : C.text });
     });
     legend(svg, GROUPS, m.left - 50 + yTitle.node().getComputedTextLength() + 48, 18, { size: FS.small });
   };
@@ -586,12 +586,11 @@
     const x = d3.scaleLog().domain([0.5, 150]).range([lw, lw + (W - lw) * 0.62]);
     data.forEach((d, i) => {
       const cy = y(i) + y.bandwidth() / 2;
-      const strong = group(d.nace) === "energy";
-      txt(svg, lw - 14, cy, d.name, { anchor: "end", bold: strong, color: strong ? C.energy : C.text });
+      txt(svg, 0, cy, d.name);
       rect(svg, x(0.5), x(d.tj), y(i), y.bandwidth(), groupColor(d.nace));
       txt(svg, x(d.tj) + 10, cy, [[fmtTJ(d.tj)], [` · hlavně ${d.main} ${pct(d.mainShare)}`, { color: C.grey }]], { size: FS.value });
     });
-    legend(svg, GROUPS, W - 600, H - 120, { vertical: true });
+    legend(svg, GROUPS_SHORT, W - 330, H - 120, { vertical: true });
   };
 
   // 7 — energy intensity vs. import penetration, 2015 → 2024
@@ -690,14 +689,13 @@
     const xc = W - 20;
     const hs = { size: FS.small, color: C.grey, top: true };
     lines(svg, xb(0), 8, ["Nákupy energie (šedě) a z toho povolenky v ceně elektřiny", "(červeně), % celkových nákladů oboru"], hs);
-    lines(svg, xc, 8, ["Povolenky přímo*", "% nákladů"], { ...hs, anchor: "end" });
+    lines(svg, xc, 8, ["Povolenky přímo", "% nákladů"], { ...hs, anchor: "end" });
     const marks = { C24: "²", C20: "¹" };
     data.forEach((d, i) => {
       const cy = y(i) + bw / 2;
       const total = d.nace === "C";
-      const strong = group(d.nace) === "energy";
-      if (total) hline(svg, y(i) - 8, xb(0), W - 20, { color: C.light, width: 1.5 });
-      txt(svg, lw - 14, cy, d.name, { anchor: "end", bold: total || strong, color: strong ? C.energy : C.text });
+      if (total) hline(svg, y(i) - 8, 0, W - 20, { color: C.light, width: 1.5 });
+      txt(svg, 0, cy, d.name, { bold: total });
       rect(svg, xb(0), xb(d.energy), y(i), bw, "#dfe2e5");
       const red = rect(svg, xb(0), xb(d.indirect), y(i), bw, C.energy);
       red.call(hover, () => `<strong>${d.name}</strong><br>Nákupy energie: ${pct(d.energy, 1)} nákladů<br>z toho povolenky v ceně elektřiny: ${pct(d.indirect, 1)}`);
@@ -1648,15 +1646,14 @@
       .concat([rowOf("ostatni", "Ostatních 12 oborů")]);
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const y = rows(data.length, 70, H, 0.3, 48);
+    const y = rows(data.length, 100, H, 0.3, 48);
     const bw = y.bandwidth();
     const x = d3.scaleLinear().domain([0, 100]).range([lw, W - 10]);
-    legend(svg, MIX.map((c) => ({ label: c.name, color: c.color })), 0, 14, { size: FS.small, gap: 28 });
+    legend(svg, MIX.map((c) => ({ label: c.name, color: c.color })), 0, 14, { size: FS.small, columns: 4, columnWidth: W / 4, lineHeight: 36 });
     data.forEach((d, i) => {
       const cy = y(i) + bw / 2;
-      const strong = d.nace && group(d.nace) === "energy";
       if (!d.nace) hline(svg, y(i) - 14, 0, W, { color: C.light, width: 1.5 });
-      txt(svg, lw - 14, cy, d.name, { anchor: "end", bold: strong, color: strong ? C.energy : C.text });
+      txt(svg, 0, cy, d.name);
       let acc = 0;
       d.shares.forEach((v, k) => {
         rect(svg, x(acc), x(acc + v), y(i), bw, MIX[k].color)
