@@ -73,7 +73,7 @@ Na přechodné období má stát v zásadě pět možností:
 
 1. **Nedělat nic.** Náklad by nesly domácnosti, které se mu nemohou vyhnout, a rostl by tlak na odklad nebo oslabení ETS2. Důchody se sice valorizují o inflaci, takže část zdražení se důchodcům vrátí sama. ETS2 by ale zvedlo ceny jen asi o půl procenta, kdežto zranitelným domácnostem s důchodcem by zdražení vytápění vzalo 2,1 % příjmu. Valorizace by jim tak vrátila nanejvýš čtvrtinu, a to s ročním zpožděním.[^silc]
 2. **Plošné kompenzace.** Návrh PAQ Research a CVF zvyšuje slevu na poplatníka a mimořádně valorizuje důchody. Je jednoduchý, využívá existující systémy a sleduje i jiné cíle, například nižší zdanění práce s nízkými příjmy. Dohromady by dosáhl skoro na všechny zranitelné domácnosti, ale dal by jim v průměru jen asi 260 Kč měsíčně, protože sleva i valorizace jdou všem stejně, bez ohledu na to, čím topí. Domácnostem na uhlí by vrátil pětinu zdražení. Přitom by stál dvakrát až třikrát víc než cílená platba ([srovnání níže](#jak-si-stojí-návrh-paq-research-a-cvf)).
-3. **Cílená sleva na dani a příplatek k důchodu.** Slevu na poplatníka a důchod by šlo zvýšit jen domácnostem s nízkými příjmy. Se stejnými 4,6 miliardy ročně jako naše platba by dosáhly na podobný podíl zranitelných, peníze by se ale rozdělily mezi 2,2 milionu domácností bez ohledu na to, čím topí. Zranitelným by vrátily asi třetinu zdražení vytápění, domům na uhlí pětinu. Víc než polovina peněz by přitom šla domácnostem, kterým ETS2 topení nezdraží, například na teple z velkých tepláren nebo na elektřinu. Kdyby se sleva omezila jen na domácnosti topící uhlím a plynem, stát by stejně musel vědět, čím kdo topí, a pak je jednodušší platit rovnou podle paliva. Aby vrátily tolik co naše platba, musely by stát zhruba třikrát víc. Minuly by navíc 14 % zranitelných domácností, kde nikdo nepracuje ani nepobírá důchod, a sleva na dani nepomůže tomu, kdo skoro žádnou daň neplatí.[^silc]
+3. **Cílená sleva na dani a příplatek k důchodu.** Slevu na poplatníka a důchod by šlo zvýšit jen domácnostem s nízkými příjmy. Se stejným rozpočtem jako naše platba v plné výši (4,6 miliardy ročně) by dosáhly na podobný podíl zranitelných, peníze by se ale rozdělily mezi 2,2 milionu domácností bez ohledu na to, čím topí. Zranitelným by vrátily asi třetinu zdražení vytápění, domům na uhlí pětinu. Víc než polovina peněz by přitom šla domácnostem, kterým ETS2 topení nezdraží, například na teple z velkých tepláren nebo na elektřinu. Kdyby se sleva omezila jen na domácnosti topící uhlím a plynem, stát by stejně musel vědět, čím kdo topí, a pak je jednodušší platit rovnou podle paliva. Aby vrátily tolik co naše platba, musely by stát zhruba třikrát víc. Minuly by navíc 14 % zranitelných domácností, kde nikdo nepracuje ani nepobírá důchod, a sleva na dani nepomůže tomu, kdo skoro žádnou daň neplatí.[^silc]
 4. **Zásahy do cen.** Stropy nebo nižší DPH na paliva se zavádějí nejsnáz, ale cenový signál oslabují nejvíc. Maďarsko má plošný cenový strop:[^hu-rekk] stát domácnostem garantuje nízkou regulovanou cenu plynu a elektřiny a rozdíl proti tržní ceně doplácí. Je to drahé a domácnosti topící dřevem nebo uhlím z toho nemají nic.
 5. **Cílená přímá platba podle paliva.** Pomůže hned, signál neoslabí a stojí zlomek výnosu z povolenek.
 
@@ -81,7 +81,7 @@ Na přechodné období má stát v zásadě pět možností:
 
 **Dočasná a postupně klesající.** Platba by šla dva roky v plné výši, pak by každý rok klesla o čtvrtinu a po roce 2032 by skončila. Domácnost dopředu ví, že ochrana končí a že se vyplatí využít podporu na výměnu zdroje. Nárok by se řídil palivem k rozhodnému dni při zavedení ETS2 v roce 2028, takže přechod na čistší zdroj by platbu neukončil a výměnu by netrestal. Domácnost, která kotel vymění dřív, si platbu ponechá a navíc ušetří na účtech.
 
-**Malá částka, velký rozdíl pro málo lidí.** Asi 4,6 mld. Kč ročně je zlomek výnosu z povolenek a v porovnání s cenovými šoky posledních let je to málo. Pro rodinu v domě na uhlí s příjmem kolem 30 tisíc měsíčně ale jde asi o 3 % příjmu. Zkušenost z Francie, kde zdražení paliv bez viditelné kompenzace vyvolalo protesty žlutých vest, ukazuje, že bez ochrany nejslabších může celá politika narazit.
+**Malá částka, velký rozdíl pro málo lidí.** Asi 4,6 mld. Kč ročně v prvních dvou letech, za celé období 2028–2032 asi 16 mld. Kč, je zlomek výnosu z povolenek a v porovnání s cenovými šoky posledních let je to málo. Pro rodinu v domě na uhlí s příjmem kolem 30 tisíc měsíčně ale jde asi o 3 % příjmu. Zkušenost z Francie, kde zdražení paliv bez viditelné kompenzace vyvolalo protesty žlutých vest, ukazuje, že bez ochrany nejslabších může celá politika narazit.
 
 Domácnosti přitom platí povolenky už dnes, v ceně elektřiny a tepla z velkých tepláren v ETS1, a kompenzaci za ně nedostávají. Na rozdíl od ETS1 ale pravidla ETS2 přímé platby výslovně počítají jako součást Sociálního klimatického fondu.
 
@@ -170,7 +170,7 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 **Otevřená otázka: byty na teple z velkých tepláren.** Velké teplárny jsou v systému povolenek od roku 2005,[^eu-ets] ETS2 by jejich teplo nezdražilo. Jejich zákazníci přitom povolenky v ceně tepla platí už dnes, bez cenového stropu a bez možnosti změnit dodavatele, kterou u plynu mají. Citelně od roku 2018, kdy povolenky zdražily a teplárny jich většinu musí kupovat.[^teplo-povolenky] Nájemník ale obvykle neví, odkud teplo do domu jde. Nabízí se dvě varianty:
 
 - **Platit jen bytům na teple ze zdroje v ETS2.** Přesnější a levnější: peníze jdou jen tam, kde by ETS2 topení zdražilo. Zdroj tepla by potvrdil dodavatel tepla.
-- **Platit všem bytům na dálkovém teple stejně.** Jednodušší na vysvětlení i vyřízení, ale stálo by to asi 7 místo 4,6 mld. Kč ročně[^silc] a zranitelným by to vrátilo jen o málo víc (71 místo 69 % zdražení vytápění). Peníze navíc by šly domácnostem, kterým by ETS2 topení nezdražilo.
+- **Platit všem bytům na dálkovém teple stejně.** Jednodušší na vysvětlení i vyřízení, ale v plné výši by to stálo asi 7 místo 4,6 mld. Kč ročně[^silc] a zranitelným by to vrátilo jen o málo víc (71 místo 69 % zdražení vytápění). Peníze navíc by šly domácnostem, kterým by ETS2 topení nezdražilo.
 
 **Navrhujeme tři kanály podle toho, co už stát o domácnosti ví:**
 
@@ -279,7 +279,7 @@ Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje 
 |---|---|---|
 | Kdo dostane peníze | každý pracující a důchodce | domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny |
 | Kolik měsíčně | 100 Kč na pracujícího, asi 170 Kč na důchodce | 300–950 Kč na domácnost podle paliva |
-| Náklad ročně | 13 mld. Kč | 4,6 mld. Kč |
+| Náklad | 13 mld. Kč každý rok, za roky 2028–2032 asi 65 mld. Kč | 4,6 mld. Kč ročně v letech 2028 a 2029, pak klesá; za roky 2028–2032 asi 16 mld. Kč |
 | Zranitelná domácnost dostane v průměru | asi 260 Kč, na uhlí 200 Kč | asi 460 Kč, na uhlí 910 Kč |
 {: .table .tabulka-vlevo}
 
