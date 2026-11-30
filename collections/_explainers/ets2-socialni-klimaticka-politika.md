@@ -27,7 +27,7 @@ perex: |
 
 {% include tldr.html title="Hlavní zjištění" content="
 - **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Chudší domácnosti by mezitím platily víc a na výměnu by neměly.
-- **Český plán na tuto dobu s přímou pomocí nepočítá**, přestože ji evropská pravidla dovolují. Její absenci kritizuje například ombudsman nebo Centrum pro dopravu a energetiku.
+- **Český plán na tuto dobu nepočítá s přímou pomocí**, tedy s dočasnými platbami domácnostem na vyšší účty, přestože ji evropská pravidla dovolují. Její absenci kritizuje například ombudsman nebo Centrum pro dopravu a energetiku.
 - **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila. Nárok by se řídil tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle by platbu neztratila a motivace k přechodu by zůstala.
 - **V prvním roce by stála asi 4,6 miliardy korun, pak by klesala.** Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Je to zlomek výnosu z povolenek. Domácnostem, které to nejvíc potřebují, by vrátila zhruba dvě třetiny zdražení topení.
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost.
@@ -40,7 +40,7 @@ ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle neb
 
 **Český návrh Sociálního klimatického plánu má jen první část, přímé platby nepočítá.** Plán je vylučuje[^skp-navrh] s odkazem na dávky,[^davky-pausal] přestože by mohly tvořit až 37,5 % nákladů plánu. Kritizuje to veřejný ochránce práv:[^ochrance] podle něj v plánu „chybí kompenzace pro toto kritické přechodné období“, tedy dobu od zavedení ETS2 do chvíle, než se projeví investice do renovací. Absenci přímé podpory jako jednu z nejproblematičtějších částí plánu označuje i Centrum pro dopravu a energetiku.[^cde]
 
-**V tomto textu se proto zabýváme hlavně druhou částí, přímými platbami:** proč jsou potřeba, jak by měly vypadat a jak je doručit. Investiční část plánu podrobně nehodnotíme.
+**V tomto textu se proto zabýváme hlavně druhou částí, přímými platbami:** proč jsou potřeba, jak by měly vypadat a jak je doručit. Investiční část plánu tím nepovažujeme za vyřešenou: dává málo peněz na výměnu kotlů a necílí na domácnosti na uhlí (viz rámeček níže). Podrobně ji ale nehodnotíme, protože bez mostu na přechodné období nepomůže ani dobře nastavená investice.
 
 {% capture ex_skp %}
 
@@ -209,7 +209,7 @@ Vedle peněz může být stejně velkou překážkou kapacita. Polsko ani Irsko 
 ## Kde na to vzít?
 {: #financovani}
 
-**Peníze by byly.** Čeští odběratelé paliv by za roky 2028–2032 zaplatili za povolenky ETS2 zhruba 150 miliard korun bez DPH: domácnosti asi 28 miliard za vytápění, osobní auta asi 70 miliard, nákladní doprava 47 miliard a obchody, kanceláře a úřady 11 miliard za vytápění budov. Tolik povolenek totiž na Česko připadne: EU jich vydraží jen tolik, kolik dovoluje strop, a ten každý rok klesá. Kdyby emise klesaly pomaleji než strop, povolenky by zdražily a lidé i firmy by spalovali méně. Rozdělení mezi domácnosti, dopravu a služby odhadujeme podle emisí v roce 2024.[^emise-2024] Analýza PwC pro ministerstvo životního prostředí[^pwc] počítá s nižší cenou povolenky a odhaduje výnos 154–205 miliard za roky 2027–2032, podobný řád vychází i z evropského odhadu Transport & Environment (2025).[^te]
+**Peníze by byly.** Čeští dodavatelé paliv by za roky 2028–2032 museli nakoupit povolenky ETS2 zhruba za 150 miliard korun bez DPH a promítli by je do cen paliv: domácnosti asi 28 miliard za vytápění, osobní auta asi 70 miliard, nákladní doprava 47 miliard a obchody, kanceláře a úřady 11 miliard za vytápění budov. Tolik povolenek totiž na Česko připadne: EU jich vydraží jen tolik, kolik dovoluje strop, a ten každý rok klesá. Kdyby emise klesaly pomaleji než strop, povolenky by zdražily a lidé i firmy by spalovali méně. Rozdělení mezi domácnosti, dopravu a služby odhadujeme podle emisí v roce 2024.[^emise-2024] Analýza PwC pro ministerstvo životního prostředí[^pwc] počítá s nižší cenou povolenky a odhaduje výnos 154–205 miliard za roky 2027–2032, podobný řád vychází i z evropského odhadu Transport & Environment (2025).[^te]
 
 Výnos by šel dvěma cestami:
 
