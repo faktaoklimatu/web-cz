@@ -28,10 +28,11 @@ perex: |
 {% include tldr.html title="Hlavní zjištění" content="
 - **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Chudší domácnosti by mezitím platily víc a na výměnu by neměly.
 - **Český plán na tuto dobu nepočítá s přímou pomocí**, tedy s dočasnými platbami domácnostem na vyšší účty, přestože ji evropská pravidla dovolují. Její absenci kritizuje například ombudsman nebo Centrum pro dopravu a energetiku.
-- **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila. Nárok by se řídil tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle by platbu neztratila a motivace k přechodu by zůstala.
+- **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila.
+- **Platba motivaci k přechodu nesnižuje.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu se domácnosti vyplatí stejně jako bez ní a cenový signál ETS2 zůstává. Postupně klesá, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok se řídí tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle platbu neztratí.
 - **V prvním roce by stála asi 4,6 miliardy korun, pak by klesala.** Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Je to zlomek výnosu z povolenek. Domácnostem, které to nejvíc potřebují, by vrátila zhruba dvě třetiny zdražení topení.
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost.
-- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Domácnostem, které ETS2 zasáhne nejvíc, by ale z 13 miliard ročně šlo jen 5 %.
+- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Domácnostem, které ETS2 zasáhne nejvíc, by ale z 13 miliard ročně šlo jen 5 % a většinu by stát musel platit z rozpočtu. Cílenou platbu lze naopak platit ze Sociálního klimatického fondu.
 " %}
 
 ## Co chystá Česko a co v plánu chybí?
@@ -263,7 +264,7 @@ Všechny tyto odhady předpokládají, že ETS2 začne platit v roce 2028. Pokud
 
 Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje nová data a nikoho nevynechá jen proto, že stát neví, čím topí. Sleduje přitom víc cílů než jen kompenzaci ETS2. Vyšší sleva na poplatníka snižuje zdanění práce s nízkými příjmy, což je legitimní cíl sám o sobě.
 
-**Mezi plošnou a cílenou kompenzací je skutečný kompromis.** Plošná je jednoduchá, dosáhne skoro na všechny a nespoléhá na data o palivu. Cílená dá za stejné peníze víc těm, koho ETS2 zasáhne nejvíc, potřebuje ale doklad o palivu a část oprávněných si o ni nezažádá. Pokud je cílem právě ochránit domácnosti, které nemohou přejít na čistší topení, vychází podle našeho výpočtu lépe cílená platba. Plošný návrh má z tohoto pohledu slabiny, které shrnujeme pod srovnáním.
+**Mezi plošnou a cílenou kompenzací je skutečný kompromis.** Plošná je jednoduchá, dosáhne skoro na všechny a nespoléhá na data o palivu. Cílená dá za stejné peníze víc těm, koho ETS2 zasáhne nejvíc, potřebuje ale doklad o palivu a část oprávněných si o ni nezažádá. Cílená platba má navíc tu výhodu, že ji lze platit ze Sociálního klimatického fondu, zatímco plošnou slevu a valorizaci všech důchodů fond hradit nesmí. Pokud je cílem právě ochránit domácnosti, které nemohou přejít na čistší topení, vychází podle našeho výpočtu lépe cílená platba. Plošný návrh má z tohoto pohledu slabiny, které shrnujeme pod srovnáním.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
