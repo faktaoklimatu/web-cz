@@ -571,34 +571,36 @@
 
     // Bodový graf: náklad (x) proti vrácené části zdražení (y), jeden bod = jedno pravidlo
     // pohled na část vráceného zdražení: plná výše (2028–2029), průměr za období, poslední rok 2032 (naše pravidla na 25 %)
-    var KOMP_POHLEDY = [{ key: 'vyrovnano_pct', label: '2028', cap: 'v roce 2028 (plná výše)' },
-                        { key: 'vyrovnano_obdobi_pct', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
-                        { key: 'vyrovnano_2032_pct', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
+    // hlavní ukazatel (30. 11. 2026): zranitelné domácnosti, kterým i po platbě ETS2 bere aspoň 1 % příjmu (tis.); méně = lépe
+    var KOMP_POHLEDY = [{ key: 'zatez_tis', label: '2028', cap: 'v roce 2028 (plná výše)' },
+                        { key: 'zatez_obdobi_tis', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
+                        { key: 'zatez_2032_tis', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
     var kompPohled = KOMP_POHLEDY[0];
     var kompenzace = mount('kompenzace', function (svg, w, data) {
         var V = kompPohled.key;
+        data = data.filter(function (d) { return !isNA(d[V]); });
         var CIL = ['pal_vlastni_teplo_vse', 'pal_vlastni_teplo'];   // cílená pravidla, popisky nad sebou
         var isCil = function (d) { return CIL.indexOf(d.pravidlo) >= 0; };
-        var y = d3.scaleLinear().domain([0, 100]), pct = function (v) { return v + ' %'; };
+        var y = d3.scaleLinear().domain([0, 210]), pct = function (v) { return cz(v) + ' tis.'; };
         var m = { l: sirkaOsyY(svg, y, 5, pct), r: 12 };
         var top = caption(svg, svg.node().dataset.caption.replace('v letech plné výše', kompPohled.cap), w) + 14;
         var plotH = Math.max(260, Math.min(380, w * 0.6));
         var xmax = Math.ceil(d3.max(data, function (d) { return +d.naklad_mld; }) / 10) * 10;
         var x = d3.scaleLinear().domain([0, xmax]).range([m.l, w - m.r]);
         y.range([top + plotH, top]);
-        // cílová oblast: levně a hodně vráceno
-        svg.append('rect').attr('x', x(0)).attr('y', y(100)).attr('width', x(15) - x(0)).attr('height', y(60) - y(100)).attr('fill', COL.pozadi).attr('rx', 4);
-        var zona = svg.append('text').attr('y', y(100) + 24).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
-        wrap(zona, 'levně a hodně vráceno', x(0) + 6, x(15) - x(0) - 8, 14);
-        osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zdražení dostanou zranitelní zpět', true, pct);
+        // cílová oblast: levně a málo domácností se zátěží
+        svg.append('rect').attr('x', x(0)).attr('y', y(60)).attr('width', x(15) - x(0)).attr('height', y(0) - y(60)).attr('fill', COL.pozadi).attr('rx', 4);
+        var zona = svg.append('text').attr('y', y(60) + 18).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
+        wrap(zona, 'levně a málo zatížených', x(0) + 6, x(15) - x(0) - 8, 14);
+        osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zranitelných i po platbě se zátěží aspoň 1 % příjmu', true, pct);
         osaX(svg.append('g').attr('transform', 'translate(0,' + (y(0) + 6) + ')'), x, x.ticks(5), function (v) { return cz(v); });
         axisText(svg.append('text')).attr('x', w - m.r).attr('y', y(0) + 44).attr('text-anchor', 'end').text('Stálo by ročně, mld. Kč');
 
         // popisky: cílená pravidla pod sebou vpravo od hloučku s vodicí čarou, ostatní vedle bodu
-        var xLab = x(16), labW = w - m.r - xLab, yLab = y(60);
+        var xLab = x(16), labW = w - m.r - xLab, yLab = y(150);
         var bodTip = function (d) {
             return '<b>' + d.popisek + '</b><br>stálo by ' + cz(d.naklad_mld, 1) + ' mld. Kč ročně<br>zranitelným by šlo ' + d.k_zranitelnym_pct +
-                ' % peněz<br>vrátilo by ' + d[V] + ' % jejich zdražení (' + kompPohled.label + ')<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
+                ' % peněz<br>i po platbě by ETS2 vzalo aspoň 1 % příjmu ' + cz(d[V]) + ' tis. zranitelných (' + kompPohled.label + ')<br>platba pokryje v průměru ' + d.pokryti_pct + ' % jejich zdražení (2028)<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
         };
         CIL.forEach(function (k) {
             var d = data.filter(function (r) { return r.pravidlo === k; })[0];

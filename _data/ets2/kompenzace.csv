@@ -1,6 +1,6 @@
-pravidlo,popisek,naklad_mld,naklad_obdobi_mld,k_zranitelnym_pct,nedostalo_pct,vyrovnano_pct,vyrovnano_obdobi_pct,vyrovnano_2032_pct
-plosne,Všem domácnostem,30.8,154,5,0,79,79,79
-davky_bydleni,Příjemcům dávek na bydlení,1.5,7.5,16,82,13,13,13
-paq_balik,Návrh PAQ a CVF,13,65,5,6,38,38,38
-pal_vlastni_teplo,Náš návrh (teplo jen z ETS2),4.6,12.9,25,13,69,53,24
-pal_vlastni_teplo_vse,Náš návrh (teplo z ETS2 i ETS1),6.9,24.2,17,9,71,50,18
+pravidlo,popisek,naklad_mld,naklad_obdobi_mld,k_zranitelnym_pct,nedostalo_pct,vyrovnano_pct,vyrovnano_obdobi_pct,vyrovnano_2032_pct,zatez_tis,zatez_obdobi_tis,zatez_2032_tis,pokryti_pct
+plosne,Všem domácnostem,30.8,154,5,0,79,79,79,25,25,25,100
+davky_bydleni,Příjemcům dávek na bydlení,1.5,7.5,16,82,13,13,13,171,171,171,18
+paq_balik,Návrh PAQ a CVF,13,65,5,6,38,38,38,92,92,92,46
+pal_vlastni_teplo,Náš návrh (teplo jen z ETS2),4.6,12.9,25,13,69,53,24,44,72,128,81
+pal_vlastni_teplo_vse,Náš návrh (teplo z ETS2 i ETS1),6.9,24.2,17,9,71,50,18,37,NA,NA,83
