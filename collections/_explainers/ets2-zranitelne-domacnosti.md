@@ -28,7 +28,7 @@ perex: |
 - **ETS2 má domácnostem dát důvod přejít od uhlí a plynu.** Přechod na tepelné čerpadlo by se vyplatil většímu počtu domácností a ty, které na něj mají, by dostaly další důvod přejít.
 - **Od roku 2028 by zdražilo topení uhlím a plynem i tankování.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
 - **Chudší domácnosti ale na tuto pobídku reagovat nemohou.** Zhruba 205 tisíc domácností s nízkými příjmy by bez pomoci jen platilo víc. Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 620 Kč.
-- **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny povolenky v ceně tepla platí už dnes: teplárny jsou ve stávajícím systému ETS1 od roku 2005, reálně ale za povolenky platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily. Část povolenek dostávají zdarma dodnes.[^ets1-teplo] ETS2 by jim topení nezdražilo.
+- **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny povolenky v ceně tepla platí už dnes: teplárny jsou ve stávajícím systému ETS1 od roku 2005, reálně ale za povolenky platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily. Část povolenek dostávají zdarma dodnes. ETS2 by jim topení nezdražilo.
 - **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
 " %}
 
@@ -148,7 +148,7 @@ Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-S
 %}
 
 
-U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
+U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Reálně za povolenky platí od roku 2013 a citelně od roku 2018, část jich dostávají zdarma dodnes.[^ets1-teplo] Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
 
 {% include includes-local/ets2-blog/typove-domacnosti.html %}
 
