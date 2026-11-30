@@ -28,7 +28,7 @@ perex: |
 - **ETS2 má domácnostem dát důvod přejít od uhlí a plynu.** Přechod na tepelné čerpadlo by se vyplatil většímu počtu domácností a ty, které na něj mají, by dostaly další důvod přejít.
 - **Od roku 2028 by zdražilo topení uhlím a plynem i tankování.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
 - **Chudší domácnosti ale na tuto pobídku reagovat nemohou.** Zhruba 205 tisíc domácností s nízkými příjmy by bez pomoci jen platilo víc. Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 620 Kč.
-- **Nejvíc jich bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty na teple z velkých tepláren povolenky platí už dnes, ETS2 by jim topení nezdražilo.
+- **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Bytům napojeným na velké teplárny by ETS2 topení nezdražilo, protože tyto teplárny už povolenky platí ve stávajícím systému ETS1.
 - **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
 " %}
 

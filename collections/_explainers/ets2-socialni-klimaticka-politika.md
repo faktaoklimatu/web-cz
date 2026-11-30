@@ -26,13 +26,13 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Chudší domácnosti by mezitím platily víc a na výměnu by neměly.
+- **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Chudší domácnosti do té doby výměnu nestihnou a často na ni ani nemají prostředky, takže by zatím jen platily víc.
 - **Český plán na tuto dobu nepočítá s přímou pomocí**, tedy s dočasnými platbami domácnostem na vyšší účty, přestože ji evropská pravidla dovolují. Její absenci kritizuje například ombudsman nebo Centrum pro dopravu a energetiku.
 - **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila.
 - **Platba motivaci k přechodu nesnižuje.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu se domácnosti vyplatí stejně jako bez ní a cenový signál ETS2 zůstává. Postupně klesá, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok se řídí tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle platbu neztratí.
-- **V prvním roce by stála asi 4,6 miliardy korun, pak by klesala.** Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Je to zlomek výnosu z povolenek. Domácnostem, které to nejvíc potřebují, by vrátila víc než dvě třetiny zdražení topení.
+- **V prvním roce by stála asi 4,6 miliardy korun, pak by klesala.** Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Je to zlomek výnosu z povolenek (zhruba 31 miliard korun ročně). Domácnostem, které to nejvíc potřebují, by vrátila víc než dvě třetiny zdražení topení.
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost.
-- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Domácnostem, které ETS2 zasáhne nejvíc, by ale z 13 miliard ročně šlo jen 5 % a většinu by stát musel platit z rozpočtu. Cílenou platbu lze naopak platit ze Sociálního klimatického fondu.
+- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Stála by ale 13 miliard ročně, skoro třikrát víc než cílená platba, a zranitelným domácnostem by vrátila jen asi 38 % zdražení topení (cílená platba 69 %). Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
 " %}
 
 ## Co chystá Česko a co v plánu chybí?
