@@ -31,7 +31,7 @@ perex: |
 - **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila. Nárok by se řídil tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle by platbu neztratila a motivace k přechodu by zůstala.
 - **V prvním roce by stála asi 4,6 miliardy korun, pak by klesala.** Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Je to zlomek výnosu z povolenek. Domácnostem, které to nejvíc potřebují, by vrátila zhruba dvě třetiny zdražení topení.
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost.
-- **Plošné kompenzace jsou drahé a míjejí ty, kdo pomoc potřebují.** Například návrh PAQ Research a CVF by stál 13 miliard ročně, ale domácnostem, které to nejvíc potřebují, by z něj šlo jen 5 % peněz.
+- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Domácnostem, které ETS2 zasáhne nejvíc, by ale z 13 miliard ročně šlo jen 5 %.
 " %}
 
 ## Co chystá Česko a co v plánu chybí?
@@ -71,7 +71,7 @@ I dobře nastavené investice ale potřebují roky, než se dostanou ke všem. D
 Na přechodné období má stát v zásadě pět možností:
 
 1. **Nedělat nic.** Náklad by nesly domácnosti, které se mu nemohou vyhnout, a rostl by tlak na odklad nebo oslabení ETS2. Důchody se sice valorizují o inflaci, takže část zdražení se důchodcům vrátí sama. ETS2 by ale zvedlo ceny jen asi o půl procenta, kdežto zranitelným domácnostem s důchodcem by zdražení vytápění vzalo 2,1 % příjmu. Valorizace by jim tak vrátila nanejvýš čtvrtinu, a to s ročním zpožděním.[^silc]
-2. **Plošné kompenzace.** Návrh PAQ Research a CVF zvyšuje slevu na poplatníka a mimořádně valorizuje důchody. Dohromady by dosáhl skoro na všechny zranitelné domácnosti, ale dal by jim v průměru jen asi 260 Kč měsíčně, protože sleva i valorizace jdou všem stejně, bez ohledu na to, čím topí. Domácnostem na uhlí by vrátil pětinu zdražení. Přitom by stál dvakrát až třikrát víc než cílená platba ([srovnání níže](#jak-si-stojí-návrh-paq-research-a-cvf)).
+2. **Plošné kompenzace.** Návrh PAQ Research a CVF zvyšuje slevu na poplatníka a mimořádně valorizuje důchody. Je jednoduchý, využívá existující systémy a sleduje i jiné cíle, například nižší zdanění práce s nízkými příjmy. Dohromady by dosáhl skoro na všechny zranitelné domácnosti, ale dal by jim v průměru jen asi 260 Kč měsíčně, protože sleva i valorizace jdou všem stejně, bez ohledu na to, čím topí. Domácnostem na uhlí by vrátil pětinu zdražení. Přitom by stál dvakrát až třikrát víc než cílená platba ([srovnání níže](#jak-si-stojí-návrh-paq-research-a-cvf)).
 3. **Cílená sleva na dani a příplatek k důchodu.** Slevu na poplatníka a důchod by šlo zvýšit jen domácnostem s nízkými příjmy. Se stejnými 4,6 miliardy ročně jako naše platba by dosáhly na podobný podíl zranitelných, peníze by se ale rozdělily mezi 2,2 milionu domácností bez ohledu na to, čím topí. Zranitelným by vrátily asi třetinu zdražení vytápění, domům na uhlí pětinu. Víc než polovina peněz by přitom šla domácnostem, kterým ETS2 topení nezdraží, například na teple z velkých tepláren nebo na elektřinu. Kdyby se sleva omezila jen na domácnosti topící uhlím a plynem, stát by stejně musel vědět, čím kdo topí, a pak je jednodušší platit rovnou podle paliva. Aby vrátily tolik co naše platba, musely by stát zhruba třikrát víc. Minuly by navíc 14 % zranitelných domácností, kde nikdo nepracuje ani nepobírá důchod, a sleva na dani nepomůže tomu, kdo skoro žádnou daň neplatí.[^silc]
 4. **Zásahy do cen.** Stropy nebo nižší DPH na paliva se zavádějí nejsnáz, ale cenový signál oslabují nejvíc. Maďarsko má plošný cenový strop:[^hu-rekk] stát domácnostem garantuje nízkou regulovanou cenu plynu a elektřiny a rozdíl proti tržní ceně doplácí. Je to drahé a domácnosti topící dřevem nebo uhlím z toho nemají nic.
 5. **Cílená přímá platba podle paliva.** Pomůže hned, signál neoslabí a stojí zlomek výnosu z povolenek.
@@ -261,7 +261,9 @@ Všechny tyto odhady předpokládají, že ETS2 začne platit v roce 2028. Pokud
 - **mimořádná valorizace důchodů** za 5,5 mld. Kč ročně,
 - **zvýšení energetického paušálu o 20 %** pro příjemce dávek na bydlení.
 
-Výhodou návrhu je jednoduchost: využívá existující systémy a nevyžaduje nová data. Podle našeho výpočtu má ale zásadní nevýhody.
+Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje nová data a nikoho nevynechá jen proto, že stát neví, čím topí. Sleduje přitom víc cílů než jen kompenzaci ETS2. Vyšší sleva na poplatníka snižuje zdanění práce s nízkými příjmy, což je legitimní cíl sám o sobě.
+
+**Mezi plošnou a cílenou kompenzací je skutečný kompromis.** Plošná je jednoduchá, dosáhne skoro na všechny a nespoléhá na data o palivu. Cílená dá za stejné peníze víc těm, koho ETS2 zasáhne nejvíc, potřebuje ale doklad o palivu a část oprávněných si o ni nezažádá. Pokud je cílem právě ochránit domácnosti, které nemohou přejít na čistší topení, vychází podle našeho výpočtu lépe cílená platba. Plošný návrh má z tohoto pohledu tyto slabiny:
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -295,8 +297,8 @@ Srovnání má dvě výhrady. Návrh PAQ a CVF kompenzuje i benzín a naftu, my 
 
 Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions), výpočet Fakta o klimatu. Valorizace je rozpočítaná na všechny důchodce se stejným úhrnem jako v návrhu.
 
-1. **Je drahý a málo cílený.** Sleva na dani jde všem pracujícím, valorizace všem důchodcům. Zranitelným domácnostem by šlo jen 5 % peněz.
-2. **Nejvíc zasaženým by vrátil nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 1 000 Kč měsíčně, návrh by jim vrátil jen 20 % zdražení vytápění. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
+1. **Peníze se rozprostřou na všechny.** Sleva na dani jde všem pracujícím, valorizace všem důchodcům. Zranitelným domácnostem by šlo jen 5 % peněz.
+2. **Domácnostem na uhlí by vrátil nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 1 000 Kč měsíčně, návrh by jim vrátil jen 20 % zdražení vytápění. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
 3. **Většinu by nešlo platit ze Sociálního klimatického fondu.** Fond smí platit jen dočasnou podporu zranitelným domácnostem.[^skf-cl4] Plošná sleva ani valorizace všech důchodů tuto podmínku nesplňují. Valorizace navíc zůstává v důchodu trvale, takže není dočasná. Autoři sami uvádějí, že zbývajících asi 11,5 mld. Kč ročně „by musel financovat státní rozpočet“.[^paq-s30]
 4. **Cílená část dosáhne jen na menšinu.** Energetický paušál dostanou jen příjemci dávek na bydlení, tedy 17 % zranitelných.
 5. **Sleva a valorizace dohromady dosáhnou skoro na všechny, ale dají málo.** Samotná sleva na poplatníka by minula 70 % zranitelných domácností, protože v nich nikdo nepracuje; většinou jde o důchodce. Spolu s valorizací důchodů dostane něco 94 % zranitelných, v průměru ale jen asi 260 Kč měsíčně, zatímco zdražení vytápění je kolem 560 Kč. Částka nezávisí na tom, čím domácnost topí, takže nejvíc chybí v domech na uhlí.[^silc]

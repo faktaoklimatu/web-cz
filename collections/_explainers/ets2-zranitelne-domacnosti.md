@@ -21,13 +21,13 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Evropská povolenka ETS2 by od roku 2028 zdražila uhlí, plyn, benzín a naftu. Nejvíc by chudší domácnosti zasáhlo zdražení vytápění. Domácnostem s penězi na výměnu kotle by to dalo další důvod přejít na tepelné čerpadlo. Zhruba 205 tisíc chudších domácností (185–230 tisíc) by na změnu ale potřebovalo pomoc ze Sociálního klimatického fondu. Peníze by byly: povolenky by Česku za roky 2028–2032 vynesly zhruba 150 miliard korun. Kdo pomoc potřebuje a proč?
+  Evropská povolenka ETS2 má od roku 2028 zdražit uhlí, plyn, benzín a naftu, aby se domácnostem víc vyplatilo zateplit a přejít na čistší zdroje. Většina domácností na to reagovat může, chudším ale chybí peníze na výměnu kotle. Zhruba 205 tisíc domácností (185–230 tisíc) by bez pomoci ze Sociálního klimatického fondu jen platilo víc. Peníze by byly: povolenky by Česku za roky 2028–2032 vynesly zhruba 150 miliard korun. Kdo pomoc potřebuje a proč?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
+- **ETS2 má domácnostem dát důvod přejít od uhlí a plynu.** Přechod na tepelné čerpadlo by se vyplatil většímu počtu domácností a ty, které na něj mají, by dostaly další důvod přejít.
 - **Od roku 2028 by zdražilo topení uhlím a plynem i tankování.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
-- **Přechod na tepelné čerpadlo by se vyplatil většímu počtu domácností.** Ty, které na něj mají, by dostaly další důvod přejít.
-- **Zhruba 205 tisíc domácností s nízkými příjmy by to zasáhlo citelně.** Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 600 Kč.
+- **Chudší domácnosti ale na tuto pobídku reagovat nemohou.** Zhruba 205 tisíc domácností s nízkými příjmy by bez pomoci jen platilo víc. Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 600 Kč.
 - **Nejvíc jich bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty na teple z velkých tepláren povolenky platí už dnes, ETS2 by jim topení nezdražilo.
 - **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 150 miliard korun.
 " %}
@@ -44,7 +44,7 @@ perex: |
     source='Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table">energetické bilance nrg_bal_c</a>, konečná spotřeba energie domácností (FC_OTH_HH_E).'
 %}
 
-Mění se i vytápění. V roce 2022, kdy prudce zdražil plyn, si české domácnosti koupily přes 60 tisíc tepelných čerpadel, zhruba dvakrát víc než rok předtím.[^tc-2022] Když ceny opadly, prodeje v roce 2024 klesly asi na 20 tisíc.[^tc-2024] V roce 2024 tak tepelná čerpadla domácnostem poprvé dodala víc energie než uhlí: 17 proti 14 petajoulům. Přechod výrazně zrychlí, když se fosilní paliva prodraží.
+Mění se i vytápění. V roce 2022, kdy prudce zdražil plyn, si české domácnosti koupily přes 60 tisíc tepelných čerpadel, zhruba dvakrát víc než rok předtím.[^tc-2022] Když ceny energií opadly, prodeje v roce 2024 klesly asi na 20 tisíc. Podle Asociace pro využití tepelných čerpadel hlavně kvůli levnějšímu plynu, roli hrály i změny pravidel dotací a návrat k běžné poptávce po dvou rekordních letech.[^tc-2024] V roce 2024 tak tepelná čerpadla domácnostem poprvé dodala víc energie než uhlí: 17 proti 14 petajoulům. Přechod výrazně zrychlí, když se fosilní paliva prodraží.
 
 {% include includes-local/chart-panel.html
     id="graf-uhli-tc"
@@ -218,7 +218,7 @@ Palivo ale nestačí. Stejné zdražení dopadne jinak na domácnost s vysokým 
 
 [^bilance]: Fosilní paliva včetně jejich podílu na elektřině a teple ze sítě. Eurostat, [energetické bilance nrg_bal_c](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table), konečná spotřeba energie domácností (2005–2024).
 [^tc-2022]: [oEnergetice.cz](https://oenergetice.cz/teplo/asociace-zajem-domacnosti-o-tepelna-cerpadla-stagnuje-je-nejnizsi-za-tri-roky).
-[^tc-2024]: [Energožrouti.cz](https://energozrouti.cz/clanek/trh-s-tepelnymi-cerpadly-v-cr-se-vraci-k-normalu-vyrobci-zustavaji-optimisticti).
+[^tc-2024]: [Energožrouti.cz](https://energozrouti.cz/clanek/trh-s-tepelnymi-cerpadly-v-cr-se-vraci-k-normalu-vyrobci-zustavaji-optimisticti); důvody poklesu podle AVTČ: [Ekolist.cz](https://ekolist.cz/cz/zpravodajstvi/zpravy/poptavka-po-tepelnych-cerpadlech-v-cr-prudce-klesa-loni-mezirocne-o-60-procent), [oEnergetice.cz](https://oenergetice.cz/energetika-v-cr/zajem-o-tepelna-cerpadla-v-cr-stagnuje-obor-jedna-se-statem-o-podpore).
 [^dovoz]: Eurostat, [závislost na dovozu energie nrg_ind_id](https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table).
 [^hormuz]: [IEA, Strait of Hormuz](https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz).
 [^odklad]: [Notes from Poland](https://notesfrompoland.com/2025/11/05/poland-hails-success-in-delaying-new-eu-emissions-system/) (5. 11. 2025).
