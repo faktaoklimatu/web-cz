@@ -579,11 +579,11 @@
     var kompenzace = mount('kompenzace', function (svg, w, data) {
         var V = kompPohled.key;
         data = data.filter(function (d) { return !isNA(d[V]); });
-        var CIL = ['pal_vlastni_teplo_vse', 'pal_vlastni_teplo'];   // cílená pravidla, popisky nad sebou
+        var CIL = ['pal_vlastni_teplo', 'pal_vlastni_teplo_vse'];   // cílená pravidla, popisky nad sebou
         var isCil = function (d) { return CIL.indexOf(d.pravidlo) >= 0; };
         var y = d3.scaleLinear().domain([0, 210]), pct = function (v) { return cz(v) + ' tis.'; };
         var m = { l: sirkaOsyY(svg, y, 5, pct), r: 12 };
-        var top = caption(svg, svg.node().dataset.caption.replace('v letech plné výše', kompPohled.cap), w) + 14;
+        var top = caption(svg, svg.node().dataset.caption.replace(/v[\s\u00a0]letech plné výše/, kompPohled.cap), w) + 14;
         var plotH = Math.max(260, Math.min(380, w * 0.6));
         var xmax = Math.ceil(d3.max(data, function (d) { return +d.naklad_mld; }) / 10) * 10;
         var x = d3.scaleLinear().domain([0, xmax]).range([m.l, w - m.r]);
