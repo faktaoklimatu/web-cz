@@ -263,7 +263,7 @@ Všechny tyto odhady předpokládají, že ETS2 začne platit v roce 2028. Pokud
 
 Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje nová data a nikoho nevynechá jen proto, že stát neví, čím topí. Sleduje přitom víc cílů než jen kompenzaci ETS2. Vyšší sleva na poplatníka snižuje zdanění práce s nízkými příjmy, což je legitimní cíl sám o sobě.
 
-**Mezi plošnou a cílenou kompenzací je skutečný kompromis.** Plošná je jednoduchá, dosáhne skoro na všechny a nespoléhá na data o palivu. Cílená dá za stejné peníze víc těm, koho ETS2 zasáhne nejvíc, potřebuje ale doklad o palivu a část oprávněných si o ni nezažádá. Pokud je cílem právě ochránit domácnosti, které nemohou přejít na čistší topení, vychází podle našeho výpočtu lépe cílená platba. Plošný návrh má z tohoto pohledu tyto slabiny:
+**Mezi plošnou a cílenou kompenzací je skutečný kompromis.** Plošná je jednoduchá, dosáhne skoro na všechny a nespoléhá na data o palivu. Cílená dá za stejné peníze víc těm, koho ETS2 zasáhne nejvíc, potřebuje ale doklad o palivu a část oprávněných si o ni nezažádá. Pokud je cílem právě ochránit domácnosti, které nemohou přejít na čistší topení, vychází podle našeho výpočtu lépe cílená platba. Plošný návrh má z tohoto pohledu slabiny, které shrnujeme pod srovnáním.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
