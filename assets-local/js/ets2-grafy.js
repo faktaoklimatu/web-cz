@@ -571,7 +571,7 @@
 
     // Bodový graf: náklad (x) proti vrácené části zdražení (y), jeden bod = jedno pravidlo
     // pohled na část vráceného zdražení: plná výše (2028–2029), průměr za období, poslední rok 2032 (naše pravidla na 25 %)
-    var KOMP_POHLEDY = [{ key: 'vyrovnano_pct', label: '2028 a 2029', cap: 'v letech plné výše (2028 a 2029)' },
+    var KOMP_POHLEDY = [{ key: 'vyrovnano_pct', label: '2028', cap: 'v roce 2028 (plná výše)' },
                         { key: 'vyrovnano_obdobi_pct', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
                         { key: 'vyrovnano_2032_pct', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
     var kompPohled = KOMP_POHLEDY[0];
