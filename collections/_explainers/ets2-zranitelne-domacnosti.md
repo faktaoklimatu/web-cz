@@ -148,7 +148,7 @@ Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-S
 %}
 
 
-U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Reálně za povolenky platí od roku 2013 a citelně od roku 2018, část jich dostávají zdarma dodnes.[^ets1-teplo] Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
+U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] reálně od roku 2013 a citelně od roku 2018; část jich dostávají zdarma dodnes.[^ets1-teplo] Pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
 
 {% include includes-local/ets2-blog/typove-domacnosti.html %}
 
