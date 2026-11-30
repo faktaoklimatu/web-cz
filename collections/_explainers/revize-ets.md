@@ -33,6 +33,7 @@ cover-source-license-url:   "https://unsplash.com/license"
 cover-source-url:           "https://unsplash.com/photos/aerial-view-of-blue-and-white-boat-on-body-of-water-during-daytime-FPKnAO-CF6M"
 perex: |
     Evropská komise navrhla změny systému obchodování s emisemi (EU ETS). Většina z nich se projeví po roce 2030. Co se má změnit v tempu snižování emisí, rozšíření na další sektory, podpoře průmyslu nebo využívání mezinárodních kreditů a co tyto změny znamenají pro fungování ETS?
+pdf-url: /assets-local/files/revize-ets.pdf
 ---
 
 {% include preview-box.html
@@ -203,6 +204,13 @@ Bezplatné povolenky jsou dlouhodobě kritizovaným nástrojem, o jejich příno
 ## Proces projednávání
 
 {% include includes-local/ets-timeline.html typ="proces" %}
+
+<div class="download">
+    <a href="{{ page.pdf-url }}" class="btn btn-primary" download>
+        <i class="fas fa-fw fa-download"></i>
+        Stáhnout PDF
+    </a>
+</div>
 
 ## Poznámky
 
