@@ -26,13 +26,13 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Chudší domácnosti do té doby výměnu nestihnou a často na ni ani nemají prostředky, takže by zatím jen platily víc.
+- **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Řada chudších domácností do té doby výměnu nestihne nebo na ni nemá prostředky, takže by zatím jen platila víc.
 - **Český plán na tuto dobu nepočítá s přímou pomocí**, tedy s dočasnými platbami domácnostem na vyšší účty, přestože ji evropská pravidla dovolují. Její absenci kritizuje například ombudsman nebo Centrum pro dopravu a energetiku.
 - **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila.
 - **Platba motivaci k přechodu nesnižuje.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu se domácnosti vyplatí stejně jako bez ní a cenový signál ETS2 zůstává. Postupně klesá, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok se řídí tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle platbu neztratí.
 - **V prvním roce by stála asi 4,6 miliardy korun, pak by klesala.** Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Je to zlomek výnosu z povolenek (zhruba 31 miliard korun ročně). Domácnostem, které to nejvíc potřebují, by vrátila víc než dvě třetiny zdražení topení.
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost.
-- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Stála by ale 13 miliard ročně, skoro třikrát víc než cílená platba, a zranitelným domácnostem by vrátila jen asi 38 % zdražení topení (cílená platba 69 %). Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
+- **Mezi plošnou a cílenou pomocí je skutečný kompromis.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Stála by ale 13 miliard ročně, skoro třikrát víc než cílená platba, a zranitelným domácnostem by zdražení topení kompenzovala jen částečně, zhruba z 38 % (cílená platba z 69 %). Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
 " %}
 
 ## Co chystá Česko a co v plánu chybí?
@@ -298,7 +298,7 @@ Srovnání má dvě výhrady. Návrh PAQ a CVF kompenzuje i benzín a naftu, my 
 
 Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions), výpočet Fakt o klimatu. Valorizace je rozpočítaná na všechny důchodce se stejným úhrnem jako v návrhu.
 
-1. **Peníze se rozprostřou na všechny.** Sleva na dani jde všem pracujícím, valorizace všem důchodcům. Zranitelným domácnostem by šlo jen 5 % peněz.
+1. **Peníze se rozprostřou na všechny.** Sleva na dani jde všem pracujícím, valorizace všem důchodcům. Zranitelné domácnosti by tak z 13 miliard ročně dostaly v průměru jen asi 260 Kč měsíčně, zhruba polovinu zdražení topení.
 2. **Domácnostem na uhlí by vrátil nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 1 000 Kč měsíčně, návrh by jim vrátil jen 20 % zdražení vytápění. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
 3. **Většinu by nešlo platit ze Sociálního klimatického fondu.** Fond smí platit jen dočasnou podporu zranitelným domácnostem.[^skf-cl4] Plošná sleva ani valorizace všech důchodů tuto podmínku nesplňují. Valorizace navíc zůstává v důchodu trvale, takže není dočasná. Autoři sami uvádějí, že zbývajících asi 11,5 mld. Kč ročně „by musel financovat státní rozpočet“.[^paq-s30]
 4. **Cílená část dosáhne jen na menšinu.** Energetický paušál dostanou jen příjemci dávek na bydlení, tedy 17 % zranitelných.
