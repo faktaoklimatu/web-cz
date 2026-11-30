@@ -509,10 +509,15 @@
                        'ostatní: ostatní (solární a FVE, byty na dřevo nebo uhlí, dálkové teplo v RD, jiné)'];
         // web-core po vykreslení mění mezeru za jednopísmennými slovy na nezlomitelnou, i ve vložených datech
         var sloucit = function (d) { return SLOUCIT.indexOf(d.archetyp.replace(/\u00a0/g, ' ')) >= 0; };
+        // souhrn „ostatní“ (podskupiny pod 30 domácností ve vzorku se nezveřejňují, celek ano)
+        var souhrn = data.filter(function (d) { return d.archetyp === 'ostatní (souhrn)'; })[0];
+        data = data.filter(function (d) { return d.archetyp !== 'ostatní (souhrn)'; });
         if (pruhy) {
             var sl = data.filter(sloucit);
             data = data.filter(function (d) { return !sloucit(d); });
-            var dom = d3.sum(sl, function (d) { return +d.domacnosti_tis; }), zr = d3.sum(sl, function (d) { return isNA(d.zranitelne_tis) ? 0 : +d.zranitelne_tis; });
+            var jeOst = function (d) { return d.archetyp.indexOf('ostatní:') === 0; };
+            var dom = d3.sum(sl, function (d) { return +d.domacnosti_tis; }),
+                zr = d3.sum(sl, function (d) { return (souhrn && jeOst(d)) || isNA(d.zranitelne_tis) ? 0 : +d.zranitelne_tis; }) + (souhrn ? +souhrn.zranitelne_tis : 0);
             data.push({ popisek: 'Ostatní', pozn: '(Byty a rodinné domy na elektřinu, rodinné domy na dřevo a na TČ, byty na teple ze zdroje v ETS1)', domacnosti_tis: dom,
                         zranitelne_tis: zr, podil_zranitelnych_pct: 100 * zr / dom, slouceno: true });
         }

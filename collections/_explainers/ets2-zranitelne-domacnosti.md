@@ -2,7 +2,7 @@
 layout:      explainer
 title:       "ETS2 má motivovat k čistšímu topení. Zhruba 205 tisíc domácností na to potřebuje pomoc"
 slug:        "ets2-zranitelne-domacnosti"
-published:   2026-11-04
+published:   2026-11-30
 cover-source-author:      "alpha innotec"
 cover-source-text:        "Unsplash"
 cover-source-license:     "Unsplash License"

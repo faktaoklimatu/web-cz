@@ -2,7 +2,7 @@
 layout:      explainer
 title:       "Česku chybí most k čistšímu topení. Dočasné přímé platby by ho postavily"
 slug:        "ets2-socialni-klimaticka-politika"
-published:   2026-11-04
+published:   2026-11-30
 cover-source-author:      "Jirka Dl"
 cover-source-text:        "Wikimedia Commons"
 cover-source-license:     "CC BY-SA 3.0"
