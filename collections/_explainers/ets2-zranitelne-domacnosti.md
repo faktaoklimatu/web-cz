@@ -1,6 +1,6 @@
 ---
 layout:      explainer
-title:       "Kdo by zaplatil za dražší topení? Zhruba 190 tisíc domácností by potřebovalo pomoc"
+title:       "Kdo by zaplatil za dražší topení? Zhruba 205 tisíc domácností by potřebovalo pomoc"
 slug:        "ets2-zranitelne-domacnosti"
 published:   2026-11-04
 cover-source-author:      "alpha innotec"
@@ -21,13 +21,13 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Evropská povolenka ETS2 by od roku 2028 zdražila uhlí, plyn, benzín a naftu. Nejvíc by chudší domácnosti zasáhlo zdražení vytápění. Domácnostem s penězi na výměnu kotle by to dalo další důvod přejít na tepelné čerpadlo. Zhruba 170–205 tisíc chudších domácností by na změnu ale potřebovalo pomoc ze Sociálního klimatického fondu. Peníze by byly: povolenky by Česku za roky 2028–2032 vynesly zhruba 150 miliard korun. Jaké jsou možnosti?
+  Evropská povolenka ETS2 by od roku 2028 zdražila uhlí, plyn, benzín a naftu. Nejvíc by chudší domácnosti zasáhlo zdražení vytápění. Domácnostem s penězi na výměnu kotle by to dalo další důvod přejít na tepelné čerpadlo. Zhruba 185–230 tisíc chudších domácností by na změnu ale potřebovalo pomoc ze Sociálního klimatického fondu. Peníze by byly: povolenky by Česku za roky 2028–2032 vynesly zhruba 150 miliard korun. Jaké jsou možnosti?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
 - **Od roku 2028 by zdražilo topení uhlím a plynem i tankování.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
 - **Přechod na tepelné čerpadlo by se vyplatil většímu počtu domácností.** Ty, které na něj mají, by dostaly další důvod přejít.
-- **Zhruba 190 tisíc domácností s nízkými příjmy by to zasáhlo citelně.** Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 350 Kč měsíčně víc, v domech na plyn o 350 až 600 Kč.
+- **Zhruba 205 tisíc domácností s nízkými příjmy by to zasáhlo citelně.** Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 600 Kč.
 - **Nejvíc jich bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty na teple z velkých tepláren povolenky platí už dnes, ETS2 by jim topení nezdražilo.
 - **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 150 miliard korun.
 " %}
@@ -134,9 +134,9 @@ Za zranitelné považujeme domácnosti, které splňují tři podmínky současn
 - po zavedení ETS2 by **dávaly za energie na bydlení víc než dvojnásobek mediánového podílu na příjmu** (jsou energeticky chudé podle ukazatele 2M);
 - zdražení vytápění kvůli ETS2 by jim **vzalo aspoň 1 % čistého příjmu**.[^podminka-1]
 
-Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 170–205 tisíc, asi 4 % všech. Asi 165 tisíc z nich je energeticky chudých už dnes, u dalších asi 25 tisíc by energetickou chudobu způsobilo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 600 Kč měsíčně, 2,1 % příjmu. Rezervu na to přitom nemají: skoro polovina z nich (47 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina. Nejhůř jsou na tom domácnosti nezaměstnaných: rezervu nemá devět z deseti. Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu. Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam každá pátá domácnost a zdražení vytápění by jí vzalo 3 % příjmu. Energetická chudoba v uhelných domech by stoupla z 19 na 25 %.
+Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 185–230 tisíc, asi 4,5 % všech. Asi 180 tisíc z nich je energeticky chudých už dnes, u dalších asi 25 tisíc by energetickou chudobu způsobilo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 560 Kč měsíčně, 1,9 % příjmu. Rezervu na to přitom nemají: skoro polovina z nich (46 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina. Nejhůř jsou na tom domácnosti nezaměstnaných: rezervu nemá devět z deseti. Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu. Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam každá šestá domácnost a zdražení vytápění by jí vzalo 3 % příjmu. Energetická chudoba v uhelných domech by stoupla z 16 na 21 %.
 
-<script type="application/json" id="graf-rezerva-data">[{"archetyp":"duchodci","popisek":"Domácnosti důchodců","pozn":"(nikdo nepracuje, aspoň jeden člen pobírá důchod)","domacnosti_tis":99,"zranitelne_tis":40,"podil_zranitelnych_pct":40},{"archetyp":"pracujici","popisek":"Domácnosti pracujících","pozn":"(aspoň jeden člen pracuje)","domacnosti_tis":58,"zranitelne_tis":23,"podil_zranitelnych_pct":40},{"archetyp":"nezamestnani","popisek":"Domácnosti nezaměstnaných","pozn":"(nikdo nepracuje, aspoň jeden člen je nezaměstnaný; ve vzorku 59 domácností)","domacnosti_tis":26,"zranitelne_tis":23,"podil_zranitelnych_pct":89}]</script>
+<script type="application/json" id="graf-rezerva-data">[{"archetyp":"duchodci","popisek":"Domácnosti důchodců","pozn":"(nikdo nepracuje, aspoň jeden člen pobírá důchod)","domacnosti_tis":109,"zranitelne_tis":42,"podil_zranitelnych_pct":38},{"archetyp":"pracujici","popisek":"Domácnosti pracujících","pozn":"(aspoň jeden člen pracuje)","domacnosti_tis":61,"zranitelne_tis":22,"podil_zranitelnych_pct":36},{"archetyp":"nezamestnani","popisek":"Domácnosti nezaměstnaných","pozn":"(nikdo nepracuje, aspoň jeden člen je nezaměstnaný; ve vzorku 60 domácností)","domacnosti_tis":29,"zranitelne_tis":26,"podil_zranitelnych_pct":90}]</script>
 {% include includes-local/chart-panel.html
     id="graf-rezerva"
     title="Rezervu na nečekaný výdaj nemá skoro polovina zranitelných domácností, u nezaměstnaných skoro žádná"
@@ -150,7 +150,7 @@ U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW u�
 
 {% include includes-local/ets2-blog/typove-domacnosti.html %}
 
-Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 220 tisíc, zranitelný je ale skoro každý pátý. Domů na plyn je čtyřikrát víc a zranitelný je zhruba každý čtrnáctý, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen asi 8 tisíc, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
+Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 220 tisíc, zranitelný je ale skoro každý šestý. Domů na plyn je čtyřikrát víc a zranitelný je zhruba každý desátý, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen asi 8 tisíc, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
 
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
 {% include includes-local/chart-panel.html
