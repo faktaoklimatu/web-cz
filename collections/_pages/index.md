@@ -38,7 +38,7 @@ slug: index
   <div class="section tab-pane fade show active bg-extralight-blue pt-4 pb-4" id="tab1" role="tabpanel" aria-labelledby="tab-role-1"><div class="container lead">
     <div class="row">
       <div class="col-md-6" markdown="0">
-        <p>Emisní povolenky jsou jedním z hlavních nástrojů EU pro snižování emisí a právě teď se na půdě Evropské unie i členských států <strong>vyjednává jejich podoba pro příští dekádu</strong>. V nových přehledech vysvětlujeme, o co ve vyjednávání jde, a ukazujeme, jak se dosud vyvíjelo jedno z hlavních témat, kterým je alokace bezplatných povolenek pro průmysl.</p>
+        <p>Emisní povolenky jsou jedním z hlavních nástrojů EU pro snižování emisí a právě teď se na půdě Evropské unie i členských států <strong>vyjednává jejich podoba pro příští dekádu</strong>. V nových přehledech vysvětlujeme, o co ve vyjednávání jde, a ukazujeme, jak doposud probíhala alokace bezplatných povolenek pro průmysl, což je jedno z hlavních témat současného vyjednávání.</p>
       </div>
       <div class="col-md-3">
         {% include preview-block.html slug="revize-ets" no_include_tags=true %}
