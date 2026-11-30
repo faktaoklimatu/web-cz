@@ -518,7 +518,7 @@
             var jeOst = function (d) { return d.archetyp.indexOf('ostatní:') === 0; };
             var dom = d3.sum(sl, function (d) { return +d.domacnosti_tis; }),
                 zr = d3.sum(sl, function (d) { return (souhrn && jeOst(d)) || isNA(d.zranitelne_tis) ? 0 : +d.zranitelne_tis; }) + (souhrn ? +souhrn.zranitelne_tis : 0);
-            data.push({ popisek: 'Ostatní', pozn: '(Byty a rodinné domy na elektřinu, rodinné domy na dřevo a na TČ, byty na teple ze zdroje v ETS1)', domacnosti_tis: dom,
+            if (sl.length) data.push({ popisek: 'Ostatní', pozn: '(Byty a rodinné domy na elektřinu, rodinné domy na dřevo a na TČ, byty na teple ze zdroje v ETS1)', domacnosti_tis: dom,
                         zranitelne_tis: zr, podil_zranitelnych_pct: 100 * zr / dom, slouceno: true });
         }
         var top = head(svg, w, [{ key: 'z', label: o.zLabel, color: COL.zranitelne }].concat(o.oLabel ? [{ key: 'o', label: o.oLabel, color: COL.ctverecek }] : []));
@@ -566,7 +566,7 @@
     // díl I: zranitelné domácnosti podle pracovní aktivity, každá skupina v jednom řádku čtverečků, červeně bez rezervy
     mount('rezerva', kresliCtverecky({ JED: 10, zLabel: 'Nemůže si dovolit neočekávaný výdaj', oLabel: null, zSlovo: 'bez rezervy', poradi: true, radek: true }));
     // díl II: domácnosti s nárokem na platbu a zranitelné mezi nimi (stejný čtverečkový graf)
-    mount('opravneni', kresliSkupiny);
+    mount('opravneni', kresliCtverecky({ poradi: true }));
     if (skupiny && DEV) prepinac('skupiny', SKUP_POHLEDY, function (d) { skupPohled = d; skupiny(); });
 
     // Bodový graf: náklad (x) proti vrácené části zdražení (y), jeden bod = jedno pravidlo
