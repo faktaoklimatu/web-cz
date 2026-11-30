@@ -205,7 +205,7 @@ Vedle platby:
 
 Výměnu zdroje ani zateplení přitom v bytě nájemník sám nezařídí, rozhoduje majitel domu nebo společenství vlastníků. Pro nájemníky proto zůstává platba hlavní pomocí déle.
 
-Vedle peněz může být stejně velkou překážkou kapacita. Polsko ani Irsko nenarazily na nedostatek dotací, ale na nedostatek firem, poradců a kontroly;[^demagog] irské domácnosti čekají na plně hrazenou renovaci kolem dvou let.[^ie-cekani] V Česku bude podle ministerstva financí ve vrcholu let 2028–2030 chybět řádově 31 tisíc pracovníků[^mf-report] jen na renovace podle evropské směrnice o budovách a od roku 2029 se přidá stavba Dukovan. Síť průvodců, cenové stropy a ověřování nároku by proto bylo potřeba připravit předem.
+Vedle peněz může být stejně velkou překážkou kapacita. Polsko ani Irsko nenarazily na nedostatek dotací, ale na nedostatek firem, poradců a kontroly;[^demagog] irské domácnosti čekají na plně hrazenou renovaci kolem dvou let.[^ie-cekani] Síť průvodců, cenové stropy a ověřování nároku by proto bylo potřeba připravit předem.
 
 ## Kde na to vzít?
 {: #financovani}
@@ -330,7 +330,7 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^cde]: Centrum pro dopravu a energetiku, [Sociální klimatický plán. Co obsahuje a co v něm chybí?](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) (duben 2026).
 [^uk-whd]: [GOV.UK, Expanding the Warm Home Discount scheme 2025 to 2026](https://gov.uk/government/consultations/expanding-the-warm-home-discount-scheme-2025-to-2026/expanding-the-warm-home-discount-scheme-2025-to-2026-consultation-document-accessible-webpage).
 [^fr-cheque]: [Effy, chèque énergie](https://www.effy.fr/magazine/actualite/cheque-energie-avril-2026) (2026).
-[^superdavka]: TODO: doplnit zdroj k superdávce (energetický paušál a zvláštní částka na tuhá paliva).
+[^superdavka]: [Zákon č. 151/2025 Sb., o dávce státní sociální pomoci](https://www.epravo.cz/_dataPublic/sbirky/2025/Sb_2025_151_PZZ.pdf): energetický paušál (§ 32), částka za tuhá paliva 1 500–3 500 Kč měsíčně podle velikosti domácnosti s příjmem do 1,43násobku životního minima (§ 26 odst. 4), její zvýšení nařízením vlády (§ 27).
 [^narizeni-pausal]: [Sbírka zákonů 2025, č. 151](https://www.epravo.cz/_dataPublic/sbirky/2025/Sb_2025_151_PZZ.pdf).
 [^necerpani]: PAQ Research, [nečerpání dávek](https://www.paqresearch.cz/post/davky-necerpani/).
 [^at-shfa]: [Umweltförderung, Sauber Heizen für Alle 2026](https://www.umweltfoerderung.at/fileadmin/user_upload/umweltfoerderung/private/sauber_heizen_fuer_alle/SHFA2026_Infoblatt.pdf).
@@ -342,7 +342,6 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^strop]: [Vláda ČR, zastropování cen energií](https://uv.gov.cz/assets/media-centrum/aktualne/PREZENTACE_STROP_FINAL.pdf) (2022).
 [^zakon-registry]: [Zákon č. 111/2009 Sb., o základních registrech](https://www.zakonyprolidi.cz/cs/2009-111).
 [^danovy-rad]: [Zákon č. 280/2009 Sb., daňový řád](https://www.zakonyprolidi.cz/cs/2009-280), § 52 a násl.
-[^paq-cvf]: [PAQ Research a Centrum pro veřejné finance](https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf) (2026).
 [^silc]: Výpočet Fakt o klimatu z [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions).
 [^teplo-povolenky]: Do roku 2012 dostávaly teplárny povolenky téměř celé zdarma. Od roku 2013 dostávají zdarma povolenky jen na část tepla pro domácnosti, v roce 2013 na 80 % a od roku 2020 na 30 % podle evropského srovnávacího standardu ([směrnice 2003/87/ES, čl. 10a](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:02003L0087-20240301)), zbytek kupují. Do regulované ceny tepla smějí promítnout jen skutečně nakoupené povolenky ([ERÚ](https://eru.gov.cz/sites/default/files/obsah/prilohy/teplo/04_nakup-emisnich-povolenek.pdf)). Podle Teplárenského sdružení tvoří povolenky asi čtvrtinu ceny tepla z uhelných tepláren a asi desetinu z plynových ([prezentace TS ČR](https://www.smocr.cz/Shared/Clanky/17109/hajek-tscr-transformace-tepl.pdf)).
 [^prispevek-5000]: Nárok mělo asi 1,6 milionu dětí ([MPSV](https://mpsv.gov.cz/zacal-se-vyplacet-jednorazovy-prispevek-na-dite-pozadat-bude-mozne-od-poloviny-srpna)), stát vyplatil 6,7 mld. Kč ([ČSÚ](https://www.czso.cz/documents/10180/191486277/19002923k3.pdf)), tedy asi 1,34 milionu příspěvků.
@@ -351,7 +350,6 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^eu-ets]: [Evropská komise, systém EU pro obchodování s emisemi](https://climate.ec.europa.eu/eu-action/carbon-markets/about-eu-ets_en).
 [^hellowatt]: [Hellowatt](https://www.hellowatt.fr/blog/fin-versement-automatique-cheque-energie/).
 [^ie-cekani]: [Houses of the Oireachtas, parlamentní otázka](https://www.oireachtas.ie/en/debates/question/2025-04-29/306) (29. 4. 2025).
-[^mf-report]: Ministerstvo financí, [hlavní report](#ODKAZ-MF-hlavni-report).
 [^emise-2024]: Eurostat, [inventura emisí skleníkových plynů env_air_gge](https://ec.europa.eu/eurostat/databrowser/view/env_air_gge/default/table).
 [^pwc]: PwC pro ministerstvo životního prostředí, [kulatý stůl k dopadům ETS2](https://mzp.gov.cz/system/files/2025-10/Kulaty%CC%81%20stu%CC%8Al%20dopady%20ETS2%20PWC-2.pdf) (2025).
 [^te]: Transport & Environment, [ETS2 implementation report](https://uploads.transportenvironment.org/production/files/ETS2_implementation_report.pdf) (2025).
