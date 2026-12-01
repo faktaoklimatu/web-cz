@@ -22,30 +22,69 @@
   // The library's theme with smaller axis labels, for these charts only.
   const theme = { ...FoKTheme, fontSize: { ...FoKTheme.fontSize, axisLabel: 10 } };
   const UNIT = "€/kWh";
-  const num = (v, d = 2) => fokFormatNumber(v, d);
+  // A negative number with a minus sign, not a hyphen.
+  const num = (v, d = 2) => fokFormatNumber(v, d).replace("-", "−");
 
   // Price components, bottom of the stack first; colours as in the notebook.
   const COMPONENTS = [
     { key: "nrg",  label: "Energie a dodávky",       color: "#4b8f9e", of: d => d.NRG_SUP },
     { key: "netc", label: "Náklady na sítě",         color: "#80c9ca", of: d => d.NETC },
-    { key: "tax",  label: "Ostatní daně a poplatky", color: "#f5906c", of: d => d.TAX_CAP + d.TAX_RNW + d.TAX_OTHER },
+    { key: "tax",  label: "Ostatní daně a poplatky", color: "#f5906c", negLabel: "Záporné daně", of: d => d.TAX_CAP + d.TAX_RNW + d.TAX_OTHER },
     { key: "vat",  label: "DPH",                     color: "#b55f3f", of: d => d.VAT },
   ];
   // Light fills would leave their label unreadable on white.
-  const textColor = c => d3.lab(c).l > 75 ? d3.lab(c).darker(1.2).formatHex() : c;
+  // Only as much darker as keeps it near the fill (#80c9ca → #549d9e, 3.1:1 on white).
+  const textColor = c => d3.lab(c).l > 75 ? d3.lab(c).darker(0.9).formatHex() : c;
 
   // Every column but the country code and the band is a number; d3.autoType would make the year a Date.
   const TEXT = ["Country", "Band"];
   const csv = file => d3.csv(DIR + file, d => Object.fromEntries(Object.entries(d)
     .map(([k, v]) => [k, TEXT.includes(k) ? v : v === "" ? null : +v])));
 
+  // Wider than the library's 220 px, so that a label and its value share a line.
   const tip = fokTooltip(theme);
-  // A touch never leaves the mark it tapped: its tooltip stays until the next tap or a scroll.
+  d3.select(".fok-tooltip").style("width", "max-content").style("max-width", "min(400px, calc(100vw - 24px))");
+  // A scatter's country `c` in focus: every other country's dots and line faded, the notes hidden. Null: all shown again.
+  const focus = (root, c) => {
+    root.selectAll("[data-c]").attr("opacity", function () { return !c || this.dataset.c === c ? null : 0.12; });
+    root.selectAll(".scatter-notes").attr("display", c ? "none" : null);
+  };
+  // A touch never leaves the mark it tapped: its tooltip (and a scatter's focus) stays until the next tap or a scroll.
   const leave = (ev, fn) => { if (ev.pointerType !== "touch") fn(); };
-  addEventListener("scroll", () => tip.hide(), { passive: true });
-  const hover = (sel, html) => sel
-    .on("pointerenter", (ev, d) => { tip.show(html(d)); tip.move(ev); })
-    .on("pointermove", ev => tip.move(ev))
+  addEventListener("scroll", () => { tip.hide(); focus(d3.select(document), null); }, { passive: true });
+  // Rows [label, value, unit?, colour?] as a table without borders: label and value bold, the unit regular right
+  // after the value, the two right-aligned (tabular figures: values with the same unit and decimals line up).
+  // A null row is a line across the table; a `total` row comes last, under such a line, like a sum on a bill.
+  // A grid, not a <table>, which would take the site's table styles.
+  const TIP_LINE = `<span style="grid-column:1/-1;border-top:1px solid ${theme.colors.grey};margin:3px 0"></span>`;
+  const tipRow = row => {
+    if (!row) return TIP_LINE;
+    const [label, value, unit = "", color] = row, s = `color:${color ? textColor(color) : "inherit"};font-weight:700`;
+    return `<span style="${s};padding-right:12px">${label}</span>`
+      + `<span style="${s};text-align:right">${value}${unit && `<span style="font-weight:400"> ${unit}</span>`}</span>`;
+  };
+  const tipList = (title, rows, total) => `<strong>${title}</strong>`
+    + `<div style="display:grid;grid-template-columns:repeat(2,auto);justify-content:start;margin-top:6px;font-variant-numeric:tabular-nums">`
+    + rows.map(tipRow).join("") + (total ? TIP_LINE + tipRow(total) : "") + "</div>";
+  // A stacked bar's parts [label, value, unit, colour, negLabel?], given bottom of the stack first, as rows in the bar's
+  // order from the top: the positive ones, a line, the negative ones (nearest zero first, under their negLabel if they
+  // have one, as in the legend). Parts that show as 0 are left out.
+  const stackRows = (parts, decimals) => {
+    const shown = parts.filter(p => Math.round(p[1] * 10 ** decimals) !== 0);
+    const pos = shown.filter(p => p[1] > 0).reverse(), neg = shown.filter(p => p[1] < 0);
+    const row = ([label, v, unit, color, negLabel]) => [v < 0 ? negLabel ?? label : label, num(v, decimals), unit, color];
+    return [...pos.map(row), ...(pos.length && neg.length ? [null] : []), ...neg.map(row)];
+  };
+  // The library sets the tooltip beside the cursor, centred on it; `moveBelow` sets it below and to the right
+  // (above the cursor near the window's bottom, left of it near the right edge).
+  const moveBelow = ev => {
+    tip.move(ev);
+    const n = document.querySelector(".fok-tooltip"), h = n.offsetHeight;
+    n.style.top = (ev.clientY + 12 + h > innerHeight - 8 ? ev.clientY - 12 - h : ev.clientY + 12) + "px";
+  };
+  const hover = (sel, html, move = tip.move) => sel
+    .on("pointerenter", (ev, d) => { tip.show(html(d)); move(ev); })
+    .on("pointermove", ev => move(ev))
     .on("pointerleave", ev => leave(ev, tip.hide));
 
   // Width of `text` at `size` px in the chart font. Measured on a canvas, so
@@ -71,7 +110,7 @@
     },
     "graf-spot-dynamicke": {
       wide: {
-        poznamka: { dx: 158, dy: 117, curve: [0.339, 0.206, 0.636, 0.307], start: [-8, -3], tip: [1, -6] },
+        poznamka: { dx: 8, dy: 117, curve: [0.065, 0.223, 0.598, 0.116], start: [38, -13], tip: [1, -6] },
       },
     },
     "graf-spot-fixovane": {
@@ -213,7 +252,7 @@
       .attr("x", barX).attr("width", barW)
       .attr("y", p => y(p.y0 + p.v)).attr("height", p => y(p.y0) - y(p.y0 + p.v))
       .attr("fill", p => p.color).attr("stroke", "#fff").attr("stroke-width", 1)
-      .call(hover, p => `<strong>${p.label}</strong><br>${num(p.v)} ${UNIT} (${num(p.v / total * 100, 1)} %)`);
+      .call(hover, p => tipList(p.label, [["Cena", num(p.v), UNIT, p.color], ["Podíl", num(p.v / total * 100, 1), "%", p.color]]));
 
     g.selectAll("text.val").data(parts.filter(p => y(p.y0) - y(p.y0 + p.v) >= 18)).join("text")
       .attr("class", "val").attr("x", barX + barW / 2).attr("y", p => y(p.y0 + p.v / 2)).attr("dy", "0.35em")
@@ -322,7 +361,7 @@
     const domain = [ticks[0], Math.max(hi, ticks[ticks.length - 1])];
     const plotH = Math.round((domain[1] - domain[0]) * PX_PER_EUR[variantOf(ctx.width)]);
     const y = d3.scaleLinear().domain(domain).range([plotH, 0]);
-    const axis = { tickValues: ticks, tickFormat: v => num(v).replace("-", "−") };
+    const axis = { tickValues: ticks, tickFormat: v => num(v) };
     const left = fokAxisYWidth(y, axis, theme);
     const innerW = ctx.width - left - 2;
     const x = d3.scaleBand().domain(rows.map(r => r.Country)).range([0, innerW]).padding(COUNTRY_PADDING);
@@ -332,18 +371,17 @@
     const g = svg.append("g").attr("transform", `translate(${left},${plotTop})`);
     g.append("g").call(fokAxisY(y, { ...axis, gridWidth: innerW }, theme));
 
-    const head = r => `<strong>${countryName.of(ISO2[r.Country])}</strong><br>`;
+    const head = r => countryName.of(ISO2[r.Country]);
 
     if (!o.stacked) {
       g.selectAll("rect.bar").data(rows).join("rect").attr("class", "bar")
         .attr("x", r => x(r.Country)).attr("width", bw)
         .attr("y", r => y(r.total)).attr("height", r => y(0) - y(r.total))
         .attr("fill", r => r.Country === HIGHLIGHT ? "#235e85" : "#8fafc4")
-        .call(hover, r => head(r) + `${num(r.total)} ${UNIT}`);
+        .call(hover, r => tipList(head(r), [["Cena elektřiny", num(r.total), UNIT]]));
     } else {
-      const stackTip = r => head(r) + COMPONENTS.slice().reverse()
-        .map(c => `<span style="color:${textColor(c.color)}">■</span> ${o.labels?.[c.key] ?? c.label}: ${num(r[c.key], 3)}`)
-        .join("<br>") + `<br><strong>Cena elektřiny: ${num(r.total)} ${UNIT}</strong>`;
+      const stackTip = r => tipList(head(r), stackRows(COMPONENTS.map(c => [o.labels?.[c.key] ?? c.label, r[c.key], UNIT, c.color, c.negLabel]), 3),
+        ["Cena elektřiny", num(r.total, 3), UNIT]);
       series.forEach(s => {
         const c = COMPONENTS.find(k => k.key === s.key);
         s.forEach(d => {
@@ -408,6 +446,11 @@
         return j === 0 ? w / 4 : j === all.length - 1 ? -w / 4 : 0;
       });
   };
+  // The x axis's ticks and labels at `y0`, without the library's axis line (each chart draws its own); `style` sets them.
+  const xAxisAt = (p, x, y0, opts, style = xTicks) => p.append("g").attr("transform", `translate(0,${y0})`)
+    .call(fokAxisX(x, opts, theme))
+    .call(a => a.select(".domain").remove())
+    .call(style);
   // The y axis of a panel: gridlines past the plot, labels on the first one only.
   const yAxisIn = (p, y, axis, panelW, first) => p.append("g").attr("transform", `translate(${-GRID_PAD},0)`)
     .call(fokAxisY(y, { ...axis, tickFormat: first ? axis.tickFormat : () => "", gridWidth: panelW + 2 * GRID_PAD }, theme));
@@ -485,10 +528,7 @@
         .attr("fill", "none").attr("stroke", sr.color).attr("stroke-width", 2)
         .attr("stroke-linejoin", "round").attr("stroke-linecap", "butt"));
       axisLine(p, panelW, y(0));
-      p.append("g").attr("transform", `translate(0,${y(0)})`)
-        .call(fokAxisX(x, { tickValues: variant === "narrow" ? [X_TICKS[0], YEAR] : X_TICKS, tickFormat: d3.format("d") }, theme))
-        .call(a => a.select(".domain").remove())
-        .call(xTicks);
+      xAxisAt(p, x, y(0), { tickValues: variant === "narrow" ? [X_TICKS[0], YEAR] : X_TICKS, tickFormat: d3.format("d") });
       // The unit after the top tick label, over the data like the library's other axis units.
       if (i === 0) fokAxisYLabel(ax, y, axis, UNIT, { inline: true }, theme);
 
@@ -504,8 +544,8 @@
         .on("pointermove", ev => {
           const d = d3.least(data, r => Math.abs(x(r.Year) - d3.pointer(ev)[0]));
           rule.style("display", null).attr("x1", x(d.Year)).attr("x2", x(d.Year));
-          tip.show(`<strong>${countryName.of(ISO2[code])}, ${d.Year}</strong><br>` + series.filter(sr => d[sr.key] != null)
-            .map(sr => `<span style="color:${sr.color}">■</span> ${sr.label}: ${num(d[sr.key], 3)} ${UNIT}`).join("<br>"));
+          tip.show(tipList(`${countryName.of(ISO2[code])}, ${d.Year}`, series.filter(sr => d[sr.key] != null)
+            .map(sr => [sr.label, num(d[sr.key], 3), UNIT, sr.color])));
           tip.move(ev);
         })
         .on("pointerleave", ev => leave(ev, () => { rule.style("display", "none"); tip.hide(); }));
@@ -532,11 +572,13 @@
   // stacked (price without taxes, VAT, other taxes; a net-negative tax hatched
   // below zero) and the total as a marker. All panels on one scale.
   const BANDS = ["KWH_LT1000", "KWH1000-2499", "KWH2500-4999", "KWH5000-14999", "KWH_LE15000"];
+  // The bands chart shows 2023, not YEAR.
+  const BANDS_YEAR = 2023;
   const BAND_LABEL = ["do 1 000 kWh/rok", "1 000–2 499 kWh/rok", "2 500–4 999 kWh/rok", "5 000–14 999 kWh/rok", "15 000 kWh/rok a více"];
   const BAND_PARTS = [
     { key: "base", label: "Cena bez daní", color: "#a2bfc2" },
-    { key: "vat", label: "DPH", color: "#b45f3f" },
-    { key: "tax", label: "Daně a poplatky (mimo DPH)", color: "#f5906c" },
+    { key: "vat", label: "DPH", color: COMPONENTS[3].color },
+    { key: "tax", label: "Daně a poplatky (mimo DPH)", negLabel: COMPONENTS[2].negLabel, color: COMPONENTS[2].color },
   ];
   const BANDS_H = { wide: 250, narrow: 210 };
 
@@ -546,13 +588,13 @@
       { key: "base", label: "Cena bez daní", color: BAND_PARTS[0].color },
       { key: "vat", label: "DPH", color: BAND_PARTS[1].color },
       { key: "tax", label: "Daně a poplatky", suffix: " (mimo DPH)", color: BAND_PARTS[2].color },
-      { key: "neg", label: "Záporné daně", color: BAND_PARTS[2].color, kind: "hatch" },
+      { key: "neg", label: BAND_PARTS[2].negLabel, color: BAND_PARTS[2].color, kind: "hatch" },
     ];
     const legendH = legend(svg.append("g"), legendItems, ctx.width, fontSize).h;
 
     const keys = BAND_PARTS.map(k => k.key);
     const panels = o.countries.map(code => ({ code, rows: BANDS.map(b => {
-      const r = o.rows.find(d => d.Country === code && d.Year === YEAR && d.Band === b);
+      const r = o.rows.find(d => d.Country === code && d.Year === BANDS_YEAR && d.Band === b);
       const v = { base: r.NETC + r.NRG_SUP, vat: r.VAT, tax: r.TAX_CAP + r.TAX_RNW + r.TAX_OTHER };
       return { ...v, total: v.base + v.vat + v.tax };
     }) }));
@@ -561,7 +603,7 @@
     const step = 0.5, ticks = d3.range(Math.floor(lo / step), Math.ceil(hi / step) + 1).map(i => i * step);
     const plotH = BANDS_H[variant];
     const y = d3.scaleLinear().domain(d3.extent(ticks)).range([plotH, 0]);
-    const axis = { tickValues: ticks, tickFormat: v => num(v).replace("-", "−") };
+    const axis = { tickValues: ticks, tickFormat: v => num(v) };
     const left = fokAxisYWidth(y, axis, theme) + GRID_PAD;
 
     const lineH = fontSize * 1.25, topY = y(d3.max(ticks));
@@ -581,7 +623,7 @@
     panels.forEach((pn, i) => {
       const g = svg.append("g").attr("transform", `translate(${panelX(i)},${top})`);
       panelName(g, i === 0 ? -left : 0, countryName.of(ISO2[pn.code]), fontSize - 1);
-      if (i === 0) runs(g, -left, nameH + captionH + topY - lineH, [[["Průměrná cena elektřiny v roce " + YEAR]]],
+      if (i === 0) runs(g, -left, nameH + captionH + topY - lineH, [[["Průměrná cena elektřiny v roce " + BANDS_YEAR]]],
         theme.colors.grey, fontSize - 1);
 
       const p = g.append("g").attr("transform", `translate(0,${nameH + captionH})`);
@@ -589,9 +631,8 @@
 
       const data = pn.rows.map((r, j) => ({ ...r, band: BANDS[j], j }));
       const series = d3.stack().keys(keys).offset(d3.stackOffsetDiverging)(data);
-      const tipHtml = r => `<strong>${countryName.of(ISO2[pn.code])}, ${BAND_LABEL[r.j]}</strong><br>` + BAND_PARTS.slice().reverse()
-        .map(k => `<span style="color:${textColor(k.color)}">■</span> ${k.label}: ${num(r[k.key], 3)}`).join("<br>")
-        + `<br><strong>Cena elektřiny: ${num(r.total)} ${UNIT}</strong>`;
+      const tipHtml = r => tipList(`${countryName.of(ISO2[pn.code])}, ${BAND_LABEL[r.j]}`,
+        stackRows(BAND_PARTS.map(k => [k.label, r[k.key], UNIT, k.color, k.negLabel]), 3), ["Cena elektřiny", num(r.total, 3), UNIT]);
       series.forEach(sr => {
         const part = BAND_PARTS.find(k => k.key === sr.key);
         sr.forEach(d => {
@@ -611,10 +652,7 @@
 
       // Tick marks under every bar, the axis along the bottom of the plot.
       axisLine(p, panelW, plotH);
-      p.append("g").attr("transform", `translate(0,${plotH})`)
-        .call(fokAxisX(x, { tickValues: BANDS, tickFormat: () => "" }, theme))
-        .call(a => a.select(".domain").remove())
-        .call(xTicks);
+      xAxisAt(p, x, plotH, { tickValues: BANDS, tickFormat: () => "" });
       if (i === 0) fokAxisYLabel(ax, y, axis, UNIT, { inline: true }, theme);
       // Only the ends are named; the first panel also says what they are.
       const ly = plotH + TICK_GAP + TICK + 6;
@@ -648,7 +686,7 @@
   // Every country-year a dot, each country's trend a line (least squares over its own years, from
   // its smallest x to its largest). A few countries are picked out in colour, with a note.
   // o: { points: [{ c, year, x, y }], highlight: { code: colour }, yMax, yTicks, xTicks, xDecimals,
-  //      yCaption: [lines], xCaption: [lines of runs], tipX, tipY, notes: [...] }
+  //      yCaption: [lines], xCaption: [lines of runs], tipX, xUnit, tipY, notes: [...] }
   // A note: { key, lines, at: [fx, y] (fraction of the plot's width, data y), target?: [fx, y], shape? }
   const LINE_GREY = "#c5a7c9", DOT_GREY = "#75808e";
   const xTicksCentered = a => { xTicks(a); a.selectAll(".tick text").attr("x", 0); };
@@ -670,10 +708,7 @@
     runs(g, -left, topY - o.yCaption.length * lineH, o.yCaption.map(t => [[t]]), theme.colors.grey, fontSize);
     const ax = yAxisIn(g, y, axis, innerW, true);
     axisLine(g, innerW, plotH);
-    g.append("g").attr("transform", `translate(0,${plotH})`)
-      .call(fokAxisX(x, { tickValues: o.xTicks, tickFormat: v => num(v, o.xDecimals) }, theme))
-      .call(a => a.select(".domain").remove())
-      .call(xTicksCentered);
+    xAxisAt(g, x, plotH, { tickValues: o.xTicks, tickFormat: v => num(v, o.xDecimals) }, xTicksCentered);
     const captionY = plotH + TICK_GAP + TICK + 5 + 12 + 16;
     runs(g, innerW / 2, captionY, o.xCaption, theme.colors.grey, fontSize).attr("text-anchor", "middle");
 
@@ -689,15 +724,22 @@
     const isHl = c => c in o.highlight;
     const drawLines = list => list.forEach(([c, pts]) => {
       const t = trend(pts);
-      if (t) g.append("path").attr("d", d3.line()(t.map(([a, b]) => [x(a), y(b)])))
+      if (t) g.append("path").attr("d", d3.line()(t.map(([a, b]) => [x(a), y(b)]))).attr("data-c", c)
         .attr("fill", "none").attr("stroke", isHl(c) ? o.highlight[c] : LINE_GREY)
         .attr("stroke-width", isHl(c) ? 2.5 : 1).attr("stroke-linecap", "butt");
     });
-    const tipHtml = d => `<strong>${countryName.of(ISO2[d.c])}, ${d.year}</strong><br>${o.tipX}: ${num(d.x, 3)}<br>${o.tipY}: ${num(d.y, 3)} ${UNIT}`;
-    const drawDots = list => list.forEach(([c, pts]) => g.selectAll(null).data(pts).join("circle")
+    const tipHtml = d => tipList(`${countryName.of(ISO2[d.c])}, ${d.year}`, [[o.tipY, num(d.y, 3), UNIT], [o.tipX, num(d.x, 3), o.xUnit]]);
+    // Hovering a dot puts its country in focus; a tap anywhere else in the chart ends it.
+    svg.on("pointerdown.focus", ev => {
+      if (!ev.target.matches("circle[data-c]")) { focus(g, null); tip.hide(); }
+    });
+    const drawDots = list => list.forEach(([c, pts]) => g.selectAll(null).data(pts).join("circle").attr("data-c", c)
       .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", isHl(c) ? 3.5 : 2.5)
       .attr("fill", isHl(c) ? o.highlight[c] : DOT_GREY).attr("stroke", "#fff").attr("stroke-width", 0.8)
-      .call(hover, tipHtml));
+      .style("cursor", "pointer")
+      .call(hover, tipHtml, moveBelow)
+      .on("pointerenter.focus", () => focus(g, c))
+      .on("pointerleave.focus", ev => leave(ev, () => focus(g, null))));
     const plain = countries.filter(([c]) => !isHl(c)), picked = countries.filter(([c]) => isHl(c));
     drawLines(plain);
     drawDots(plain);
@@ -715,9 +757,10 @@
       return plotTop + ny - lineH / 2;
     }
 
+    const notes = g.append("g").attr("class", "scatter-notes");
     o.notes.forEach(n => {
       const lines = n.lines, W = d3.max(plainOf(lines), t => measure(t, fontSize));
-      annotation(g, ctx, {
+      annotation(notes, ctx, {
         key: n.key, lines, color: theme.colors.grey, fontSize, shape: n.shape,
         // A note starts where its fraction says, but (maxX) never so far right that it runs off the chart.
         at: [n.at[0] * innerW, y(n.at[1])],
@@ -756,7 +799,7 @@
     const ticks = d3.range(Math.ceil(domain[0] / 10), Math.floor(domain[1] / 10) + 1).map(i => i * 10);
     const plotH = Math.round((domain[1] - domain[0]) * EEG_PX[variant]);
     const y = d3.scaleLinear().domain(domain).range([plotH, 0]);
-    const axis = { tickValues: ticks, tickFormat: v => num(v, 0).replace("-", "−") };
+    const axis = { tickValues: ticks, tickFormat: v => num(v, 0) };
     const left = fokAxisYWidth(y, axis, theme) + GRID_PAD;
     // Wide: the note on 2024 sits right of the bars. Narrow: below the axis.
     const rightW = narrow ? 0 : Math.round(ctx.width * 0.27);
@@ -778,9 +821,8 @@
     const g = svg.append("g").attr("transform", `translate(${left},${plotTop})`);
     const ax = yAxisIn(g, y, axis, innerW, true);
 
-    const tipHtml = r => `<strong>${r.year}</strong><br>` + [EEG[0], EEG[2], EEG[1]]
-      .map(k => `<span style="color:${textColor(k.color)}">■</span> ${k.label}: ${num(r[k.key])} mld. €`).join("<br>")
-      + `<br><strong>Finance vyplacené provozovatelům: ${num(r.payments)} mld. €</strong>`;
+    const tipHtml = r => tipList(r.year, stackRows(EEG.map(k => [k.label, r[k.key], "mld. €", k.color]), 2),
+      ["Finance vyplacené provozovatelům", num(r.payments), "mld. €"]);
     series.forEach(sr => {
       const c = EEG.find(k => k.key === sr.key).color;
       sr.forEach(d => {
@@ -797,10 +839,7 @@
     g.selectAll("rect.total").data(rows).join("rect").attr("class", "total")
       .attr("x", r => x(r.year) - 2).attr("width", bw + 4).attr("y", r => y(r.payments) - 1.5).attr("height", 3)
       .attr("fill", theme.colors.text).attr("pointer-events", "none");
-    g.append("g").attr("transform", `translate(0,${plotH})`)
-      .call(fokAxisX(x, { tickValues: [2010, 2015, 2020, last], tickFormat: d => String(d) }, theme))
-      .call(a => a.select(".domain").remove())
-      .call(xTicks);
+    xAxisAt(g, x, plotH, { tickValues: [2010, 2015, 2020, last], tickFormat: d => String(d) });
     fokAxisYLabel(ax, y, axis, "mld. €", { inline: true }, theme);
 
     // The bracket over the years of the levy, 2010 to the middle of 2022, and its note over its right end.
@@ -848,14 +887,14 @@
 
   csv("electricity-prices-household-bands.csv").then(rows => {
     const countries = ["NLD", "IRL", "AUT"];
-    const missing = countries.flatMap(c => BANDS.filter(b => !rows.some(d => d.Country === c && d.Year === YEAR && d.Band === b))
+    const missing = countries.flatMap(c => BANDS.filter(b => !rows.some(d => d.Country === c && d.Year === BANDS_YEAR && d.Band === b))
       .map(b => `${c} ${b}`));
-    if (missing.length) return console.warn(`ceny-elektriny-oze: no ${YEAR} band rows for ${missing.join(", ")}`);
+    if (missing.length) return console.warn(`ceny-elektriny-oze: no ${BANDS_YEAR} band rows for ${missing.join(", ")}`);
     mount("graf-slevy", (svg, ctx) => bandMultiples(svg, ctx, {
       rows, countries,
       // Four lines at every width.
       note: (lines => ({ wide: lines, narrow: lines }))(
-        [[["Daňová sleva se v"]], [["Nizozemsku nejvýrazněji"]], [["projevila "], ["u domácností", "b"]], [["s nejnižší spotřebou", "b"]]]),
+        [[["Daňová sleva se"]], [["v Nizozemsku nejvýrazněji"]], [["projevila "], ["u domácností", "b"]], [["s nejnižší spotřebou", "b"]]]),
     }));
   });
 
@@ -883,7 +922,7 @@
       xTicks: [0, 0.05, 0.1, 0.15], xDecimals: 2,
       yCaption: ["Průměrná cena", "za energie a dodávky"],
       xCaption: [[["Průměrná cena zemního plynu", "b"], [` (${UNIT}, bez DPH)`]]],
-      tipX: "Cena zemního plynu", tipY: "Energie a dodávky",
+      tipX: "Cena zemního plynu", xUnit: UNIT, tipY: "Energie a dodávky",
       notes: [
         { key: "recko", at: [0.17, 0.34],
           lines: [[["Ceny v "], ["Řecku", "b", DARKRED], [", "], ["Irsku", "b", RED], [" a "], ["Itálii", "b", ORANGE], [" jsou silně"]],
@@ -907,7 +946,7 @@
       xTicks: [0, 0.5, 1, 1.5, 2], xDecimals: 1,
       yCaption: ["Průměrná složka", "nákladů na sítě"],
       xCaption: [[["Instalovaný výkon fotovoltaických a větrných elektráren", "b"]], [["(kW na obyvatele)"]]],
-      tipX: "Výkon FVE a větru (kW na obyvatele)", tipY: "Náklady na sítě",
+      tipX: "Výkon FVE a větru", xUnit: "kW na obyvatele", tipY: "Náklady na sítě",
       notes: [
         { key: "belgie", at: [0.085, 0.8 * gridTop],
           lines: [[["V "], ["Belgii", "b", TEAL], [" složka nákladů na sítě"]], [["klesala", "b"], [" navzdory postupné výstavbě zdrojů"]]] },
@@ -940,10 +979,10 @@
     const NOTES = {
       dynamicke: { country: "GRC", year: 2023, key: "NRG_SUP", color: theme.colors.grey,
         lines: [[["Velkoobchodní ceny se"]], [["do "], ["cen pro domácnosti", "c", SERIES[1].color]], [["promítají rychle"]]],
-        atPanel: 2, fromFrac: 0.5, sideNote: true },
+        atPanel: 3, fromFrac: 0.5, sideNote: true },
       fixovane: { country: "FRA", year: 2024, key: "NRG_SUP", color: theme.colors.grey,
         lines: [[["V zemích s převahou"]], [["dlouhodobě fixovaných"]], [["kontraktů nastupuje"]],
-          [["reakce "], ["postupně a", "b"]], [["se zpožděním", "b"]]],
+          [["reakce "], ["postupně", "b"]], [["a se zpožděním", "b"]]],
         atPanel: 3, fromFrac: 0.1, sideNote: true },
     };
     const multiples = (id, countries, note, extra) => mount(id, (svg, ctx) =>
@@ -973,7 +1012,7 @@
       { key: "nrg", label: "Energie a dodávky", color: COMPONENTS[0].color },
       { key: "netc", label: "Náklady na sítě", color: COMPONENTS[1].color },
       { key: "tax", label: "Další daně a poplatky", color: COMPONENTS[2].color },
-      { key: "neg", label: "Záporné daně", color: COMPONENTS[2].color, kind: "hatch" },
+      { key: "neg", label: COMPONENTS[2].negLabel, color: COMPONENTS[2].color, kind: "hatch" },
       { key: "vat", label: "DPH", color: COMPONENTS[3].color },
       { key: "total", label: "Cena elektřiny", color: theme.colors.text, kind: "marker", thickness: 3 },
     ];
