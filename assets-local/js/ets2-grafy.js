@@ -17,7 +17,8 @@
         sok: T.negative,
         ostatni: T.lightGrey,
         ctverecek: d3.interpolateRgb('#fff', T.lightGrey)(0.55),
-        pozadi: T.gridLine
+        pozadi: T.gridLine,
+        paq: '#2dab96'      // návrh PAQ a CVF v grafech srovnání
     };
     // Spotřeba domácností podle toho, co do nich přiteklo; pořadí vrstev zdola nahoru. Teplo ze sítě
     // je v pohledu ETS rozdělené na zdroje v ETS1 a ETS2, se stejnou barvou i popiskem.
@@ -577,9 +578,10 @@
                         { key: 'zatez_2032_tis', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
     var kompPohled = KOMP_POHLEDY[0];
     var kompenzace = mount('kompenzace', function (svg, w, data) {
-        var V = kompPohled.key;
+        var V = kompPohled.key, ZR = 206;   // zranitelné domácnosti celkem (tis., díl I); y = kolika pomoc vyrovná zdražení
         data = data.filter(function (d) { return !isNA(d[V]); });
-        var CIL = ['pal_vlastni_teplo', 'pal_vlastni_teplo_vse'];   // cílená pravidla, popisky nad sebou
+        var val = function (d) { return ZR - (+d[V]); };
+        var CIL = ['pal_vlastni_teplo_vse', 'pal_vlastni_teplo'];   // cílená pravidla, popisky nad sebou
         var isCil = function (d) { return CIL.indexOf(d.pravidlo) >= 0; };
         var y = d3.scaleLinear().domain([0, 210]), pct = function (v) { return cz(v) + ' tis.'; };
         var m = { l: sirkaOsyY(svg, y, 5, pct), r: 12 };
@@ -588,36 +590,36 @@
         var xmax = Math.ceil(d3.max(data, function (d) { return +d.naklad_mld; }) / 10) * 10;
         var x = d3.scaleLinear().domain([0, xmax]).range([m.l, w - m.r]);
         y.range([top + plotH, top]);
-        // cílová oblast: levně a málo domácností se zátěží
-        svg.append('rect').attr('x', x(0)).attr('y', y(60)).attr('width', x(15) - x(0)).attr('height', y(0) - y(60)).attr('fill', COL.pozadi).attr('rx', 4);
-        var zona = svg.append('text').attr('y', y(60) + 18).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
-        wrap(zona, 'levně a málo zatížených', x(0) + 6, x(15) - x(0) - 8, 14);
-        osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zranitelných i po platbě se zátěží aspoň 1 % příjmu', true, pct);
+        // cílová oblast: levně a pomůže hodně domácnostem
+        svg.append('rect').attr('x', x(0)).attr('y', y(210)).attr('width', x(10) - x(0)).attr('height', y(140) - y(210)).attr('fill', COL.pozadi).attr('rx', 4);
+        var zona = svg.append('text').attr('y', y(140) - 24).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
+        wrap(zona, 'levně a pomůže hodně domácnostem', x(0) + 6, x(10) - x(0) - 8, 14);
+        osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zranitelných, kterým platba vyrovná zdražení', true, pct);
         osaX(svg.append('g').attr('transform', 'translate(0,' + (y(0) + 6) + ')'), x, x.ticks(5), function (v) { return cz(v); });
         axisText(svg.append('text')).attr('x', w - m.r).attr('y', y(0) + 44).attr('text-anchor', 'end').text('Stálo by ročně, mld. Kč');
 
         // popisky: cílená pravidla pod sebou vpravo od hloučku s vodicí čarou, ostatní vedle bodu
-        var xLab = x(16), labW = w - m.r - xLab, yLab = y(150);
+        var xLab = x(10.5), labW = w - m.r - xLab, yLab = y(200);
         var bodTip = function (d) {
             return '<b>' + d.popisek + '</b><br>stálo by ' + cz(d.naklad_mld, 1) + ' mld. Kč ročně<br>zranitelným by šlo ' + d.k_zranitelnym_pct +
-                ' % peněz<br>i po platbě by ETS2 vzalo aspoň 1 % příjmu ' + cz(d[V]) + ' tis. zranitelných (' + kompPohled.label + ')<br>platba pokryje v průměru ' + d.pokryti_pct + ' % jejich zdražení (2028)<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
+                ' % peněz<br>vyrovnala by zdražení ' + cz(val(d)) + ' tis. z ' + ZR + ' tis. zranitelných (' + kompPohled.label + ')<br>zátěž aspoň 1 % příjmu by zůstala ' + cz(d[V]) + ' tis.<br>platba pokryje v průměru ' + d.pokryti_pct + ' % jejich zdražení (2028)<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
         };
         CIL.forEach(function (k) {
             var d = data.filter(function (r) { return r.pravidlo === k; })[0];
             if (!d) return;
             var t = svg.append('text').attr('y', yLab + 4).attr('font-size', 12).attr('font-weight', 700).attr('fill', T.text);
             var lines = wrap(t, d.popisek, xLab, labW, 15);
-            svg.append('line').attr('x1', x(+d.naklad_mld)).attr('y1', y(+d[V])).attr('x2', xLab - 4).attr('y2', yLab)
+            svg.append('line').attr('x1', x(+d.naklad_mld)).attr('y1', y(val(d))).attr('x2', xLab - 4).attr('y2', yLab)
                 .attr('stroke', COL.ets2);
             yLab += lines * 15 + 10;
         });
         svg.selectAll('circle.bod').data(data).join('circle').attr('class', 'bod')
-            .attr('cx', function (d) { return x(+d.naklad_mld); }).attr('cy', function (d) { return y(+d[V]); }).attr('r', 7)
-            .attr('fill', function (d) { return isCil(d) ? COL.ets2 : COL.ostatni; }).attr('stroke', '#fff').attr('stroke-width', 1.5)
+            .attr('cx', function (d) { return x(+d.naklad_mld); }).attr('cy', function (d) { return y(val(d)); }).attr('r', 7)
+            .attr('fill', function (d) { return isCil(d) ? COL.ets2 : d.pravidlo === 'paq_balik' ? COL.paq : COL.ostatni; }).attr('stroke', '#fff').attr('stroke-width', 1.5)
             .on('mousemove', function (ev, d) { showTip(ev, bodTip(d)); }).on('mouseleave', hideTip);
         data.filter(function (d) { return !isCil(d); }).forEach(function (d) {
-            var levo = d.pravidlo === 'plosne';
-            svg.append('text').attr('x', x(+d.naklad_mld) + (levo ? -12 : 12)).attr('y', y(+d[V]) + 4)
+            var levo = false;
+            svg.append('text').attr('x', x(+d.naklad_mld) + (levo ? -12 : 12)).attr('y', y(val(d)) + 4)
                 .attr('text-anchor', levo ? 'end' : 'start').attr('font-size', 12).attr('fill', T.text).text(d.popisek);
         });
         return y(0) + 52;
@@ -627,7 +629,7 @@
     // Kolik by dostala zranitelná domácnost měsíčně: zdražení vytápění proti platbě podle návrhu PAQ a CVF a našeho návrhu
     mount('castky', function (svg, w, data) {
         var S = [{ key: 'zdrazeni', label: 'Zdražení vytápění kvůli ETS2', color: COL.sok },
-                 { key: 'paq', label: 'Návrh PAQ a CVF', color: COL.ostatni },
+                 { key: 'paq', label: 'Návrh PAQ a CVF', color: COL.paq },
                  { key: 'cil', label: 'Cílená sleva a příplatek k důchodu', color: d3.interpolateRgb('#fff', COL.ets2)(0.4) },
                  { key: 'nas', label: 'Náš návrh', color: COL.ets2 }];
         var top = head(svg, w, S);

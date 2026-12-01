@@ -270,8 +270,8 @@ Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje 
 {% include includes-local/chart-panel.html
     id="graf-kompenzace"
     title="Cílená platba by za menší peníze nechala se zátěží méně zranitelných domácností"
-    caption="Pravidla přímé platby v základním scénáři: kolik by stála ročně a kolika zranitelným domácnostem by i po platbě vzalo zdražení vytápění aspoň 1 % příjmu, v letech plné výše"
-    alt="Pravidla přímé platby: roční náklad proti počtu zranitelných domácností, které i po platbě nesou zátěž aspoň 1 % příjmu"
+    caption="Pravidla přímé platby v základním scénáři: kolik by stála ročně a kolika zranitelným domácnostem by vyrovnala zdražení vytápění (po platbě jim ETS2 nebere ani 1 % příjmu), v letech plné výše"
+    alt="Pravidla přímé platby: roční náklad proti počtu zranitelných domácností, kterým platba vyrovná zdražení"
     source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>.'
 %}
 
