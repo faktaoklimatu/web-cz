@@ -22,7 +22,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok nesloží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 206 tisícům domácností (187–228 tisíc) by bez pomoci jen přitížila, Česku by ale za roky 2028–2032 vynesla zhruba 155 miliard korun. Kdo pomoc potřebuje nejvíc a kde bydlí?
+  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok nesloží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 206 tisícům domácností by bez pomoci jen přitížila, Česku by ale za roky 2028–2032 vynesla zhruba 155 miliard korun. Kdo pomoc potřebuje nejvíc a kde bydlí?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
