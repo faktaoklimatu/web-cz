@@ -591,8 +591,8 @@
         var x = d3.scaleLinear().domain([0, xmax]).range([m.l, w - m.r]);
         y.range([top + plotH, top]);
         // cílová oblast: levně a pomůže hodně domácnostem
-        svg.append('rect').attr('x', x(0)).attr('y', y(210)).attr('width', x(10) - x(0)).attr('height', y(140) - y(210)).attr('fill', COL.pozadi).attr('rx', 4);
-        var zona = svg.append('text').attr('y', y(140) - 24).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
+        svg.append('rect').attr('x', x(0)).attr('y', y(190)).attr('width', x(10) - x(0)).attr('height', y(140) - y(190)).attr('fill', COL.pozadi).attr('rx', 4);
+        var zona = svg.append('text').attr('y', y(140) - 8).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
         wrap(zona, 'levně a pomůže hodně domácnostem', x(0) + 6, x(10) - x(0) - 8, 14);
         osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zranitelných, kterým platba vyrovná zdražení', true, pct);
         osaX(svg.append('g').attr('transform', 'translate(0,' + (y(0) + 6) + ')'), x, x.ticks(5), function (v) { return cz(v); });
