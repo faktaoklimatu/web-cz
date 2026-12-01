@@ -77,3 +77,11 @@
 // Odkazy v textu na oblasti v mapách (ets2-grafy.js): s myší tečkované podtržení, na dotykových obyčejný text
 .longread a.mapa-odkaz { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: default; }
 .longread a.mapa-odkaz-vypnuto { color: inherit; text-decoration: none; pointer-events: none; }
+
+// Společné vydání s IDEA (includes-local/ets2-blog/partner-idea.html)
+.ets2-partner { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; padding: .75rem 1rem; border: 1px solid rgba(0,0,0,.12); border-radius: 4px;
+  p { margin: 0; font-size: .95rem; }
+  img { display: block; width: 150px; height: auto; }
+  .ets2-partner-logo { flex: 0 0 auto; }
+}
+@media (max-width: 575px) { .ets2-partner { flex-direction: column; align-items: flex-start; } }

@@ -1,8 +1,8 @@
 ---
 layout:      explainer
-title:       "ETS2 má motivovat k čistšímu topení. Zhruba 206 tisíc domácností na to potřebuje pomoc"
+title:       "Statisíce domácností dávají za energie neúměrně moc. Na levnější topení nemají"
 slug:        "ets2-zranitelne-domacnosti"
-published:   2026-11-30
+published:   2026-12-01
 cover-source-author:      "alpha innotec"
 cover-source-text:        "Unsplash"
 cover-source-license:     "Unsplash License"
@@ -10,6 +10,7 @@ cover-source-license-url: "https://unsplash.com/license"
 cover-source-url:         "https://unsplash.com/photos/outdoor-heat-pump-unit-next-to-a-brick-building-4VCm8l6wLQY"
 authors:
   - id: "jakub-komarek"
+  - id: "tom-protivinsky"
   - id: "jan-krcal"
     minor-role: "editace"
   - id: "marcel-otruba"
@@ -21,16 +22,79 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Evropská povolenka ETS2 má od roku 2028 zdražit uhlí, plyn, benzín a naftu, aby se domácnostem víc vyplatilo zateplit a přejít na čistší zdroje. Většina domácností na to reagovat může, chudším ale chybí peníze na výměnu kotle. Zhruba 206 tisíc domácností (187–228 tisíc) by bez pomoci ze Sociálního klimatického fondu jen platilo víc. Peníze by byly: povolenky by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun. Kdo pomoc potřebuje a proč?
+  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok nesloží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 206 tisícům domácností (187–228 tisíc) by bez pomoci jen přitížila, Česku by ale za roky 2028–2032 vynesla zhruba 155 miliard korun. Kdo pomoc potřebuje nejvíc a kde bydlí?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **ETS2 má domácnostem dát důvod přejít od uhlí a plynu.** Přechod na tepelné čerpadlo by se vyplatil většímu počtu domácností a ty, které na něj mají, by dostaly další důvod přejít.
-- **Od roku 2028 by zdražilo topení uhlím a plynem i tankování.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
-- **Chudší domácnosti ale na tuto pobídku reagovat nemohou.** Zhruba 206 tisíc domácností s nízkými příjmy by bez pomoci jen platilo víc. Většina z nich už dnes dává za energie neúměrně velkou část příjmu. V rodinných domech na uhlí by za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 620 Kč.
-- **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny povolenky v ceně tepla platí už dnes: teplárny jsou ve stávajícím systému ETS1 od roku 2005, reálně ale za povolenky platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily. Část povolenek dostávají zdarma dodnes. ETS2 by jim topení nezdražilo.
-- **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
+- **Statisíce domácností dávají za energie neúměrně moc.** Asi 230 tisíc domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, už dnes dává za energie neúměrně velkou část příjmu. Skoro polovina z nich nemá rezervu ani na nečekaný výdaj, takže každé zdražení je zasáhne naplno.
+- **Odolnost jim dá až změna topení.** Domácnost se zatepleným domem a tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští cenový šok s uhlím a plynem nezasáhne. Výměna kotle a zateplení ale stojí desítky až stovky tisíc korun a bez pomoci s penězi i se zařizováním na ni tyto domácnosti nedosáhnou.
+- **Pomoct mohou stát a obce:** penězi na výměnu zdroje a zateplení, platbou rovnou firmě, aby domácnost nemusela investici předfinancovat, a průvodcem, který s žádostí pomůže ([víc ve druhém dílu](/explainery/ets2-socialni-klimaticka-politika)).
+- **Od roku 2028 by k tomu mohla přibýt evropská povolenka ETS2, která by uhlí, plyn, benzín i naftu zdražila.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
+- **Zhruba 206 tisíc domácností by bez pomoci jen platilo víc.** Asi 180 tisíc z nich (88 %) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost, u ostatních by je přes tuto hranici posunulo až ETS2. Zranitelné domácnosti mají často vyšší spotřebu než typový dům, v rodinných domech na uhlí by proto za topení platily o 650 až 1 250 Kč měsíčně víc, v domech na plyn o 350 až 620 Kč.
+- **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny platí povolenky v ceně tepla už dnes (ETS1), ETS2 by jim topení nezdražilo.
+- **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun. Jak je použít, ukazuje [druhý díl](/explainery/ets2-socialni-klimaticka-politika).
 " %}
+
+{% include includes-local/ets2-blog/partner-idea.html dil="první" %}
+
+## Kdo si dnes nemůže dovolit levnější topení?
+
+**Vycházíme z toho, jak energetickou chudobu pro účely Sociálního klimatického fondu vymezuje ministerstvo průmyslu a obchodu:** domácnost je energeticky chudá, když kvůli vysokým výdajům za energie nebo energeticky náročnému bydlení nemá dost peněz na základní energetické služby. Prakticky to znamená, že dává za energie na bydlení víc než dvojnásobek toho, co typická domácnost: ta dává asi 8,6 % příjmu, hranice je tedy asi 17 %. Tomuto ukazateli se říká 2M a používáme ho i my.[^energeticka-chudoba]
+
+Takto ohrožená energetickou chudobou je podle šetření EU-SILC 2024 zhruba každá sedmá domácnost (14 %). Mezi domácnostmi ve spodních dvou pětinách podle příjmu jde asi o 490 tisíc a zhruba 230 tisíc z nich topí uhlím, plynem nebo teplem z menší výtopny. Skoro polovina z těchto 230 tisíc (46 %) si nemůže dovolit zaplatit ani neočekávaný výdaj 15 600 Kč.[^silc-rezerva]
+
+**Takové domácnosti nejsou odolné.** Každé zdražení, ať přijde ze světových trhů jako v letech 2022–2023, nebo z nových pravidel, jim vezme peníze na jiné nezbytnosti. Trvalou odolnost jim dá až změna topení: zateplení, tepelné čerpadlo nebo moderní kotel na dřevo či pelety, kterých se ceny uhlí a plynu ani povolenky netýkají. Domácnosti se středními a vyššími příjmy si takovou investici spíše mohou dovolit. Chudším častěji chybějí úspory i přístup k úvěru. Hrozí proto, že od uhlí a plynu odejdou dříve domácnosti s vyššími příjmy a chudší zůstanou u dražších paliv déle, pokud jim s výměnou nepomůže stát nebo obec, která své lidi zná nejlíp.
+
+Nejde jen o peníze. Kamna bez rozvodů tepla a radiátorů nejdou vyměnit za kotel ani za čerpadlo bez celé otopné soustavy a kotlíkové dotace rozvody nepodporovaly. Podle šetření EU-SILC topí kamny nebo jinými lokálními topidly jen asi 2 % rodinných domů na uhlí, zbytek má kotel s ústředním nebo etážovým topením.[^kamna] Část domácností se navíc nechce vázat na zdroj, který jim může někdo vypnout. Pomoc s přechodem proto není jen kompenzace. Domácnost, která přejde od uhlí a plynu, už při příští krizi nezaplatí víc a ETS2 se jí netýká.
+
+## Co by k tomu přidalo ETS2?
+
+{% include preview-box.html title="Související explainer" slug="emisni-povolenky-ets-2" %}
+
+Cílem ETS2 je přenést na domácnosti a další menší spotřebitele stejnou motivaci k úsporám a přechodu na čistší zdroje, jakou mají elektrárny, teplárny a velký průmysl v systému povolenek od roku 2005. Druhý evropský systém emisních povolenek by se týkal paliv na vytápění budov, do silniční dopravy a do menších průmyslových a energetických provozů, které nejsou ve stávajícím systému povolenek (ETS1). Jejich dodavatelé by za každé prodané palivo museli odevzdat povolenky za emise, které vzniknou jeho spálením u koncového spotřebitele, a cenu by promítli do koncových cen uhlí, plynu, benzínu a nafty.
+
+Ropu a plyn Česko téměř celé dováží,[^dovoz] takže světové cenové šoky dopadají přímo na domácnosti. Plynová krize i letošní uzavření Hormuzského průlivu[^hormuz] je stály víc, než by je stálo zavedení ETS2.
+
+<script type="application/json" id="graf-soky-data">{{ site.data.ets2.soky | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-soky"
+    class="narrow-figure"
+    title="Fosilní šoky stály domácnosti víc, než by stálo ETS2"
+    caption="Náklad navíc pro typovou domácnost v rodinném domě s plynovým kotlem a pro typickou domácnost s autem na benzín (asi 600 litrů ročně), Kč měsíčně včetně DPH"
+    alt="Plyn v rodinném domě: zdražení 2021–2023 asi 1 770 Kč měsíčně, ETS2 asi 450 Kč. Benzín: zdražení 2025–2026 asi 510 Kč měsíčně, ETS2 asi 190 Kč."
+    source='<a href="https://csu.gov.cz/produkty/spotreba-paliv-a-energii-v-domacnostech-energo-2021">ČSÚ ENERGO 2021</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">Eurostat nrg_pc_202</a>, ceny benzínu viz odkazy v textu, spotřeba benzínu: medián domácností s autem podle EU-SILC 2024 a Statistiky rodinných účtů; výpočet Fakt o klimatu.'
+%}
+
+Rozdíl je i v tom, kam peníze odtečou. Za dražší ropu a plyn platíme zahraničním dodavatelům. Většina výnosu z ETS2 zůstane v Česku a zbytek v EU. Dobře nastavené ETS2 a Sociální klimatický fond posílají peníze domácnostem, které potřebují pomoc, aby přechod zvládly. Kdo dostane podporu, může dostat víc, než kolik ho ETS2 stojí.
+
+Každé tepelné čerpadlo místo kotle na fosilní paliva a každá cesta veřejnou dopravou nebo elektroautem místo spalovacího motoru chrání domácnost před dalším šokem, který nemá pod kontrolou.
+{: .callout}
+
+
+ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok později, než se původně plánovalo.[^odklad] [V našem základním scénáři](#metodika) počítáme s 61 eury za tunu v roce 2028. Pravidla ETS2 mají cenu držet kolem 45 eur v cenách roku 2020; po přepočtu inflací je to v roce 2028 právě asi 61 eur. Pevný strop to ale není: když cena přesáhne tuto hranici, EU uvolní další povolenky, a cena ji tak může i překročit. Dopady na domácnosti rostou s cenou zhruba úměrně: při o pětinu vyšší ceně povolenky by byly zhruba o pětinu vyšší. Při 61 eurech by vytápění rodinného domu hnědým uhlím zdražilo o 33–42 % a vytápění plynem o 12–13 %. U uhlí záleží výsledná míra zdražení na tom, zda domácnost přitápí dřevem, které ETS2 nepodléhá.
+
+{% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
+
+Zavedení ETS2 by zdražilo uhlí a plyn, uhlí výrazně víc, a odchod od nich by se proto vyplatil víc: teplo z tepelného čerpadla v sazbě pro tepelná čerpadla už dnes, tedy bez povolenek, vychází v provozních nákladech (bez ceny pořízení) zhruba o desetinu až dvě pětiny levněji než ze staršího plynového kotle a zhruba stejně jako ze starého kotle na uhlí. S povolenkou za 61 eur by bylo o pětinu až polovinu levnější než z plynu i z uhlí.[^cena-tepla] Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Pořízení je ale dražší a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné otopné těleso.
+
+**Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti, které na čerpadlo nebo zateplení mají, by dostaly další důvod přejít. Ty, kterým na výměnu chybějí peníze, jak jsme popsali [výše](#kdo-si-dnes-nemůže-dovolit-levnější-topení), by jen platily víc.
+
+Kolik by zdražení stálo právě vaši domácnost a jak by si vedlo tepelné čerpadlo, si můžete spočítat v kalkulačce.
+
+{% include includes-local/ets2-blog/kalkulacka.html %}
+
+{% capture ex_doprava %}
+
+**Pro rozpočty domácností by doprava byla menší problém než vytápění.** Proto se v tomto textu soustředíme na vytápění. Tankování by zdražilo zhruba o 10 %, v mediánu asi o 190 Kč měsíčně, vytápění rodinného domu uhlím o třetinu až dvě pětiny, u zranitelných domácností kolem 1 000 Kč měsíčně (roční náklad rozpočítaný na 12 měsíců). Ceny benzínu a nafty navíc kolísají víc, než by s nimi pohnulo ETS2.
+
+Doprava je oblast, kde fosilních paliv v Česku neubývá. Konečná spotřeba ropy, z velké části v dopravě osobní i nákladní, je o 13 % vyšší než v roce 2005 a její podíl na konečné spotřebě energie stoupl z 26 na 33 % (2005–2024; Eurostat, [energetická bilance](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table)).
+
+Zavedení ETS2 by při ceně 61 € za tunu zdražilo benzín [asi o 3,9 Kč a naftu asi o 4,5 Kč za litr](#metodika) včetně DPH. **Zdražení dopravy by ale dopadlo velmi nerovnoměrně, záleží hlavně na tom, kolik kdo dojíždí.** Polovina domácností s autem by připlatila méně než 190 Kč měsíčně, čtvrtina méně než 110 Kč. Desetina by ale dala víc než 500 Kč měsíčně, typicky ti, kdo denně dojíždějí autem daleko. Rozhoduje hlavně, zda domácnost dojíždí za prací. Chudší domácnosti na venkově, kde někdo pracuje, by připlatily v mediánu asi 220 Kč měsíčně a desetina přes 570 Kč. Kde nikdo nepracuje, jen asi 60 Kč. Velikost obce sama hraje menší roli. Nejvíc by tak doprava zatížila chudší domácnosti na venkově, kde někdo denně dojíždí autem za prací. Auto má asi dvě třetiny domácností, mezi zranitelnými necelá polovina. (Aut je v registru víc, protože zahrnuje i firemní vozy a auta, která už nejezdí.) Pro srovnání: benzín letos po uzavření Hormuzského průlivu zdražil asi o 10 Kč za litr, tedy víc než dvojnásobně.
+
+Elektroauto ETS2 nezatíží, protože elektřina spadá pod stávající systém ETS1. U dopravy je ale přechod pro chudší domácnosti ještě těžší než u vytápění: ojeté elektroauto je zatím drahé, kdo nemůže nabíjet doma, závisí na [veřejných nabíječkách, kterých je zatím málo](https://www.seznamzpravy.cz/clanek/ekonomika-byznys-doprava-cesko-ma-jednu-nabijecku-na-kazdych-pet-aut-sit-ale-eu-stale-nestaci-282982), a na venkově často chybí veřejná doprava. Sociální klimatický fond proto umožňuje podporovat i čistší a dostupnou dopravu, například příspěvky na veřejnou dopravu nebo na ojeté nízkoemisní vozy. Český návrh plánu počítá hlavně s [poptávkovou dopravou a nákupem bezemisních autobusů](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) v hůře obsloužených oblastech. To je dlouhodobé řešení: domácnostem, které dnes dojíždějí autem, v prvních letech ETS2 výdaje nesníží. Dopravní chudobě v Česku se podrobně věnuje [studie Institutu 2050](https://institut2050.cz/wp-content/uploads/2025/07/dopravnichudobacz.pdf).
+
+{% endcapture %}
+{% include expander.html name="doprava" label="Na okraj: Jak ETS2 dopadne na dopravu?" content=ex_doprava %}
 
 ## Jak se mění spotřeba fosilních paliv?
 
@@ -71,64 +135,13 @@ Emise CO₂ ze spotřeby energie domácností klesly mezi lety 2005 a 2024 zhrub
 {% endcapture %}
 {% include expander-figure.html name="emise" label="Emise klesají v domácnostech i při výrobě elektřiny a tepla" content=ex_emise %}
 
-## Co by změnilo zavedení ETS2?
-
-{% include preview-box.html title="Související explainer" slug="emisni-povolenky-ets-2" %}
-
-Cílem ETS2 je přenést na domácnosti a další menší spotřebitele stejnou motivaci k úsporám a přechodu na čistší zdroje, jakou mají elektrárny, teplárny a velký průmysl v systému povolenek od roku 2005. Druhý evropský systém emisních povolenek by se týkal paliv na vytápění budov, do silniční dopravy a do menších průmyslových a energetických provozů, které nejsou ve stávajícím systému povolenek (ETS1). Jejich dodavatelé by za každé prodané palivo museli odevzdat povolenky za emise, které vzniknou jeho spálením u koncového spotřebitele, a cenu by promítli do koncových cen uhlí, plynu, benzínu a nafty.
-
-Ropu a plyn Česko téměř celé dováží,[^dovoz] takže světové cenové šoky dopadají přímo na domácnosti. Plynová krize i letošní uzavření Hormuzského průlivu[^hormuz] je stály víc, než by je stálo zavedení ETS2.
-
-<script type="application/json" id="graf-soky-data">{{ site.data.ets2.soky | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-soky"
-    class="narrow-figure"
-    title="Fosilní šoky stály domácnosti víc, než by stálo ETS2"
-    caption="Náklad navíc pro typovou domácnost v rodinném domě s plynovým kotlem a pro typickou domácnost s autem na benzín (asi 600 litrů ročně), Kč měsíčně včetně DPH"
-    alt="Plyn v rodinném domě: zdražení 2021–2023 asi 1 770 Kč měsíčně, ETS2 asi 450 Kč. Benzín: zdražení 2025–2026 asi 510 Kč měsíčně, ETS2 asi 190 Kč."
-    source='<a href="https://csu.gov.cz/produkty/spotreba-paliv-a-energii-v-domacnostech-energo-2021">ČSÚ ENERGO 2021</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">Eurostat nrg_pc_202</a>, ceny benzínu viz odkazy v textu, spotřeba benzínu: medián domácností s autem podle EU-SILC 2024 a Statistiky rodinných účtů; výpočet Fakt o klimatu.'
-%}
-
-Rozdíl je i v tom, kam peníze odtečou. Za dražší ropu a plyn platíme zahraničním dodavatelům. Většina výnosu z ETS2 zůstane v Česku a zbytek v EU. Dobře nastavené ETS2 a Sociální klimatický fond posílají peníze domácnostem, které potřebují pomoc, aby přechod zvládly. Kdo dostane podporu, může dostat víc, než kolik ho ETS2 stojí.
-
-Každé tepelné čerpadlo místo kotle na fosilní paliva a každá cesta veřejnou dopravou nebo elektroautem místo spalovacího motoru chrání domácnost před dalším šokem, který nemá pod kontrolou.
-{: .callout}
-
-
-ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok později, než se původně plánovalo.[^odklad] [V našem základním scénáři](#metodika) počítáme s 61 eury za tunu v roce 2028. Pravidla ETS2 mají cenu držet kolem 45 eur v cenách roku 2020; po přepočtu inflací je to v roce 2028 právě asi 61 eur. Pevný strop to ale není: když cena přesáhne tuto hranici, EU uvolní další povolenky, a cena ji tak může i překročit. Dopady na domácnosti rostou s cenou zhruba úměrně: při o pětinu vyšší ceně povolenky by byly zhruba o pětinu vyšší. Při 61 eurech by vytápění rodinného domu hnědým uhlím zdražilo o 33–42 % a vytápění plynem o 12–13 %. U uhlí záleží výsledná míra zdražení na tom, zda domácnost přitápí dřevem, které ETS2 nepodléhá.
-
-{% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
-
-Zavedení ETS2 by zdražilo uhlí a plyn, uhlí výrazně víc, a odchod od nich by se proto vyplatil víc: teplo z tepelného čerpadla v sazbě pro tepelná čerpadla už dnes, tedy bez povolenek, vychází v provozních nákladech (bez ceny pořízení) zhruba o desetinu až dvě pětiny levněji než ze staršího plynového kotle a zhruba stejně jako ze starého kotle na uhlí. S povolenkou za 61 eur by bylo o pětinu až polovinu levnější než z plynu i z uhlí.[^cena-tepla] Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Pořízení je ale dražší a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné otopné těleso.
-
-**Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti se středními a vyššími příjmy si investici do čerpadla, zateplení nebo elektroauta spíše mohou dovolit. Chudším častěji chybějí úspory (skoro polovina zranitelných domácností si podle šetření nemůže dovolit ani neočekávaný výdaj 15 600 Kč)[^silc-rezerva] i přístup k úvěru. Je proto pravděpodobné, že od uhlí a plynu odejdou dříve domácnosti s vyššími příjmy a chudší zůstanou u dražších paliv déle, pokud jim s výměnou nikdo nepomůže.
-
-Nejde jen o peníze. Kamna bez rozvodů tepla a radiátorů nejdou vyměnit za kotel ani za čerpadlo bez celé otopné soustavy a kotlíkové dotace rozvody nepodporovaly. Podle šetření EU-SILC topí kamny nebo jinými lokálními topidly jen asi 2 % rodinných domů na uhlí, zbytek má kotel s ústředním nebo etážovým topením.[^kamna] Část domácností se navíc nechce vázat na zdroj, který jim může někdo vypnout. Pomoc s přechodem proto není jen kompenzace. Domácnost, která přejde od uhlí a plynu, už při příští krizi nezaplatí víc a ETS2 se jí netýká.
-
-Kolik by zdražení stálo právě vaši domácnost a jak by si vedlo tepelné čerpadlo, si můžete spočítat v kalkulačce.
-
-{% include includes-local/ets2-blog/kalkulacka.html %}
-
-{% capture ex_doprava %}
-
-**Pro rozpočty domácností by doprava byla menší problém než vytápění.** Proto se v tomto textu soustředíme na vytápění. Tankování by zdražilo zhruba o 10 %, v mediánu asi o 190 Kč měsíčně, vytápění rodinného domu uhlím o třetinu až dvě pětiny, u zranitelných domácností kolem 1 000 Kč měsíčně (roční náklad rozpočítaný na 12 měsíců). Ceny benzínu a nafty navíc kolísají víc, než by s nimi pohnulo ETS2.
-
-Doprava je oblast, kde fosilních paliv v Česku neubývá. Konečná spotřeba ropy, z velké části v dopravě osobní i nákladní, je o 13 % vyšší než v roce 2005 a její podíl na konečné spotřebě energie stoupl z 26 na 33 % (2005–2024; Eurostat, [energetická bilance](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table)).
-
-Zavedení ETS2 by při ceně 61 € za tunu zdražilo benzín [asi o 3,9 Kč a naftu asi o 4,5 Kč za litr](#metodika) včetně DPH. **Zdražení dopravy by ale dopadlo velmi nerovnoměrně, záleží hlavně na tom, kolik kdo dojíždí.** Polovina domácností s autem by připlatila méně než 190 Kč měsíčně, čtvrtina méně než 110 Kč. Desetina by ale dala víc než 500 Kč měsíčně, typicky ti, kdo denně dojíždějí autem daleko. Rozhoduje hlavně, zda domácnost dojíždí za prací. Chudší domácnosti na venkově, kde někdo pracuje, by připlatily v mediánu asi 220 Kč měsíčně a desetina přes 570 Kč. Kde nikdo nepracuje, jen asi 60 Kč. Velikost obce sama hraje menší roli. Nejvíc by tak doprava zatížila chudší domácnosti na venkově, kde někdo denně dojíždí autem za prací. Auto má asi dvě třetiny domácností, mezi zranitelnými necelá polovina. (Aut je v registru víc, protože zahrnuje i firemní vozy a auta, která už nejezdí.) Pro srovnání: benzín letos po uzavření Hormuzského průlivu zdražil asi o 10 Kč za litr, tedy víc než dvojnásobně.
-
-Elektroauto ETS2 nezatíží, protože elektřina spadá pod stávající systém ETS1. U dopravy je ale přechod pro chudší domácnosti ještě těžší než u vytápění: ojeté elektroauto je zatím drahé, kdo nemůže nabíjet doma, závisí na [veřejných nabíječkách, kterých je zatím málo](https://www.seznamzpravy.cz/clanek/ekonomika-byznys-doprava-cesko-ma-jednu-nabijecku-na-kazdych-pet-aut-sit-ale-eu-stale-nestaci-282982), a na venkově často chybí veřejná doprava. Sociální klimatický fond proto umožňuje podporovat i čistší a dostupnou dopravu, například příspěvky na veřejnou dopravu nebo na ojeté nízkoemisní vozy. Český návrh plánu počítá hlavně s [poptávkovou dopravou a nákupem bezemisních autobusů](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) v hůře obsloužených oblastech. To je dlouhodobé řešení: domácnostem, které dnes dojíždějí autem, v prvních letech ETS2 výdaje nesníží. Dopravní chudobě v Česku se podrobně věnuje [studie Institutu 2050](https://institut2050.cz/wp-content/uploads/2025/07/dopravnichudobacz.pdf).
-
-{% endcapture %}
-{% include expander.html name="doprava" label="Na okraj: Jak ETS2 dopadne na dopravu?" content=ex_doprava %}
-
 ## Kdo by potřeboval pomoc s vytápěním?
 
 Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 206 tisíc domácností, většinou ve třech skupinách:** rodinné domy na plyn (asi 90 tisíc), rodinné domy na uhlí (asi 37 tisíc) a byty s plynovým kotlem nebo na teple z menší výtopny (asi 50 tisíc). Skoro tři pětiny z nich jsou domácnosti s důchodcem.
 
 **Zranitelnost posuzujeme podle vytápění, ne podle dopravy.** Topit se musí a domácnost je v krátké době odkázaná na kotel, který má. Výměna stojí desítky až stovky tisíc korun. Doprava zatěžuje rozpočty méně a nerovnoměrně: auto má jen necelá polovina zranitelných domácností, ale dvě třetiny všech domácností, a zdražení tankování se dá zčásti omezit tím, že člověk jezdí méně. Dopravní chudoba je skutečná, hlavně na venkově, potřebuje ale jiné nástroje (veřejnou dopravu, sdílení, příspěvky na dojíždění). Proto ji rozebíráme zvlášť v části o dopravě výše.
 
-**Vycházíme z toho, jak energetickou chudobu pro účely Sociálního klimatického fondu vymezuje ministerstvo průmyslu a obchodu:** domácnost je energeticky chudá, když kvůli vysokým výdajům za energie nebo energeticky náročnému bydlení nemá dost peněz na základní energetické služby. Prakticky to znamená, že dává za energie na bydlení víc než dvojnásobek toho, co typická domácnost: ta dává asi 8,6 % příjmu, hranice je tedy asi 17 %. Tomuto ukazateli se říká 2M a používáme ho i my.[^energeticka-chudoba]
+**Energetickou chudobu měříme ukazatelem 2M**, který používá ministerstvo průmyslu a obchodu a který jsme popsali [na začátku](#kdo-si-dnes-nemůže-dovolit-levnější-topení).
 
 Za zranitelné považujeme domácnosti, které splňují tři podmínky současně:
 
@@ -136,7 +149,7 @@ Za zranitelné považujeme domácnosti, které splňují tři podmínky současn
 - po zavedení ETS2 by **byly energeticky chudé**, tedy dávaly za energie na bydlení víc než dvojnásobek typického podílu (po zavedení ETS2 asi 18 % příjmu);
 - zdražení vytápění kvůli ETS2 by jim **vzalo aspoň 1 % čistého příjmu**.[^podminka-1]
 
-Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 187–228 tisíc, asi 4,5 % všech. Asi 180 tisíc z nich je energeticky chudých už dnes, u dalších asi 25 tisíc by energetickou chudobu způsobilo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 560 Kč měsíčně, 1,9 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z nich (46 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina. Nejhůř jsou na tom domácnosti nezaměstnaných: rezervu nemá devět z deseti. Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu. Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam každá šestá domácnost a zdražení vytápění by jí vzalo 3 % příjmu. Energetická chudoba v uhelných domech by stoupla z 16 na 21 %.
+Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 187–228 tisíc, asi 4,5 % všech. Asi 180 tisíc z nich je energeticky chudých už dnes, u dalších asi 25 tisíc by energetickou chudobu způsobilo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 560 Kč měsíčně, 1,9 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z nich (46 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Nejhůř jsou na tom domácnosti nezaměstnaných: rezervu nemá devět z deseti. Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu. Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam každá šestá domácnost a zdražení vytápění by jí vzalo 3 % příjmu. Energetická chudoba v uhelných domech by stoupla z 16 na 21 %.
 
 <script type="application/json" id="graf-rezerva-data">[{"archetyp":"duchodci","popisek":"Domácnosti důchodců","pozn":"(nikdo nepracuje, aspoň jeden člen pobírá důchod)","domacnosti_tis":109,"zranitelne_tis":42,"podil_zranitelnych_pct":38},{"archetyp":"pracujici","popisek":"Domácnosti pracujících","pozn":"(aspoň jeden člen pracuje)","domacnosti_tis":61,"zranitelne_tis":22,"podil_zranitelnych_pct":36},{"archetyp":"nezamestnani","popisek":"Domácnosti nezaměstnaných","pozn":"(nikdo nepracuje, aspoň jeden člen je nezaměstnaný; ve vzorku 60 domácností)","domacnosti_tis":29,"zranitelne_tis":26,"podil_zranitelnych_pct":90}]</script>
 {% include includes-local/chart-panel.html
@@ -148,7 +161,7 @@ Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-S
 %}
 
 
-U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] reálně od roku 2013 a citelně od roku 2018; část jich dostávají zdarma dodnes.[^ets1-teplo] Pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
+U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] v němž jsou od roku 2005. Reálně za ně platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily; část jich dostávají zdarma dodnes.[^ets1-teplo] Pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
 
 {% include includes-local/ets2-blog/typove-domacnosti.html %}
 

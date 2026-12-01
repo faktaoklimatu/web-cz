@@ -1,8 +1,8 @@
 ---
 layout:      explainer
-title:       "Česku chybí most k čistšímu topení. Dočasné přímé platby by ho postavily"
+title:       "Domácnostem, které na výměnu topení nemají, by pomohla dočasná platba. Peníze na ni by byly"
 slug:        "ets2-socialni-klimaticka-politika"
-published:   2026-11-30
+published:   2026-12-01
 cover-source-author:      "Jirka Dl"
 cover-source-text:        "Wikimedia Commons"
 cover-source-license:     "CC BY-SA 3.0"
@@ -10,6 +10,7 @@ cover-source-license-url: "https://creativecommons.org/licenses/by-sa/3.0/"
 cover-source-url:         "https://commons.wikimedia.org/wiki/File:Air_Pollution_from_local_heating.JPG"
 authors:
   - id: "jakub-komarek"
+  - id: "tom-protivinsky"
   - id: "jan-krcal"
     minor-role: "editace"
   - id: "marcel-otruba"
@@ -22,22 +23,30 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Evropská pravidla počítají s tím, že sociální dopady ETS2 tlumí členské státy. Jaké nástroje mají, kolik by stály a co z toho zatím chystá Česko?
+  Statisíce domácností dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Odolnost jim může dát dočasná měsíční platba, dokud se k nim nedostane výměna kotle nebo zateplení. Za roky 2028–2032 by stála asi 13 miliard korun. Zaplatit ji jde z výnosu evropské povolenky ETS2, který by za stejné období dosáhl zhruba 155 miliard. Jak platbu nastavit, jak ji doručit a v čem se liší od jiných návrhů?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **ETS2 by zdražilo topení hned, výměna kotle nebo zateplení ale trvá roky.** Řada chudších domácností do té doby výměnu nestihne nebo na ni nemá prostředky, takže by zatím jen platila víc.
-- **Český plán na tuto dobu nepočítá s přímou pomocí**, tedy s dočasnými platbami domácnostem na vyšší účty, přestože ji evropská pravidla dovolují. Její absenci kritizuje například ombudsman nebo Centrum pro dopravu a energetiku.
-- **Navrhujeme dočasnou měsíční platbu pro domácnosti s nízkými příjmy podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila. Domácnostem s důchodcem by se od roku 2029 snížila o valorizaci důchodu, kterou ETS2 přes vyšší inflaci samo zvýší. Platba by nepodléhala exekuci a nezapočítávala by se do příjmu pro jiné dávky.
-- **Platba motivaci k přechodu nesnižuje.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu se domácnosti vyplatí stejně jako bez ní a cenový signál ETS2 zůstává. Postupně klesá, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok se řídí tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle platbu neztratí.
+- **Domácnostem, které na výměnu topení nemají, by pomohla dočasná měsíční platba podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Od roku 2030 by klesala a po roce 2032 skončila. Domácnostem s důchodcem by se od roku 2029 snížila o valorizaci důchodu, kterou ETS2 přes vyšší inflaci samo zvýší. Platba by nepodléhala exekuci a nezapočítávala by se do příjmu pro jiné dávky.
+- **Platba dává odolnost hned, výměna kotle a zateplení natrvalo.** ETS2 by zdražilo topení od roku 2028, výměna zdroje ale trvá roky. Platba domácnostem pomůže překlenout dobu, než se k nim investice dostanou.
 - **Za roky 2028–2032 by stála asi 13 miliard korun.** Je to zlomek výnosu z povolenek za stejné období (zhruba 155 miliard). Dostalo by ji asi 980 tisíc domácností s nízkými příjmy, zhruba 2,3 milionu lidí. Zranitelných domácností, kterým by ETS2 i po platbě vzalo aspoň 1 % příjmu, by v prvním roce zůstalo jen 44 tisíc z 206 tisíc. V průměru by jim platba pokryla 81 % zdražení topení.
-- **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost.
+- **Platba motivaci k přechodu nesnižuje.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu se domácnosti vyplatí stejně jako bez ní a cenový signál ETS2 zůstává. Postupně klesá, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok se řídí tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle platbu neztratí.
+- **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost, se kterou pomohou obce.
+- **Návrh Sociálního klimatického plánu s přímou pomocí zatím nepočítá**, přestože ji evropská pravidla dovolují. Upozorňuje na to například ombudsman nebo Centrum pro dopravu a energetiku. Platbu jde do plánu doplnit a zaplatit ze Sociálního klimatického fondu a z výnosů z dražeb.
 - **Plošná i cílená pomoc mají své výhody, nejde ale mít obojí najednou.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Za roky 2028–2032 by ale stála asi 65 miliard, zhruba pětkrát víc než cílená platba, a zátěž aspoň 1 % příjmu by po ní zůstala 92 tisícům zranitelných domácností (u cílené platby v prvním roce 44 tisícům). V průměru by jim pokryla 46 % zdražení topení, cílená platba 81 %. Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
 " %}
 
-## Co chystá Česko a co v plánu chybí?
+{% include includes-local/ets2-blog/partner-idea.html dil="druhý" %}
 
-ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. Pomoc zranitelným domácnostem proto potřebuje dvě části: **dlouhodobě investice** do výměny zdrojů a renovací, které odstraní příčinu, a **krátkodobě most**, který jim pomůže platit vyšší účty, než se k nim investice dostanou. Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
+## Co by domácnostem pomohlo?
+
+[První díl](/explainery/ets2-zranitelne-domacnosti) ukázal, že statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Každé zdražení je proto zasáhne naplno, a zhruba 206 tisícům domácností by bez pomoci přitížilo i ETS2.
+
+ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. **Odolnost jim proto dají dvě věci:** **dlouhodobě investice** do výměny zdrojů a renovací, které odstraní příčinu, a **krátkodobě most**, který jim pomůže platit vyšší účty, než se k nim investice dostanou. Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
+
+**Navrhujeme proto dočasnou měsíční platbu** domácnostem s nízkými příjmy podle toho, čím topí, od 300 do 950 Kč. Za roky 2028–2032 by stála asi 13 miliard korun, zlomek z výnosu povolenek. Jak by vypadala, jak ji doručit a jak zaplatit, popisujeme [níže](#jaká-je-rozumná-cesta-pro-česko).
+
+## Co zatím obsahuje český plán?
 
 **Český návrh Sociálního klimatického plánu má jen první část, s přímými platbami nepočítá.** Plán je vylučuje[^skp-navrh] s odkazem na dávky,[^davky-pausal] přestože by mohly tvořit až 37,5 % nákladů plánu. Kritizuje to veřejný ochránce práv:[^ochrance] podle něj v plánu „chybí kompenzace pro toto kritické přechodné období“, tedy dobu od zavedení ETS2 do chvíle, než se projeví investice do renovací. Absenci přímé podpory jako jednu z nejproblematičtějších částí plánu označuje i Centrum pro dopravu a energetiku.[^cde]
 
@@ -85,7 +94,7 @@ Na přechodné období má stát v zásadě pět možností:
 
 Domácnosti přitom platí povolenky už dnes, v ceně elektřiny a tepla z velkých tepláren v ETS1, a kompenzaci za ně nedostávají. Na rozdíl od ETS1 ale pravidla ETS2 přímé platby výslovně počítají jako součást Sociálního klimatického fondu.
 
-## Proč stát neumí poslat peníze tam, kde jsou potřeba?
+## Jak peníze doručit?
 
 **Nejlépe fungují platby, o které není nutné žádat.** Británie posílá slevu automaticky příjemcům příjmově testovaných dávek,[^uk-whd] Francie podle daňových dat.[^fr-cheque] Česko má podobný kanál v superdávce,[^superdavka] která už počítá s energetickým paušálem i se zvláštní částkou na tuhá paliva a vláda je může zvýšit nařízením.[^narizeni-pausal] Dávky ale čerpá jen čtvrtina až polovina domácností, které na ně mají nárok.[^necerpani]
 
