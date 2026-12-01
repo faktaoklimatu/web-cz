@@ -57,15 +57,18 @@
   // A null row is a line across the table; a `total` row comes last, under such a line, like a sum on a bill.
   // A grid, not a <table>, which would take the site's table styles.
   const TIP_LINE = `<span style="grid-column:1/-1;border-top:1px solid ${theme.colors.grey};margin:3px 0"></span>`;
-  const tipRow = row => {
+  const tipRow = (row, align = "right") => {
     if (!row) return TIP_LINE;
     const [label, value, unit = "", color] = row, s = `color:${color ? textColor(color) : "inherit"};font-weight:700`;
     return `<span style="${s};padding-right:12px">${label}</span>`
-      + `<span style="${s};text-align:right">${value}${unit && `<span style="font-weight:400"> ${unit}</span>`}</span>`;
+      + `<span style="${s};text-align:${align}">${value}${unit && `<span style="font-weight:400"> ${unit}</span>`}</span>`;
   };
-  const tipList = (title, rows, total) => `<strong>${title}</strong>`
-    + `<div style="display:grid;grid-template-columns:repeat(2,auto);justify-content:start;margin-top:6px;font-variant-numeric:tabular-nums">`
-    + rows.map(tipRow).join("") + (total ? TIP_LINE + tipRow(total) : "") + "</div>";
+  const tipList = (title, rows, total) => {
+    const all = [...rows, total].filter(Boolean), align = new Set(all.map(r => r[2] ?? "")).size > 1 ? "left" : "right";
+    return `<strong>${title}</strong>`
+      + `<div style="display:grid;grid-template-columns:repeat(2,auto);justify-content:start;margin-top:6px;font-variant-numeric:tabular-nums">`
+      + rows.map(r => tipRow(r, align)).join("") + (total ? TIP_LINE + tipRow(total, align) : "") + "</div>";
+  };
   // A stacked bar's parts [label, value, unit, colour, negLabel?], given bottom of the stack first, as rows in the bar's
   // order from the top: the positive ones, a line, the negative ones (nearest zero first, under their negLabel if they
   // have one, as in the legend). Parts that show as 0 are left out.
