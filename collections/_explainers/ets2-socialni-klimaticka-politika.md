@@ -42,7 +42,7 @@ perex: |
 
 [První díl](/explainery/ets2-zranitelne-domacnosti) ukázal, že statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Každé zdražení je proto zasáhne naplno, a zhruba 206 tisícům domácností by bez pomoci přitížilo i ETS2.
 
-ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. **Odolnost jim proto dají dvě věci:** **dlouhodobě investice** do výměny zdrojů a renovací, které odstraní příčinu, a **krátkodobě most**, který jim pomůže platit vyšší účty, než se k nim investice dostanou. Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
+ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. **Odolnost jim proto dají dvě věci: dnes platba, natrvalo nové topení.** Pomoc má tedy dvě části: **dlouhodobě investice** do výměny zdrojů a renovací, které odstraní příčinu, a **krátkodobě most**, který jim pomůže platit vyšší účty, než se k nim investice dostanou. Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
 
 **Navrhujeme proto dočasnou měsíční platbu** domácnostem s nízkými příjmy podle toho, čím topí, od 300 do 950 Kč. Za roky 2028–2032 by stála asi 13 miliard korun, zlomek z výnosu povolenek. Jak by vypadala, jak ji doručit a jak zaplatit, popisujeme [níže](#jaká-je-rozumná-cesta-pro-česko).
 
@@ -100,20 +100,25 @@ Domácnosti přitom platí povolenky už dnes, v ceně elektřiny a tepla z velk
 
 Aby platba došla ke správným domácnostem, musí stát u každé znát tři věci: příjem domácnosti, zda ji ETS2 zasáhne, a kam poslat peníze. Dnes nezná spolehlivě ani jednu.
 
+{% capture ex_data %}
+
 | Co je potřeba | Co stát má | Proč to nestačí |
 |---|---|---|
 | Příjem domácnosti | Příjmy jednotlivců u finanční správy, ČSSZ a Úřadu práce | Neví, kdo s kým žije. Chybí lidé bez zdanitelných příjmů a bez dávek. |
-| Kde domácnost bydlí | Trvalý pobyt v registru obyvatel, typ domu v RÚIAN | Trvalý pobyt je k adrese domu, ne bytu, protože registr bytů stát nemá. Podle sčítání 2021 navíc asi 8 % lidí bydlí v jiné obci, než kde mají trvalý pobyt.[^csu-pobyt] Katastr zná vlastníka, ne obyvatele. |
+| Kde domácnost bydlí | Trvalý pobyt v registru obyvatel, typ domu v RÚIAN | Trvalý pobyt je k adrese domu, ne bytu, protože registr bytů stát nemá. Podle sčítání 2021 navíc asi 8 % lidí bydlí v jiné obci, než kde mají trvalý pobyt. ([ČSÚ, 2025](https://csu.gov.cz/docs/107508/3141b8b4-14de-61f7-20a8-17e7bd78cce7/17101025.pdf?version=1.0), 7,6 % osob) Katastr zná vlastníka, ne obyvatele. |
 | Čím domácnost topí | Údaj o vytápění v RÚIAN, doklady o kontrole kotlů | Údaj v RÚIAN bývá neúplný nebo zastaralý. Kontroly kotlů nejsou centrálně evidované a nerozlišují uhlí od dřeva. |
 | Kam poslat peníze | Účty příjemců důchodů a dávek | Centrální evidence bankovních účtů neexistuje. |
 {: .table .tabulka-vlevo}
 
 **Proč je propojování dat tak těžké:**
 
-- **Stát nemá pojem domácnosti.** Registr obyvatel eviduje jednotlivce a jejich adresu, ale ne, kdo s kým hospodaří. Adresa je místo domu, byty v domě registr nerozlišuje.[^zakon-registry]
+- **Stát nemá pojem domácnosti.** Registr obyvatel eviduje jednotlivce a jejich adresu, ale ne, kdo s kým hospodaří. Adresa je místo domu, byty v domě registr nerozlišuje. ([zákon o základních registrech](https://www.zakonyprolidi.cz/cs/2009-111))
 - **Každý úřad zná člověka pod jiným identifikátorem.** Základní registry používají pro každou agendu jiný identifikátor (AIFO), propojit údaje dvou úřadů jde jen přes převodník identifikátorů a jen tam, kde to výslovně dovoluje zákon. Sdílení přes propojený datový fond spravuje [Digitální a informační agentura](https://dia.gov.cz).
-- **Daňová data chrání mlčenlivost.** Finanční správa může údaje z daňových přiznání předat jinému úřadu jen tam, kde to zákon výslovně umožňuje.[^danovy-rad] Podobně jsou chráněná data ČSSZ a Úřadu práce.
+- **Daňová data chrání mlčenlivost.** Finanční správa může údaje z daňových přiznání předat jinému úřadu jen tam, kde to zákon výslovně umožňuje. ([daňový řád](https://www.zakonyprolidi.cz/cs/2009-280), § 52 a násl.) Podobně jsou chráněná data ČSSZ a Úřadu práce.
 - **Úřady nevědí, čím kdo topí.** Takový údaj v žádném použitelném státním registru není.
+
+{% endcapture %}
+{% include expander.html name="data-statu" label="Na okraj: Co stát o domácnostech ví a proč je těžké data propojit" content=ex_data %}
 
 Když údaj chybí, musí si domácnost zažádat sama. Superdávku, o kterou se žádá, čerpá jen čtvrtina až polovina oprávněných.[^necerpani] Jednoduchou podporu ale lidé čerpají: jednorázový příspěvek 5 000 Kč na dítě z roku 2022 s mírnými podmínkami dostalo přes 80 % oprávněných dětí.[^prispevek-5000] Ze zranitelných domácností podle našeho výpočtu pobírá dávky na bydlení jen 17 %, v rodinných domech na uhlí jen 2 %.[^silc]
 
@@ -349,8 +354,6 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^cez]: [ČEZ, ceník elektřiny od 1. 1. 2026](https://www.cez.cz/webpublic/file/edee/ceniky/moo_ele_cez_online_na_1_rok_01012026_01012026.pdf).
 [^rap]: [Regulatory Assistance Project](https://www.raponline.org/wp-content/uploads/2025/10/RAP-press-release-making-electricity-cheaper.pdf) (2025).
 [^strop]: [Vláda ČR, zastropování cen energií](https://uv.gov.cz/assets/media-centrum/aktualne/PREZENTACE_STROP_FINAL.pdf) (2022).
-[^zakon-registry]: [Zákon č. 111/2009 Sb., o základních registrech](https://www.zakonyprolidi.cz/cs/2009-111).
-[^danovy-rad]: [Zákon č. 280/2009 Sb., daňový řád](https://www.zakonyprolidi.cz/cs/2009-280), § 52 a násl.
 [^silc]: Výpočet Fakt o klimatu z [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions).
 [^teplo-povolenky]: Do roku 2012 dostávaly teplárny povolenky téměř celé zdarma. Od roku 2013 dostávají zdarma povolenky jen na část tepla pro domácnosti, v roce 2013 na 80 % a od roku 2020 na 30 % podle evropského srovnávacího standardu ([směrnice 2003/87/ES, čl. 10a](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:02003L0087-20240301)), zbytek kupují. Do regulované ceny tepla smějí promítnout jen skutečně nakoupené povolenky ([ERÚ](https://eru.gov.cz/sites/default/files/obsah/prilohy/teplo/04_nakup-emisnich-povolenek.pdf)). Podle Teplárenského sdružení tvoří povolenky asi čtvrtinu ceny tepla z uhelných tepláren a asi desetinu z plynových ([prezentace TS ČR](https://www.smocr.cz/Shared/Clanky/17109/hajek-tscr-transformace-tepl.pdf)).
 [^prispevek-5000]: Nárok mělo asi 1,6 milionu dětí ([MPSV](https://mpsv.gov.cz/zacal-se-vyplacet-jednorazovy-prispevek-na-dite-pozadat-bude-mozne-od-poloviny-srpna)), stát vyplatil 6,7 mld. Kč ([ČSÚ](https://www.czso.cz/documents/10180/191486277/19002923k3.pdf)), tedy asi 1,34 milionu příspěvků.
@@ -365,7 +368,6 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^skf]: [Nařízení (EU) 2023/955 o zřízení Sociálního klimatického fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955).
 [^cnb]: ČNB, [prognóza](https://www.cnb.cz/cs/menova-politika/prognoza/).
 [^ek-chudoba]: [Doporučení Komise (EU) 2023/2407 o energetické chudobě](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023H2407) (2023).
-[^csu-pobyt]: [ČSÚ, Obvyklý a registrovaný pobyt ve Sčítání lidu 2021](https://csu.gov.cz/docs/107508/3141b8b4-14de-61f7-20a8-17e7bd78cce7/17101025.pdf?version=1.0) (2025), s. 8: 801 744 osob (7,6 %) mělo obvyklý pobyt v jiné obci než registrovaný.
 [^odklad]: [Nařízení (EU) 2026/667](https://eur-lex.europa.eu/eli/reg/2026/667/oj/ces).
 [^eprs]: [EPRS, briefing 772878](https://eprs.europarl.europa.eu/EPRS_BRI(2025)772878) (2025). Zákonné maximum fondu zůstává 65 mld. €, protože odklad nařízením (EU) 2026/667 nepřebírá snížení podle čl. 30d odst. 4 směrnice 2003/87/ES. Z ročních stropů dražeb ETS2 na roky 2028–2032 a dvou výnosů z povolenek ETS1 ale vychází zhruba 58 mld. €. Pokud Komise rozdíl nedofinancuje, česká alokace by mohla být až o desetinu nižší.
 [^oeil]: [Legislativní observatoř Evropského parlamentu](https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1741138).
