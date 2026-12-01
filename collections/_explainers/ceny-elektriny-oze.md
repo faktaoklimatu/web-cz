@@ -81,10 +81,23 @@ K zajištění spolehlivých dodávek elektřiny je toho potřeba hodně zaříd
 
 Všechny tyto náklady musí z dlouhodobého pohledu vždy někdo zaplatit. Typicky se tak děje na trhu s elektřinou a skrz cenovou regulaci na vyúčtování koncovým spotřebitelům. Kromě toho mohou část z nich pokrývat různé dotační fondy, státní rozpočet a podobně. Následující část textu se zaměřuje na složky, z nichž se cena na faktuře skládá, a popisuje, jaká opatření nebo pravidla se běžně využívají pro rozdělení systémových nákladů (a výnosů) elektrizační soustavy mezi spotřebitele.
 
-{% include figure.html
-    name="naklady-vs-zdroje-financi-des.png"
-    name-mobile="naklady-vs-zdroje-financi-mob.png"
-    alt="Tabulka se dvěma sloupci. Sloupec vlevo s nadpisem Systémové náklady: náklady na zdroje energií, náklady na infrastrukturu, administrativní náklady. Sloupec vpravo s nadpisem Zdroje financí: vyúčtování domácností, vyúčtování podniků a institucí, státní pokladna, fondy a dotační programy."
+{% include columns.html
+    class="columns-divided"
+    col1='
+**Systémové náklady**
+
+- náklady na zdroje energií
+- náklady na infrastrukturu
+- administrativní náklady
+'
+    col2='
+**Zdroje financí**
+
+- vyúčtování domácností
+- vyúčtování podniků a institucí
+- státní pokladna – daně, výnosy ETS, …
+- fondy a dotační programy
+'
 %}
 
 Protože se systémové náklady hradí kombinací různých zdrojů a v různých časových horizontech, **ceny na vyúčtování nemusejí vždy odpovídat aktuálním nákladům** spojeným s provozem a údržbou soustavy. V některých případech mohou být ceny elektřiny nižší, než odpovídá nákladům – dodavatel mohl například nakoupit levnou elektřinu dostatečně dlouho dopředu nebo mohou být národní pravidla nastavena tak, že zbylou část nákladů hradí stát ze svého rozpočtu (např. z daní či z výnosů z prodeje emisních povolenek[^povolenky-poze]). Jindy naopak mohou být ceny na fakturách (zejména v první složce) vyšší, než odpovídá nákladům – některým výrobcům či dodavatelům elektřiny to pak v tomto období přináší nadměrné zisky.
@@ -112,9 +125,10 @@ K výše uvedenému je zároveň důležité dodat, že zatímco některé **zdr
 
 Provázanost zmíněných faktorů zjednodušeně ilustruje následující schéma.[^dalsi-faktory]
 
-{% include figure.html
-    name="diagram-faktoru.png"
-    class="wide-figure-desktop"
+{% include includes-local/chart-panel.html
+    id="graf-faktory"
+    class="no-title no-foot wide-figure-desktop"
+    title="Faktory ovlivňující konečnou cenu elektřiny"
     alt="Schéma s šipkami znázorňující, z jakých složek se skládá konečná cena elektřiny na faktuře. Hlavními částmi jsou energie a dodávky, náklady na sítě a daně s poplatky, které se dále větví na faktory jako velkoobchodní ceny, investice do infrastruktury či podpora obnovitelných zdrojů. Diagram ukazuje provázanost regulačních, technických a tržních vlivů."
 %}
 
@@ -128,8 +142,10 @@ O tom, jak silně a jak rychle se jednotlivé faktory projeví v konečných cen
 
 Dá se to ukázat na tom, jaký vliv na konečné ceny elektřiny má snižování velkoobchodních cen (viz schéma níže). Mnohé studie evropského trhu s elektřinou dokazují, že **ke snižování velkoobchodních cen přispívá právě vyšší výroba ze slunce a větru**.[^moe-velikost-efektu] Do jaké míry a jak rychle se toto zlevnění projeví na vyúčtování však záleží i na dalších faktorech – především na tom, jak hodně jsou spotřebitelé vystaveni velkoobchodním cenám (podrobněji viz sekce [*Dynamické tarify*](#dynamické-tarify) v další kapitole) a jakým způsobem se uhradí případné vyšší náklady na integraci proměnlivých zdrojů.
 
-{% include figure.html
-    name="diagram-faktoru-podil-oze.png"
+{% include includes-local/chart-panel.html
+    id="graf-faktory-oze"
+    class="no-title no-foot"
+    title="Podíl slunce a větru a cena elektřiny"
     alt="Výřez z myšlenkové mapy ukazuje část faktorů tvořících cenu elektřiny. Vizuálně podtrhuje, že složka „Energie a dodávky“ závisí na velkoobchodní ceně elektřiny, kterou ovlivňuje mimo jiné podíl fotovoltaiky a větru na výrobě."
 %}
 

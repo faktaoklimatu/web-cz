@@ -873,6 +873,156 @@
     return plotTop + plotH + axisH + (narrow ? NOTE_FED.length * lineH + 24 : 0);
   }
 
+  // ── Schéma faktorů ceny ──────────────────────────────────────────────────
+  // What the price on the bill is made of and what drives each part: hand-placed nodes (x, y: the text's left end and
+  // its first line's middle, in a 1290 × 545 box scaled to the panel's width) and links from a cause to what it
+  // affects. Hovering a node lights up everything that leads to it and everything it leads to.
+  const FACTOR_W = 1290, FACTOR_H = 545, FACTOR_SIZE = 19, FACTOR_LINE = 24;
+  const FACTOR_NODES = {
+    final:       { x: 2,    y: 274, lines: ["Konečná cena", "na faktuře"], bold: true, color: theme.colors.text },
+    energie:     { x: 215,  y: 85,  lines: ["Energie", "a dodávky"], bold: true, color: COMPONENTS[0].color },
+    site:        { x: 216,  y: 277, lines: ["Náklady", "na sítě"], bold: true, color: textColor(COMPONENTS[1].color) },
+    dane:        { x: 215,  y: 477, lines: ["Daně a poplatky", "(DPH, spotřební", "daň atd.)"], bold: 1, color: COMPONENTS[2].color },
+    velk:        { x: 452,  y: 40,  lines: ["Velkoobchodní", "cena elektřiny"] },
+    vystaveni:   { x: 452,  y: 120, lines: ["Vystavení spotřebitelů", "velkoobchodním", "cenám"] },
+    rizeni:      { x: 452,  y: 266, lines: ["Náklady na řízení", "soustavy a zálohy"] },
+    investice:   { x: 452,  y: 342, lines: ["Investice do síťové", "infrastruktury"] },
+    paliva:      { x: 776,  y: 25,  lines: ["Ceny paliv", "a emisní povolenky"] },
+    podil:       { x: 779,  y: 132, lines: ["Podíl slunce a větru", "na celkové výrobě"] },
+    podpora:     { x: 1026, y: 186, lines: ["Veřejná podpora OZE"] },
+    vystavba:    { x: 842,  y: 250, lines: ["Výstavba solárních", "a větrných elektráren"] },
+    pravidla:    { x: 1169, y: 250, lines: ["Nastavení", "pravidel"] },
+    elektrifikace: { x: 831, y: 369, lines: ["Elektrifikace", "hospodářství"] },
+    regulace:    { x: 817,  y: 464, lines: ["Cenová regulace", "a tarifní struktura"] },
+  };
+  // [from, to, where it leaves the cause, where it reaches the effect, bezier]: L / R the text's left / right end
+  // at its middle, T / B over / under it (at a fraction of its width). Without a bezier: level out, level in.
+  const FACTOR_LINKS = [
+    ["velk", "energie"], ["vystaveni", "energie"], ["rizeni", "site"], ["investice", "site"],
+    ["paliva", "velk"], ["podil", "velk"], ["podil", "rizeni"],
+    ["vystavba", "podil", "L", ["B", 0.15], [0.6, 0, 1, 0.6]], ["vystavba", "rizeni"], ["vystavba", "investice"],
+    ["elektrifikace", "investice"],
+    ["regulace", "vystaveni", "L", "R", [0.55, 0, 0.6, 1]], ["regulace", "site", "L", "R", [0.75, 0, 0.9, 1]], ["regulace", "dane"],
+    ["podpora", "vystavba", "L", ["T", 0.85], [0.6, 0, 1, 0.6]],
+    ["pravidla", "podpora", "L", ["B", 0.5], [0.85, 0, 1, 0.1]], ["pravidla", "elektrifikace"], ["pravidla", "regulace"],
+  ];
+  // The brace: the three parts add up to the final price.
+  const FACTOR_PARTS = ["energie", "site", "dane"];
+
+  // Everything linked to `id` upstream and downstream, as node ids and link indices; the parts and the final price
+  // count as linked through the brace.
+  function factorReach(id) {
+    const links = FACTOR_LINKS.map(([a, b]) => [a, b]).concat(FACTOR_PARTS.map(p => [p, "final"]));
+    const nodes = new Set([id]), used = new Set();
+    for (const [dir, other] of [[0, 1], [1, 0]]) {
+      const queue = [id], seen = new Set([id]);
+      while (queue.length) {
+        const n = queue.shift();
+        links.forEach((l, i) => {
+          if (l[dir] !== n) return;
+          used.add(i);
+          nodes.add(l[other]);
+          if (!seen.has(l[other])) { seen.add(l[other]); queue.push(l[other]); }
+        });
+      }
+    }
+    return { nodes, links: used };
+  }
+
+  // o: { crop: [w, h] of the box, from its top left; lit: the nodes lit when nothing is hovered (the final price among
+  //      them shows it, else it fades); litLinks: the links lit with them (indices, the brace's after FACTOR_LINKS);
+  //      litColor; fontSize; noPlus: no "+" between the parts; hide: links not drawn (indices); braceArrow: the
+  //      brace's top branch as an arrow into the final price }
+  function factorDiagram(svg, ctx, o = {}) {
+    const [cw, ch] = o.crop ?? [FACTOR_W, FACTOR_H], k = ctx.width / cw;
+    const size = o.fontSize ?? FACTOR_SIZE, lineH = FACTOR_LINE * size / FACTOR_SIZE;
+    const g = svg.append("g").attr("transform", `scale(${k})`).attr("font-family", theme.font).attr("font-size", size);
+    const grey = theme.colors.grey, litColor = o.litColor ?? grey;
+
+    // The nodes first, to measure them; drawn over the links (raised at the end).
+    const box = {};
+    const nodes = g.append("g");
+    Object.entries(FACTOR_NODES).forEach(([id, n]) => {
+      // A node: its text over a transparent box, so the gaps between letters and lines take the hover too.
+      const ng = nodes.append("g").attr("data-node", id).style("cursor", "pointer");
+      const t = ng.append("text").attr("fill", n.color ?? grey);
+      n.lines.forEach((line, i) => t.append("tspan").attr("x", n.x).attr("y", n.y + i * lineH).attr("dy", "0.35em")
+        .attr("font-weight", n.bold === true || (n.bold === 1 && i === 0) ? theme.fontWeight.bold : null).text(line));
+      const b = t.node().getBBox();
+      box[id] = { x: b.x, y: b.y, w: b.width, h: b.height, cy: b.y + b.height / 2 };
+      ng.insert("rect", "text").attr("x", b.x - 4).attr("y", b.y - 4).attr("width", b.width + 8).attr("height", b.height + 8)
+        .attr("fill", "transparent");
+    });
+    if (!o.noPlus) [198, 390].forEach(y => nodes.append("text").attr("x", 237).attr("y", y).attr("dy", "0.35em").attr("text-anchor", "middle")
+      .attr("font-size", 26).attr("font-weight", 300).attr("fill", theme.colors.lightGrey).text("+"));
+
+    const at = (id, side) => {
+      const b = box[id], [s, f = 0.5] = Array.isArray(side) ? side : [side];
+      return s === "L" ? [b.x - 10, b.cy] : s === "R" ? [b.x + b.w + 10, b.cy]
+        : s === "T" ? [b.x + f * b.w, b.y - 6] : [b.x + f * b.w, b.y + b.h + 6];
+    };
+    const links = g.insert("g", () => nodes.node());
+    const linkEls = FACTOR_LINKS.map(([from, to, fs = "L", ts = "R", bezier = [0.5, 0, 0.5, 1]]) =>
+      fokArrow(links, { textEnd: at(from, fs), target: at(to, ts), bezier, lines: [], background: false, color: grey, gap: 0 }, theme));
+    // The brace, a branch from each part to its tip at the final price.
+    const tip = at("final", "R"), bx = tip[0] + 24;
+    // The bend into the tip, from 40 above it (dir 1) or below it (dir −1).
+    const bend = dir => `L${bx},${tip[1] - dir * 40}C${bx},${tip[1] - dir * 12},${bx - 10},${tip[1]},${tip[0]},${tip[1]}`;
+    const branch = id => {
+      const y = box[id].y + lineH / 2, dir = Math.sign(tip[1] - y) || 1;
+      return `M${bx + 14},${y}C${bx},${y},${bx},${y + dir * 14},${bx},${y + dir * 30}` + bend(dir);
+    };
+    FACTOR_PARTS.forEach(id => {
+      // As an arrow (braceArrow), the top branch is one like the others: out of the part level, in level.
+      if (o.braceArrow && id === FACTOR_PARTS[0]) {
+        linkEls.push(fokArrow(links, { textEnd: [box[id].x - 10, box[id].y + lineH / 2], target: tip, bezier: [0.5, 0, 0.5, 1],
+          lines: [], background: false, color: grey, gap: 0 }, theme));
+        return;
+      }
+      const el = links.append("g");
+      // The middle part's branch: the bottom branch's bend into the tip, drawn over it.
+      el.append("path").attr("d", id === "site" ? `M${bx},${tip[1] + 40}` + bend(-1) : branch(id))
+        .attr("fill", "none").attr("stroke", grey).attr("stroke-width", 1);
+      linkEls.push(el);
+    });
+    o.hide?.forEach(i => linkEls[i].attr("display", "none"));
+
+    // Lit: the reach's links thicker, the rest faded. Null: all as drawn. With a reach, the final price and the
+    // brace fade too, unless it is the final price that is hovered (`id`).
+    const BRACE = FACTOR_LINKS.length;
+    const light = (reach, id) => {
+      const finalOn = !reach || id === "final" || reach.nodes.has("final") && !id;
+      linkEls.forEach((el, i) => {
+        const on = reach?.links.has(i) && (i < BRACE || finalOn);
+        el.attr("opacity", !reach || on ? null : 0.15);
+        el.selectAll("path").attr("stroke", on ? litColor : grey).attr("stroke-width", on ? 2 : 1);
+      });
+      nodes.selectAll("g[data-node]").attr("opacity", function () {
+        const n = this.dataset.node;
+        return n === "final" ? (finalOn ? null : 0.2) : !reach || reach.nodes.has(n) ? null : 0.2;
+      });
+    };
+    const rest = o.lit ? { nodes: new Set(o.lit), links: new Set(o.litLinks) } : null;
+    light(rest);
+    // The excerpt shows its one path and nothing outside its box.
+    if (o.lit) { svg.style("overflow", "hidden"); nodes.selectAll("g[data-node]").style("cursor", null); return ch * k; }
+    nodes.selectAll("g[data-node]")
+      .on("pointerenter", function () { light(factorReach(this.dataset.node), this.dataset.node); })
+      .on("pointerleave", ev => leave(ev, () => light(rest)));
+    svg.on("pointerdown.factors", ev => { if (!ev.target.closest("g[data-node]")) light(rest); });
+    return ch * k;
+  }
+
+  mount("graf-faktory", factorDiagram);
+  // The excerpt: the top left, with sun and wind's way to the final price lit in the colour of energy; no hover.
+  const linkOf = (a, b) => FACTOR_LINKS.findIndex(l => l[0] === a && l[1] === b);
+  mount("graf-faktory-oze", (svg, ctx) => factorDiagram(svg, ctx, {
+    crop: [1000, 330], fontSize: 23, noPlus: true, braceArrow: true, litColor: COMPONENTS[0].color,
+    lit: ["podil", "velk", "energie", "final"],
+    litLinks: [linkOf("podil", "velk"), linkOf("velk", "energie"), FACTOR_LINKS.length],
+    hide: [linkOf("podpora", "vystavba"), FACTOR_LINKS.length + 1, FACTOR_LINKS.length + 2],
+  }));
+
   csv("EEG-2010-2025.csv").then(raw => {
     const rows = raw.map(r => {
       const v = Object.fromEntries(["payments_to_producers_eur", "income_from_eeg_levy_eur", "federal_budget_transfers_eur"]
@@ -1000,9 +1150,9 @@
       mount("graf-zastropovane", (svg, ctx) => lineMultiples(svg, ctx, {
         rows: both, countries: ["HUN", "BGR", "POL", "SVK"], series: SERIES_NH,
         note: { country: "BGR", year: 2022, key: "SpotPrice", dx: 10, dy: 24, color: theme.colors.grey,
-          lines: [[["V Bulharsku se ceny regulují pouze "], ["domácnostem", "c", SERIES[1].color], ["."]],
+          lines: [[["V Bulharsku se ceny regulují pouze "], ["domácnostem", "b", SERIES[1].color], ["."]],
             [["Průmysl", "b", NH_COLOR], [" je plně vystaven velkoobchodním výkyvům"]]],
-          narrow: [[["V Bulharsku se ceny"]], [["regulují pouze "], ["domácnostem", "c", SERIES[1].color], ["."]],
+          narrow: [[["V Bulharsku se ceny"]], [["regulují pouze "], ["domácnostem", "b", SERIES[1].color], ["."]],
             [["Průmysl", "b", NH_COLOR], [" je plně vystaven"]], [["velkoobchodním výkyvům"]]],
           below: true, atPanel: 1, fromFrac: 0.36 },
       }));
