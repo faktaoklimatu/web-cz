@@ -160,23 +160,6 @@ Papír +34 %
   source="Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy HPH 2021)."
 %}
 
-{% include slide.html
-  title="Německo slábne, český průmysl to zatím moc necítí"
-  lead="Německý průmysl je pod úrovní roku 2022, český nad ní. Do Německa vyvážíme víc, i když tam celkový dovoz klesá."
-  panels="
-nemecko-vyroba: Výroba ve zpracovatelském průmyslu (2022 = 100, čtvrtletně do 3Q 2026) |
-nemecko-vyvoz: Vývoz Česka do Německa a celý dovoz Německa, ve stálých cenách (2022 = 100, vždy leden–srpen)
-"
-  cards="
-Bereme podíl jiným
-: Podíl Česka na německém dovozu vzrostl ze 4,5 % (2022) na 5,3 % (leden–srpen 2026). Český průmysl je zatím úspěšnější než jeho konkurenti.
-
-Zatím
-: Od roku 2025 už vývoz do Německa neroste a podíl mírně klesl. Hutě jdou dolů spolu s německým trhem.
-"
-  source="Vývoz Česka = dovoz Německa z Česka. Stálé ceny: deflováno indexem dovozních cen Německa ze zemí EU (zpracovatelský průmysl). Zdroj: Eurostat sts_inpr_m (sezónně očištěno), Comext DS-045409, sts_inpi_m"
-%}
-
 {% include slide-section.html
   letter="2"
   title="Kolik obory platí za energii?"
@@ -282,7 +265,7 @@ Povolenky přímo
 "
   panels="
 auta-cina: Čínský průmysl: dovoz osobních aut z Číny do EU (mld. €) |
-auta-vyroba: Německý odbyt: výroba aut (2015 = 100) |
+auta-vyroba: Německý odbyt: výroba aut a vývoz aut a dílů do Německa (2015 = 100) |
 auta-prace: Česká produktivita: auta (2015 = 100)
 "
   cards="
@@ -290,12 +273,12 @@ auta-prace: Česká produktivita: auta (2015 = 100)
 : Dovoz čínských aut do EU vzrostl za deset let ze 0,1 na 13,9 mld. €. Česko má exportní koš nejpodobnější Číně v EU (ECB).
 
 Hlavní zákazník slábne
-: Do Německa míří asi 30 % českého vývozu. Výroba aut je tam o 20 % pod rokem 2015, u strojů o 12 %.
+: Do Německa míří asi 30 % českého vývozu. Výroba aut je tam o 20 % pod rokem 2015, u strojů o 12 %. Český vývoz aut a dílů do Německa je přesto reálně o 36 % výš než v roce 2015 a podíl Česka na německém dovozu aut vzrostl z 10,3 na 11,1 %. Zatím bereme podíl jiným dodavatelům.
 
 Mzdy předbíhají produktivitu
 : V autech vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů +93 % proti +64 %. **Páky:** hlavně EU – obchodní politika a pravidla pro dovoz; doma inovace, automatizace a produktivita.
 "
-  source="Zdroj: Eurostat sts_inpr_a, nama_10_a64, nama_10_a64_e, Comext DS-059341; ECB Economic Bulletin 6/2026; MZV"
+  source="Zdroj: Eurostat sts_inpr_a, nama_10_a64, nama_10_a64_e, Comext DS-059341, DS-045409 (vývoz do Německa = dovoz Německa z Česka, deflováno dovozními cenami Německa sts_inpi_a); ECB Economic Bulletin 6/2026; MZV"
 %}
 
 {% include slide.html
