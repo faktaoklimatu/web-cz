@@ -117,13 +117,24 @@
         const [mx] = d3.pointer(ev);
         const r = byYear.get(Math.max(first, Math.min(last, Math.round(x.invert(mx)))));
         guide.attr("x1", x(r.rok)).attr("x2", x(r.rok)).style("display", null);
-        const lines = SERIES.slice().reverse()
-          .map(s => `<span style="color:${s.color}">${s.label}:</span> <strong>${pct(r[s.key] ?? 0)}</strong>`).join("<br>");
-        tip.html(`<strong>${r.rok}</strong><br>${lines}`).style("display", "block");
+        tip.html(tipList(r.rok, SERIES.slice().reverse().map(s => [s.label, r[s.key] ?? 0, s.color]))).style("display", "block");
         const tw = tip.node().offsetWidth, px = mg.left + x(r.rok);
         tip.style("left", (px + 12 + tw > W0 ? px - 12 - tw : px + 12) + "px").style("top", mg.top + 8 + "px");
       })
       .on("pointerleave", () => { guide.style("display", "none"); tip.style("display", "none"); });
+  }
+
+  // Tooltip rows [label, value, colour] as in revize-ets-strop.js, aligned on the decimal comma:
+  // the whole part right-aligned in one column, the comma part and "%" left-aligned in the next.
+  // A grid, not a <table>, which would take the site's table styles.
+  function tipList(title, rows) {
+    return `<strong>${title}</strong>`
+      + `<div style="display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:6px;font-variant-numeric:tabular-nums">`
+      + rows.map(([label, v, color]) => {
+        const [whole, frac] = String(v).split("."), s = `color:${color};font-weight:700`;
+        return `<span style="${s};padding-right:12px">${label}</span><span style="${s};text-align:right">${whole}</span>`
+          + `<span style="${s}">${frac ? "," + frac : ""}<span style="font-weight:400"> %</span></span>`;
+      }).join("") + "</div>";
   }
 
   // Bold series name with a white halo, so it stays legible over grid lines.
