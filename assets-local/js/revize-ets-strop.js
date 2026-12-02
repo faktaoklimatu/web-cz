@@ -131,7 +131,10 @@
       else runs.push({ lrf: r.lrf_navrh, from: r.rok, to: r.rok });
     });
     const ry = top + rulerY;
-    let phaseVLabel;   // the first phase V value, which the note below lines up with
+    // The year the LRF without credits departs from the proposal: its stretch's value sits at
+    // the stretch's left end, not centred, and the note on it lines up under it.
+    const alt = rows.find(r => r.lrf_bez_kreditu !== r.lrf_navrh);
+    let altLabel, gap = 8;   // gap: from its tick to the stretch value before it, which it repeats
     runs.forEach((run, i) => {
       const x0 = x(run.from - 0.5), x1 = x(run.to + 0.5), v = run.from >= PHASE_V;
       const color = v ? C.navrh : C.soucasna;
@@ -139,17 +142,18 @@
       const ticks = i === runs.length - 1 ? [x0, x1] : [x0];
       ticks.forEach(tx => g.append("line").attr("x1", tx).attr("x2", tx).attr("y1", ry - 5).attr("y2", ry + 5)
         .attr("stroke", color).attr("stroke-width", 1.5));
-      const label = g.append("text").attr("x", (x0 + x1) / 2).attr("text-anchor", "middle").attr("y", ry - 9)
-        .attr("fill", v ? C.navrh : C.text).attr("font-weight", v ? 700 : null).text(pct(run.lrf));
-      if (v && !phaseVLabel) phaseVLabel = label;
+      const atAlt = alt && run.from === alt.rok;
+      const label = g.append("text").attr("x", atAlt ? x0 + gap : (x0 + x1) / 2).attr("text-anchor", atAlt ? "start" : "middle")
+        .attr("y", ry - 9).attr("fill", v ? C.navrh : C.text).attr("font-weight", v ? 700 : null).text(pct(run.lrf));
+      if (atAlt) altLabel = label;
+      else gap = label.node().getBBox().x - x0;
     });
 
     // What the LRF becomes without credits, just under the ruler and flush with
-    // the first phase V value: three set lines on desktop, free wrapping on a
+    // the value it replaces: three set lines on desktop, free wrapping on a
     // phone; on a white box so the grid does not run through the text.
-    const alt = rows.find(r => r.lrf_bez_kreditu !== r.lrf_navrh);
-    if (alt) {
-      const nx = phaseVLabel.node().getBBox().x;
+    if (altLabel) {
+      const nx = altLabel.node().getBBox().x;
       const bold = pct(alt.lrf_bez_kreditu) + ",";
       const set = [`${bold} pokud by po roce ${alt.rok}`, "nebyly k dispozici dostatečně", "kvalitní mezinárodní kredity"];
       const lines = narrow ? wrapLines(g, words(set.join(" ")), W - nx, fs, { italic: true }) : set;
@@ -176,7 +180,9 @@
     // Annotations, placed in data coordinates so they follow the lines.
     const navrhLabel = label(g, x(2036.6), y(760), ["Nový návrh", "emisního stropu"], { color: C.navrh });
     arrowTo(g, navrhLabel, [x(2034.3), y(byYear.get(2034).navrh) - 6], "ets-strop-sipka-navrh", C.navrh, fs);
-    const bezLabel = label(g, W, y(500), ["Nový návrh", "bez mezinárodních", "kreditů"], { color: C.bez, anchor: "end", italic: true });
+    // Left-aligned, its longest line ending at the plot's right edge.
+    const bezLabel = label(g, W, y(500), ["Nový návrh", "bez mezinárodních", "kreditů"], { color: C.bez, italic: true });
+    bezLabel.selectAll("tspan").attr("x", W - bezLabel.node().getBBox().width);
     arrowTo(g, bezLabel, [x(2041), y(byYear.get(2041).bez_kreditu) - 6], "ets-strop-sipka-bez", C.bez, fs);
     label(g, x(2035.4) - 8, y(270), ["Současná", "trajektorie", "emis. stropu"], { color: C.text, anchor: "end", boldFirst: false });
 
@@ -200,14 +206,24 @@
         const [mx] = d3.pointer(ev);
         const r = byYear.get(Math.max(first, Math.min(last, Math.round(x.invert(mx)))));
         guide.attr("x1", x(r.rok)).attr("x2", x(r.rok)).style("display", null);
-        const values = r.rok < PHASE_V
-          ? `Emisní strop: <strong>${num(r.soucasna)} mil.</strong>`
-          : SERIES.slice().reverse().map(s => `<span style="color:${s.color}">${s.label}:</span> <strong>${num(r[s.key])} mil.</strong>`).join("<br>");
-        tip.html(`<strong>${r.rok}</strong><br>${values}`).style("display", "block");
+        const values = r.rok < PHASE_V ? [["Emisní strop", r.soucasna, C.text]]
+          : SERIES.slice().reverse().map(s => [s.label, r[s.key], s.color]);
+        tip.html(tipList(r.rok, values)).style("display", "block");
         const tw = tip.node().offsetWidth, px = mg.left + x(r.rok);
         tip.style("left", (px + 12 + tw > W0 ? px - 12 - tw : px + 12) + "px").style("top", mg.top + 8 + "px");
       })
       .on("pointerleave", () => { guide.style("display", "none"); tip.style("display", "none"); });
+  }
+
+  // Tooltip rows [label, value, colour] as in ceny-elektriny-oze: label and value bold in the
+  // series' colour, the unit regular, values right-aligned in tabular figures so they line up.
+  // A grid, not a <table>, which would take the site's table styles.
+  function tipList(title, rows) {
+    return `<strong>${title}</strong>`
+      + `<div style="display:grid;grid-template-columns:repeat(2,auto);justify-content:start;margin-top:6px;font-variant-numeric:tabular-nums">`
+      + rows.map(([label, v, color]) => `<span style="color:${color};font-weight:700;padding-right:12px">${label}</span>`
+        + `<span style="color:${color};font-weight:700;text-align:right">${num(v)}<span style="font-weight:400"> mil.</span></span>`).join("")
+      + "</div>";
   }
 
   // Multi-line label with a white halo; first line bold unless told otherwise.
