@@ -320,7 +320,7 @@
     const x = d3.scaleLinear().domain(d3.extent(years)).range([m.left, W - m.right]);
     const y = d3.scaleLinear().domain(o.domain).range([H - m.bottom, m.top]);
     yAxis(svg, y, m.left, W - m.left - m.right, { ticks: o.ticks });
-    xAxis(svg, x, H - m.bottom, { ticks: [2015, 2018, 2021, 2025], format: d3.format("d") });
+    xAxis(svg, x, H - m.bottom, { ticks: o.xTicks || [2015, 2018, 2021, 2025], format: d3.format("d") });
     svg.selectAll(".tick line").filter((d) => d === 100).attr("stroke", C.light).attr("stroke-width", 2);
     const line = d3.line().x((d) => x(d.year)).y((d) => y(d.v)).defined((d) => d.v != null);
     const labels = [];
@@ -958,6 +958,29 @@
       { name: "Česko", values: cz, color: C.cz, label: label("Česko", cz) },
       { name: "Německo", values: de, color: C.other, dots: false, width: 4, label: label("Německo", de) },
     ], { ...OUTPUT_Y, right: 190 });
+  };
+
+  // Německo slábne, Česko zatím ne (data-analysis 16_vyvoz_nemecko.R, 2022 = 100).
+  // Výroba po čtvrtletích: čtvrtletí q roku r leží na ose v r + (q − 1) / 4.
+  const vs2022 = (name, values) => `${name} ${sgn(values[values.length - 1].v - 100)} %`;
+  CHARTS["nemecko-vyroba"] = async (el) => {
+    const d = await sheet("nemecko_vyroba");
+    const of = (zeme) => d.filter((r) => r.zeme === zeme)
+      .map((r) => ({ year: +r.ctvrtleti.slice(0, 4) + (+r.ctvrtleti.slice(5) - 1) / 4, v: +r.index }));
+    const [cz, de] = [of("CZ"), of("DE")];
+    indexChart(el, [
+      { name: "Česko", values: cz, color: C.cz, dots: false, label: vs2022("Česko", cz) },
+      { name: "Německo", values: de, color: C.other, dots: false, width: 4, label: vs2022("Německo", de) },
+    ], { domain: [70, 115], ticks: [70, 80, 90, 100, 110], xTicks: [2019, 2022, 2026], right: 210 });
+  };
+  CHARTS["nemecko-vyvoz"] = async (el) => {
+    const d = (await sheet("nemecko_vyvoz")).filter((r) => r.skupina_zbozi === "Celkem");
+    const cz = d.map((r) => ({ year: +r.rok, v: +r.vyvoz_cz_index }));
+    const de = d.map((r) => ({ year: +r.rok, v: +r.dovoz_de_index }));
+    indexChart(el, [
+      { name: "Vývoz Česka do Německa", values: cz, color: C.cz, label: ["Vývoz Česka", vs2022("do Německa", cz)] },
+      { name: "Celý dovoz Německa", values: de, color: C.other, dots: false, width: 4, label: ["Celý dovoz", vs2022("Německa", de)] },
+    ], { domain: [70, 120], ticks: [70, 80, 90, 100, 110, 120], xTicks: [2019, 2022, 2026], right: 230 });
   };
 
   function laborChart(el, d) {

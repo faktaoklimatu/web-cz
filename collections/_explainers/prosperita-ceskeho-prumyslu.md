@@ -160,6 +160,23 @@ Papír +34 %
   source="Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy HPH 2021)."
 %}
 
+{% include slide.html
+  title="Německo slábne, český průmysl to zatím moc necítí"
+  lead="Německý průmysl je pod úrovní roku 2022, český nad ní. Do Německa vyvážíme víc, i když tam celkový dovoz klesá."
+  panels="
+nemecko-vyroba: Výroba ve zpracovatelském průmyslu (2022 = 100, čtvrtletně do 3Q 2026) |
+nemecko-vyvoz: Vývoz Česka do Německa a celý dovoz Německa, ve stálých cenách (2022 = 100, vždy leden–srpen)
+"
+  cards="
+Bereme podíl jiným
+: Podíl Česka na německém dovozu vzrostl ze 4,5 % (2022) na 5,3 % (leden–srpen 2026). Český průmysl je zatím úspěšnější než jeho konkurenti.
+
+Zatím
+: Od roku 2025 už vývoz do Německa neroste a podíl mírně klesl. Hutě jdou dolů spolu s německým trhem.
+"
+  source="Vývoz Česka = dovoz Německa z Česka. Stálé ceny: deflováno indexem dovozních cen Německa ze zemí EU (zpracovatelský průmysl). Zdroj: Eurostat sts_inpr_m (sezónně očištěno), Comext DS-045409, sts_inpi_m"
+%}
+
 {% include slide-section.html
   letter="2"
   title="Kolik obory platí za energii?"
