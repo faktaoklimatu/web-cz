@@ -10,6 +10,22 @@ $accent: #212529;
 $muted: #6c757d;
 $red: #f4465b;
 
+// A group named in text, in its colour.
+.pcp-energy { color: $red; }
+// Slide 9: the countries in the colours of their circles (CZ_DE in the script).
+.pcp-cz { color: #0a3385; }
+.pcp-de { color: #f89851; }
+
+// Slide 9 has no cards, but its chart starts where slide 8's does, so the two overlay.
+.slide.pcp-as-cards .slide__body { margin-top: u(56); }
+
+// Slide 16: sector names as headings of the panels, in the big number's colour.
+.pcp-ets-panels .slide-chart__subtitle {
+    font-size: u(34);
+    font-weight: 700;
+    color: #3a3a45;
+}
+
 // Headlines quoted as clippings: two rows of three.
 .slide .pcp-clips {
     display: grid;
@@ -79,7 +95,18 @@ $red: #f4465b;
 
 // Cards that name the deck's three groups get the group's colour as a square:
 // exportní jádro (transport violet), energeticky nejnáročnější, ostatní.
-.pcp-groups .slide__cards dt {
-    &:nth-of-type(1) { color: #8546af; }
-    &:nth-of-type(2) { color: #f4465b; }
+.pcp-groups .slide__cards {
+    dt:nth-of-type(1) { color: #8546af; }
+    dt:nth-of-type(2) { color: #f4465b; }
+    dt:nth-of-type(3), dd:nth-of-type(3) { color: #6c757d; }
+}
+
+// Slide 7: the cards run the chart's height, the rest's card at its foot.
+.slide--side.pcp-groups > .slide__cards {
+    align-self: stretch;
+    display: flex;
+
+    dl { display: flex; flex-direction: column; }
+    dt:nth-of-type(3) { margin-top: auto; }
+    dd:last-of-type { margin-bottom: 0; }
 }

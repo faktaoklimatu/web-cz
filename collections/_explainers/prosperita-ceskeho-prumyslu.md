@@ -114,23 +114,23 @@ Co je hrubá přidaná hodnota
 Auta jsou víc než jedna dlaždice
 : K autoprůmyslu patří i dodavatelé v jiných dlaždicích – kovovýroba, pryž a plasty, elektro.
 "
-  source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
+  source="Obory podle klasifikace CZ-NACE, přehled kódů v příloze. Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
 
 {% include slide.html
-  title="Jak se v tom vyznat? Sledujeme dvě skupiny oborů"
-  lead="&nbsp;"
+  title="Tři velké segmenty"
+  lead="Prakticky všechny emise CO₂ z průmyslu vznikají v **energeticky náročných oborech**{: .pcp-energy}"
   class="slide--side pcp-groups"
   chart="treemap-barevny"
   cards="
-Exportní jádro
-: Elektronika, elektrická zařízení, stroje, auta a ostatní doprava. Nese velkou část českého vývozu a stojí na něm česká průmyslová výroba.
+Strojírenské exportní jádro
+: Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří ~70 % hodnoty vývozu zboží z ČR a zaměstnává ~60 % pracovníků v průmyslu.
 
-Energeticky nejnáročnější
-: Hutě, chemie, papír a cement, sklo, keramika. Na euro přidané hodnoty spotřebují nejvíc energie a patří k hlavním průmyslovým emitentům v systému povolenek.
+Energeticky náročné obory
+: Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za ~90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen ~10 % vývozu a zaměstnávají ~10 % pracovníků v průmyslu.
 
-Ostatní
-: Pestrá směs od potravin po kovovýrobu.
+Ostatní obory
+: Pestrá směs od potravin po farmacii, každá s vlastní logikou trhu. Dávají práci zhruba třetině lidí v průmyslu.
 "
   source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
@@ -147,17 +147,15 @@ Hutě −25 %
 Papír +34 %
 : Roste, přestože patří k energeticky nejnáročnějším – skoro polovinu energie má z biomasy.
 "
-  source="Zdroj: Eurostat sts_inpr_a. Potraviny a nábytek = vážený průměr podoborů."
+  source="Mimo graf: nábytek a ostatní +21 %, opravy a instalace +18 %, tisk −10 %. Zdroj: Eurostat sts_inpr_a. Potraviny = vážený průměr podoborů."
 %}
 
 {% include slide.html
-  title="Česko roste rychleji než Německo – skoro ve všech oborech"
+  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> – skoro ve všech oborech"
   lead="Proč Německo: odebírá zhruba třetinu českého vývozu, má podobnou strukturu průmyslu a platí v něm stejná pravidla emisních povolenek."
-  chart-title="Index průmyslové výroby"
-  chart-note="(2015 = 100)"
   chart="cz-de"
-  wide="true"
-  source="Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy HPH 2021)."
+  class="slide--side pcp-as-cards"
+  source="Mimo graf (Česko / Německo): nábytek a ostatní +21 / −4 %, opravy a instalace +18 / +16 %, tisk −10 / −43 %. Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy HPH 2021)."
 %}
 
 {% include slide-section.html
@@ -211,8 +209,8 @@ Ostatní obory
 %}
 
 {% include slide.html
-  title="72 % emisí průmyslu kryjí povolenky zdarma"
-  lead="V roce 2025 bylo **72 % emisí z průmyslu** pokryto tzv. bezplatnou alokací ETS. Průmysl za tyto povolenky neplatí."
+  title="74 % emisí průmyslu kryjí povolenky zdarma"
+  lead="V letech 2021–2025 bylo v průměru **74 % emisí z průmyslu** pokryto tzv. bezplatnou alokací ETS. Průmysl za tyto povolenky neplatí."
   chart="zdarma-podil"
   wide="true"
   source="Procesní činnosti 21–99 + průmyslové spalovací zdroje. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
@@ -220,7 +218,8 @@ Ostatní obory
 
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
-  lead="**Cement a ocel** pokryjí povolenkami zdarma skoro 90 % emisí, **sklo a keramika** přes 80 %, **chemie** zhruba polovinu"
+  class="pcp-ets-panels"
+  lead="Povolenky zdarma pokryjí u **cementu** 95 % emisí, u **skla a keramiky** 89 %, u **oceli** 84 % a u **chemie** zhruba polovinu (průměr 2021–2025)"
   panels="
 zdarma-ocel: Výroba oceli |
 zdarma-cement: Výroba cementu |
@@ -282,7 +281,8 @@ Mzdy předbíhají produktivitu
 %}
 
 {% include slide.html
-  title="Cement a cihly soutěží hlavně doma – vyšší náklady promítnou do cen"
+  title="Cement a cihly soutěží regionálně"
+  lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než ~300 km."
   stats="
 Výroba 2015 → 2025
 : 0 %
@@ -397,7 +397,7 @@ Kde leží páky
   body="
 | Segment | Hlavní výzva | Energie | Povolenky dnes → zítra | Kde leží páka | Úroveň |
 |---|---|---|---|---|---|
-| Exportní jádro | Čína ve stejném zboží, slabší Německo, mzdy vs. produktivita | 1–3 % | 0 → 0 | obchodní politika, inovace, produktivita | EU + ČR |
+| Strojírenské exportní jádro | Čína ve stejném zboží, slabší Německo, mzdy vs. produktivita | 1–3 % | 0 → 0 | obchodní politika, inovace, produktivita | EU + ČR |
 | Cement a cihly | domácí poptávka po stavbách | 11,7 % | málo → víc, promítnou do cen | méně slínku, zachytávání CO₂, normy | ČR + EU |
 | Ocel | poptávka staveb a aut, proměna technologie | 15,5 % | málo → víc | financování dekarbonizace, CBAM | EU |
 | Chemie: komodity a hnojiva | cena plynu, levný dovoz mimo EU | vysoká | hnojiva ano → víc | ceny energie, obchodní ochrana, CBAM | EU |

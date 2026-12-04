@@ -56,21 +56,17 @@
 
   // The deck's three groups of manufacturing branches (NACE codes).
   const ENERGY = ["C17", "C20", "C23", "C24", "C19-20"]; // papír, chemie, cement/sklo/keramika, hutě
-  const CORE = ["C26", "C27", "C28", "C29", "C30"];      // elektronika, el. zařízení, stroje, auta, ost. doprava
+  // elektronika, el. zařízení, stroje, auta, ost. doprava a jejich přímí dodavatelé (kovovýroba, pryž a plasty)
+  const CORE = ["C26", "C27", "C28", "C29", "C30", "C25", "C22"];
   const group = (nace) => (ENERGY.includes(nace) ? "energy" : CORE.includes(nace) ? "core" : "other");
   const groupColor = (nace) => C[group(nace)];
   const GROUPS = [
-    { label: "energeticky nejnáročnější (hlavní emitenti v ETS)", color: C.energy },
-    { label: "strojírenství, elektro a auta – exportní jádro", color: C.core },
-    { label: "ostatní", color: C.other },
+    { label: "Energeticky náročné obory", color: C.energy },
+    { label: "Strojírenské exportní jádro", color: C.core },
+    { label: "Ostatní obory", color: C.other },
   ];
   const GROUP_KEYS = ["energy", "core", "other"]; // order of GROUPS
   const byGroup = (data) => GROUP_KEYS.map((key, k) => ({ ...GROUPS[k], items: data.filter((d) => group(d.nace) === key) }));
-  const GROUPS_SHORT = [
-    { label: "energeticky náročné", color: C.energy },
-    { label: "strojírenství a automotive", color: C.core },
-    { label: "ostatní", color: C.other },
-  ];
 
   const COUNTRY = {
     CZ: "Česko", DE: "Německo", AT: "Rakousko", PL: "Polsko", SK: "Slovensko", HU: "Maďarsko",
@@ -487,32 +483,78 @@
   };
 
   // 4 — change of output, the three groups under each other
-  CHARTS.vyvoj = async (el) => {
-    const data = (await sheet("vyroba_zmena"))
-      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct }))
-      .sort((a, b) => b.v - a.v);
+  // Change 2015 → 2025 per branch, rows by group as on slide 8. Slide 8: an
+  // arrow from 0 to the circle; with o.de (slide 9) a grey circle for Germany
+  // and no arrows.
+  // Small, mixed branches named in the slide's source line instead.
+  const FOOTNOTED = ["C18", "C33", "C31_32"];
+  // Slide 9: the countries, from the deck's emissions-chart colours.
+  const CZ_DE = { cz: "#0a3385", de: "#f89851" };
+  function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const head = 40;
     const gap = 20;
-    const blocks = byGroup(data);
-    const step = Math.min((H - blocks.length * head - (blocks.length - 1) * gap) / data.length, ROW_MAX);
-    const bh = Math.min(BAR, step * 0.7);
-    const x = d3.scaleLinear().domain([-30, 82]).range([lw + 100, W - 120]);
+    const r = 10;
+    const blocks = byGroup(data.filter((d) => !FOOTNOTED.includes(d.nace)));
+    // A fixed row height, not one from the canvas: slide 9's two-line source
+    // leaves it a shorter canvas, and its Czech circles must sit where slide 8's do.
+    const step = 30;
+    // One scale for slides 8 and 9 (Germany's Tisk −43 % included), so they overlay.
+    const x = d3.scaleLinear().domain([-45, 80]).range([lw + 100, W - 120]);
     let top = 0;
     blocks.forEach((b) => {
-      txt(svg, 0, top + head / 2 - 4, b.label, { bold: true, size: FS.label + 3, color: b.color === C.other ? C.text : b.color });
+      const grey = b.color === C.other; // the other branches recede, all in grey
+      txt(svg, 0, top + head / 2 - 4, b.label, { bold: true, size: FS.label + 3, color: grey ? C.grey : o.de ? C.text : b.color });
       const y0 = top + head;
       vline(svg, x(0), y0, y0 + b.items.length * step, { color: C.grey });
       b.items.forEach((d, i) => {
         const cy = y0 + i * step + step / 2;
-        txt(svg, lw - 14, cy, d.name, { anchor: "end" });
-        rect(svg, x(0), x(d.v), cy - bh / 2, bh, b.color);
-        const neg = d.v < 0 || +Math.abs(d.v).toFixed(0) === 0;
-        txt(svg, x(d.v) + (neg ? -10 : 10), cy, sgn(d.v) + " %", { anchor: neg ? "end" : "start", size: FS.value });
+        txt(svg, 0, cy, d.name, { color: grey ? C.grey : C.text });
+        const dots = [{ v: d.v, color: o.de ? CZ_DE.cz : b.color, label: sgn(d.v) + " %", bold: true }];
+        if (o.de) {
+          Object.assign(dots[0], { text: CZ_DE.cz, name: "Česko" });
+          dots.push({ v: d.de, color: CZ_DE.de, text: CZ_DE.de, name: "Německo", label: sgn(d.de) + " %" });
+        }
+        else if (Math.abs(x(d.v) - x(0)) > r + 30) { // room for the head
+          // The open head of faktaoklimatu/dataviz (src/modules/arrow.js, tokens/theme.yml
+          // arrow: headSize 6 = 6 × stroke, headAngle 35°, gap 4), scaled to the slide's stroke.
+          const dir = Math.sign(d.v);
+          const sw = 3;
+          const hs = 6 * sw;
+          const ha = (35 * Math.PI) / 180;
+          const tip = x(d.v) - dir * (r + 4 * sw / 2);
+          const v = tip - dir * sw / (2 * Math.sin(ha)); // mitre sticks out: set the vertex back
+          const bx = v - dir * hs * Math.cos(ha);
+          const by = hs * Math.sin(ha);
+          svg.append("line").attr("x1", x(0)).attr("x2", v).attr("y1", cy).attr("y2", cy)
+            .attr("stroke", b.color).attr("stroke-width", sw);
+          svg.append("path").attr("d", `M${bx},${cy - by}L${v},${cy}L${bx},${cy + by}`)
+            .attr("fill", "none").attr("stroke", b.color).attr("stroke-width", sw)
+            .attr("stroke-linecap", "butt").attr("stroke-linejoin", "miter").attr("stroke-miterlimit", 10);
+        }
+        // The circle further right is labelled to its right, the other to its left.
+        const right = d3.max(dots, (p) => p.v);
+        dots.slice().reverse().forEach((p) => {
+          svg.append("circle").attr("cx", x(p.v)).attr("cy", cy).attr("r", p.ring ? r - 1.5 : r)
+            .attr("fill", p.ring ? "white" : p.color).attr("stroke", p.ring ? p.color : null).attr("stroke-width", 3);
+          const out = dots.length === 1 ? (p.v < 0 || +Math.abs(p.v).toFixed(0) === 0 ? -1 : 1) : (p.v === right && p !== dots.find((q) => q.v === right && q !== p) ? 1 : -1);
+          txt(svg, x(p.v) + out * (r + 8), cy, p.label, { anchor: out < 0 ? "end" : "start", size: FS.value, bold: p.bold, color: p.text || (p.bold && !grey ? C.text : C.grey) });
+          // Slide 9: the country named over its circle in the top row, instead of a legend.
+          if (p.name && top === 0 && i === 0) txt(svg, x(p.v), cy - r - 16, p.name, { anchor: "middle", size: FS.value, bold: true, color: p.color });
+        });
+        if (o.de) svg.append("rect").attr("x", 0).attr("y", cy - step / 2).attr("width", W).attr("height", step).attr("fill", "transparent")
+          .call(hover, () => `<strong>${d.name}</strong><br>Česko: ${sgn(d.v, 1)} %<br>Německo: ${sgn(d.de, 1)} %`);
       });
       top = y0 + b.items.length * step + gap;
     });
+  }
+
+  CHARTS.vyvoj = async (el) => {
+    const data = (await sheet("vyroba_zmena"))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct }))
+      .sort((a, b) => b.v - a.v);
+    changeRows(el, data);
   };
 
   // Energy vs. labour share of costs, ČSÚ supply and use tables 2024–25
@@ -583,14 +625,14 @@
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const y = rows(data.length, 0, H);
-    const x = d3.scaleLog().domain([0.5, 150]).range([lw, lw + (W - lw) * 0.62]);
+    const x = d3.scaleLinear().domain([0, 70]).range([lw, lw + (W - lw) * 0.62]);
     data.forEach((d, i) => {
       const cy = y(i) + y.bandwidth() / 2;
       txt(svg, 0, cy, d.name);
-      rect(svg, x(0.5), x(d.tj), y(i), y.bandwidth(), groupColor(d.nace));
-      txt(svg, x(d.tj) + 10, cy, [[fmtTJ(d.tj)], [` · hlavně ${d.main} ${pct(d.mainShare)}`, { color: C.grey }]], { size: FS.value });
+      rect(svg, x(0), x(d.tj), y(i), y.bandwidth(), groupColor(d.nace));
+      txt(svg, x(d.tj) + 10, cy, fmtTJ(d.tj) + (i ? "" : " TJ na mil. € HPH"), { size: FS.value });
     });
-    legend(svg, GROUPS_SHORT, W - 330, H - 120, { vertical: true });
+    legend(svg, GROUPS, W - 330, H - 120, { vertical: true });
   };
 
   // 7 — energy intensity vs. import penetration, 2015 → 2024
@@ -671,47 +713,58 @@
     legend(svg, [{ label: "dovoz z EU", color: C.cz }, { label: "dovoz z mimo EU", color: C.energy }], W - 280, H - 70, { vertical: true });
   };
 
-  // Energy and ETS costs as % of total costs (deck S17). Indirect = grid
-  // electricity after compensation; direct = net, steel at the best estimate.
+  // Energy and ETS costs as % of total costs (deck S17), three columns on one
+  // scale: direct allowances (net, steel at the best estimate), allowances in
+  // the price of grid electricity (the compensation hatched: paid, refunded
+  // by the state), the rest of energy purchases.
   CHARTS["naklady-ets"] = async (el) => {
     const raw = await sheet("naklady_ets");
     const data = raw.map((d) => ({
       nace: d.nace, name: d.nace === "C" ? "Průmysl celkem" : d.obor,
-      energy: +d.energie, indirect: +d.nepr_ets,
+      indirect: +d.nepr_ets, gross: +d.nepr_ets_pred_kompenzaci, rest: +d.energie - +d.nepr_ets_pred_kompenzaci,
       direct: num(d.nace === "C24" ? d.prime_ets_nejlepsi : d.prime_ets),
-    })).sort((a, b) => (a.nace === "C") - (b.nace === "C") || b.energy - a.energy);
+    })).sort((a, b) => (a.nace === "C") - (b.nace === "C") || b.rest + b.gross - (a.rest + a.gross));
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const head = 70;
+    const head = 100;
     const y = rows(data.length, head + 6, H, 0.22);
     const bw = y.bandwidth();
-    const xb = d3.scaleLinear().domain([0, 17]).range([lw + 10, W - 330]);
-    const xc = W - 20;
-    const hs = { size: FS.small, color: C.grey, top: true };
-    lines(svg, xb(0), 8, ["Nákupy energie (šedě), z toho povolenky v ceně elektřiny (červeně),", "a přímé náklady povolenek (modrošedě), % celkových nákladů oboru"], hs);
-    lines(svg, xc, 8, ["Povolenky přímo", "% nákladů"], { ...hs, anchor: "end" });
     const marks = { C24: "²", C20: "¹" };
+    const comp = hatch(svg, C.grey, "white");
+    const cols = [
+      { key: "direct", title: ["Povolenky přímo"], color: ETS.emissions, domain: [-0.5, 2] },
+      { key: "indirect", title: ["Povolenky v ceně", "elektřiny", "šrafy: kompenzace"], color: C.grey, domain: [0, 2] },
+      { key: "rest", title: ["Ostatní náklady", "na energie"], color: "#dfe2e5", domain: [0, 15] },
+    ];
+    // One scale for all three: a percentage point is equally long everywhere.
+    const gap = 110;
+    const unit = (W - lw - 20 - gap * cols.length) / d3.sum(cols, (c) => c.domain[1] - c.domain[0]);
+    let x0 = lw + 10;
+    cols.forEach((c) => {
+      const x = d3.scaleLinear().domain(c.domain).range([x0, x0 + unit * (c.domain[1] - c.domain[0])]);
+      x0 += unit * (c.domain[1] - c.domain[0]) + gap;
+      lines(svg, x(0), 8, c.title, { size: FS.small, color: C.grey, top: true });
+      vline(svg, x(0), head, H);
+      data.forEach((d, i) => {
+        const v = d[c.key];
+        const cy = y(i) + bw / 2;
+        if (v == null) return txt(svg, x(0) + 10, cy, "—", { size: FS.value, color: C.light });
+        const tip = c.key === "indirect"
+          ? () => `<strong>${d.name}</strong><br>Povolenky v ceně elektřiny: ${pct(d.gross, 1)} nákladů<br>po kompenzaci: ${pct(v, 1)}`
+          : () => `<strong>${d.name}</strong><br>${c.title.join(" ")}: ${pct(v, 1)} nákladů`;
+        rect(svg, x(0), x(v), y(i), bw, c.color).call(hover, tip);
+        let end = Math.max(0, v);
+        if (c.key === "indirect" && d.gross > v) {
+          rect(svg, x(v), x(d.gross), y(i), bw, comp).attr("stroke", C.grey).attr("stroke-width", 1.5).call(hover, tip);
+          end = d.gross;
+        }
+        const s = (c.key === "direct" ? sgn(v, 1) : fmt(v, 1)) + " %" + (c.key === "direct" ? marks[d.nace] || "" : "");
+        txt(svg, x(end) + 10, cy, s, { size: FS.value, bold: d.nace === "C" });
+      });
+    });
     data.forEach((d, i) => {
-      const cy = y(i) + bw / 2;
-      const total = d.nace === "C";
-      if (total) hline(svg, y(i) - 8, 0, W - 20, { color: C.light, width: 1.5 });
-      txt(svg, 0, cy, d.name, { bold: total });
-      rect(svg, xb(0), xb(d.energy), y(i), bw, "#dfe2e5");
-      const red = rect(svg, xb(0), xb(d.indirect), y(i), bw, C.energy);
-      red.call(hover, () => `<strong>${d.name}</strong><br>Nákupy energie: ${pct(d.energy, 1)} nákladů<br>z toho povolenky v ceně elektřiny: ${pct(d.indirect, 1)}`);
-      const end = d.energy + Math.max(0, d.direct || 0);
-      if (d.direct > 0) rect(svg, xb(d.energy), xb(end), y(i), bw, ETS.uncovered)
-        .call(hover, () => `<strong>${d.name}</strong><br>Přímé náklady povolenek: ${pct(d.direct, 1)} nákladů`);
-      const label = [[pct(d.energy, 1), { bold: total }], [`  (z toho ${fmt(d.indirect, 1)})`, { color: C.energy }]];
-      txt(svg, xb(end) + 10, cy, label, { size: FS.value });
-      let direct = "—";
-      let color = C.light;
-      if (d.direct != null) {
-        const zero = +Math.abs(d.direct).toFixed(1) === 0;
-        direct = zero ? "0,0 %" : sgn(d.direct, 1) + " %";
-        color = d.direct > 0 && !zero ? C.text : C.core;
-      }
-      txt(svg, xc, cy, direct + (marks[d.nace] || ""), { anchor: "end", bold: d.direct != null, color, size: FS.value });
+      if (d.nace === "C") hline(svg, y(i) - 8, 0, W - 20, { color: C.light, width: 1.5 });
+      txt(svg, 0, y(i) + bw / 2, d.name, { bold: d.nace === "C" });
     });
   };
 
@@ -1268,7 +1321,7 @@
       });
     });
     data.forEach((d, i) => txt(svg, lw - 14, y(i) + y.bandwidth() / 2, d.name, { anchor: "end", size: FS.small + 1 }));
-    legend(svg, GROUPS_SHORT, W - 900, H - 20, { size: FS.small });
+    legend(svg, GROUPS, W - 900, H - 20, { size: FS.small });
   };
 
   // 28 — appendix: contributions to growth
@@ -1297,11 +1350,7 @@
       txt(svg, xc(d.ch) + (neg ? -8 : 8), cy, (d.ch < 0 && +Math.abs(d.ch).toFixed(0) === 0 ? "−0" : sgn(d.ch)) + " %", { anchor: neg ? "end" : "start", size: FS.small });
       txt(svg, W - 20, cy, sgn(d.c, 2), { anchor: "end", size: FS.small + 1, bold: Math.abs(d.c) >= 0.5 });
     });
-    legend(svg, [
-      { label: "energeticky náročná (ETS)", color: C.energy },
-      { label: "strojírenství a automotive", color: C.core },
-      { label: "ostatní", color: C.other },
-    ], xc(-30), H - 20, { size: FS.small });
+    legend(svg, GROUPS, xc(-30), H - 20, { size: FS.small });
   };
 
   // 29 — appendix: energy mix. The copy (-2) colours the carriers by fuel
@@ -1530,55 +1579,87 @@
         .map((d) => ({ nace: d.nace, name: d.obor, share: +d.podil_hph, emp: +d.pracujici_tis }));
       const groups = d3.groups(data, (d) => group(d.nace)).map(([key, children]) => ({ key, children }));
       const root = d3.hierarchy({ children: groups }).sum((d) => d.share || 0);
-      d3.voronoiTreemap()
-        .clip([[0, 0], [0, H], [W, H], [W, 0]])
-        .prng(seeded(7))
-        .convergenceRatio(0.001)
-        .maxIterationCount(200)(root);
-      // Mirror the layout so the energy-intensive group sits top right.
-      const [ex, ey] = d3.polygonCentroid(root.children.find((g) => g.data.key === "energy").polygon);
-      const fx = ex < W / 2;
-      const fy = ey > H / 2;
-      root.each((n) => { n.polygon = n.polygon.map(([px, py]) => [fx ? W - px : px, fy ? H - py : py]); });
+      // Marcel's sketch: export core across the top, the rest bottom left,
+      // energy-intensive bottom right. The three meet at J; the borders run to
+      // L on the left edge, R on the right edge and B on the bottom edge. J's
+      // depth sets the energy's area, L's depth the rest's (both areas are
+      // linear in them, so two probes solve each); every region stays convex.
+      const share = (k) => root.children.find((g) => g.data.key === k).value / root.value;
+      const JX = 0.68;  // J across: further right = energy narrower and J higher
+      const BX = 0.70;  // B along the bottom edge
+      const DR = 0.32;  // R sits this much higher than J
+      const area = (pts) => Math.abs(d3.polygonArea(pts));
+      const solve = (f, target) => 0.3 + ((target - f(0.3)) * 0.6) / (f(0.9) - f(0.3));
+      const jy = solve((t) => area([[JX, t], [1, t - DR], [1, 1], [BX, 1]]), share("energy"));
+      const ly = solve((t) => area([[0, t], [JX, jy], [BX, 1], [0, 1]]), share("other"));
+      const [J, L, R, B] = [[JX * W, jy * H], [0, ly * H], [W, (jy - DR) * H], [BX * W, H]];
+      const clips = {
+        core: [[0, 0], [W, 0], R, J, L],
+        other: [L, J, B, [0, H]],
+        energy: [J, R, [W, H], B],
+      };
+      root.polygon = [[0, 0], [0, H], [W, H], [W, 0]];
+      root.children.forEach((g) => d3.voronoiTreemap().clip(clips[g.data.key]).prng(seeded(7))
+        .convergenceRatio(0.001).maxIterationCount(200)(g));
       layout = { W, H, root };
       return root;
     };
   })();
 
+  // Slide 6: cells in the colours of the industrial emissions chart (ocel,
+  // minerály, chemie, fosilní paliva, F-plyny, potraviny, papír) in a seeded
+  // random order; a cell skips the colours of the cells it touches.
+  const MOSAIC = ["#0175ab", "#0a3385", "#19ab9c", "#512b5c", "#ab4285", "#f89851", "#f8c552"];
+  function mosaicColors(leaves) {
+    const rnd = seeded(3);
+    // A corner of one cell on an edge of the other (groups share no corners).
+    const near = ([px, py], [ax, ay], [bx, by]) => {
+      const t = Math.max(0, Math.min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+      return Math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay)) < 4;
+    };
+    const onEdge = (a, b) => a.polygon.some((pt) => b.polygon.some((q, k) => near(pt, q, b.polygon[(k + 1) % b.polygon.length])));
+    const touch = (a, b) => onEdge(a, b) || onEdge(b, a);
+    const out = [];
+    leaves.forEach((leaf, i) => {
+      const used = out.filter((c, j) => touch(leaf, leaves[j]));
+      const free = d3.shuffler(rnd)(MOSAIC.slice()).filter((c) => !used.includes(c));
+      out.push(free[0] || MOSAIC[i % MOSAIC.length]);
+    });
+    return out;
+  }
   const voronoi = (coloured) => async (el) => {
     const { svg, W, H } = canvas(el);
     const root = await voronoiLayout(W, H);
     const path = (d) => "M" + d.polygon.join("L") + "Z";
-    root.leaves().forEach((leaf) => {
+    const mosaic = mosaicColors(root.leaves());
+    const fillOf = (d, i) => (coloured ? groupColor(d.nace) : mosaic[i]);
+    root.leaves().forEach((leaf, i) => {
       const d = leaf.data;
-      const fill = coloured ? groupColor(d.nace) : "#c6ccd2";
+      const fill = fillOf(d, i);
       svg.append("path").attr("d", path(leaf)).attr("fill", fill)
         .attr("stroke", "white").attr("stroke-width", 2).attr("stroke-linejoin", "round")
         .call(hover, () => `<strong>${d.name}</strong><br>${pct(d.share, 1)} HPH průmyslu<br>${fmt(d.emp)} tis. pracujících`);
     });
-    root.children.forEach((g) => svg.append("path").attr("d", path(g))
+    if (coloured) root.children.forEach((g) => svg.append("path").attr("d", path(g))
       .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 7).attr("stroke-linejoin", "round"));
     const g = svg.append("g").attr("pointer-events", "none");
-    root.leaves().forEach((leaf) => {
+    root.leaves().forEach((leaf, i) => {
       const d = leaf.data;
-      const fill = coloured ? groupColor(d.nace) : "#c6ccd2";
-      const ink = d3.lab(fill).l < 62 ? "white" : C.text;
+      const fill = fillOf(d, i);
       let [cx, cy] = d3.polygonCentroid(leaf.polygon);
-      cx = Math.max(48, Math.min(W - 48, cx)); // thin cells on the edge
       const area = Math.abs(d3.polygonArea(leaf.polygon));
       const size = 20;
       const words = d.name.split(" ");
-      const name = words.length > 1 && d.name.length * size * 0.55 > Math.sqrt(area) * 0.9
+      const cellW = d3.max(leaf.polygon, (q) => q[0]) - d3.min(leaf.polygon, (q) => q[0]);
+      const name = words.length > 1 && d.name.length * size * 0.55 > Math.min(Math.sqrt(area), cellW) * 0.9
         ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")]
         : [d.name];
+      // Thin cells on the edge: keep the label inside the canvas (width estimated).
+      const half = (d3.max(name, (t) => t.length) * size * 0.55) / 2 + 8;
+      cx = Math.max(half, Math.min(W - half, cx));
       const list = name.map((t) => [t, { bold: true }]).concat(area > 5000 ? [[pct(d.share, 1)]] : []);
-      lines(g, cx, cy, list.map(([t, o]) => [[t, o || {}]]), { anchor: "middle", size, color: ink });
+      lines(g, cx, cy, list.map(([t, o]) => [[t, o || {}]]), { anchor: "middle", size, color: "white" });
     });
-    if (coloured) {
-      const cement = root.leaves().find((l) => l.data.nace === "C23");
-      txt(svg, 0, -26, "Exportní jádro", { bold: true, size: 30, color: C.core });
-      txt(svg, d3.polygonCentroid(cement.polygon)[0], -26, "Energeticky nejnáročnější", { bold: true, size: 30, color: C.energy, anchor: "middle" });
-    }
   };
   CHARTS["treemap-sedy"] = voronoi(false);
   CHARTS["treemap-barevny"] = voronoi(true);
@@ -1587,55 +1668,14 @@
   // headed by its legend entry; Czechia dark grey, Germany dashed light grey;
   // one y scale for all panels.
   CHARTS["cz-de"] = async (el) => {
+    // Česko from the same file as slide 8, so its circles sit exactly where they do there.
     const raw = await sheet("vyroba_index");
-    const series = (zeme, nace) => raw.filter((r) => r.zeme === zeme && r.nace === nace)
-      .map((r) => ({ year: +r.rok, v: +r.index })).sort((a, b) => a.year - b.year);
-    const data = [...new Map(raw.map((r) => [r.nace, r.obor]))]
-      .map(([nace, name]) => ({ nace, name, cz: series("CZ", nace), de: series("DE", nace) }))
-      .sort((a, b) => b.cz[b.cz.length - 1].v - a.cz[a.cz.length - 1].v);
-    const { svg, W, H } = canvas(el);
-    const cols = 5;
-    const top5 = (await sheet("obory_2025")).filter((d) => group(d.nace) === "other")
-      .sort((a, b) => b.podil_hph - a.podil_hph).slice(0, 5).map((d) => d.nace);
-    const blocks = byGroup(data).map((b) => (b.color === C.other
-      ? { ...b, label: "ostatní – pět největších podle přidané hodnoty", items: b.items.filter((d) => top5.includes(d.nace)) } : b))
-      .map((b) => ({ ...b, rows: Math.ceil(b.items.length / cols) }));
-    const rowsN = d3.sum(blocks, (b) => b.rows);
-    const gx = 36;
-    const gy = 18;
-    const head = 34;
-    const pw = (W - 60 - gx * (cols - 1)) / cols;
-    const ph = (H - 50 - blocks.length * head - gy * (rowsN - 1)) / rowsN;
-    const legendY = H - 16;
-    legend(svg, [{ label: "Česko", color: C.text, kind: "line" }, { label: "Německo", color: C.other, kind: "dash" }], 60, legendY, { size: FS.small });
-    const cells = [];
-    let top = 0;
-    blocks.forEach((b) => {
-      legend(svg, [b], 0, top + head / 2 - 6, { size: FS.small });
-      b.items.forEach((d, j) => cells.push({ d, i: j, x0: 60 + (j % cols) * (pw + gx), y0: top + head + Math.floor(j / cols) * (ph + gy) }));
-      top += head + b.rows * (ph + gy);
-    });
-    cells.forEach(({ d, i, x0, y0 }) => {
-      const g = svg.append("g").attr("transform", `translate(${x0},${y0})`);
-      const top = 34;
-      const x = d3.scaleLinear().domain([2015, 2025]).range([0, pw - 70]);
-      const y = d3.scaleLinear().domain([60, 180]).range([ph, top]);
-      const color = C.text;
-      txt(g, 0, 12, d.name, { size: FS.small, bold: true });
-      hline(g, y(100), 0, pw - 70, { color: C.light, width: 1.5 });
-      if (i % cols === 0) [60, 100, 140, 180].forEach((t) => txt(g, -10, y(t), fmt(t), { anchor: "end", size: FS.small - 4, color: C.grey }));
-      const line = d3.line().x((p) => x(p.year)).y((p) => y(p.v));
-      g.append("path").datum(d.de).attr("d", line).attr("fill", "none").attr("stroke", C.other).attr("stroke-width", 3).attr("stroke-dasharray", "8 6");
-      g.append("path").datum(d.cz).attr("d", line).attr("fill", "none").attr("stroke", color).attr("stroke-width", 4);
-      const last = (s) => s[s.length - 1].v;
-      const [ycz, yde] = [y(last(d.cz)), y(last(d.de))];
-      const apart = Math.abs(ycz - yde) < 20 ? (ycz < yde ? -10 : 10) : 0;
-      txt(g, pw - 62, ycz + apart, sgn(last(d.cz) - 100), { size: FS.small - 2, bold: true, color });
-      txt(g, pw - 62, yde - apart, sgn(last(d.de) - 100), { size: FS.small - 2, color: C.grey });
-      g.append("rect").attr("width", pw).attr("height", ph).attr("fill", "transparent")
-        .call(hover, () => `<strong>${d.name}</strong><br>Česko 2025: ${fmt(last(d.cz), 1)}<br>Německo 2025: ${fmt(last(d.de), 1)}<br>(2015 = 100)`);
-    });
-    txt(svg, W - 10, legendY, "2015 → 2025, index 2015 = 100; čísla = změna v %", { anchor: "end", size: FS.small, color: C.grey });
+    const de = (nace) => change(raw.filter((r) => r.zeme === "DE" && r.nace === nace)
+      .sort((a, b) => a.rok - b.rok).map((r) => +r.index));
+    const data = (await sheet("vyroba_zmena"))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct, de: de(d.nace) }))
+      .sort((a, b) => b.v - a.v);
+    changeRows(el, data, { de: true });
   };
 
   // Energy mix of the six most energy-intensive branches and the other twelve
@@ -1690,39 +1730,54 @@
       .map(([year, t]) => ({ year, ...t })).sort((a, b) => a.year - b.year);
   }
 
-  function etsYearChart(svg, data, W, H, o) {
-    const m = { top: o.top, right: 10, bottom: o.bottom || 50, left: 56 };
-    const x = d3.scaleBand().domain(data.map((d) => d.year)).range([m.left, W - m.right]).padding(0.26);
-    const y = d3.scaleLinear().domain([0, o.max]).nice().range([H - m.bottom, m.top]);
-    yAxis(svg, y, m.left, W - m.left - m.right, { ticks: y.ticks(o.ticks || 5) });
-    xAxis(svg, x, H - m.bottom, { ticks: o.years, format: d3.format("d") });
-    etsBars(svg, svg.append("g"), data, x, y, { title: o.title });
-    const last = data[data.length - 1];
-    txt(svg, x(last.year) + x.bandwidth() / 2, y(Math.max(last.e, last.a)) - 24, pct((last.a / last.e) * 100),
-      { anchor: "middle", bold: true, size: o.share || FS.label });
+  // Deck S15 and S16: the share of emissions covered by free allocation over
+  // the last five years as one big number (sum of free allowances / sum of
+  // verified emissions), beside (o.side) or above sparklines 2013–2025:
+  // emissions as a line, free allocation as steps.
+  function etsBig(svg, data, W, H, o = {}) {
+    const last5 = data.slice(-5);
+    const share = (d3.sum(last5, (d) => d.a) / d3.sum(last5, (d) => d.e)) * 100;
+    const big = o.side ? 200 : 96;
+    const [bx, by] = o.side ? [0, H / 2 - 30] : [0, big * 0.4 + H * 0.2];
+    txt(svg, bx, by, pct(share), { size: big, bold: true });
+    txt(svg, bx, by + big * 0.62, o.side ? `emisí kryly povolenky zdarma (průměr ${last5[0].year}–${last5[4].year})` : "povolenek zdarma", { size: o.side ? FS.small : FS.label, color: C.grey });
+    const box = o.side ? { x: W * 0.42, y: by - big * 0.36, w: W * 0.42, h: big * 0.72 } : { x: 0, y: by + big * 0.6 + 80, w: W - 220, h: Math.min(170, H - by - big * 0.6 - 130) };
+    const first = data[0].year;
+    const lastYear = data[data.length - 1].year;
+    const x = d3.scaleLinear().domain([first, lastYear + 1]).range([box.x, box.x + box.w]);
+    const y = d3.scaleLinear().domain([0, d3.max(data, (d) => Math.max(d.e, d.a))]).range([box.y + box.h, box.y]);
+    hline(svg, y(0), box.x, box.x + box.w, { color: C.light, width: 1.5 });
+    const steps = data.concat([{ ...data[data.length - 1], year: lastYear + 1 }]);
+    svg.append("path").datum(steps).attr("d", d3.line().curve(d3.curveStepAfter).x((d) => x(d.year)).y((d) => y(d.a)))
+      .attr("fill", "none").attr("stroke", ETS.hatch).attr("stroke-width", 4);
+    svg.append("path").datum(data).attr("d", d3.line().x((d) => x(d.year + 0.5)).y((d) => y(d.e)))
+      .attr("fill", "none").attr("stroke", ETS.emissions).attr("stroke-width", 4);
+    const end = data[data.length - 1];
+    const [ye, ya] = [y(end.e), y(end.a)];
+    const apart = Math.abs(ye - ya) < 26 ? (ye < ya ? -13 : 13) : 0;
+    txt(svg, x(lastYear + 1) + 10, ye + apart, "emise", { size: FS.small, color: ETS.emissions, bold: true });
+    txt(svg, x(lastYear + 1) + 10, ya - apart, "povolenky zdarma", { size: FS.small, color: ETS.hatch, bold: true });
+    [first, lastYear].forEach((yr) => txt(svg, x(yr + 0.5), y(0) + 22, String(yr), { anchor: "middle", size: FS.small - 2, color: C.grey }));
+    svg.append("rect").attr("x", box.x).attr("y", box.y).attr("width", box.w).attr("height", box.h).attr("fill", "transparent")
+      .call(hover, () => `Průměr ${last5[0].year}–${last5[4].year}: ${pct(share, 1)}<br>${lastYear}: emise ${fmt(end.e, 1)} Mt, zdarma ${fmt(end.a, 1)} Mt`);
   }
 
   // Deck S15: all industrial installations.
   CHARTS["zdarma-podil"] = async (el) => {
-    const data = await etsYears();
     const { svg, W, H } = canvas(el);
-    etsYearChart(svg, data, W, H, { top: 70, max: d3.max(data, (d) => Math.max(d.e, d.a)), title: "Průmysl", share: 30 });
-    etsLegend(svg, svg.append("g"), 56, 14, { size: FS.small });
+    etsBig(svg, await etsYears(), W, H, { side: true });
   };
 
   // Deck S16: one panel per sector, each on its own scale.
   const ETS_SECTORS = { "zdarma-ocel": "Výroba oceli", "zdarma-cement": "Výroba cementu", "zdarma-sklo": "Sklo a keramika", "zdarma-chemie": "Chemikálie" };
-  Object.entries(ETS_SECTORS).forEach(([key, sektor], i) => {
+  Object.keys(ETS_SECTORS).forEach((key) => {
     CHARTS[key] = async (el) => {
-      const data = await etsYears(sektor);
       const { svg, W, H } = canvas(el);
-      etsYearChart(svg, data, W, H, { top: 50, bottom: 110, max: d3.max(data, (d) => Math.max(d.e, d.a)), title: sektor, years: [2013, 2019, 2025], ticks: 4 });
-      // One legend for the four panels, drawn across them from the first.
-      if (i === 0) etsLegend(svg, svg.append("g"), 0, H - 20, { size: FS.small, gap: 48 });
+      etsBig(svg, await etsYears(ETS_SECTORS[key]), W, H);
     };
   });
 
-  // Cement plants and the area within 200 km of them: cement travels short.
+  // Cement plants and the area within 300 km of them: cement travels short.
   const CEMENT_PLANTS = [
     { name: "Čížkovice", lon: 14.03, lat: 50.48 },
     { name: "Radotín", lon: 14.33, lat: 49.99 },
@@ -1737,7 +1792,7 @@
   CHARTS["cement-mapa"] = async (el) => {
     const geo = await d3.json(DIR + "kraje.json");
     const { svg, W, H } = canvas(el);
-    const circles = CEMENT_PLANTS.map((p) => d3.geoCircle().center([p.lon, p.lat]).radius(200 / 111.2)());
+    const circles = CEMENT_PLANTS.map((p) => d3.geoCircle().center([p.lon, p.lat]).radius(300 / 111.2)());
     const projection = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 50]], { type: "FeatureCollection", features: circles.map((c) => ({ type: "Feature", geometry: c })) });
     const path = d3.geoPath(projection);
     circles.forEach((c) => svg.append("path").attr("d", path(c)).attr("fill", C.energyLight).attr("fill-opacity", 0.22).attr("stroke", "none"));
@@ -1752,7 +1807,7 @@
       svg.append("circle").attr("cx", px).attr("cy", py).attr("r", 10).attr("fill", C.energy).attr("stroke", "white").attr("stroke-width", 3);
       txt(svg, px, py - 24, p.name, { anchor: "middle", size: FS.small, bold: true });
     });
-    legend(svg, [{ label: "do 200 km od cementárny", color: C.energyLight }, { label: "cementárna", color: C.energy, kind: "dot" }], 10, H - 20, { size: FS.small });
+    legend(svg, [{ label: "do 300 km od cementárny", color: C.energyLight }, { label: "cementárna", color: C.energy, kind: "dot" }], 10, H - 20, { size: FS.small });
   };
 
   // ── Start ────────────────────────────────────────────────────────────────
