@@ -190,6 +190,8 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 
 **Proč platbu nedostanou byty na teple z velkých tepláren.** Velké teplárny jsou v systému povolenek od roku 2005,[^eu-ets] ETS2 by jejich teplo nezdražilo. Jejich zákazníci sice povolenky v ceně tepla platí už dnes, teplárny ale část povolenek pro teplo domácnostem dostávají zdarma.[^teplo-povolenky] Nařízení o fondu navíc přímou podporu příjmu omezuje na přímý dopad ETS2,[^skf] takže by ji celou musel platit stát. Domácnostem na teple z velkých tepláren lépe pomohou dávky na bydlení a renovace bytových domů, se kterými plán počítá. U bytů na teple z menších výtopen by zdroj tepla potvrdil jeho dodavatel.
 
+**Byty na teple z menších výtopen** si zdroj samy vyměnit nemohou, o něm rozhoduje provozovatel výtopny. Platba je pro ně mostem přes cenový šok při zavedení ETS2, ne k výměně vlastního kotle. Pevná částka přitom zachovává důvod šetřit teplem. Dlouhodobě je chrání dávky na bydlení, které počítají se skutečnými náklady na bydlení, a zateplení domu.
+
 **Navrhujeme tři kanály podle toho, co už stát o domácnosti ví:**
 
 **1. Příjemci dávek na bydlení: vyšší energetický paušál**
