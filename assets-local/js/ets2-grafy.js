@@ -805,12 +805,12 @@
         });
         return y;
     }
-    // Odkazy v textu na oblasti v mapách: [Broumov](#mapa-rd_uhli-orp-broumov), [Ústeckém](#mapa-rd_uhli-kraj-CZ042);
-    // mapa je nepovinná (#mapa-orp-broumov zvýrazní ve všech). Jen na zařízení s myší: najetí zvýrazní oblast.
+    // Odkazy v textu na oblasti v mapách: [Broumov](#graf-mapy){: data-mapa="rd_uhli-orp-broumov"};
+    // mapa je nepovinná (data-mapa="orp-broumov" zvýrazní ve všech). Jen na zařízení s myší: najetí zvýrazní oblast.
     // Na dotykových jsou to obyčejná slova.
     var sMysi = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    document.querySelectorAll('a[href^="#mapa-"]').forEach(function (a) {
-        var m = a.getAttribute('href').match(/^#mapa-(?:(rd_uhli|rd_plyn|bj_plyn|teplo_ets2|mf)-)?(orp|kraj)-(.+)$/);
+    document.querySelectorAll('a[data-mapa]').forEach(function (a) {
+        var m = a.getAttribute('data-mapa').match(/^(?:(rd_uhli|rd_plyn|bj_plyn|teplo_ets2|mf)-)?(orp|kraj)-(.+)$/);
         if (!m) return;
         var o = { mapa: m[1], typ: m[2], kod: m[3] };
         a.classList.add(sMysi ? 'mapa-odkaz' : 'mapa-odkaz-vypnuto');
