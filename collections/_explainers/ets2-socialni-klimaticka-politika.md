@@ -101,6 +101,8 @@ Na přechodné období má stát v zásadě pět možností:
 
 Domácnosti přitom platí povolenky už dnes, v ceně elektřiny a tepla z velkých tepláren v ETS1, a kompenzaci za ně nedostávají. Na rozdíl od ETS1 ale pravidla ETS2 přímé platby výslovně počítají jako součást Sociálního klimatického fondu.
 
+**Kdo by platbu dostal?** Hlavně důchodci a pracující s nízkými příjmy v domech na uhlí a plyn: víc než polovina zranitelných domácností s nárokem má důchodce, skoro třetina jen pracující, domácností bez práce i důchodu je asi desetina.[^silc] Platba jim jen vrací část toho, o co je připraví poplatek, který zavádí sám stát.
+
 ## Jak peníze doručit?
 
 **Nejlépe fungují platby, o které není nutné žádat.** Británie posílá slevu automaticky příjemcům příjmově testovaných dávek,[^uk-whd] Francie podle daňových dat.[^fr-cheque] Česko má podobný kanál v superdávce,[^superdavka] která už počítá s energetickým paušálem i se zvláštní částkou na tuhá paliva a vláda je může zvýšit nařízením.[^narizeni-pausal] Dávky ale čerpá málokdo z těch, kdo na ně mají nárok: příspěvek na bydlení jen čtvrtina oprávněných domácností a i z domácností ohrožených chudobou jen zhruba polovina pobírá aspoň jednu z dávek, které nahradila superdávka.[^necerpani]
