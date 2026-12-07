@@ -31,9 +31,9 @@ perex: |
 - **Na drahé topení doplácejí hlavně důchodci.** Asi 240 tisíc domácností s nízkými příjmy topí uhlím, plynem nebo teplem z menší výtopny a ve víc než polovině z nich žije důchodce. Skoro polovina nemá rezervu ani na nečekaný výdaj.
 - **Jde to vyřešit trvale.** Zateplený dům s tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští cenový šok s uhlím a plynem nezasáhne. Topení tepelným čerpadlem vyjde levněji než plynem, s ETS2 i levněji než uhlím.
 - **Peníze zůstanou doma.** Za plyn a ropu posíláme peníze do zahraničí, elektřina a dřevo se vyrábějí převážně u nás. Povolenky ETS2 by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
-- **Cílená pomoc vyjde levněji a pomůže víc.** Cílená platba by stála asi 16 miliard korun a zranitelným domácnostem by pokryla 85 % zdražení topení. Plošná by stála asi 66 miliard a pokryla by jen 46 %.
 - **Peníze patří těm, kdo na změnu nemají.** Čím menší příjem, tím menší doplatek, nejchudším by stát zaplatil všechno. Peníze by šly rovnou firmě a celou změnou by domácnost provedl průvodce z obce.
 - **Než se to stihne, pomůže dočasná platba.** Měsíčně 300–870 Kč podle toho, čím domácnost topí, důchodcům s důchodem. Po roce 2032 by skončila.
+- **Cílená pomoc vyjde levněji a pomůže víc.** Cílená platba by stála asi 16 miliard korun a zranitelným domácnostem by pokryla 85 % zdražení topení. Plošná by stála asi 66 miliard a pokryla by jen 46 %.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
