@@ -334,7 +334,7 @@ Srovnání má jednu výhradu: návrh PAQ a CVF kompenzuje i benzín a naftu, my
 Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions), výpočet Fakt o klimatu. Valorizace je rozpočítaná na všechny důchodce se stejným úhrnem jako v návrhu.
 
 1. **Peníze se rozprostřou na všechny.** Sleva na dani jde všem pracujícím, valorizace všem důchodcům. Zranitelné domácnosti by tak od roku 2029 dostaly v průměru jen asi 290 Kč měsíčně.
-2. **Domácnostem na uhlí by pomohl nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 900 Kč měsíčně, návrh by jim pokryl jen asi 27 % zdražení vytápění. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
+2. **Domácnostem na uhlí by pomohl nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 900 Kč měsíčně, návrh by jim dal v roce 2028 asi 100 Kč a od roku 2029 asi 260 Kč měsíčně. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
 3. **Cílená část dosáhne jen na menšinu.** Energetický paušál dostanou jen příjemci dávek na bydlení, tedy 17 % zranitelných.
 4. **Sleva a valorizace dohromady dosáhnou skoro na všechny, ale dají málo.** Samotná sleva na poplatníka by minula 63 % zranitelných domácností, protože v nich nikdo nepracuje; většinou jde o důchodce. Spolu s valorizací důchodů a vyšším paušálem k dávkám na bydlení dostane od roku 2029 aspoň něco 97 % zranitelných, v průměru ale jen asi 290 Kč měsíčně, zatímco zdražení vytápění je kolem 580 Kč. V roce 2028, než přijde valorizace, by něco dostala jen polovina z nich. Částka nezávisí na tom, čím domácnost topí, takže nejvíc chybí v domech na uhlí.[^silc]
 
