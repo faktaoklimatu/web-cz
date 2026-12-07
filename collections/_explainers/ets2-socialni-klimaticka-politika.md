@@ -297,15 +297,6 @@ Ze samotného fondu by peníze na pomoc zranitelným domácnostem stačily jen z
 - výměna zdrojů ve všech 66 tisících zranitelných domech na uhlí do roku 2032: 4,0–5,3 miliardy, za celé období 2028–2032 tedy zhruba 20–26 miliard;
 - síť průvodců, kteří domácnostem pomohou s výměnou: asi čtvrt miliardy.
 
-<script type="application/json" id="graf-financovani-data">{{ site.data.ets2.financovani | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-financovani"
-    title="Sociální klimatický plán by měl asi 7 miliard ročně, cílená pomoc by stála 10–11"
-    caption="Základní scénář, mld. Kč ročně"
-    alt="Peníze ze Sociálního klimatického fondu a náklad pomoci zranitelným domácnostem, mld. Kč ročně"
-    source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955">nařízení (EU) 2023/955</a>.'
-%}
-
 Rozhoduje tedy, komu peníze půjdou. Pokud by se část výnosů vracela cíleně, mohla by pokrýt většinu zdražení nejzranitelnějších domácností a zbytek by mohl jít na výměnu zdrojů, které jim účty sníží natrvalo.
 
 Všechny tyto odhady předpokládají, že ETS2 začne platit v roce 2028. Pokud by se jeho zavedení odložilo nebo změnilo, posunul by se i výnos a načasování peněz z fondu.

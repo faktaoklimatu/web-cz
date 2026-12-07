@@ -20,6 +20,7 @@ extra-scripts:
 - https://d3js.org/d3.v7.min.js
 - /assets-local/charts/fok-theme.js
 - /assets-local/js/ets2-blog.js
+- /assets-local/charts/d3-sankey.min.js
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
