@@ -67,7 +67,7 @@ Ropu a plyn Česko téměř celé dováží,[^dovoz] takže světové cenové š
     source='<a href="https://csu.gov.cz/produkty/spotreba-paliv-a-energii-v-domacnostech-energo-2021">ČSÚ ENERGO 2021</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">Eurostat nrg_pc_202</a>, ceny benzínu viz odkazy v textu, spotřeba benzínu: medián domácností s autem podle EU-SILC 2024 a Statistiky rodinných účtů; výpočet Fakt o klimatu.'
 %}
 
-Rozdíl je i v tom, kam peníze odtečou. Za dražší ropu a plyn platíme zahraničním dodavatelům. Většina výnosu z ETS2 by zůstala v Česku a zbytek v EU. Dobře nastavené ETS2 a Sociální klimatický fond by posílaly peníze domácnostem, které potřebují pomoc, aby přechod zvládly. Kdo dostane podporu, může dostat víc, než kolik ho ETS2 stojí.
+Rozdíl je i v tom, kam peníze odtečou. Za dražší ropu a plyn platíme zahraničním dodavatelům. Většina výnosu z ETS2 by zůstala v Česku a zbytek v EU. Dobře nastavené ETS2 a Sociální klimatický fond by posílaly peníze domácnostem, které potřebují pomoc, aby přechod zvládly. Pomoc by se platila z výnosu povolenek, ne z daní, byla by dočasná a vracela by jen přímý dopad ETS2. Domácnosti, které by ji nejvíc potřebovaly, by navíc mohly dostat i výměnu zdroje, která je ochrání natrvalo.
 
 Každé tepelné čerpadlo místo kotle na fosilní paliva a každá cesta veřejnou dopravou nebo elektroautem místo spalovacího motoru chrání domácnost před dalším šokem, který nemá pod kontrolou.
 {: .callout}
