@@ -39,7 +39,7 @@ perex: |
 
 ## Kdo je v pasti?
 
-**Zhruba 240 tisícům domácností, asi 5,3 % všech, by ETS2 bez pomoci ještě přitížilo.** Jsou to domácnosti s nejnižšími příjmy, které topí uhlím, plynem nebo teplem z menší výtopny a kterým by zdražení vzalo aspoň 1 % příjmu. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často na periferiích. Skoro polovina z nich si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
+**Zhruba 240 tisícům domácností, asi 5,3 % všech, by ETS2 bez pomoci ještě přitížilo.** Jsou to domácnosti s nejnižšími příjmy, které topí uhlím, plynem nebo teplem z menší výtopny a kterým by zdražení vzalo aspoň 1 % příjmu. Jde asi o 495 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často na periferiích, například na Broumovsku nebo Frýdlantsku. Víc než polovina těchto domácností má důchodce, v rodinných domech dvě třetiny. Skoro polovina z nich si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
 
 **Past je v tom, že na levnější topení nemají.** Tepelné čerpadlo nebo zateplení stojí stovky tisíc korun. Hrozí, že od uhlí a plynu odejdou hlavně bohatší domácnosti a chudší zůstanou u paliv, která se zdražují. Každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je proto zasáhne naplno.
 
@@ -98,7 +98,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Proč k tomu dočasná platba?
 
-**Snížit fosilní náročnost vytápění u všech domácností v pasti potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce práv mu vytýká, že v něm „chybí kompenzace pro toto kritické přechodné období“.[^ochrance]
+**Snížit fosilní náročnost vytápění u všech domácností v pasti potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Dostalo by ji asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny. Mezi nimi by bylo 210 tisíc zranitelných, 87 % všech. Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce práv mu vytýká, že v něm „chybí kompenzace pro toto kritické přechodné období“.[^ochrance]
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
