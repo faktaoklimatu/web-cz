@@ -33,7 +33,7 @@ perex: |
 - **Peníze zůstanou doma.** Za plyn a ropu posíláme peníze do zahraničí, elektřina a dřevo se vyrábějí převážně u nás. Povolenky ETS2 by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
 - **Peníze patří těm, kdo na změnu nemají.** Čím menší příjem, tím menší doplatek, nejchudším by stát zaplatil všechno. Peníze by šly rovnou firmě a celou změnou by domácnost provedl průvodce z obce.
 - **Než se to stihne, pomůže dočasná platba.** Měsíčně 300–870 Kč podle toho, čím domácnost topí, důchodcům s důchodem. Po roce 2032 by skončila.
-- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 16 miliard korun a zranitelným domácnostem by pokryla v průměru 61 % zdražení topení. Plošná by stála asi 38 miliard v nových výdajích a pokryla by jen 37 %.
+- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 14 miliard korun a zranitelným domácnostem by pokryla v průměru 64 % zdražení topení. Plošná by stála asi 38 miliard v nových výdajích a pokryla by jen 46 %.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
@@ -71,7 +71,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Kde na to vzít?
 
-**Peníze by byly.** Od roku 2028 by dodavatelé uhlí, plynu, benzínu a nafty museli kupovat povolenky ETS2. Česku by do roku 2032 přinesly zhruba 155 miliard korun.[^vynos] Asi 50 miliard by šlo na plán renovací a čistšího topení.[^skf] Zbytek musí stát podle evropských pravidel dát na klima a pomoc lidem, třeba na renovace, veřejnou dopravu nebo přímou podporu domácností s nízkými příjmy. Platba by z něj za pět let vzala asi 16 miliard, takže na ostatní by zbylo dost.
+**Peníze by byly.** Od roku 2028 by dodavatelé uhlí, plynu, benzínu a nafty museli kupovat povolenky ETS2. Česku by do roku 2032 přinesly zhruba 155 miliard korun.[^vynos] Asi 50 miliard by šlo na plán renovací a čistšího topení.[^skf] Zbytek musí stát podle evropských pravidel dát na klima a pomoc lidem, třeba na renovace, veřejnou dopravu nebo přímou podporu domácností s nízkými příjmy. Platba by z něj za pět let vzala asi 14 miliard, takže na ostatní by zbylo dost.
 
 **Víc by platil ten, kdo víc spálí. Vrátilo by se to těm, kdo to potřebují.** Povolenku by v ceně paliva platil každý podle toho, kolik uhlí, plynu, benzínu a nafty spotřebuje. Domácnosti s vyššími příjmy jich spotřebují víc, hlavně kvůli autům: nejbohatší desetina by platila asi 410 Kč měsíčně, nejchudší asi 270 Kč. Víc než polovinu toho, co by zaplatily domácnosti, by nesla příjmově vyšší polovina. K tomu by přispěla i nákladní doprava a firmy. Cílená platba by část výnosu vrátila jen domácnostem s nízkými příjmy.[^decily]
 
@@ -111,14 +111,14 @@ Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce prá
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
-- **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 16 miliard korun, zlomek výnosu povolenek. Zranitelným domácnostem by v letech plné výše pokryla 85 % zdražení topení, za celé období v průměru 61 %.
+- **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 14 miliard korun, zlomek výnosu povolenek. Zranitelným domácnostem by v letech plné výše pokryla 85 % zdražení topení, za celé období v průměru 64 %.
 
 <script type="application/json" id="graf-prubeh-data">{{ site.data.ets2.prubeh_platby | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-prubeh"
     title="Platba by po dvou letech každý rok klesla o čtvrtinu"
     caption="Náklad cílené platby, mld. Kč ročně; pod rokem výše platby proti plné, základní scénář"
-    alt="Náklad cílené platby v letech 2028–2032: 5,7, 4,6, 3,2, 1,9 a 0,7 mld. Kč"
+    alt="Náklad cílené platby v letech 2028–2032: 5,7, 3,9, 2,7, 1,5 a 0,6 mld. Kč"
     source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; náklad počítá s tím, že o platbu požádají všichni oprávnění; od roku 2029 u domácností s důchodcem bere v úvahu valorizaci důchodu vyvolanou ETS2, aby se stejné zdražení nehradilo dvakrát.'
 %}
 
@@ -126,7 +126,7 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale víc než dvakrát tolik a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba asi 16. Zranitelným domácnostem by za tu dobu pokryla v průměru 37 % zdražení topení, cílená platba 61 %.
+**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi dvaapůlkrát tolik a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba asi 14. Zranitelným domácnostem by za tu dobu pokryla v průměru 46 % zdražení topení, cílená platba 64 %. Důchodcům by navíc pomohla až od roku 2029, kdy přijde valorizace, cílená platba už od roku 2028.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
