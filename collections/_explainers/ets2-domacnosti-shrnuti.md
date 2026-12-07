@@ -33,7 +33,7 @@ perex: |
 - **Peníze zůstanou doma.** Za plyn a ropu posíláme peníze do zahraničí, elektřina a dřevo se vyrábějí převážně u nás. Povolenky ETS2 by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
 - **Peníze patří těm, kdo na změnu nemají.** Čím menší příjem, tím menší doplatek, nejchudším by stát zaplatil všechno. Peníze by šly rovnou firmě a celou změnou by domácnost provedl průvodce z obce.
 - **Než se to stihne, pomůže dočasná platba.** Měsíčně 300–870 Kč podle toho, čím domácnost topí, důchodcům s důchodem. Po roce 2032 by skončila.
-- **Cílená pomoc vyjde levněji a pomůže víc.** Cílená platba by stála asi 16 miliard korun a zranitelným domácnostem by pokryla 85 % zdražení topení. Plošná by stála asi 66 miliard a pokryla by jen 46 %.
+- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 16 miliard korun a zranitelným domácnostem by pokryla v průměru 61 % zdražení topení. Plošná by stála asi 66 miliard a pokryla by jen 46 %.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
@@ -111,7 +111,7 @@ Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce prá
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
-- **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 16 miliard korun, zlomek výnosu povolenek. Zranitelným domácnostem by v průměru pokryla 85 % zdražení topení.
+- **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 16 miliard korun, zlomek výnosu povolenek. Zranitelným domácnostem by v letech plné výše pokryla 85 % zdražení topení, za celé období v průměru 61 %.
 
 <script type="application/json" id="graf-prubeh-data">{{ site.data.ets2.prubeh_platby | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -126,7 +126,7 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi čtyřikrát víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by stála asi 66 miliard korun, cílená platba asi 16. Zranitelným domácnostem by pokryla v průměru 46 % zdražení topení, cílená platba 85 %.
+**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi čtyřikrát víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by stála asi 66 miliard korun, cílená platba asi 16. Zranitelným domácnostem by za tu dobu pokryla v průměru 46 % zdražení topení, cílená platba 61 %.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
