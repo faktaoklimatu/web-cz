@@ -89,7 +89,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Na prvním místě jsou rodinné domy na uhlí.** Zranitelných je asi 66 tisíc a ETS2 by jim zdražilo topení v průměru o 890 Kč měsíčně. Výměna kotle tu pomůže nejvíc: zateplení účty sníží, příčinu ale odstraní až nový zdroj. Starý kotel se při výměně fyzicky odstraní, takže jde snadno ověřit, že podpora šla tam, kam měla. Jako kritérium pro nárok na plnou úhradu výměny by šla použít hranice zranitelnosti z naší analýzy.
 
-**U uhlí to spěchá i z dalšího důvodu.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Zda a za kolik pak bude tříděné uhlí pro domácnosti k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
+**U uhlí to spěchá i z dalšího důvodu.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Uhlím dnes topí asi 220 tisíc rodinných domů, z toho asi 66 tisíc zranitelných domácností. Zda a za kolik pak pro ně bude tříděné uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
 
 **Těmto domácnostem ale nestačí dotace na část ceny.** Potřebují celou úhradu, platbu rovnou firmě a průvodce z obce, který jim pomůže s žádostí i s výběrem řešení. Tak to dělají Rakousko a Slovinsko. Posílit kapacity obcí doporučuje i CDE.
 
