@@ -23,7 +23,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Zhruba 240 tisíc domácností s nízkými příjmy topí uhlím, plynem nebo teplem z menší výtopny a na výměnu topení nemají. Ven z této pasti vede méně fosilního topení: zateplení a čistší zdroj. Peníze na to by mohly přijít z evropské povolenky ETS2 a Sociálního klimatického fondu, pokud by šly hlavně těm, kdo na výměnu sami nemají. Výměna potrvá roky, ETS2 by ale zdražilo uhlí a plyn už v roce 2028. Do té doby proto navrhujeme dočasnou přímou platbu. Zvládneme to.
+  Zhruba 240 tisíc domácností s nízkými příjmy je v pasti drahého topení uhlím a plynem a na výměnu nemají. Dostat je z ní jde: zacílit na ně investice z výnosu povolenek ETS2 a do doby, než se k nim výměna dostane, je chránit dočasnou platbou.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
@@ -69,6 +69,15 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Peníze by byly.** Od roku 2028 by dodavatelé uhlí, plynu, benzínu a nafty kupovali evropské povolenky ETS2. Česku by do roku 2032 vynesly zhruba 155 miliard korun.[^vynos] Část by šla přes Sociální klimatický fond, ze kterého se platí plán výměn a renovací (s českým podílem asi 50 miliard).[^skf] I po jeho zaplacení by zbývalo kolem 100 miliard.
 
+<script type="application/json" id="graf-tok-data">{{ site.data.ets2.tok_penez | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-tok"
+    title="Kam by šly peníze z povolenek ETS2"
+    caption="Česko, mld. Kč: kdo by povolenky v cenách paliv zaplatil a kam by šel výnos (souhrn za roky 2028–2032), Sociální klimatický fond za roky 2026–2032 a na co by se peníze použily podle našeho návrhu"
+    alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
+    source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">druhém dílu</a>.'
+%}
+
 ## Komu by peníze měly jít?
 
 **Rozhodující je, komu peníze půjdou.** Kdo na tepelné čerpadlo nebo zateplení má, přejde i sám a ETS2 mu dá další důvod. Domácnostem v pasti ale nestačí dotace na část ceny. Potřebují:
@@ -81,14 +90,6 @@ Tak to dělají Rakousko a Slovinsko. Český návrh plánu zatím počítá s v
 
 Vyměnit zdroj ve všech 66 tisících zranitelných domech na uhlí by do roku 2032 stálo 4,0–5,3 miliardy korun ročně, síť průvodců asi čtvrt miliardy. Z plánu (asi 7 miliard ročně) by to šlo zaplatit, pokud se peníze nerozdrobí mezi ty, kdo by investovali i sami. Na dočasnou platbu by zbyly výnosy z povolenek mimo plán.
 
-<script type="application/json" id="graf-financovani-data">{{ site.data.ets2.financovani | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-financovani"
-    title="Sociální klimatický plán by měl asi 7 miliard ročně, cílená pomoc by stála 10–11"
-    caption="Základní scénář, mld. Kč ročně"
-    alt="Peníze ze Sociálního klimatického fondu a náklad pomoci zranitelným domácnostem, mld. Kč ročně"
-    source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955">nařízení (EU) 2023/955</a>.'
-%}
 
 ## Proč k tomu dočasná platba?
 
@@ -109,17 +110,18 @@ Vyměnit zdroj ve všech 66 tisících zranitelných domech na uhlí by do roku 
 
 Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenzaci, popisujeme ve [druhém dílu série](/explainery/ets2-socialni-klimaticka-politika).
 
-## Co z toho plyne pro otázky premiérů V4
+## Plošně, nebo cíleně?
 
-Předsedové vlád Polska, Maďarska, Slovenska a Česka v listopadu 2026 požádali Evropskou komisi o nové posouzení dopadů ETS2 v osmi oblastech.[^v4] Na několik otázek už česká data odpovídají:
+**Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá a dosáhne skoro na všechny.** Zvýšila by slevu na poplatníka a mimořádně valorizovala důchody. Za roky 2028–2032 by ale stála asi 66 miliard korun, zhruba čtyřikrát víc než cílená platba. Zranitelným domácnostem by v průměru pokryla 46 % zdražení topení, cílená platba 85 %. Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu, cílenou ano. Obojí najednou mít nejde, je potřeba volit.
 
-- **Dopady na skupiny domácností** (oblast 2). Zdražení by nejvíc zasáhlo rodinné domy na uhlí a plyn s nízkými příjmy, často na periferiích. Bytů na teple z velkých tepláren by se ETS2 netýkalo. Bez možnosti přejít na jiné topení jsou hlavně domácnosti bez úspor.
-- **Realistická cena povolenky** (oblast 1). Počítáme s 61 eury za tunu v roce 2028. Dopady rostou s cenou zhruba úměrně: při o pětinu vyšší ceně by byly zhruba o pětinu vyšší.
-- **Hrubá zátěž proti čistému dopadu** (oblast 4). Domácnosti by za roky 2028–2032 zaplatily v cenách paliv zhruba 155 miliard korun, stát by je ale dostal zpět. Cílená platba za asi 16 miliard by zranitelným domácnostem pokryla v průměru 85 % zdražení topení.
-- **Stačí Sociální klimatický fond a přijde pomoc včas?** (oblast 7). Plán by měl asi 7 miliard ročně, cílená pomoc by stála 10–11 miliard. Zbytek by šlo zaplatit z ostatních výnosů z dražeb. Investice se do roku 2028 ke všem nedostanou, proto je potřeba dočasná platba.
-- **Start v roce 2028 a tempo přechodu** (oblast 8). Výměna uhelných kotlů ve všech 66 tisících zranitelných domech by do roku 2032 stála 4,0–5,3 miliardy ročně. Je to proveditelné, pokud se začne hned.
-
-Na inflaci, makroekonomické dopady, firmy a srovnání s jinými zeměmi (oblasti 3, 5 a 6) naše analýza neodpovídá.
+<script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-kompenzace"
+    title="Cílená platba by za menší peníze pomohla víc zranitelným domácnostem"
+    caption="Pravidla přímé platby v základním scénáři: kolik by stála ročně a kolika zranitelným domácnostem by vyrovnala zdražení vytápění (po platbě jim ETS2 nebere ani 1 % příjmu), v letech plné výše"
+    alt="Pravidla přímé platby: roční náklad proti počtu zranitelných domácností, kterým platba vyrovná zdražení"
+    source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>.'
+%}
 
 ## Zvládneme to
 
@@ -134,4 +136,3 @@ Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím top
 [^silc]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky); zranitelné domácnosti jsou ve spodních třech desetinách podle příjmu, 95% interval spolehlivosti 220–262 tisíc; postup a intervaly spolehlivosti v [prvním dílu](/explainery/ets2-zranitelne-domacnosti#metodika).
 [^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
 [^skf]: Česko může z fondu za roky 2026–2032 dostat až 1,56 miliardy eur, asi 38 miliard korun ([nařízení (EU) 2023/955](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955)); nejméně čtvrtinu plánu doplácí stát ze svého rozpočtu. Podrobněji v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
-[^v4]: Dopis Donalda Tuska, Pétera Magyara, Roberta Fica a Andreje Babiše předsedkyni Evropské komise Ursule von der Leyenové z 23. listopadu 2026 s přílohou „ETS2: Eight Areas the Commission’s New Assessment Should Not Overlook“.
