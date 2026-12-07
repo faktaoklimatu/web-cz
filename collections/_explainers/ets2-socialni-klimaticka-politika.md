@@ -127,7 +127,7 @@ Aby platba došla ke správným domácnostem, musí stát u každé znát tři v
 {% endcapture %}
 {% include expander.html name="data-statu" label="Na okraj: Co stát o domácnostech ví a proč je těžké data propojit" content=ex_data %}
 
-Když údaj chybí, musí si domácnost zažádat sama. Superdávku, o kterou se žádá, čerpá jen čtvrtina až polovina oprávněných.[^necerpani] Jednoduchou podporu ale lidé čerpají: jednorázový příspěvek 5 000 Kč na dítě z roku 2022 s mírnými podmínkami dostalo přes 80 % oprávněných dětí.[^prispevek-5000] Ze zranitelných domácností podle našeho výpočtu pobírá dávky na bydlení jen 17 %, v rodinných domech na uhlí jen 4 %.[^silc]
+Když údaj chybí, musí si domácnost zažádat sama. Superdávku, o kterou se žádá, čerpá jen čtvrtina až polovina oprávněných.[^necerpani] Jednoduchou podporu ale lidé čerpají: jednorázový příspěvek 5 000 Kč na dítě z roku 2022 dostalo přes 80 % oprávněných dětí.[^prispevek-5000] Pomohly k tomu čtyři věci. Hranice příjmu 1 milion Kč ročně vyřadila jen bohaté, takže většina rodin na první pohled věděla, že nárok má. Rodinám s přídavkem na dítě přišel automaticky z dat, která stát už měl. Ostatní vyplnili krátkou žádost online nebo s občankou na úřadě a příjem jen čestně prohlásili, stát ho mohl ověřit dodatečně. A o příspěvku všichni věděli. U platby za vytápění to tak snadné nebude: údaj o tom, čím kdo topí, stát nemá, takže ho automaticky poslat nejde a doklad o palivu musí domácnost přinést sama. Ostatní by ale mohlo fungovat stejně: příjem čestným prohlášením, jeden doklad o palivu jednou na celé období a srozumitelná hranice nároku. Ze zranitelných domácností podle našeho výpočtu pobírá dávky na bydlení jen 17 %, v rodinných domech na uhlí jen 4 %.[^silc]
 
 ## Jak to dělají jinde?
 
