@@ -96,45 +96,6 @@ Elektroauto by ETS2 nezatížilo, protože elektřina spadá pod stávající sy
 {% endcapture %}
 {% include expander.html name="doprava" label="Na okraj: Jak ETS2 dopadne na dopravu?" content=ex_doprava %}
 
-## Jak se mění spotřeba fosilních paliv?
-
-České domácnosti topí čím dál méně uhlím a plynem. Fosilní paliva, včetně těch spálených na elektřinu a teplo ze sítě, tvořila v roce 2005 tři čtvrtiny jejich spotřeby energie na bydlení (bez dopravy), v roce 2024 už jen polovinu.[^bilance] Uhlí ubylo o polovinu, plynu o třetinu, přibylo dřeva, pelet a tepelných čerpadel. Zhruba třetinu energie domácností by zpoplatnilo ETS2: uhlí, plyn a teplo z menších výtopen. Další třetinu, elektřinu a teplo z velkých tepláren, už zpoplatňuje ETS1. Zbytek, tedy dřevo a teplo z okolí pro tepelná čerpadla, povolenky nezatěžují.[^tc-energie]
-
-<script type="application/json" id="graf-spotreba-data">{{ site.data.ets2.spotreba_domacnosti | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-spotreba"
-    title="V domácnostech se spaluje méně uhlí a plynu, elektřiny ze sítě je zhruba stejně"
-    alt="Spotřeba energie domácností 2005–2024 podle toho, co do domácností přiteklo: ubývá uhlí, plynu a tepla ze sítě, přibývá dřeva a okolního a solárního tepla, elektřiny je zhruba stejně."
-    source='Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table">energetické bilance nrg_bal_c</a>, konečná spotřeba energie domácností (FC_OTH_HH_E).'
-%}
-
-Mění se i vytápění. V roce 2022, kdy prudce zdražil plyn, si české domácnosti koupily přes 60 tisíc tepelných čerpadel, zhruba dvakrát víc než rok předtím.[^tc-2022] Když ceny energií opadly, prodeje v roce 2024 klesly asi na 20 tisíc. Podle Asociace pro využití tepelných čerpadel hlavně kvůli levnějšímu plynu, roli hrály i změny pravidel dotací a návrat k běžné poptávce po dvou rekordních letech.[^tc-2024] V roce 2024 tak tepelná čerpadla domácnostem poprvé dodala víc energie než uhlí: 17 proti 14 petajoulům. Když se fosilní paliva prodraží, přechod se nejspíš zrychlí, jako v roce 2022.
-
-{% include includes-local/chart-panel.html
-    id="graf-uhli-tc"
-    class="narrow-figure"
-    title="Uhlí v domácnostech ubývá, tepla z tepelných čerpadel přibývá"
-    caption="Uhlí spálené v domácnostech a okolní a solární teplo (hlavně z tepelných čerpadel), PJ (2005–2024)"
-    alt="Uhlí spálené v domácnostech kleslo z 29 PJ v roce 2005 na 14 PJ v roce 2024, okolní a solární teplo vzrostlo z 0,5 PJ na 17 PJ."
-    source='Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table">energetické bilance nrg_bal_c</a>, konečná spotřeba energie domácností (FC_OTH_HH_E).'
-%}
-
-{% capture ex_emise %}
-
-Emise CO₂ ze spotřeby energie domácností klesly mezi lety 2005 a 2024 zhruba o 44 %, z 27 na 15 milionů tun. Dvě třetiny z nich nevznikají v domácnostech, ale v elektrárnách a teplárnách, které vyrábějí elektřinu a teplo ze sítě. Tam emise klesly o 46 %. Emise z uhlí a plynu spálených přímo v domácnostech klesly o 41 %, z 8,3 na 4,9 milionu tun. Právě ty by zpoplatnilo ETS2, elektřina a velké teplárny už povolenky platí v ETS1.
-
-<script type="application/json" id="graf-emise-data">{{ site.data.ets2.emise_domacnosti | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-emise"
-    title="Emise CO₂ ze spotřeby energie domácností"
-    caption="Emise CO₂ ze spotřeby energie domácností podle zdroje, Mt CO₂ (2005–2024)"
-    alt="Emise CO₂ ze spotřeby energie domácností 2005–2024: z uhlí a plynu spálených v domácnosti a z výroby elektřiny a tepla ze sítě v elektrárnách a teplárnách."
-    source='Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table">energetické bilance nrg_bal_c</a>; emisní faktory <a href="https://mzp.gov.cz/system/files/2026-02/opok-Vypoctove_faktory_2025_ETS2-20260213.pdf">ČHMÚ</a> a výchozí hodnoty IPCC; výpočet Fakt o klimatu.'
-%}
-
-{% endcapture %}
-{% include expander-figure.html name="emise" label="Emise klesají v domácnostech i při výrobě elektřiny a tepla" content=ex_emise %}
-
 ## Kdo by potřeboval pomoc s vytápěním?
 
 Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 240 tisíc domácností, většinou ve třech skupinách:** rodinné domy na plyn (asi 85 tisíc), rodinné domy na uhlí (asi 65 tisíc) a byty s plynovým kotlem nebo na teple z menší výtopny (asi 55 tisíc). **Víc než polovina z nich (56 %) jsou domácnosti s důchodcem.**
@@ -231,15 +192,11 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 
 ## Poznámky a zdroje
 
-[^bilance]: Fosilní paliva včetně jejich podílu na elektřině a teple ze sítě. Eurostat, [energetické bilance nrg_bal_c](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table), konečná spotřeba energie domácností (2005–2024).
-[^tc-2022]: [oEnergetice.cz](https://oenergetice.cz/teplo/asociace-zajem-domacnosti-o-tepelna-cerpadla-stagnuje-je-nejnizsi-za-tri-roky).
-[^tc-2024]: [Energožrouti.cz](https://energozrouti.cz/clanek/trh-s-tepelnymi-cerpadly-v-cr-se-vraci-k-normalu-vyrobci-zustavaji-optimisticti); důvody poklesu podle AVTČ: [Ekolist.cz](https://ekolist.cz/cz/zpravodajstvi/zpravy/poptavka-po-tepelnych-cerpadlech-v-cr-prudce-klesa-loni-mezirocne-o-60-procent), [oEnergetice.cz](https://oenergetice.cz/energetika-v-cr/zajem-o-tepelna-cerpadla-v-cr-stagnuje-obor-jedna-se-statem-o-podpore).
 [^dovoz]: Eurostat, [závislost na dovozu energie nrg_ind_id](https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table).
 [^hormuz]: [IEA, Strait of Hormuz](https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz).
 [^odklad]: [Notes from Poland](https://notesfrompoland.com/2025/11/05/poland-hails-success-in-delaying-new-eu-emissions-system/) (5. 11. 2025).
 [^cena-tepla]: Výpočet Fakt o klimatu (skript 12_cena_tepla.R): cena elektřiny [ČSÚ](https://csu.gov.cz/ceny-energii) v pásmu spotřeby 5–15 a nad 15 MWh (1. pololetí 2026) jako přiblížení sazby pro tepelná čerpadla, sezónní topný faktor 2,5–3, plynový kotel s účinností 85 %, uhelný 55–65 %. Dřevo, kterého se ETS2 netýká, zůstává nejlevnější.
 [^podminka-1]: Bez této podmínky by mezi zranitelné spadaly i chudé domácnosti, kterým by zavedení ETS2 skoro nic nevzalo, například byty na elektřinu nebo na teple z velké teplárny v ETS1. Ty jsou chudé už dnes a potřebují pomoc z jiných důvodů. Podmínka vybírá ty, kterým by chudobu prohloubilo právě ETS2, a podporu ze Sociálního klimatického fondu lze proto zacílit na dopad ETS2. Benzín a naftu do této podmínky nezapočítáváme: podpora ze Sociálního klimatického fondu by měla mířit hlavně na vytápění, kde domácnost nemá snadnou náhradu. Hranice 1 % je naše volba: odpovídá zhruba 250 Kč měsíčně u domácnosti s čistým příjmem 25 tisíc Kč.
-[^tc-energie]: Na 10 GJ tepla spálí starý kotel na uhlí s účinností kolem 60 % asi 16–17 GJ uhlí. Tepelné čerpadlo (sezónní topný faktor 2,5–3) spotřebuje 3,3–4 GJ elektřiny a zbytek, 6–6,7 GJ, vezme z okolního vzduchu nebo země. Viz [výpočet ceny tepla](#metodika).
 [^silc-rezerva]: Výpočet Fakt o klimatu z [EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), otázka na schopnost zaplatit neočekávaný výdaj.
 [^ets1-teplo]: [Směrnice 2009/29/ES](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32009L0029), čl. 10a odst. 11: od roku 2013 bezplatné povolenky ve výši 80 % srovnávací hodnoty, v roce 2020 už jen 30 %; dálkové vytápění dostává 30 % i po roce 2020. Vývoj ceny povolenky: [Ember, Carbon Price Viewer](https://ember-energy.org/data/carbon-price-viewer/).
 [^kamna]: Výpočet Fakt o klimatu z [EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), převažující způsob vytápění: vlastní ústřední nebo etážové topení (kotel) proti lokálním topidlům (kamna).
