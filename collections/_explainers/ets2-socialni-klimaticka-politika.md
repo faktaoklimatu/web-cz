@@ -133,15 +133,17 @@ Když údaj chybí, musí si domácnost zažádat sama. Superdávku, o kterou se
 
 {% capture ex_zahranici %}
 
-| Země | Nástroj | Jak se pozná nárok | Musí se žádat? | Výsledek |
-|---|---|---|---|---|
-| **Rakousko** | Klimabonus 2022–2024, 145–290 eur ročně (asi 3 500–7 000 Kč) | Hlavní bydliště z registru obyvatel, účet od finanční správy | Ne | Přes 90 % převodem, ostatní poukázka poštou. Stál přes 4,1 mld. eur (asi 100 mld. Kč), víc než vynesla uhlíková daň. Zrušen kvůli rozpočtu. |
-| **Francie** | chèque énergie, 48–277 eur ročně (asi 1 200–6 700 Kč) | Příjem z daňových údajů, adresa z daně z bydlení | Do roku 2023 ne | Čerpání 84 %. Po zrušení daně z bydlení stát přišel o adresy, musí se žádat a čerpání kleslo na odhadem 3–12 %. |
-| **Španělsko** | bono social térmico, od 50 eur (asi 1 200 Kč) podle klimatické zóny | Automaticky příjemci sociálního tarifu elektřiny | Ne | Funguje automaticky, ale jen pro ty, kdo si dřív požádali o sociální tarif. |
-| **Irsko** | Fuel Allowance, 38 eur (asi 920 Kč) týdně po 28 týdnů | Senioři s testem příjmu, příjemci vybraných dávek | Jednou | Vyplácí se s dávkami, každý rok bez nové žádosti. |
-| **Polsko** | dodatek węglowy 2022, jednorázově 3 000 zł (asi 16 500 Kč), bez příjmového testu; jiná paliva měla vlastní příspěvek (pelety 3 000, topný olej 2 000, dřevo 1 000, LPG 500 zł) | Uhlí zapsané v registru zdrojů tepla | Ano, na obci | Rozhodovalo uhlí jako hlavní zdroj přiznaný v registru zdrojů tepla k 11. 8. 2022, pozdější přiznání se nepočítala. Bez rozhodného dne by se lidé mohli na uhlí přepsat dodatečně. Obce kontrolovaly kotle v domácnostech. |
-| **Německo** | Klimageld, zatím nevyplácený | Daňové číslo a účet | Ne (plán) | Systém pro přímé platby se staví od roku 2021 a stále není hotový. Účet je evidovaný jen u 16 z 86 mil. daňových čísel. |
+| Země | Nástroj | Plošná, nebo cílená? | Jak se pozná nárok | Musí se žádat? | Výsledek |
+|---|---|---|---|---|---|
+| **Rakousko** | Klimabonus 2022–2024, 145–290 eur ročně (asi 3 500–7 000 Kč) | **plošná**, všem obyvatelům, výše podle regionu | Hlavní bydliště z registru obyvatel, účet od finanční správy | Ne | Přes 90 % převodem, ostatní poukázka poštou. Stál přes 4,1 mld. eur (asi 100 mld. Kč), víc než vynesla uhlíková daň. Zrušen kvůli rozpočtu. |
+| **Francie** | chèque énergie, 48–277 eur ročně (asi 1 200–6 700 Kč) | **cílená podle příjmu**, asi pětina domácností | Příjem z daňových údajů, adresa z daně z bydlení | Do roku 2023 ne | Čerpání 84 %. Po zrušení daně z bydlení stát přišel o adresy, musí se žádat a čerpání kleslo na odhadem 3–12 %. |
+| **Španělsko** | bono social térmico, od 50 eur (asi 1 200 Kč) podle klimatické zóny | **cílená**, příjemci sociálního tarifu | Automaticky příjemci sociálního tarifu elektřiny | Ne | Funguje automaticky, ale jen pro ty, kdo si dřív požádali o sociální tarif. |
+| **Irsko** | Fuel Allowance, 38 eur (asi 920 Kč) týdně po 28 týdnů | **cílená**, test příjmu | Senioři s testem příjmu, příjemci vybraných dávek | Jednou | Vyplácí se s dávkami, každý rok bez nové žádosti. |
+| **Polsko** | dodatek węglowy 2022, jednorázově 3 000 zł (asi 16 500 Kč), bez příjmového testu; jiná paliva měla vlastní příspěvek (pelety 3 000, topný olej 2 000, dřevo 1 000, LPG 500 zł) | **cílená podle paliva**, bez testu příjmu | Uhlí zapsané v registru zdrojů tepla | Ano, na obci | Registr si domácnosti vyplňovaly samy, platila proto jen přiznání do 11. 8. 2022. Obce kotle namátkově kontrolovaly. |
+| **Německo** | Klimageld, zatím nevyplácený | **plošná** (plán) | Daňové číslo a účet | Ne (plán) | Systém pro přímé platby se staví od roku 2021 a stále není hotový. Účet je evidovaný jen u 16 z 86 mil. daňových čísel. |
 {: .table .tabulka-vlevo}
+
+Plošné platby narazily na peníze nebo na chybějící systém: rakouská byla zrušena kvůli rozpočtu, německá se po letech stále nevyplácí. Cílené fungují tam, kde stát údaj o nároku už má (Francie do roku 2023, Španělsko, Irsko).
 
 Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/klibg), [ORF](https://orf.at/stories/3366925/), [ORF](https://orf.at/stories/3293206/), [vienna.at](https://www.vienna.at/klimabonus-faellt-weg-pendler-erhalten-neuen-steuer-ausgleich/9323774), [Hellowatt](https://www.hellowatt.fr/blog/fin-versement-automatique-cheque-energie/), [Consumo Responde](https://www.consumoresponde.es/artículos/el_bono_social_termico), [gov.ie](https://www.gov.ie/fuelallowance), [Infor](https://www.infor.pl/prawo/nowosci-prawne/5578929,Koniec-ze-zmiana-deklaracji-w-CEEB-aby-dostac-dodatek-weglowy.html), [gov.pl](https://www.gov.pl/attachment/6e7dd744-9419-4a2f-bcc7-6b06ae6dd7c1), [Murator: příspěvek na jiná paliva](https://muratordom.pl/prawo/formalnosci-budowlane/ustawa-o-wsparciu-dla-odbiorcow-ciepla-przyjeta-przez-rzad-kto-dostanie-doplate-do-ogrzewania-aa-qavY-pQGp-vDXU.html), [Murator](https://muratordom.pl/prawo/formalnosci-budowlane/zlozyles-wniosek-o-3000-zl-dodatku-weglowego-urzednicy-przyjda-i-sprawdza-czy-na-pewno-palisz-weglem-aa-fKHc-nTQT-1dHk.html), [Bundestag](https://www.bundestag.de/presse/hib/kurzmeldungen-1183566).
 
