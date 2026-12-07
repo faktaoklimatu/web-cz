@@ -333,7 +333,7 @@ Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje 
     title="Plošný návrh dá zranitelným málo, nejméně těm na uhlí"
     caption="Průměr na zranitelnou domácnost, Kč měsíčně v roce 2028, základní scénář"
     alt="Zdražení vytápění zranitelných domácností a průměrná částka, kterou by dostaly z návrhu PAQ a CVF a z našeho návrhu"
-    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>. Průměr zahrnuje i domácnosti, které by nedostaly nic. Cílená sleva a příplatek k důchodu: stejný rozpočet jako náš návrh (5,7 mld. Kč), stejné snižování podle příjmu, bez ohledu na palivo.'
+    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>. Průměr zahrnuje i domácnosti, které by nedostaly nic.'
 %}
 
 Kdyby šlo uhlí od dřeva odlišit u všech kotlů, stál by náš návrh 4,4 mld. Kč ročně, za roky 2028–2032 asi 12 mld. Kč.
