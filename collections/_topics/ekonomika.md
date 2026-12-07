@@ -130,11 +130,11 @@ subtopics:
   title:       "Dekarbonizace domácností"
   title-short: "Dekarbonizace domácností"
   series-short-lead: |
-    Tento text je součástí série o dekarbonizaci domácností: jak domácnosti opouštějí uhlí a plyn, koho by zavedení ETS2 zasáhlo a jak mu pomoci.
+    Tento text je součástí série o dekarbonizaci domácností: kdo je v pasti drahého fosilního topení, jak z ní domácnostem pomoci a jak to zaplatit.
   lead: |
-    České domácnosti topí stále méně uhlím a plynem, přechod ale neprobíhá u všech. Série ukazuje, jak se spotřeba domácností mění, které domácnosti by zavedení ETS2 zasáhlo nejvíc a jak jim pomoci.
+    Statisíce domácností s nízkými příjmy topí uhlím nebo plynem a na výměnu topení nemají. Série ukazuje, kdo to je, co by pro ně znamenalo ETS2 a jak jim pomoci tak, aby to zvládly.
   content:
+  - ets2-domacnosti-shrnuti
   - ets2-zranitelne-domacnosti
   - ets2-socialni-klimaticka-politika
-  - spotreba-fosilnich-paliv-domacnosti
 ---

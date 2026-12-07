@@ -2,8 +2,6 @@
 layout:      explainer
 title:       "České domácnosti topí stále méně uhlím a plynem"
 slug:        "spotreba-fosilnich-paliv-domacnosti"
-series-id:   "serie-dekarbonizace-domacnosti"
-series-order: "III"
 published:   2026-12-01
 cover-source-author:      "alpha innotec"
 cover-source-text:        "Unsplash"
@@ -74,5 +72,5 @@ Kdo na přechod nemá a koho by proto zasáhlo zdražení uhlí a plynu po zaved
 
 [^tc-2024]: [Energožrouti.cz](https://energozrouti.cz/clanek/trh-s-tepelnymi-cerpadly-v-cr-se-vraci-k-normalu-vyrobci-zustavaji-optimisticti); důvody poklesu podle AVTČ: [Ekolist.cz](https://ekolist.cz/cz/zpravodajstvi/zpravy/poptavka-po-tepelnych-cerpadlech-v-cr-prudce-klesa-loni-mezirocne-o-60-procent), [oEnergetice.cz](https://oenergetice.cz/energetika-v-cr/zajem-o-tepelna-cerpadla-v-cr-stagnuje-obor-jedna-se-statem-o-podpore).
 
-[^tc-energie]: Na 10 GJ tepla spálí starý kotel na uhlí s účinností kolem 60 % asi 16–17 GJ uhlí. Tepelné čerpadlo (sezónní topný faktor 2,5–3) spotřebuje 3,3–4 GJ elektřiny a zbytek, 6–6,7 GJ, vezme z okolního vzduchu nebo země. Viz [výpočet ceny tepla](#metodika).
+[^tc-energie]: Na 10 GJ tepla spálí starý kotel na uhlí s účinností kolem 60 % asi 16–17 GJ uhlí. Tepelné čerpadlo (sezónní topný faktor 2,5–3) spotřebuje 3,3–4 GJ elektřiny a zbytek, 6–6,7 GJ, vezme z okolního vzduchu nebo země. Viz [výpočet ceny tepla](/explainery/ets2-zranitelne-domacnosti#metodika).
 

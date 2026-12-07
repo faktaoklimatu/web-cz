@@ -24,17 +24,16 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok už tolik nezatíží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 240 tisícům domácností by bez pomoci jen přitížila, Česku by ale za roky 2028–2032 vynesla zhruba 155 miliard korun. Kdo pomoc potřebuje nejvíc a kde bydlí?
+  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok už tolik nezatíží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 240 tisícům domácností by bez pomoci jen přitížila. Kdo to je a kde bydlí?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Statisíce domácností dávají za energie neúměrně moc.** Asi 230 tisíc domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, už dnes dává za energie neúměrně velkou část příjmu. Skoro polovina z nich nemá rezervu ani na nečekaný výdaj, takže každé zdražení je zasáhne naplno.
+- **Statisíce domácností dávají za energie neúměrně moc.** Asi 230 tisíc domácností ze spodních dvou pětin podle příjmu, které topí uhlím, plynem nebo teplem z menší výtopny, už dnes dává za energie neúměrně velkou část příjmu. Skoro polovina z nich nemá rezervu ani na nečekaný výdaj, takže každé zdražení je zasáhne naplno.
 - **Dnes je ochrání pomoc s účty, odolnost jim dá až změna topení a zateplení.** Domácnost se zatepleným domem a tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští cenový šok s uhlím a plynem nezasáhne. Výměna kotle a zateplení ale stojí desítky až stovky tisíc korun a bez pomoci s penězi i se zařizováním na ni tyto domácnosti nedosáhnou.
-- **Pomoct mohou stát a obce:** penězi na výměnu zdroje a zateplení, platbou rovnou firmě, aby domácnost nemusela investici předfinancovat, a průvodcem, který s žádostí pomůže ([víc ve druhém dílu](/explainery/ets2-socialni-klimaticka-politika)).
 - **Od roku 2028 by k tomu mohla přibýt evropská povolenka ETS2, která by uhlí, plyn, benzín i naftu zdražila.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
-- **Zhruba 240 tisíc domácností by bez pomoci jen platilo víc.** Většina z nich (asi 63 %, 152 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než typový dům, polovina z nich by v rodinných domech na uhlí platila za topení o 600 až 1 100 Kč měsíčně víc, v domech na plyn o 340 až 600 Kč.
+- **Zhruba 240 tisíc domácností ze spodních tří desetin podle příjmu by ETS2 bez pomoci vzalo aspoň 1 % příjmu.** Většina z nich (asi 63 %, 152 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než typový dům, polovina z nich by v rodinných domech na uhlí platila za topení o 600 až 1 100 Kč měsíčně víc, v domech na plyn o 340 až 600 Kč.
 - **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny platí povolenky v ceně tepla už dnes (ETS1), ETS2 by jim topení nezdražilo.
-- **Peníze na pomoc by byly.** Povolenky by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun. Navrhujeme dočasnou měsíční platbu 300–870 Kč podle toho, čím domácnost topí, a výměnu zdrojů. Podrobně v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika).
+- **Peníze na pomoc by byly.** Jak pomoc nastavit, doručit a zaplatit, popisujeme ve [druhém dílu](/explainery/ets2-socialni-klimaticka-politika), celý příběh stručně shrnuje [manažerské shrnutí](/explainery/ets2-domacnosti-shrnuti).
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html dil="první" %}
@@ -174,7 +173,7 @@ Palivo ale nestačí. Stejné zdražení dopadne jinak na domácnost s vysokým 
     source='<a href="https://mpo.gov.cz/assets/cz/energetika/uspory-energie/aktuality/2026/11/Tematicky-report_Mikroregionalni_ukazatel_energeticke_chudoby_MF.pdf">Ministerstvo financí, Mikroregionální ukazatel energetické chudoby</a> (2026). Hranice SO ORP: <a href="https://vdp.cuzk.cz/">ČÚZK</a> přes balík <a href="https://github.com/jlacko/RCzechia">RCzechia</a>, zjednodušené. Ukazatel popisuje průměr území, ne jednotlivé domácnosti.'
 %}
 
-Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší smysl. Dnes by domácnostem pomohla s účty, natrvalo jim pomůže až nové topení. Jak takovou pomoc nastavit, doručit a zaplatit, ukazuje druhý díl.
+Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší smysl. Dnes by domácnostem pomohla s účty, natrvalo jim pomůže až nové topení. Jak takovou pomoc nastavit, doručit a zaplatit, ukazuje [druhý díl](/explainery/ets2-socialni-klimaticka-politika).
 
 {% include preview-box.html title="Pokračování série" slug="ets2-socialni-klimaticka-politika" %}
 
