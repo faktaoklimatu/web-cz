@@ -117,7 +117,7 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá a dosáhne skoro na všechny.** Zvýšila by slevu na poplatníka a mimořádně valorizovala důchody. Za roky 2028–2032 by ale stála asi 66 miliard korun, zhruba čtyřikrát víc než cílená platba. Zranitelným domácnostem by v průměru pokryla 46 % zdražení topení, cílená platba 85 %. Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu, cílenou ano. Obojí najednou mít nejde, je potřeba volit.
+**Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, snižuje zdanění práce a dosáhne skoro na všechny, stála by ale zhruba čtyřikrát víc než cílená platba.** Zvýšila by slevu na poplatníka a mimořádně valorizovala důchody a za roky 2028–2032 by stála asi 66 miliard korun. Zranitelným domácnostem by v průměru pokryla 46 % zdražení topení, cílená platba 85 %. Obojí najednou mít nejde, je potřeba volit.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
