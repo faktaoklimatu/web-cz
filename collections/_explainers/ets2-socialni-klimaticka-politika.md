@@ -124,6 +124,8 @@ Aby platba došla ke správným domácnostem, musí stát u každé znát tři v
 - **Daňová data chrání mlčenlivost.** Finanční správa může údaje z daňových přiznání předat jinému úřadu jen tam, kde to zákon výslovně umožňuje. ([daňový řád](https://www.zakonyprolidi.cz/cs/2009-280), § 52 a násl.) Podobně jsou chráněná data ČSSZ a Úřadu práce.
 - **Úřady nevědí, čím kdo topí.** Takový údaj v žádném použitelném státním registru není.
 
+**Co to znamená pro platbu:** nic z toho ji neznemožňuje, jen to musí řešit zákon, který ji zavede. Aby ČSSZ mohla přidat platbu k důchodu a úřad práce ověřit příjem bez dokladů od žadatele, musí zákon výslovně dovolit, aby si úřady potřebné údaje předaly. Jinak by je musela nosit sama domácnost a o platbu by jich požádalo méně. Údaj o vytápění ale žádný úřad nemá, ten domácnost doloží vždy.
+
 {% endcapture %}
 {% include expander.html name="data-statu" label="Na okraj: Co stát o domácnostech ví a proč je těžké data propojit" content=ex_data %}
 
