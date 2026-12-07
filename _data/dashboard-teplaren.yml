@@ -1,4 +1,4 @@
-timestamp: '2026-11-23'
+timestamp: '2026-12-07'
 highlights:
 - status: problematic
   number: 4
@@ -858,7 +858,7 @@ items:
   lon: 14.0
   lat: 50.65
   status: in-progress
-  status_text: Odchod od uhlí do roku 2029
+  status_text: Odchod od uhlí do roku 2030
   notes: V Trmicích je ve výstavbě nový kotel na biomasu (projekt podpořen z ModFondu) a blok na zemní plyn s paroplynovým cyklem (podpořený provozní podporou). Ve Střekově původní provozovatel soustavy nebyl schopen odchodu od uhlí. Po dohodě s městem zásobování teplem převzal ČEZ, který v roce 2025 zprovoznil novou plynovou kotelnu.
   owner: Skupina ČEZ
   owner_web: https://www.cez.cz/nextcez/cs/o-cez/vyrobni-zdroje/uhelne-elektrarny-a-teplarny/uhelne-elektrarny-a-teplarny-cez-v-cr/teplarna-trmice-58160
@@ -2168,8 +2168,8 @@ items:
   - name: Výroba sulfátové buničiny a papíru ve Štětí a související činnosti
     url: https://ippc.mzp.cz/ippc/ippc.nsf/%24pid/mzpr98ejgjbs
 mf_chp_shown_subsidies_total: 100555
-mf_chp_subsidies_total: 102698
-mf_subsidies_total: 215363
+mf_chp_subsidies_total: 102720
+mf_subsidies_total: 216667
 chp_shown_subsidies_total_accepted: 2595
 chp_subsidies_total_accepted: 2889
 num_households_ets2_total: 384724
