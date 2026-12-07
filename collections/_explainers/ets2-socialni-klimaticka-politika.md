@@ -244,9 +244,9 @@ Vedle platby:
 - **Dlouhodobě výměna zdroje a zateplení**, nejvíc v rodinných domech na uhlí, s plnou úhradou pro nejchudší, platbou rovnou firmě, průvodcem z obce a kontrolou cen i práce. Hranici zranitelnosti z naší analýzy by šlo použít i jako kritérium pro tyto dotace, například pro nárok na plnou úhradu výměny. Podporu renovací lze posílit i v SO ORP, které [mapa v prvním dílu](/explainery/ets2-zranitelne-domacnosti#mapa-chudoby) ukazuje jako nejohroženější.
 - **Platby by postupně ubývaly, investice přibývaly.**
 
-Výměnu zdroje ani zateplení přitom v bytě nájemník sám nezařídí, rozhoduje majitel domu nebo společenství vlastníků. Pro nájemníky proto zůstává platba hlavní pomocí déle.
+Výměnu zdroje ani zateplení přitom v bytě nájemník sám nezařídí, rozhoduje majitel domu nebo společenství vlastníků. Pro nájemníky proto zůstává platba hlavní pomocí déle. Nájemníků je mezi energeticky chudými velká část a dotační programy na ně zatím skoro nedosáhnou; jak motivovat majitele nájemních domů k renovaci, je otázka nad rámec tohoto textu.
 
-Vedle peněz může být stejně velkou překážkou kapacita. Polsko ani Irsko nenarazily na nedostatek dotací, ale na nedostatek firem, poradců a kontroly;[^demagog] irské domácnosti čekají na plně hrazenou renovaci kolem dvou let.[^ie-cekani] Síť průvodců, cenové stropy a ověřování nároku by proto bylo potřeba připravit předem.
+Vedle peněz může být stejně velkou překážkou kapacita. Polsko ani Irsko nenarazily na nedostatek dotací, ale na nedostatek firem, poradců a kontroly;[^demagog] irské domácnosti čekají na plně hrazenou renovaci kolem dvou let.[^ie-cekani] Síť průvodců, cenové stropy a ověřování nároku by proto bylo potřeba připravit předem. Obce, které své lidi znají nejlíp, přitom už dnes nemají dost lidí ani na stávající agendu. Průvodce by proto měl platit plán ze Sociálního klimatického fondu, ne rozpočet obcí.
 
 ## Kde na to vzít?
 {: #financovani}
