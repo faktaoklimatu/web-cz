@@ -598,9 +598,9 @@
     // Bodový graf: náklad (x) proti vrácené části zdražení (y), jeden bod = jedno pravidlo
     // pohled na část vráceného zdražení: plná výše (2028–2029), průměr za období, poslední rok 2032 (naše pravidla na 25 %)
     // hlavní ukazatel (30. 11. 2026): zranitelné domácnosti, kterým i po platbě ETS2 bere aspoň 1 % příjmu (tis.); méně = lépe
-    var KOMP_POHLEDY = [{ key: 'zatez_tis', label: '2028', cap: 'v roce 2028 (plná výše)' },
-                        { key: 'zatez_obdobi_tis', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
-                        { key: 'zatez_2032_tis', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
+    var KOMP_POHLEDY = [{ key: 'zatez_tis', nk: 'naklad_mld', xlab: 'Stálo by v roce 2028, mld. Kč', label: '2028', cap: 'v roce 2028 (plná výše)' },
+                        { key: 'zatez_obdobi_tis', nk: 'naklad_obdobi_mld', xlab: 'Stálo by za celé období 2028–2032, mld. Kč', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
+                        { key: 'zatez_2032_tis', nk: 'naklad_2032_mld', xlab: 'Stálo by v roce 2032, mld. Kč', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
     var kompPohled = KOMP_POHLEDY[0];
     var kompenzace = mount('kompenzace', function (svg, w, data) {
         var V = kompPohled.key, ZR = 240;   // zranitelné domácnosti celkem (tis., díl I; 11_kompenzace_parametry zatez1_bez_platby_tis); y = kolika pomoc vyrovná zdražení
@@ -612,30 +612,26 @@
         var m = { l: sirkaOsyY(svg, y, 5, pct), r: 12 };
         var top = caption(svg, svg.node().dataset.caption.replace(/v[\s\u00a0]letech plné výše/, kompPohled.cap), w) + 14;
         var plotH = Math.max(260, Math.min(380, w * 0.6));
-        var xmax = Math.ceil(d3.max(data, function (d) { return +d.naklad_mld; }) * 1.25 / 2) * 2;
+        var NK = kompPohled.nk;
+        var xmax = Math.ceil(d3.max(data, function (d) { return +d[NK]; }) * 1.25 / 2) * 2;
         var x = d3.scaleLinear().domain([0, xmax]).range([m.l, w - m.r]);
         y.range([top + plotH, top]);
-        // cílová oblast: levně a pomůže hodně domácnostem
-        var XZ = xmax / 2;
-        svg.append('rect').attr('x', x(0)).attr('y', y(240)).attr('width', x(XZ) - x(0)).attr('height', y(170) - y(240)).attr('fill', COL.pozadi).attr('rx', 4);
-        var zona = svg.append('text').attr('y', y(170) - 8).attr('font-size', 12).attr('font-weight', 700).attr('fill', COL.ets2);
-        wrap(zona, 'levně a pomůže hodně domácnostem', x(0) + 6, x(XZ) - x(0) - 8, 14);
         osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zranitelných, kterým platba vyrovná zdražení', true, pct);
         osaX(svg.append('g').attr('transform', 'translate(0,' + (y(0) + 6) + ')'), x, x.ticks(5), function (v) { return cz(v); });
-        axisText(svg.append('text')).attr('x', w - m.r).attr('y', y(0) + 44).attr('text-anchor', 'end').text('Stálo by ročně, mld. Kč');
+        axisText(svg.append('text')).attr('x', w - m.r).attr('y', y(0) + 44).attr('text-anchor', 'end').text(kompPohled.xlab);
 
         // popisky: cílená pravidla pod sebou vpravo od hloučku s vodicí čarou, ostatní vedle bodu
                 var bodTip = function (d) {
-            return '<b>' + d.popisek + '</b><br>stálo by ' + cz(d.naklad_mld, 1) + ' mld. Kč ročně<br>zranitelným by šlo ' + d.k_zranitelnym_pct +
-                ' % peněz<br>vyrovnala by zdražení ' + cz(val(d)) + ' tis. z ' + ZR + ' tis. zranitelných (' + kompPohled.label + ')<br>zátěž aspoň 1 % příjmu by zůstala ' + cz(d[V]) + ' tis.<br>platba pokryje v průměru ' + d.pokryti_pct + ' % jejich zdražení (2028)<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
+            return '<b>' + d.popisek + '</b><br>' + kompPohled.xlab.replace(', mld. Kč', '') + ' ' + cz(d[NK], 1) + ' mld. Kč<br>zranitelným by šlo ' + d.k_zranitelnym_pct +
+                ' % peněz<br>vyrovnala by zdražení ' + cz(val(d)) + ' tis. z ' + ZR + ' tis. zranitelných (' + kompPohled.label + ')<br>zátěž aspoň 1 % příjmu by zůstala ' + cz(d[V]) + ' tis.<br>platba pokryje v průměru ' + (V === 'zatez_obdobi_tis' ? d.pokryti_obdobi_pct : d.pokryti_pct) + ' % jejich zdražení (' + (V === 'zatez_obdobi_tis' ? '2028–2032' : '2028') + ')<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
         };
         svg.selectAll('circle.bod').data(data).join('circle').attr('class', 'bod')
-            .attr('cx', function (d) { return x(+d.naklad_mld); }).attr('cy', function (d) { return y(val(d)); }).attr('r', 7)
+            .attr('cx', function (d) { return x(+d[NK]); }).attr('cy', function (d) { return y(val(d)); }).attr('r', 7)
             .attr('fill', function (d) { return isCil(d) ? COL.ets2 : d.pravidlo === 'paq_balik' ? COL.paq : COL.ostatni; }).attr('stroke', '#fff').attr('stroke-width', 1.5)
             .on('mousemove', function (ev, d) { showTip(ev, bodTip(d)); }).on('mouseleave', hideTip);
         // popisky vedle bodu; když by přetekly vpravo, jdou vlevo od bodu
         data.forEach(function (d) {
-            var cx = x(+d.naklad_mld), levo = cx > (m.l + w - m.r) / 2;
+            var cx = x(+d[NK]), levo = cx > (m.l + w - m.r) / 2;
             svg.append('text').attr('x', cx + (levo ? -12 : 12)).attr('y', y(val(d)) + 4)
                 .attr('text-anchor', levo ? 'end' : 'start').attr('font-size', 12)
                 .attr('font-weight', isCil(d) ? 700 : 400).attr('fill', isCil(d) ? COL.ets2 : T.text).text(d.popisek);
