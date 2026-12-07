@@ -93,7 +93,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Těmto domácnostem ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Podpora by proto měla odstupňovat, kolik domácnost doplatí, podle toho, kolik zvládne. Někomu postačí dotace 60 nebo 80 %, nejchudším plná úhrada. Spoluúčast lze navíc rozložit: ve Francii si majitelé mohou na renovaci půjčit a půjčku splatí až při prodeji domu nebo z dědictví.[^par] Vždy ale platí, že peníze jdou rovnou firmě a domácnost provede celou změnou průvodce z obce. Tak to dělají Rakousko a Slovinsko. Posílit kapacity obcí doporučuje i CDE.
 
-**Vyšlo by to.** Výměna zdroje ve všech 66 tisících domech by do roku 2032 stála 4,0–5,3 miliardy korun ročně, síť průvodců asi čtvrt miliardy. Z plánu, který má asi 7 miliard ročně, by to šlo zaplatit, pokud peníze dostanou nejdřív ti, kdo by sami neinvestovali.
+**Vyšlo by to.** Výměna zdroje ve všech 66 tisících domech na uhlí by do roku 2032 stála 4,0–5,3 miliardy korun ročně, síť průvodců asi čtvrt miliardy. Plán má asi 7 miliard ročně, takže by zbyly peníze i na zateplení, přednostně zranitelných domů na plyn. Podmínkou je, aby peníze dostali nejdřív ti, kdo by sami neinvestovali.
 
 
 ## Proč k tomu dočasná platba?
