@@ -23,28 +23,28 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Statisíce domácností dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Dočasná měsíční platba je ochrání, dokud se k nim nedostane výměna kotle nebo zateplení, které jim dají trvalou odolnost. Za roky 2028–2032 by stála asi 17 miliard korun. Zaplatit ji jde z výnosu evropské povolenky ETS2, který by za stejné období dosáhl zhruba 155 miliard. Jak platbu nastavit, jak ji doručit a v čem se liší od jiných návrhů?
+  Statisíce domácností dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Dočasná měsíční platba je ochrání, dokud se k nim nedostane výměna kotle nebo zateplení, které jim dají trvalou odolnost. Za roky 2028–2032 by stála asi 16 miliard korun. Zaplatit ji jde z výnosu evropské povolenky ETS2, který by za stejné období dosáhl zhruba 155 miliard. Jak platbu nastavit, jak ji doručit a v čem se liší od jiných návrhů?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Domácnostem, které na výměnu topení nemají, by pomohla dočasná měsíční platba podle toho, čím topí:** 950 Kč pro rodinný dům na uhlí, 510 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Platba by byla dočasná, most do doby, než se k domácnostem dostane výměna zdroje nebo zateplení: od roku 2030 by klesala a po roce 2032 skončila. Platba by nepodléhala exekuci a nezapočítávala by se do příjmu pro jiné dávky.
+- **Domácnostem, které na výměnu topení nemají, by pomohla dočasná měsíční platba podle toho, čím topí:** 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Platba by byla dočasná, most do doby, než se k domácnostem dostane výměna zdroje nebo zateplení: od roku 2030 by klesala a po roce 2032 skončila. Platba by nepodléhala exekuci a nezapočítávala by se do příjmu pro jiné dávky.
 - **Platba motivaci k přechodu nesnižuje.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu se domácnosti vyplatí stejně jako bez ní a cenový signál ETS2 zůstává. Postupně klesá, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok se řídí tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle platbu neztratí.
 - **Platba dává dočasnou ochranu hned, odolnost dá výměna kotle a hlavně zateplení.** ETS2 by zdražilo topení od roku 2028, výměna zdroje ale trvá roky. Platba domácnostem pomůže překlenout dobu, než se k nim investice dostanou.
-- **Za roky 2028–2032 by stála asi 17 miliard korun a dostalo by ji asi 1,1 milionu domácností s nízkými příjmy, zhruba 2,7 milionu lidí.** Je to zlomek výnosu z povolenek za stejné období (zhruba 155 miliard). Zranitelným domácnostem by platba pokryla v průměru 83 % zdražení topení. Ze 206 tisíc zranitelných domácností, kterým by ETS2 bez pomoci vzalo aspoň 1 % příjmu, by po platbě nad touto hranicí zůstalo v prvním roce jen 42 tisíc.
+- **Za roky 2028–2032 by stála asi 16 miliard korun a dostalo by ji asi 1,1 milionu domácností s nízkými příjmy, zhruba 2,7 milionu lidí.** Je to zlomek výnosu z povolenek za stejné období (zhruba 155 miliard). Zranitelným domácnostem by platba pokryla v průměru 85 % zdražení topení. Ze 240 tisíc zranitelných domácností, kterým by ETS2 bez pomoci vzalo aspoň 1 % příjmu, by po platbě nad touto hranicí zůstalo v prvním roce jen 48 tisíc.
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, k důchodu a pro ostatní jednoduchou žádost, se kterou pomohou obce.
 - **Návrh Sociálního klimatického plánu s přímou pomocí zatím nepočítá**, přestože ji evropská pravidla dovolují. Upozorňuje na to například veřejný ochránce práv nebo Centrum pro dopravu a energetiku. Platbu jde zaplatit z výnosů z dražeb ETS2, v plánu i mimo něj; volba je na politicích.
-- **Plošná i cílená pomoc mají své výhody, nejde ale mít obojí najednou.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Za roky 2028–2032 by ale stála asi 66 miliard, skoro čtyřikrát víc než cílená platba, a nad hranicí zranitelnosti (zdražení aspoň 1 % příjmu) by po ní zůstalo 94 tisíc zranitelných domácností, po cílené platbě v prvním roce 42 tisíc. V průměru by jim pokryla 46 % zdražení topení, cílená platba 83 %. Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
+- **Plošná i cílená pomoc mají své výhody, nejde ale mít obojí najednou.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Za roky 2028–2032 by ale stála asi 66 miliard, zhruba čtyřikrát víc než cílená platba, a nad hranicí zranitelnosti (zdražení aspoň 1 % příjmu) by po ní zůstalo 106 tisíc zranitelných domácností, po cílené platbě v prvním roce 48 tisíc. V průměru by jim pokryla 46 % zdražení topení, cílená platba 85 %. Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html dil="druhý" %}
 
 ## Co by domácnostem pomohlo?
 
-[První díl](/explainery/ets2-zranitelne-domacnosti) ukázal, že statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Každé zdražení je proto zasáhne naplno, a zhruba 206 tisícům domácností by bez pomoci přitížilo i ETS2.
+[První díl](/explainery/ets2-zranitelne-domacnosti) ukázal, že statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Každé zdražení je proto zasáhne naplno, a zhruba 240 tisícům domácností by bez pomoci přitížilo i ETS2.
 
 ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. **Pomohou jim proto dvě věci: dnes je ochrání platba, odolnost natrvalo dá nové topení a zateplení.** **Dlouhodobě investice** do výměny zdrojů a renovací, které odstraní příčinu, a **krátkodobě most**, který jim pomůže platit vyšší účty, než se k nim investice dostanou. Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
 
-**Navrhujeme proto dočasnou měsíční platbu** domácnostem s nízkými příjmy podle toho, čím topí, od 300 do 950 Kč. Za roky 2028–2032 by stála asi 17 miliard korun, zlomek z výnosu povolenek. Jak by vypadala, jak ji doručit a jak zaplatit, popisujeme [níže](#jaká-je-rozumná-cesta-pro-česko).
+**Navrhujeme proto dočasnou měsíční platbu** domácnostem s nízkými příjmy podle toho, čím topí, od 300 do 870 Kč. Za roky 2028–2032 by stála asi 16 miliard korun, zlomek z výnosu povolenek. Jak by vypadala, jak ji doručit a jak zaplatit, popisujeme [níže](#jaká-je-rozumná-cesta-pro-česko).
 
 ## Co zatím obsahuje český plán?
 
@@ -56,8 +56,8 @@ ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle neb
 
 První verze plánu, kterou připravilo [Ministerstvo životního prostředí](https://mzp.gov.cz/cz/agenda/prehled-dotaci/socialni-klimaticky-fond), dává peníze do renovací rodinných a bytových domů, stavby dostupných nájemních bytů, přestavby ubytoven, poradenství a veřejné dopravy. Z pohledu dopadů ETS2 má ale několik slabin:
 
-- **Žádný most.** Přímou podporu plán vylučuje s odkazem na dávky. Domácnost na uhlí by ale od roku 2028 platila za vytápění kolem 1 000 Kč měsíčně navíc dřív, než se k ní renovace dostane.
-- **Málo výměn kotlů.** Z 38 800 podpořených rodinných domů má jít jen asi 7 200 o výměnu zdroje vytápění. Zranitelných domácností v domech na uhlí je přitom 29–46 tisíc a na plyn 79–107 tisíc.
+- **Žádný most.** Přímou podporu plán vylučuje s odkazem na dávky. Domácnost na uhlí by ale od roku 2028 platila za vytápění kolem 900 Kč měsíčně navíc dřív, než se k ní renovace dostane.
+- **Málo výměn kotlů.** Z 38 800 podpořených rodinných domů má jít jen asi 7 200 o výměnu zdroje vytápění. Zranitelných domácností v domech na uhlí je přitom 55–77 tisíc a na plyn 71–98 tisíc.
 - **Výměny necílí na palivo.** Renovace cílí na příjem a energetickou třídu domu, ne na to, čím se v něm topí. U investice to přitom jde: starý kotel na uhlí se při výměně fyzicky odstraní. Podporu tak může dostat i domácnost, které by zavedení ETS2 účty skoro nezvýšilo, třeba v domě, kde se topí dřevem.
 - **Nájemní byty pomohou až za roky.** Nové nájemní byty do fondu patří: nabízejí bydlení tam, kde se renovace nevyplatí. Program na ně dává 560 milionů eur, převážně jako zvýhodněný úvěr, který se do programu vrací. Zranitelným domácnostem ale pomohou až po dostavbě, ne v prvních letech ETS2.
 - **Doprava neřeší okamžitý dopad.** Investice do veřejné a poptávkové dopravy jsou podle [Centra pro dopravu a energetiku](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) dlouhodobé a zranitelní na jejich účinek můžou čekat roky. CDE se také ptá, zda nákup bezemisních autobusů opravdu míří na dopravní chudobu.
@@ -87,9 +87,9 @@ I dobře nastavené investice ale potřebují roky, než se dostanou ke všem. D
 
 Na přechodné období má stát v zásadě pět možností:
 
-1. **Nedělat nic.** Náklad by nesly domácnosti, které se mu nemohou vyhnout, a rostl by tlak na odklad nebo oslabení ETS2. Důchody se sice valorizují o inflaci, takže část zdražení se důchodcům vrátí sama. ETS2 by ale zvedlo ceny jen asi o půl procenta, kdežto zranitelným domácnostem s důchodcem by zdražení vytápění vzalo 2,1 % příjmu. Valorizace by jim tak vrátila zhruba čtvrtinu, a to s ročním zpožděním.[^silc]
-2. **Plošné kompenzace.** Návrh PAQ Research a CVF zvyšuje slevu na poplatníka a mimořádně valorizuje důchody. Je jednoduchý, využívá existující systémy a sleduje i jiné cíle, například nižší zdanění práce s nízkými příjmy. Dohromady by dosáhl skoro na všechny zranitelné domácnosti, ale dal by jim v průměru jen asi 260 Kč měsíčně, protože sleva i valorizace jdou všem stejně, bez ohledu na to, čím topí. Domácnostem na uhlí by pokryl jen pětinu zdražení. Přitom by za roky 2028–2032 stál asi 66 miliard, skoro čtyřikrát víc než cílená platba ([srovnání níže](#jak-si-stojí-návrh-paq-research-a-cvf)).
-3. **Cílená sleva na dani a příplatek k důchodu.** Slevu na poplatníka a důchod by šlo zvýšit jen domácnostem s nízkými příjmy. Se stejným rozpočtem jako naše platba v plné výši (6 miliard ročně) by dosáhly na podobný podíl zranitelných, peníze by se ale rozdělily mezi 2,2 milionu domácností bez ohledu na to, čím topí. Zranitelným domácnostem by pokryly asi dvě pětiny zdražení vytápění, domům na uhlí víc než čtvrtinu, a zátěž aspoň 1 % příjmu by zůstala 94 tisícům z nich (u cílené platby 42 tisícům). Víc než polovina peněz by přitom šla domácnostem, kterým by ETS2 topení nezdražilo, například na teple z velkých tepláren nebo na elektřinu. Kdyby se sleva omezila jen na domácnosti topící uhlím a plynem, stát by stejně musel vědět, čím kdo topí, a pak je jednodušší platit rovnou podle paliva. Aby zátěž snížily stejně jako cílená platba, musely by stát skoro třikrát tolik. Minuly by navíc 14 % zranitelných domácností, kde nikdo nepracuje ani nepobírá důchod, a sleva na dani nepomůže tomu, kdo skoro žádnou daň neplatí.[^silc]
+1. **Nedělat nic.** Náklad by nesly domácnosti, které se mu nemohou vyhnout, a rostl by tlak na odklad nebo oslabení ETS2. Důchody se sice valorizují o inflaci, takže část zdražení se důchodcům vrátí sama. ETS2 by ale zvedlo ceny jen asi o půl procenta, kdežto zranitelným domácnostem s důchodcem by zdražení vytápění vzalo 1,9 % příjmu. Valorizace by jim tak vrátila jen o něco víc než čtvrtinu, a to s ročním zpožděním.[^silc]
+2. **Plošné kompenzace.** Návrh PAQ Research a CVF zvyšuje slevu na poplatníka a mimořádně valorizuje důchody. Je jednoduchý, využívá existující systémy a sleduje i jiné cíle, například nižší zdanění práce s nízkými příjmy. Dohromady by dosáhl skoro na všechny zranitelné domácnosti, ale dal by jim v průměru jen asi 260 Kč měsíčně, protože sleva i valorizace jdou všem stejně, bez ohledu na to, čím topí. Domácnostem na uhlí by pokryl jen čtvrtinu zdražení. Přitom by za roky 2028–2032 stál asi 66 miliard, zhruba čtyřikrát víc než cílená platba ([srovnání níže](#jak-si-stojí-návrh-paq-research-a-cvf)).
+3. **Cílená sleva na dani a příplatek k důchodu.** Slevu na poplatníka a důchod by šlo zvýšit jen domácnostem s nízkými příjmy. Se stejným rozpočtem jako naše platba v plné výši (5,7 miliardy ročně) by dosáhly na podobný podíl zranitelných, peníze by se ale rozdělily mezi 2,2 milionu domácností bez ohledu na to, čím topí. Zranitelným domácnostem by pokryly asi dvě pětiny zdražení vytápění, domům na uhlí necelou třetinu, a zátěž aspoň 1 % příjmu by zůstala 105 tisícům z nich (u cílené platby 48 tisícům). Víc než polovina peněz by přitom šla domácnostem, kterým by ETS2 topení nezdražilo, například na teple z velkých tepláren nebo na elektřinu. Kdyby se sleva omezila jen na domácnosti topící uhlím a plynem, stát by stejně musel vědět, čím kdo topí, a pak je jednodušší platit rovnou podle paliva. Aby zátěž snížily stejně jako cílená platba, musely by stát skoro dvaapůlkrát tolik. Minuly by navíc 12 % zranitelných domácností, kde nikdo nepracuje ani nepobírá důchod, a sleva na dani nepomůže tomu, kdo skoro žádnou daň neplatí.[^silc]
 4. **Zásahy do cen.** Stropy nebo nižší DPH na paliva se zavádějí nejsnáz, ale cenový signál oslabují nejvíc. Maďarsko zavedlo plošný cenový strop:[^hu-rekk] stát domácnostem garantoval nízkou regulovanou cenu plynu a elektřiny a rozdíl proti tržní ceně doplácel. Bylo to drahé a domácnosti topící dřevem nebo uhlím z toho neměly nic.
 5. **Cílená přímá platba podle paliva.** Pomůže hned, signál neoslabí a stojí zlomek výnosu z povolenek.
 
@@ -97,7 +97,7 @@ Na přechodné období má stát v zásadě pět možností:
 
 **Dočasná a postupně klesající.** Platba by šla dva roky v plné výši, pak by každý rok klesla o čtvrtinu a po roce 2032 by skončila. Domácnostem s důchodcem by se od roku 2029 snížila o valorizaci důchodu: ETS2 by zvýšilo ceny asi o půl procenta a o tolik by vzrostly i důchody, v průměru asi o 165 Kč měsíčně na domácnost. Domácnost dopředu ví, že ochrana končí a že se vyplatí využít podporu na výměnu zdroje. Nárok by se řídil palivem k rozhodnému dni při zavedení ETS2 v roce 2028, takže přechod na čistší zdroj by platbu neukončil a výměnu by netrestal. Domácnost, která kotel vymění dřív, si platbu ponechá a navíc ušetří na účtech.
 
-**Malá částka, velký rozdíl pro málo lidí.** Asi 6 mld. Kč v prvním roce, pak méně, za celé období 2028–2032 asi 17 mld. Kč, je zlomek výnosu z povolenek a v porovnání s cenovými šoky posledních let je to málo. Pro rodinu v domě na uhlí s příjmem kolem 30 tisíc měsíčně ale jde asi o 3 % příjmu. Zkušenost z Francie, kde zdražení paliv bez viditelné kompenzace vyvolalo protesty žlutých vest, ukazuje, že bez ochrany nejslabších může celá politika narazit.
+**Malá částka, velký rozdíl pro málo lidí.** Asi 5,7 mld. Kč v prvním roce, pak méně, za celé období 2028–2032 asi 16 mld. Kč, je zlomek výnosu z povolenek a v porovnání s cenovými šoky posledních let je to málo. Pro rodinu v domě na uhlí s příjmem kolem 30 tisíc měsíčně ale jde asi o 3 % příjmu. Zkušenost z Francie, kde zdražení paliv bez viditelné kompenzace vyvolalo protesty žlutých vest, ukazuje, že bez ochrany nejslabších může celá politika narazit.
 
 Domácnosti přitom platí povolenky už dnes, v ceně elektřiny a tepla z velkých tepláren v ETS1, a kompenzaci za ně nedostávají. Na rozdíl od ETS1 ale pravidla ETS2 přímé platby výslovně počítají jako součást Sociálního klimatického fondu.
 
@@ -127,7 +127,7 @@ Aby platba došla ke správným domácnostem, musí stát u každé znát tři v
 {% endcapture %}
 {% include expander.html name="data-statu" label="Na okraj: Co stát o domácnostech ví a proč je těžké data propojit" content=ex_data %}
 
-Když údaj chybí, musí si domácnost zažádat sama. Superdávku, o kterou se žádá, čerpá jen čtvrtina až polovina oprávněných.[^necerpani] Jednoduchou podporu ale lidé čerpají: jednorázový příspěvek 5 000 Kč na dítě z roku 2022 s mírnými podmínkami dostalo přes 80 % oprávněných dětí.[^prispevek-5000] Ze zranitelných domácností podle našeho výpočtu pobírá dávky na bydlení jen 18 %, v rodinných domech na uhlí jen 2 %.[^silc]
+Když údaj chybí, musí si domácnost zažádat sama. Superdávku, o kterou se žádá, čerpá jen čtvrtina až polovina oprávněných.[^necerpani] Jednoduchou podporu ale lidé čerpají: jednorázový příspěvek 5 000 Kč na dítě z roku 2022 s mírnými podmínkami dostalo přes 80 % oprávněných dětí.[^prispevek-5000] Ze zranitelných domácností podle našeho výpočtu pobírá dávky na bydlení jen 17 %, v rodinných domech na uhlí jen 4 %.[^silc]
 
 ## Jak to dělají jinde?
 
@@ -161,7 +161,7 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 
 Žádný nástroj sám nestačí. Přímá platba pomůže hned, ale dům na uhlí zůstane domem na uhlí. Výměna zdroje pomůže natrvalo, ale trvá roky.
 
-**Proč platba nemíří přímo na zranitelné domácnosti?** Zranitelnost, jak ji měříme v [prvním dílu](/explainery/ets2-zranitelne-domacnosti) (domácnost s nízkými příjmy, která dává za energie víc než dvojnásobek typické domácnosti a které by ETS2 vzalo aspoň 1 % příjmu), stát ověřit neumí: nezná výdaje domácností za energie, a tedy ani to, kdo je energeticky chudý. Taková podmínka by navíc trestala úspory, protože kdo by ušetřil, ztratil by nárok. Pravidlo proto stojí na tom, co ověřit jde: na příjmu a hlavním zdroji vytápění. **Oprávněných domácností je tak víc než zranitelných:** platbu by dostalo asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, a protože uhlí od dřeva u ručních kotlů odlišit nejde, i část domů na dřevo. Mezi nimi je 180 tisíc zranitelných, 88 % ze všech. Zbytek peněz dostanou domácnosti, kterým ETS2 topení také zdraží, jen zatím nejsou energeticky chudé nebo je zdražení stojí méně než 1 % příjmu, a domy na dřevo, kterým ho nezdraží.[^silc]
+**Proč platba nemíří přímo na zranitelné domácnosti?** Zranitelnost, jak ji měříme v [prvním dílu](/explainery/ets2-zranitelne-domacnosti) (domácnost ve spodních třech desetinách podle příjmu, které by ETS2 vzalo aspoň 1 % příjmu), stát ověřit neumí: nezná spotřebu domácností, a tedy ani to, o kolik by jim ETS2 topení zdražilo. Taková podmínka by navíc trestala úspory, protože kdo by ušetřil, ztratil by nárok. Pravidlo proto stojí na tom, co ověřit jde: na příjmu a hlavním zdroji vytápění. **Oprávněných domácností je tak víc než zranitelných:** platbu by dostalo asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, a protože uhlí od dřeva u ručních kotlů odlišit nejde, i část domů na dřevo. Mezi nimi je 210 tisíc zranitelných, 87 % ze všech. Zbytek peněz dostanou domácnosti, kterým ETS2 topení také zdraží, jen mají vyšší příjem nebo je zdražení stojí méně než 1 % příjmu, a domy na dřevo, kterým ho nezdraží.[^silc]
 
 <script type="application/json" id="graf-opravneni-data">{{ site.data.ets2.opravneni | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -180,15 +180,15 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 
 | | plyn | tuhá paliva | teplo ze zdroje v ETS2 |
 |---|---|---|---|
-| rodinný dům | 510 Kč | 950 Kč | – |
-| byt | 360 Kč | – | 300 Kč |
+| rodinný dům | 490 Kč | 870 Kč | – |
+| byt | 340 Kč | – | 300 Kč |
 {: .table .tabulka-vlevo}
 
-Částky jsou měsíční a odpovídají průměrnému zdražení hlavního zdroje vytápění zranitelných domácností v dané skupině, benzín a naftu platba nevyrovnává. Kdyby o platbu požádali všichni oprávnění, stála by v plné výši 6 mld. Kč ročně, dostalo by ji 88 % zranitelných domácností a v průměru by jim pokryla 83 % zdražení vytápění. Skutečný náklad bude nižší, protože část oprávněných, kterým platba nepřijde automaticky s důchodem, o ni nepožádá; o stejnou část bude ale nižší i pomoc. Zdražení by i po platbě vzalo aspoň 1 % příjmu (hranice zranitelnosti) 42 tisícům z 206 tisíc zranitelných domácností. **Platba by se řídila jen hlavním zdrojem vytápění**, protože ten jde doložit. Zbylých 12 % zranitelných by proto nedostalo nic: topí hlavně elektřinou, dřevem nebo teplem z velké teplárny a ETS2 by jim zdražilo jen plyn nebo uhlí, které používají vedle hlavního zdroje, například na vaření, ohřev vody nebo přitápění.[^silc]
+Částky jsou měsíční a odpovídají průměrnému zdražení hlavního zdroje vytápění zranitelných domácností v dané skupině, benzín a naftu platba nevyrovnává. Kdyby o platbu požádali všichni oprávnění, stála by v plné výši 5,7 mld. Kč ročně, dostalo by ji 87 % zranitelných domácností a v průměru by jim pokryla 85 % zdražení vytápění. Skutečný náklad bude nižší, protože část oprávněných, kterým platba nepřijde automaticky s důchodem, o ni nepožádá; o stejnou část bude ale nižší i pomoc. Zdražení by i po platbě vzalo aspoň 1 % příjmu (hranice zranitelnosti) 48 tisícům z 240 tisíc zranitelných domácností. **Platba by se řídila jen hlavním zdrojem vytápění**, protože ten jde doložit. Zbylých 13 % zranitelných (asi 32 tisíc) by proto nedostalo nic: topí hlavně elektřinou, dřevem nebo teplem z velké teplárny a ETS2 by jim zdražilo jen plyn nebo uhlí, které používají vedle hlavního zdroje, například na vaření, ohřev vody nebo přitápění.[^silc]
 
-**Slabé místo je doklad o palivu.** Kontrola kotle na tuhá paliva sama neodliší uhlí od dřeva. Vyřadit jde jen domy s kotlem, který uhlí spálit neumí: automatickým kotlem na pelety nebo speciálním zplyňovacím kotlem na dřevo. Takové kotle má podle odhadu z šetření ČSÚ ENERGO 2021 jen desetina až něco přes třetinu domů topících biomasou, zbytek má ruční kotel na uhlí i dřevo.[^kotle] Ruční kotel je výrobcem určen pro obě paliva a revize i kontrola spalinové cesty zapisují zařízení, ne to, co v něm domácnost skutečně pálí. U takového domu proto nejde doložit, že uhlím netopí. Platbu by tak dostala i většina domů na dřevo, kterým by ETS2 topení nezdražilo. Počítáme proto s tím, že ji dostanou domy s ručním kotlem, tedy asi 64 % domů na dřevo. Platba tím zdraží z 4,6 na 6 mld. Kč ročně; kdyby šlo vyřadit jen automatické kotle, stála by 6,7 mld.[^silc] Čestné prohlášení o palivu tomu nezabrání, protože co kdo pálí, se zpětně ověřit nedá; ověřit jde jen typ kotle.
+**Slabé místo je doklad o palivu.** Kontrola kotle na tuhá paliva sama neodliší uhlí od dřeva. Vyřadit jde jen domy s kotlem, který uhlí spálit neumí: automatickým kotlem na pelety nebo speciálním zplyňovacím kotlem na dřevo. Takové kotle má podle odhadu z šetření ČSÚ ENERGO 2021 jen desetina až něco přes třetinu domů topících biomasou, zbytek má ruční kotel na uhlí i dřevo.[^kotle] Ruční kotel je výrobcem určen pro obě paliva a revize i kontrola spalinové cesty zapisují zařízení, ne to, co v něm domácnost skutečně pálí. U takového domu proto nejde doložit, že uhlím netopí. Platbu by tak dostala i většina domů na dřevo, kterým by ETS2 topení nezdražilo. Počítáme proto s tím, že ji dostanou domy s ručním kotlem, tedy asi 64 % domů na dřevo. Platba tím zdraží z 4,4 na 5,7 mld. Kč ročně; kdyby šlo vyřadit jen automatické kotle, stála by 6,3 mld.[^silc] Čestné prohlášení o palivu tomu nezabrání, protože co kdo pálí, se zpětně ověřit nedá; ověřit jde jen typ kotle.
 
-**Platba by vyžadovala kotel, který se smí provozovat.** Od září 2024 je zakázaný provoz kotlů 1. a 2. emisní třídy a kotlů bez doložené třídy. Platnou revizi takový kotel nedostane, a platbu by proto nedostal ani dům, který jím topí. Těsně před zákazem jich podle Ministerstva životního prostředí topilo asi 150 tisíc a obce je kontrolují hlavně na udání.[^zakaz-kotlu] Podmínka by snížila náklad platby a dala domácnostem další důvod zákaz dodržet. Zasáhla by ale i chudé domy na uhlí, které na výměnu nemají. Ty by proto místo platby měly dostat přednostně výměnu zdroje zdarma s poradcem ([víc výše](#vymena-zdarma)). Hrubým odhadem má zakázaný kotel asi pětina domů na uhlí a dvě pětiny domů na dřevo s ručním kotlem. Kdyby jich do roku 2028 neubylo, platbu by nedostalo asi 90 tisíc oprávněných domácností, z toho asi 7 tisíc zranitelných domů na uhlí, a náklad by klesl z 6 na 5,2 mld. Kč ročně, za roky 2028–2032 ze 17 na 15 mld.[^zakaz-odhad] Naše hlavní čísla s podmínkou nepočítají.
+**Platba by vyžadovala kotel, který se smí provozovat.** Od září 2024 je zakázaný provoz kotlů 1. a 2. emisní třídy a kotlů bez doložené třídy. Platnou revizi takový kotel nedostane, a platbu by proto nedostal ani dům, který jím topí. Těsně před zákazem jich podle Ministerstva životního prostředí topilo asi 150 tisíc a obce je kontrolují hlavně na udání.[^zakaz-kotlu] Podmínka by snížila náklad platby a dala domácnostem další důvod zákaz dodržet. Zasáhla by ale i chudé domy na uhlí, které na výměnu nemají. Ty by proto místo platby měly dostat přednostně výměnu zdroje zdarma s poradcem ([víc výše](#vymena-zdarma)). Hrubým odhadem má zakázaný kotel asi pětina domů na uhlí a dvě pětiny domů na dřevo s ručním kotlem. Kdyby jich do roku 2028 neubylo, platbu by nedostalo asi 90 tisíc oprávněných domácností, z toho asi 12 tisíc zranitelných domů na uhlí, a náklad by klesl z 5,7 na 5,0 mld. Kč ročně, za roky 2028–2032 ze 16 na 14 mld.[^zakaz-odhad] Naše hlavní čísla s podmínkou nepočítají.
 
 Platbu by stát doplnil do Sociálního klimatického plánu a navýšení zaplatil z výnosů z dražeb povolenek ETS2 ([víc níže](#financovani)).
 
@@ -201,11 +201,11 @@ Platbu by stát doplnil do Sociálního klimatického plánu a navýšení zapla
 **1. Příjemci dávek na bydlení: vyšší energetický paušál**
 
 - Příjem i bydlení mají ověřené a superdávka už počítá s energetickým paušálem i se zvláštní částkou na tuhá paliva. Platbu by stačilo přidat k paušálu, vláda ho může zvýšit nařízením.[^narizeni-pausal]
-- **Dosah je ale malý:** dávky na bydlení pobírá jen 18 % zranitelných domácností.
+- **Dosah je ale malý:** dávky na bydlení pobírá jen 17 % zranitelných domácností.
 
 **2. Domácnosti s důchodcem: jednou doložit palivo, pak automaticky s důchodem**
 
-- Skoro tři čtvrtiny zranitelných domácností v rodinných domech mají v domácnosti důchodce. Právě pro starší lidi je opakovaná žádost největší bariéra.
+- Dvě třetiny zranitelných domácností v rodinných domech mají v domácnosti důchodce. Právě pro starší lidi je opakovaná žádost největší bariéra.
 - ČSSZ by vyplácela dočasný příplatek k důchodu, oddělený od valorizace. Jen tak by byl dočasný a šel by platit ze Sociálního klimatického fondu.
 - Výše příplatku by závisela na příjmu celé domácnosti a s rostoucím příjmem by plynule klesala, jak je popsáno výše. To vyžaduje spojit důchod s příjmy ostatních osob na stejné adrese, tedy výjimku z ochrany dat popsané výše.
 - **ČSSZ neví, čím kdo topí.** Typ domu by šel zjistit z registru adres, palivo ne. Důchodce by proto jednou doložil palivo stejným dokladem jako ostatní žadatelé a dál by platba chodila s důchodem sama. Bez dokladu by stát musel platit všem stejně: domácnost na tuhá paliva by dostala méně, než by ji ETS2 stálo, a domácnost s tepelným čerpadlem peníze, které nepotřebuje.
@@ -217,7 +217,7 @@ Platbu by stát doplnil do Sociálního klimatického plánu a navýšení zapla
 - **Domácnost by doložila jen palivo:** vyúčtování plynu (je na něm odběrné místo a spotřeba, takže data od distributorů nejsou potřeba), doklad o kontrole kotle na tuhá paliva (u kamen, kde se kontrola kotle nedělá, zpráva kominíka o kontrole komína, která podle vyhlášky uvádí druh paliva i připojený spotřebič[^kominik]), nebo potvrzení od SVJ, družstva či dodavatele tepla.
 - **Kampaň a pomoc obcí:** pro lidi, kteří online žádost sami nezvládnou, by pomohli sociální pracovníci obcí, kontaktní místa a energetické poradny.
 - **Riziko:** i s kampaní si část oprávněných nezažádá. Ve Francii po přechodu na žádost kleslo čerpání z 84 % na odhadem 3–12 %.[^hellowatt]
-- **Možná zkratka pro pracující: sleva na dani podle vytápění.** Zhruba čtvrtina zranitelných domácností s nárokem má jen pracující, bez důchodce. Ty by mohly platbu dostávat přes zaměstnavatele jako slevu na dani, podobně jako dnes slevu na dítě. Doklad o palivu by ale stejně musely předložit a sleva by musela být vratná jako daňový bonus, jinak by lidé s nízkým výdělkem nedostali celou částku. Domácnostem, kde nikdo nepracuje ani nepobírá důchod, asi 12 % zranitelných s nárokem, by zůstala žádost.[^silc] Jde hlavně o domácnosti nezaměstnaných, ke kterým pomoc míří nejhůř a které mají nejmenší rezervu.
+- **Možná zkratka pro pracující: sleva na dani podle vytápění.** Skoro třetina zranitelných domácností s nárokem má jen pracující, bez důchodce. Ty by mohly platbu dostávat přes zaměstnavatele jako slevu na dani, podobně jako dnes slevu na dítě. Doklad o palivu by ale stejně musely předložit a sleva by musela být vratná jako daňový bonus, jinak by lidé s nízkým výdělkem nedostali celou částku. Domácnostem, kde nikdo nepracuje ani nepobírá důchod, asi 11 % zranitelných s nárokem, by zůstala žádost.[^silc] Jde hlavně o domácnosti nezaměstnaných, ke kterým pomoc míří nejhůř a které mají nejmenší rezervu.
 
 
 Platba by byla dočasná a klesala by podle předem známého plánu: v letech 2028 a 2029 plná (domácnostem s důchodcem od roku 2029 snížená o valorizaci), pak by každý rok klesla o čtvrtinu (75, 50 a 25 %) a po roce 2032 by skončila. Domácnost by tak věděla, kolik a jak dlouho dostane, a má čas vyměnit zdroj, na což jí plán dává investice. Přechod na čistší zdroj by platbu neukončil. **Platba by se nesměla započítávat do příjmu pro jiné dávky**, hlavně pro dávku státní sociální pomoci (superdávku). Jinak by ji stát domácnosti druhou rukou zase vzal. **Platba by také neměla být postižitelná exekucí**, podobně jako dávky sociální pomoci, jinak by u zadlužených domácností místo na topení skončila u věřitelů. Výše by se odvíjela od skutečné ceny povolenky: kdyby byla vyšší než 61 eur za tunu, platba by se úměrně zvýšila. Od roku 2029 by se domácnostem s důchodcem platba snížila o valorizaci důchodu, kterou by vyvolala vyšší inflace kvůli ETS2 (v průměru asi 165 Kč měsíčně); dohromady by tak dostaly zhruba stejně jako ostatní. Za roky 2028–2032 by platba stála asi 17 mld. Kč, kdyby o ni požádali všichni oprávnění.
@@ -227,7 +227,7 @@ Platba by byla dočasná a klesala by podle předem známého plánu: v letech 2
     id="graf-prubeh"
     title="Platba by po dvou letech každý rok klesla o čtvrtinu"
     caption="Náklad cílené platby, mld. Kč ročně; pod rokem výše platby proti plné, základní scénář"
-    alt="Náklad cílené platby v letech 2028–2032: 6,0, 4,9, 3,5, 2,1 a 0,8 mld. Kč"
+    alt="Náklad cílené platby v letech 2028–2032: 5,7, 4,6, 3,2, 1,9 a 0,7 mld. Kč"
     source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; náklad počítá s tím, že o platbu požádají všichni oprávnění; od roku 2029 je u domácností s důchodcem snížená o valorizaci důchodu vyvolanou ETS2.'
 %}
 
@@ -282,14 +282,14 @@ Fond vznikl spolu s ETS2, aby zdražení paliv nedopadlo nejvíc na ty, kdo se m
 
 Ze samotného fondu by peníze na pomoc zranitelným domácnostem stačily jen zčásti. Pro představu, kolik by stály jednotlivé kroky ročně:
 
-- cílená platba podle paliva a typu bydlení (návrh výše): asi 6 miliard;
-- výměna zdrojů ve všech 37 tisících zranitelných domech na uhlí do roku 2032: 2,2–2,9 miliardy, za celé období 2028–2032 tedy zhruba 11–15 miliard;
+- cílená platba podle paliva a typu bydlení (návrh výše): asi 5,7 miliardy;
+- výměna zdrojů ve všech 66 tisících zranitelných domech na uhlí do roku 2032: 4,0–5,3 miliardy, za celé období 2028–2032 tedy zhruba 20–26 miliard;
 - síť průvodců, kteří domácnostem pomohou s výměnou: asi čtvrt miliardy.
 
 <script type="application/json" id="graf-financovani-data">{{ site.data.ets2.financovani | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-financovani"
-    title="Sociální klimatický plán by měl asi 7 miliard ročně, cílená pomoc by stála 7–8"
+    title="Sociální klimatický plán by měl asi 7 miliard ročně, cílená pomoc by stála 10–11"
     caption="Základní scénář, mld. Kč ročně"
     alt="Peníze ze Sociálního klimatického fondu a náklad pomoci zranitelným domácnostem, mld. Kč ročně"
     source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955">nařízení (EU) 2023/955</a>.'
@@ -323,9 +323,9 @@ Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje 
 | | Návrh PAQ a CVF | Náš návrh |
 |---|---|---|
 | Kdo dostane peníze | každý pracující a důchodce | domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny |
-| Kolik měsíčně | 100 Kč na pracujícího, asi 170 Kč na důchodce | 300–950 Kč na domácnost podle paliva |
-| Náklad | 13 mld. Kč každý rok, za roky 2028–2032 asi 65 mld. Kč | 6 mld. Kč v roce 2028, pak klesá; za roky 2028–2032 asi 17 mld. Kč |
-| Zranitelná domácnost dostane v průměru (2028) | asi 260 Kč, na uhlí 200 Kč | asi 460 Kč, na uhlí 910 Kč |
+| Kolik měsíčně | 100 Kč na pracujícího, asi 170 Kč na důchodce | 300–870 Kč na domácnost podle paliva |
+| Náklad | 13 mld. Kč každý rok, za roky 2028–2032 asi 65 mld. Kč | 5,7 mld. Kč v roce 2028, pak klesá; za roky 2028–2032 asi 16 mld. Kč |
+| Zranitelná domácnost dostane v průměru (2028) | asi 260 Kč, na uhlí 240 Kč | asi 490 Kč, na uhlí 870 Kč |
 {: .table .tabulka-vlevo}
 
 <script type="application/json" id="graf-castky-data">{{ site.data.ets2.castky | jsonify }}</script>
@@ -334,20 +334,20 @@ Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje 
     title="Plošný návrh dá zranitelným málo, nejméně těm na uhlí"
     caption="Průměr na zranitelnou domácnost, Kč měsíčně v roce 2028, základní scénář"
     alt="Zdražení vytápění zranitelných domácností a průměrná částka, kterou by dostaly z návrhu PAQ a CVF a z našeho návrhu"
-    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>. Průměr zahrnuje i domácnosti, které by nedostaly nic. Cílená sleva a příplatek k důchodu: stejný rozpočet jako náš návrh (6 mld. Kč), stejné snižování podle příjmu, bez ohledu na palivo.'
+    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>. Průměr zahrnuje i domácnosti, které by nedostaly nic. Cílená sleva a příplatek k důchodu: stejný rozpočet jako náš návrh (5,7 mld. Kč), stejné snižování podle příjmu, bez ohledu na palivo.'
 %}
 
-Kdyby šlo uhlí od dřeva odlišit u všech kotlů, stál by náš návrh 4,6 mld. Kč ročně, za roky 2028–2032 asi 13 mld. Kč.
+Kdyby šlo uhlí od dřeva odlišit u všech kotlů, stál by náš návrh 4,4 mld. Kč ročně, za roky 2028–2032 asi 12 mld. Kč.
 
 Srovnání má jednu výhradu: návrh PAQ a CVF kompenzuje i benzín a naftu, my hodnotíme jen vytápění. Slevu na poplatníka v našem modelu dostane každý, kdo měl příjem ze zaměstnání nebo podnikání.
 
 Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions), výpočet Fakt o klimatu. Valorizace je rozpočítaná na všechny důchodce se stejným úhrnem jako v návrhu.
 
 1. **Peníze se rozprostřou na všechny.** Sleva na dani jde všem pracujícím, valorizace všem důchodcům. Zranitelné domácnosti by tak z 13 miliard ročně dostaly v průměru jen asi 260 Kč měsíčně.
-2. **Domácnostem na uhlí by pomohl nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 1 000 Kč měsíčně, návrh by jim pokryl jen asi 20 % zdražení vytápění. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
+2. **Domácnostem na uhlí by pomohl nejméně.** Domácnostem v rodinných domech na uhlí by ETS2 zdražilo vytápění kolem 900 Kč měsíčně, návrh by jim pokryl jen asi 27 % zdražení vytápění. Sleva na dani i valorizace jsou stejné bez ohledu na to, čím domácnost topí.
 3. **Většinu by nešlo platit ze Sociálního klimatického fondu.** Fond smí platit jen dočasnou podporu zranitelným domácnostem.[^skf-cl4] Plošná sleva ani valorizace všech důchodů tuto podmínku nesplňují. Valorizace navíc zůstává v důchodu trvale, takže není dočasná. Autoři sami uvádějí, že zbývajících asi 11,5 mld. Kč ročně „by musel financovat státní rozpočet“.[^paq-s30]
-4. **Cílená část dosáhne jen na menšinu.** Energetický paušál dostanou jen příjemci dávek na bydlení, tedy 18 % zranitelných.
-5. **Sleva a valorizace dohromady dosáhnou skoro na všechny, ale dají málo.** Samotná sleva na poplatníka by minula 70 % zranitelných domácností, protože v nich nikdo nepracuje; většinou jde o důchodce. Spolu s valorizací důchodů a vyšším paušálem k dávkám na bydlení dostane něco 94 % zranitelných, v průměru ale jen asi 260 Kč měsíčně, zatímco zdražení vytápění je kolem 560 Kč. Částka nezávisí na tom, čím domácnost topí, takže nejvíc chybí v domech na uhlí.[^silc]
+4. **Cílená část dosáhne jen na menšinu.** Energetický paušál dostanou jen příjemci dávek na bydlení, tedy 17 % zranitelných.
+5. **Sleva a valorizace dohromady dosáhnou skoro na všechny, ale dají málo.** Samotná sleva na poplatníka by minula 63 % zranitelných domácností, protože v nich nikdo nepracuje; většinou jde o důchodce. Spolu s valorizací důchodů a vyšším paušálem k dávkám na bydlení dostane něco 96 % zranitelných, v průměru ale jen asi 260 Kč měsíčně, zatímco zdražení vytápění je kolem 580 Kč. Částka nezávisí na tom, čím domácnost topí, takže nejvíc chybí v domech na uhlí.[^silc]
 
 {% capture ex_statni %}
 
@@ -374,7 +374,7 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 
 [^zakaz-odhad]: V roce 2022 topilo 316 tisíc kotlů 1. a 2. třídy, z toho 196 tisíc prohořívacích a 120 tisíc odhořívacích ([Lyčka, TZB-info 2023](https://vytapeni.tzb-info.cz/vytapime-pevnymi-palivy/25102-kolik-malych-kotlu-na-pevna-paliva-vytapi-nase-domacnosti)), k zákazu v září 2024 asi 150 tisíc (MŽP). Předpokládáme, že obou typů ubylo stejně, a na uhlí a biomasu je dělíme podle paliva u daného typu kotle: asi 58 tisíc zakázaných kotlů na uhlí (18 % ze všech) a 92 tisíc na biomasu (41 % z ručních). Předpokládáme také, že zakázané kotle mají chudší domácnosti stejně často jako ostatní; pravděpodobně je mají častěji, a skutečný dopad na zranitelné bude proto vyšší.
 
-[^kotle]: Z odhadovaných 354 tisíc kotlů na biomasu v roce 2022 je 34 tisíc automatických (hlavně na pelety) a 95 tisíc zplyňovacích, zbylých 225 tisíc jsou ruční prohořívací a odhořívací kotle, které spálí i uhlí ([Lyčka, TZB-info 2023](https://vytapeni.tzb-info.cz/vytapime-pevnymi-palivy/25102-kolik-malych-kotlu-na-pevna-paliva-vytapi-nase-domacnosti), z dat [ČSÚ ENERGO 2021](https://csu.gov.cz/vykazy/vyberove-setreni-o-energeticke-spotrebe-v-domacnostech-energo-2021)). Náš výpočet předpokládá, že lze vyřadit automatické i zplyňovací kotle (36 % domů na dřevo, náklad 6 mld. Kč ročně), horní mez jen automatické (10 %, 6,7 mld. Kč). Domy vytápěné jen kamny v odhadu nejsou.
+[^kotle]: Z odhadovaných 354 tisíc kotlů na biomasu v roce 2022 je 34 tisíc automatických (hlavně na pelety) a 95 tisíc zplyňovacích, zbylých 225 tisíc jsou ruční prohořívací a odhořívací kotle, které spálí i uhlí ([Lyčka, TZB-info 2023](https://vytapeni.tzb-info.cz/vytapime-pevnymi-palivy/25102-kolik-malych-kotlu-na-pevna-paliva-vytapi-nase-domacnosti), z dat [ČSÚ ENERGO 2021](https://csu.gov.cz/vykazy/vyberove-setreni-o-energeticke-spotrebe-v-domacnostech-energo-2021)). Náš výpočet předpokládá, že lze vyřadit automatické i zplyňovací kotle (36 % domů na dřevo, náklad 5,7 mld. Kč ročně), horní mez jen automatické (10 %, 6,3 mld. Kč). Domy vytápěné jen kamny v odhadu nejsou.
 
 [^kominik]: [Vyhláška č. 34/2016 Sb.](https://www.zakonyprolidi.cz/cs/2016-34), o čištění, kontrole a revizi spalinové cesty, příloha 3 (vzor zprávy: „druh paliva a druh, typ, provedení a výkon připojeného spotřebiče paliv“). U spotřebičů na pevná paliva se kontrola provádí jednou ročně (příloha 2). Jako u kontroly kotle ale nemusí odlišit uhlí od dřeva.
 [^ochrance]: Veřejný ochránce práv, [připomínky k první verzi Sociálního klimatického plánu](https://www.ochrance.cz/uploads-import/ESO/57597-2025_soci%C3%A1ln%C3%AD_klimatick%C3%BD_pl%C3%A1n.pdf).
