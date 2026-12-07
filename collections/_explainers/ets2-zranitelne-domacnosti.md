@@ -47,7 +47,7 @@ Takto ohrožená energetickou chudobou je podle šetření EU-SILC 2024 (výdaje
 
 **Takové domácnosti nejsou odolné.** Každé zdražení, ať přijde ze světových trhů jako v letech 2022–2023 nebo v roce 2026, nebo z nových pravidel, jim vezme peníze na jiné nezbytnosti. Trvalou odolnost jim dá až změna topení: zateplení, tepelné čerpadlo nebo moderní kotel na dřevo či pelety, kterých se ceny uhlí a plynu ani povolenky netýkají. Domácnosti se středními a vyššími příjmy si takovou investici spíše mohou dovolit. Chudším častěji chybějí úspory i přístup k úvěru. Hrozí proto, že od uhlí a plynu odejdou dříve domácnosti s vyššími příjmy a chudší zůstanou u dražších paliv déle, v takzvané fosilní pasti, pokud jim s výměnou nepomůže stát nebo obec, která své lidi zná nejlíp.
 
-Nejde jen o peníze. Malá část domů, podle šetření EU-SILC asi 2 % rodinných domů na uhlí, topí kamny nebo jinými lokálními topidly. Ty nejdou vyměnit za kotel ani za čerpadlo bez celé otopné soustavy a kotlíkové dotace rozvody nepodporovaly. Zbytek má kotel s ústředním nebo etážovým topením.[^kamna] Část domácností se navíc nechce vázat na zdroj, který jim může někdo vypnout. Pomoc s přechodem proto není jen kompenzace. Domácnost, která přejde od uhlí a plynu, už při příští krizi nezaplatí víc a ETS2 by se jí netýkalo.
+Nejde jen o peníze. Část domácností se nechce vázat na zdroj, který jim může někdo vypnout. Výjimečně chybí i rozvody tepla: asi 2 % rodinných domů na uhlí topí jen kamny, a tam výměna znamená celou otopnou soustavu, kterou kotlíkové dotace nepodporovaly.[^kamna] Pomoc s přechodem proto není jen kompenzace. Domácnost, která přejde od uhlí a plynu, už při příští krizi nezaplatí víc a ETS2 by se jí netýkalo.
 
 ## Co by k tomu přidalo ETS2?
 
