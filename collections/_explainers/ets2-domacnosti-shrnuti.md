@@ -85,15 +85,15 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Komu by peníze měly jít?
 
-**Rozhodující je, komu peníze půjdou.** Kdo na tepelné čerpadlo nebo zateplení má, přejde i sám a ETS2 mu dá další důvod. Domácnostem v pasti ale nestačí dotace na část ceny. Potřebují:
+**Peníze z plánu by měly jít přednostně tam, kde by ETS2 zdražilo nejvíc a kde domácnost sama nepřejde.** Český návrh Sociálního klimatického plánu ale cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje. Centrum pro dopravu a energetiku upozorňuje, že dopady ETS2 se podle způsobu vytápění velmi liší a nejvíc by zasáhly příjmově chudé domácnosti a domácnosti topící uhlím. Se zdroji je proto podle něj „třeba pracovat důsledně a cíleně“.[^cde]
 
-- **celou úhradu**, protože nemají na spoluúčast;
-- **platbu rovnou firmě**, aby výměnu nemusely předfinancovat;
-- **průvodce z obce**, který jim pomůže s žádostí i s výběrem řešení.
+**Na prvním místě jsou rodinné domy na uhlí.** Zranitelných je asi 66 tisíc a ETS2 by jim zdražilo topení v průměru o 890 Kč měsíčně. Výměna kotle tu pomůže nejvíc: zateplení účty sníží, příčinu ale odstraní až nový zdroj. Starý kotel se při výměně fyzicky odstraní, takže jde snadno ověřit, že podpora šla tam, kam měla. Jako kritérium pro nárok na plnou úhradu výměny by šla použít hranice zranitelnosti z naší analýzy.
 
-Tak to dělají Rakousko a Slovinsko. Český návrh plánu zatím počítá s výměnou zdroje jen v asi 7 200 domech a na domy na uhlí zvlášť nemíří.
+**U uhlí to spěchá i z dalšího důvodu.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Zda a za kolik pak bude tříděné uhlí pro domácnosti k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
 
-Vyměnit zdroj ve všech 66 tisících zranitelných domech na uhlí by do roku 2032 stálo 4,0–5,3 miliardy korun ročně, síť průvodců asi čtvrt miliardy. Z plánu (asi 7 miliard ročně) by to šlo zaplatit, pokud se peníze nerozdrobí mezi ty, kdo by investovali i sami. Na dočasnou platbu by zbyly výnosy z povolenek mimo plán.
+**Těmto domácnostem ale nestačí dotace na část ceny.** Potřebují celou úhradu, platbu rovnou firmě a průvodce z obce, který jim pomůže s žádostí i s výběrem řešení. Tak to dělají Rakousko a Slovinsko. Posílit kapacity obcí doporučuje i CDE.
+
+**Vyšlo by to.** Výměna zdroje ve všech 66 tisících domech by do roku 2032 stála 4,0–5,3 miliardy korun ročně, síť průvodců asi čtvrt miliardy. Z plánu, který má asi 7 miliard ročně, by to šlo zaplatit, pokud peníze dostanou nejdřív ti, kdo by sami neinvestovali.
 
 
 ## Proč k tomu dočasná platba?
@@ -117,7 +117,7 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, snižuje zdanění práce a dosáhne skoro na všechny, stála by ale zhruba čtyřikrát víc než cílená platba.** Zvýšila by slevu na poplatníka a mimořádně valorizovala důchody a za roky 2028–2032 by stála asi 66 miliard korun. Zranitelným domácnostem by v průměru pokryla 46 % zdražení topení, cílená platba 85 %. Obojí najednou mít nejde, je potřeba volit.
+**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi čtyřikrát víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by stála asi 66 miliard korun, cílená platba asi 16. Zranitelným domácnostem by pokryla v průměru 46 % zdražení topení, cílená platba 85 %.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -146,3 +146,5 @@ Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím top
 [^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
 [^skf]: Česko může z fondu za roky 2026–2032 dostat až 1,56 miliardy eur, asi 38 miliard korun ([nařízení (EU) 2023/955](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955)); nejméně čtvrtinu plánu doplácí stát ze svého rozpočtu. Podrobněji v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
 [^decily]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), základní scénář (61 € za tunu CO₂, rok 2028): průměrné zdražení vytápění a pohonných hmot na domácnost v nejchudší a nejbohatší desetině podle příjmu a podíl domácností v horních pěti desetinách na celkovém zdražení placeném domácnostmi (55 %).
+[^cde]: Centrum pro dopravu a energetiku, [Sociální klimatický plán. Co obsahuje a co v něm chybí?](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) (duben 2026).
+[^bilina]: [Těžba hnědého uhlí v dole Bílina skončí v roce 2033, potvrdil Český báňský úřad](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad), oEnergetice.cz (2025).
