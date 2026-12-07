@@ -33,10 +33,10 @@ perex: |
 - **Od roku 2028 by k tomu mohla přibýt evropská povolenka ETS2, která by uhlí, plyn, benzín i naftu zdražila.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
 - **Zhruba 240 tisíc domácností ze spodních tří desetin podle příjmu by ETS2 bez pomoci vzalo aspoň 1 % příjmu.** Většina z nich (asi 63 %, 152 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než typový dům. U poloviny z nich by topení v rodinných domech na uhlí podražilo o 600 až 1 100 Kč měsíčně, v domech na plyn o 340 až 600 Kč.
 - **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny platí povolenky v ceně tepla už dnes ve stávajícím systému, ETS2 by jim topení nezdražilo.
-- **Peníze na pomoc by byly.** Jak pomoc nastavit, doručit a zaplatit, popisujeme ve [druhém dílu](/explainery/ets2-socialni-klimaticka-politika), celý příběh stručně shrnuje [manažerské shrnutí](/explainery/ets2-domacnosti-shrnuti).
+- **Peníze na pomoc by byly.** Jak pomoc nastavit, doručit a zaplatit, popisujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), celý příběh stručně shrnuje [manažerské shrnutí](/explainery/ets2-domacnosti-shrnuti).
 " %}
 
-{% include includes-local/ets2-blog/partner-idea.html dil="první" %}
+{% include includes-local/ets2-blog/partner-idea.html %}
 
 ## Kdo si dnes nemůže dovolit levnější topení?
 
@@ -119,7 +119,7 @@ Za zranitelné považujeme domácnosti, které splňují dvě podmínky současn
 - patří do **spodních tří desetin podle příjmu přepočteného na velikost domácnosti**;
 - zdražení vytápění kvůli ETS2 by jim **vzalo aspoň 1 % čistého příjmu**.[^podminka-1]
 
-Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platbě, kterou navrhujeme ve [druhém dílu](/explainery/ets2-socialni-klimaticka-politika), i programu Nová zelená úsporám Light, který také míří do 3. decilu. Ukazatel 2M, který jsme popsali [na začátku](#kdo-si-dnes-nemůže-dovolit-levnější-topení), do vymezení nezahrnujeme: vyřazoval by domy na uhlí. Uhlí je levné, takže tyto domácnosti dávají za energie menší část příjmu, zavedení ETS2 by jim ale vytápění zdražilo nejvíc. S podmínkou 2M by zranitelných rodinných domů na uhlí bylo jen asi 37 tisíc, bez ní asi 66 tisíc.
+Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platbě, kterou navrhujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), i programu Nová zelená úsporám Light, který také míří do 3. decilu. Ukazatel 2M, který jsme popsali [na začátku](#kdo-si-dnes-nemůže-dovolit-levnější-topení), do vymezení nezahrnujeme: vyřazoval by domy na uhlí. Uhlí je levné, takže tyto domácnosti dávají za energie menší část příjmu, zavedení ETS2 by jim ale vytápění zdražilo nejvíc. S podmínkou 2M by zranitelných rodinných domů na uhlí bylo jen asi 37 tisíc, bez ní asi 66 tisíc.
 
 Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 220–262 tisíc, asi 5,3 % všech. Většina z nich (asi 63 %, 152 tisíc) má už dnes zároveň vysoké výdaje na energie (nad dvojnásobkem mediánu, ukazatel 2M), u dalších asi 21 tisíc by je nad tuto hranici posunulo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 580 Kč měsíčně, 1,8 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z těchto 240 tisíc (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
 
@@ -179,12 +179,12 @@ Samotné palivo ale nerozhoduje. Stejné zdražení dopadne jinak na domácnost 
     source='<a href="https://mpo.gov.cz/assets/cz/energetika/uspory-energie/aktuality/2026/11/Tematicky-report_Mikroregionalni_ukazatel_energeticke_chudoby_MF.pdf">Ministerstvo financí, Mikroregionální ukazatel energetické chudoby</a> (2026). Hranice SO ORP: <a href="https://vdp.cuzk.cz/">ČÚZK</a> přes balík <a href="https://github.com/jlacko/RCzechia">RCzechia</a>, zjednodušené. Ukazatel popisuje průměr území, ne jednotlivé domácnosti.'
 %}
 
-Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší smysl. Hned by domácnostem pomohla s účty, natrvalo by jim pomohlo až nové topení. Jak takovou pomoc nastavit, doručit a zaplatit, ukazuje [druhý díl](/explainery/ets2-socialni-klimaticka-politika).
+Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší smysl. Hned by domácnostem pomohla s účty, natrvalo by jim pomohlo až nové topení. Jak takovou pomoc nastavit, doručit a zaplatit, ukazuje [navazující text](/explainery/ets2-socialni-klimaticka-politika).
 
 {% include preview-box.html title="Pokračování série" slug="ets2-socialni-klimaticka-politika" %}
 
 {% capture ex_lim %}
-- **Pracujeme se vzorkem domácností z šetření EU-SILC, ne s konkrétními domy.** Výdaje za energie známe od domácností, spotřebu z nich přepočítáváme cenami a kalibrujeme na energetickou bilanci Česka. Benzín a naftu doplňujeme ze Statistiky rodinných účtů podle typu bydlení a příjmu. Dopady počítáme pro dnešní spotřebu a průměrnou zimu roku 2028, bez úspor ze zateplení a výměny kotlů do té doby. Jde tedy spíš o horní odhad zátěže. Výnos z povolenek ve druhém dílu naopak počítá s poklesem emisí, takže je spíš opatrný.
+- **Pracujeme se vzorkem domácností z šetření EU-SILC, ne s konkrétními domy.** Výdaje za energie známe od domácností, spotřebu z nich přepočítáváme cenami a kalibrujeme na energetickou bilanci Česka. Benzín a naftu doplňujeme ze Statistiky rodinných účtů podle typu bydlení a příjmu. Dopady počítáme pro dnešní spotřebu a průměrnou zimu roku 2028, bez úspor ze zateplení a výměny kotlů do té doby. Jde tedy spíš o horní odhad zátěže. Výnos z povolenek v navazujícím textu naopak počítá s poklesem emisí, takže je spíš opatrný.
 - **Neznáme energetický stav domu.** Data neříkají, zda je dům zateplený, jaká má okna nebo jak starý je kotel. Dvě domácnosti se stejnými příjmy, které topí uhlím, tak mohou mít podle stavu domu velmi odlišný účet i dopad ETS2.
 - **Nevíme, zda domácnost nedotápí, nebo přetápí.** Vycházíme ze skutečné spotřeby, takže domácnost, která šetří na úkor tepla a zdraví, se může jevit méně zasažená, než by odpovídalo potřebě. Skutečnou energetickou chudobu tak spíš podceňujeme.
 - **Nezohledňujeme reakci domácností.** Výpočet předpokládá stejnou spotřebu před a po zavedení ETS2. Ve skutečnosti část domácností začne šetřit nebo vymění zdroj.

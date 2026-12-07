@@ -37,11 +37,11 @@ perex: |
 - **Plošná i cílená pomoc mají své výhody, nejde ale mít obojí najednou.** Plošná kompenzace, jakou navrhují PAQ Research a CVF, je jednoduchá, dosáhne skoro na všechny a sleduje i jiné legitimní cíle, třeba nižší zdanění práce s nízkými příjmy. Za roky 2028–2032 by ale stála asi 66 miliard, zhruba čtyřikrát víc než cílená platba,. V průměru by jim pokryla 46 % zdražení topení, cílená platba 85 %. Plošnou kompenzaci navíc nejde platit ze Sociálního klimatického fondu.
 " %}
 
-{% include includes-local/ets2-blog/partner-idea.html dil="druhý" %}
+{% include includes-local/ets2-blog/partner-idea.html %}
 
 ## Co by domácnostem pomohlo?
 
-[První díl](/explainery/ets2-zranitelne-domacnosti) ukázal, že statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Každé zdražení je proto zasáhne naplno, a zhruba 240 tisícům domácností by bez pomoci přitížilo i ETS2.
+[Text o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti), ukázal, že statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Každé zdražení je proto zasáhne naplno, a zhruba 240 tisícům domácností by bez pomoci přitížilo i ETS2.
 
 ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. **Pomohou jim proto dvě věci: dlouhodobě investice do výměny zdrojů a renovací, které odstraní příčinu, a krátkodobě most, který jim pomůže platit vyšší účty, než se k nim investice dostanou.** Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
 
@@ -172,7 +172,7 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 
 Žádný nástroj sám nestačí. Přímá platba pomůže hned, ale dům na uhlí zůstane domem na uhlí. Výměna zdroje pomůže natrvalo, ale trvá roky.
 
-**Proč platba nemíří přímo na zranitelné domácnosti?** Zranitelnost, jak ji měříme v [prvním dílu](/explainery/ets2-zranitelne-domacnosti) (domácnost ve spodních třech desetinách podle příjmu, které by ETS2 vzalo aspoň 1 % příjmu), stát ověřit neumí: nezná spotřebu domácností, a tedy ani to, o kolik by jim ETS2 topení zdražilo. Taková podmínka by navíc trestala úspory, protože kdo by ušetřil, ztratil by nárok. Pravidlo proto stojí na tom, co ověřit jde: na příjmu a hlavním zdroji vytápění. **Oprávněných domácností je tak víc než zranitelných:** platbu by dostalo asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, a protože uhlí od dřeva u ručních kotlů odlišit nejde, i část domů na dřevo. Mezi nimi je 210 tisíc zranitelných, 87 % všech zranitelných domácností. Zbytek peněz dostanou domácnosti, kterým ETS2 topení také zdraží, jen mají vyšší příjem nebo je zdražení stojí méně než 1 % příjmu, a domy na dřevo, kterým ho nezdraží.[^silc]
+**Proč platba nemíří přímo na zranitelné domácnosti?** Zranitelnost, jak ji měříme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti) (domácnost ve spodních třech desetinách podle příjmu, které by ETS2 vzalo aspoň 1 % příjmu), stát ověřit neumí: nezná spotřebu domácností, a tedy ani to, o kolik by jim ETS2 topení zdražilo. Taková podmínka by navíc trestala úspory, protože kdo by ušetřil, ztratil by nárok. Pravidlo proto stojí na tom, co ověřit jde: na příjmu a hlavním zdroji vytápění. **Oprávněných domácností je tak víc než zranitelných:** platbu by dostalo asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, a protože uhlí od dřeva u ručních kotlů odlišit nejde, i část domů na dřevo. Mezi nimi je 210 tisíc zranitelných, 87 % všech zranitelných domácností. Zbytek peněz dostanou domácnosti, kterým ETS2 topení také zdraží, jen mají vyšší příjem nebo je zdražení stojí méně než 1 % příjmu, a domy na dřevo, kterým ho nezdraží.[^silc]
 
 <script type="application/json" id="graf-opravneni-data">{{ site.data.ets2.opravneni | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -244,7 +244,7 @@ Platba by byla dočasná a klesala by podle předem známého plánu: v letech 2
 
 Vedle platby:
 
-- **Dlouhodobě výměna zdroje a zateplení**, nejvíc v rodinných domech na uhlí, s plnou úhradou pro nejchudší, platbou rovnou firmě, průvodcem z obce a kontrolou cen i práce. Hranici zranitelnosti z naší analýzy by šlo použít i jako kritérium pro tyto dotace, například pro nárok na plnou úhradu výměny. Podporu renovací lze posílit i v SO ORP, které [mapa v prvním dílu](/explainery/ets2-zranitelne-domacnosti#mapa-chudoby) ukazuje jako nejohroženější.
+- **Dlouhodobě výměna zdroje a zateplení**, nejvíc v rodinných domech na uhlí, s plnou úhradou pro nejchudší, platbou rovnou firmě, průvodcem z obce a kontrolou cen i práce. Hranici zranitelnosti z naší analýzy by šlo použít i jako kritérium pro tyto dotace, například pro nárok na plnou úhradu výměny. Podporu renovací lze posílit i v SO ORP, které [naše mapa](/explainery/ets2-zranitelne-domacnosti#mapa-chudoby) ukazuje jako nejohroženější.
 - **Platby by postupně ubývaly, investice přibývaly.**
 
 Výměnu zdroje ani zateplení přitom v bytě nájemník sám nezařídí, rozhoduje majitel domu nebo společenství vlastníků. Pro nájemníky proto zůstává platba hlavní pomocí déle. Nájemníků je mezi energeticky chudými velká část a dotační programy na ně zatím skoro nedosáhnou; jak motivovat majitele nájemních domů k renovaci, je otázka nad rámec tohoto textu.

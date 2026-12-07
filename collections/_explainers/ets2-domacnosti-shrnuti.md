@@ -35,13 +35,15 @@ perex: |
 - **Do roku 2028 to celé nestihneme.** Výměna kotlů a zateplení trvá roky, ETS2 by ale zdražilo topení hned. Na přechodnou dobu proto navrhujeme dočasnou měsíční platbu 300–870 Kč podle toho, čím domácnost topí. Za roky 2028–2032 by stála asi 16 miliard korun, zlomek výnosu z povolenek.
 " %}
 
+{% include includes-local/ets2-blog/partner-idea.html %}
+
 ## Kdo je v pasti?
 
 **Zhruba 240 tisícům domácností, asi 5,3 % všech, by ETS2 bez pomoci ještě přitížilo.** Jsou to domácnosti s nejnižšími příjmy, které topí uhlím, plynem nebo teplem z menší výtopny a kterým by zdražení vzalo aspoň 1 % příjmu. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často na periferiích. Skoro polovina z nich si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
 
 **Past je v tom, že na levnější topení nemají.** Tepelné čerpadlo nebo zateplení stojí stovky tisíc korun. Hrozí, že od uhlí a plynu odejdou hlavně bohatší domácnosti a chudší zůstanou u paliv, která se zdražují. Každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je proto zasáhne naplno.
 
-Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebíráme v [prvním dílu série](/explainery/ets2-zranitelne-domacnosti).
+Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -63,7 +65,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
     title="Topit tepelným čerpadlem vyjde levněji než plynem, s ETS2 i levněji než uhlím"
     caption="Roční náklad na vytápění rodinného domu, který spotřebuje 15 MWh tepla ročně, Kč (provoz, bez ceny pořízení)"
     alt="Roční náklad na teplo pro rodinný dům: tepelné čerpadlo 24–38 tisíc Kč dnes i s ETS2, plynový kotel 43 tisíc dnes a 49 tisíc s ETS2, kotel na uhlí 32–38 tisíc dnes a 47–55 tisíc s ETS2."
-    source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">prvním dílu</a>.'
+    source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">textu o tom, kdo pomoc potřebuje</a>.'
 %}
 
 ## Kde na to vzít?
@@ -76,7 +78,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
     title="Kam by šly peníze z povolenek ETS2"
     caption="Česko, mld. Kč: kdo by povolenky v cenách paliv zaplatil a kam by šel výnos (souhrn za roky 2028–2032), Sociální klimatický fond za roky 2026–2032 a na co by se peníze použily podle našeho návrhu"
     alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
-    source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">druhém dílu</a>.'
+    source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
 %}
 
 ## Komu by peníze měly jít?
@@ -109,7 +111,7 @@ Vyměnit zdroj ve všech 66 tisících zranitelných domech na uhlí by do roku 
     source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; náklad počítá s tím, že o platbu požádají všichni oprávnění; od roku 2029 je u domácností s důchodcem snížená o valorizaci důchodu vyvolanou ETS2.'
 %}
 
-Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenzaci, popisujeme ve [druhém dílu série](/explainery/ets2-socialni-klimaticka-politika).
+Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenzaci, popisujeme v [textu o tom, jak pomoc nastavit a zaplatit](/explainery/ets2-socialni-klimaticka-politika).
 
 ## Plošně, nebo cíleně?
 
@@ -134,6 +136,6 @@ Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím top
 
 ## Poznámky a zdroje
 
-[^silc]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky); zranitelné domácnosti jsou ve spodních třech desetinách podle příjmu, 95% interval spolehlivosti 220–262 tisíc; postup a intervaly spolehlivosti v [prvním dílu](/explainery/ets2-zranitelne-domacnosti#metodika).
-[^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
-[^skf]: Česko může z fondu za roky 2026–2032 dostat až 1,56 miliardy eur, asi 38 miliard korun ([nařízení (EU) 2023/955](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955)); nejméně čtvrtinu plánu doplácí stát ze svého rozpočtu. Podrobněji v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
+[^silc]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky); zranitelné domácnosti jsou ve spodních třech desetinách podle příjmu, 95% interval spolehlivosti 220–262 tisíc; postup a intervaly spolehlivosti v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti#metodika).
+[^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
+[^skf]: Česko může z fondu za roky 2026–2032 dostat až 1,56 miliardy eur, asi 38 miliard korun ([nařízení (EU) 2023/955](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955)); nejméně čtvrtinu plánu doplácí stát ze svého rozpočtu. Podrobněji v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
