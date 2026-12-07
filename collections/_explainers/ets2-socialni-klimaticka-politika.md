@@ -218,6 +218,15 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 
 Platba by byla dočasná a klesala by podle předem známého plánu: v letech 2028 a 2029 plná (domácnostem s důchodcem od roku 2029 snížená o valorizaci), pak by každý rok klesla o čtvrtinu (75, 50 a 25 %) a po roce 2032 by skončila. Domácnost by tak věděla, kolik a jak dlouho dostane, a má čas vyměnit zdroj, na což jí plán dává investice. Přechod na čistší zdroj by platbu neukončil. **Platba by se nesměla započítávat do příjmu pro jiné dávky**, hlavně pro dávku státní sociální pomoci (superdávku). Jinak by ji stát domácnosti druhou rukou zase vzal. **Platba by také neměla být postižitelná exekucí**, podobně jako dávky sociální pomoci, jinak by u zadlužených domácností místo na topení skončila u věřitelů. Výše by se odvíjela od skutečné ceny povolenky: kdyby byla vyšší než 61 eur za tunu, platba by se úměrně zvýšila. Od roku 2029 by se domácnostem s důchodcem platba snížila o valorizaci důchodu, kterou by vyvolala vyšší inflace kvůli ETS2 (v průměru asi 165 Kč měsíčně); dohromady by tak dostaly zhruba stejně jako ostatní. Za roky 2028–2032 by platba stála asi 13 mld. Kč, kdyby o ni požádali všichni oprávnění.
 
+<script type="application/json" id="graf-prubeh-data">{{ site.data.ets2.prubeh_platby | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-prubeh"
+    title="Platba by po dvou letech každý rok klesla o čtvrtinu"
+    caption="Náklad cílené platby, mld. Kč ročně; pod rokem výše platby proti plné, základní scénář"
+    alt="Náklad cílené platby v letech 2028–2032: 4,6, 3,7, 2,6, 1,5 a 0,6 mld. Kč"
+    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; náklad počítá s tím, že o platbu požádají všichni oprávnění; od roku 2029 je u domácností s důchodcem snížená o valorizaci důchodu vyvolanou ETS2.'
+%}
+
 Vedle platby:
 
 - **Dlouhodobě výměna zdroje a zateplení**, nejvíc v rodinných domech na uhlí, s plnou úhradou pro nejchudší, platbou rovnou firmě, průvodcem z obce a kontrolou cen i práce. Hranici zranitelnosti z naší analýzy by šlo použít i jako kritérium pro tyto dotace, například pro nárok na plnou úhradu výměny. Podporu renovací lze posílit i v SO ORP, které [mapa v prvním dílu](/explainery/ets2-zranitelne-domacnosti#mapa-chudoby) ukazuje jako nejohroženější.

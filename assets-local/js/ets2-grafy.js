@@ -654,6 +654,28 @@
         return y;
     });
 
+    // Průběh cílené platby: náklad po letech (sloupce) a výše proti plné (popisek pod rokem).
+    mount('prubeh', function (svg, w, data) {
+        var top = head(svg, w, null), H = 190, PAD = 8, bot = 40;
+        var x = d3.scaleBand().domain(data.map(function (d) { return d.rok; })).range([PAD, w - PAD]).padding(0.28);
+        var y = d3.scaleLinear().domain([0, d3.max(data, function (d) { return +d.naklad_mld; }) * 1.18]).range([top + H, top]);
+        data.forEach(function (d) {
+            var v = +d.naklad_mld, p = +d.vyse_pct, bx = x(d.rok), bw = x.bandwidth();
+            svg.append('rect').attr('x', bx).attr('y', y(v)).attr('width', bw).attr('height', y(0) - y(v))
+                .attr('fill', d3.interpolateRgb('#fff', COL.ets2)(0.35 + 0.65 * p / 100))
+                .on('mousemove', function (ev) { showTip(ev, '<b>' + d.rok + '</b><br>platba ' + (p === 100 ? 'v plné výši' : 've výši ' + p + ' %') + '<br>náklad ' + cz(v, 1) + ' mld. Kč'); })
+                .on('mouseleave', hideTip);
+            svg.append('text').attr('x', bx + bw / 2).attr('y', y(v) - 6).attr('text-anchor', 'middle').attr('font-size', 13)
+                .attr('font-weight', 700).attr('fill', C.title).text(cz(v, 1) + ' mld.');
+            svg.append('text').attr('x', bx + bw / 2).attr('y', y(0) + 17).attr('text-anchor', 'middle').attr('font-size', 13)
+                .attr('fill', C.title).text(d.rok);
+            svg.append('text').attr('x', bx + bw / 2).attr('y', y(0) + 33).attr('text-anchor', 'middle').attr('font-size', 12)
+                .attr('fill', T.text).text(p === 100 ? 'plná výše' : p + ' %');
+        });
+        svg.append('line').attr('x1', PAD).attr('x2', w - PAD).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', T.grey);
+        return top + H + bot;
+    });
+
     // Peníze na pomoc, mld. Kč ročně: fond a náklad pomoci.
     // Modrá = přímé platby (strop fondu i cílená platba), světle modrá = investice; výměna zdrojů je rozsah.
     var FIN_POHLEDY = [{ key: 'rok', label: 'Ročně' }, { key: 'obdobi', label: 'Za celé období fondu' }];
