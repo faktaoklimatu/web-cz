@@ -100,7 +100,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Snížit fosilní náročnost vytápění u všech domácností v pasti potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny.
 
-**Platbu by dostalo asi 1,1 milionu domácností, v nichž žije 2,7 milionu lidí, a asi 630 tisíc z nich by byly domácnosti s důchodcem.** Jsou to domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny. Mezi nimi by bylo 210 tisíc zranitelných, 87 % všech.
+**Platbu by dostalo asi 1,1 milionu domácností, v nichž žije 2,7 milionu lidí, a víc než polovina z nich, asi 630 tisíc, by byly domácnosti s důchodcem.** Jsou to domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny. Mezi nimi by bylo 210 tisíc zranitelných, 87 % všech.
 
 Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce práv mu vytýká, že v něm „chybí kompenzace pro toto kritické přechodné období“.[^ochrance]
 
