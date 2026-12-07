@@ -70,7 +70,9 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Kde na to vzít?
 
-**Peníze by byly.** Od roku 2028 by dodavatelé uhlí, plynu, benzínu a nafty kupovali evropské povolenky ETS2. Česku by do roku 2032 vynesly zhruba 155 miliard korun.[^vynos] Část by šla přes Sociální klimatický fond, ze kterého se platí plán výměn a renovací (s českým podílem asi 50 miliard).[^skf] I po jeho zaplacení by zbývalo kolem 100 miliard.
+**Peníze by byly.** Od roku 2028 by dodavatelé uhlí, plynu, benzínu a nafty kupovali evropské povolenky ETS2. Česku by do roku 2032 vynesly zhruba 155 miliard korun.[^vynos] Část by šla přes Sociální klimatický fond, ze kterého se platí plán výměn a renovací (s českým podílem asi 50 miliard).[^skf] I po jeho zaplacení by zbývalo kolem 100 miliard. Ty musí stát podle evropských pravidel použít na klimatická a sociální opatření: renovace budov, čistší vytápění včetně modernizace tepláren, veřejnou dopravu a čistší auta, nebo přímou podporu domácností s nízkými příjmy.
+
+**Peníze by se braly hlavně těm, kdo spálí víc, a vracely by se těm, kdo to potřebují.** Povolenku by v ceně paliva platil každý podle toho, kolik uhlí, plynu, benzínu a nafty spotřebuje. Domácnosti s vyššími příjmy jich spotřebují víc, hlavně kvůli autům: nejbohatší desetina by platila asi 410 Kč měsíčně, nejchudší asi 270 Kč. Víc než polovinu toho, co by zaplatily domácnosti, by nesla příjmově vyšší polovina. K tomu by přispěla i nákladní doprava a firmy. Cílená platba by část výnosu vrátila jen domácnostem s nízkými příjmy. Ekonomové tomu říkají progresivní využití výnosů: cenový signál zůstává pro všechny, protože platba nezávisí na tom, kolik kdo spálí, zátěž ale nese ten, kdo ji unese.[^decily]
 
 <script type="application/json" id="graf-tok-data">{{ site.data.ets2.tok_penez | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -126,6 +128,10 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
     source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>.'
 %}
 
+## Proč s tím neotálet?
+
+**Každý rok odkladu znamená další rok, kdy za plyn a ropu posíláme peníze do zahraničí.** Plyn i ropu Česko skoro celé dováží. Domácnost, která zateplí a přejde na tepelné čerpadlo nebo kotel na dřevo či pelety, platí místo toho za elektřinu a palivo vyrobené převážně doma a peníze zůstávají v české ekonomice. Odklad ETS2 by přechod nezlevnil, jen posunul: domácnosti by déle zůstaly u paliv, jejichž cenu určují světové trhy, a s odkladem by se posunuly i peníze ze Sociálního klimatického fondu na výměny. Kdo začne dřív, dřív přestane platit za dovoz a dřív bude odolný proti příští krizi.
+
 ## Zvládneme to
 
 Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím topí, obce, které své lidi znají, a zkušenosti ze zahraničí, jak pomoc doručit. Návrh Sociálního klimatického plánu zatím s přímou pomocí nepočítá, evropská pravidla ji ale dovolují. Jde to. Vláda by k tomu potřebovala tři rozhodnutí:
@@ -139,3 +145,4 @@ Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím top
 [^silc]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky); zranitelné domácnosti jsou ve spodních třech desetinách podle příjmu, 95% interval spolehlivosti 220–262 tisíc; postup a intervaly spolehlivosti v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti#metodika).
 [^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
 [^skf]: Česko může z fondu za roky 2026–2032 dostat až 1,56 miliardy eur, asi 38 miliard korun ([nařízení (EU) 2023/955](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955)); nejméně čtvrtinu plánu doplácí stát ze svého rozpočtu. Podrobněji v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
+[^decily]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), základní scénář (61 € za tunu CO₂, rok 2028): průměrné zdražení vytápění a pohonných hmot na domácnost v nejchudší a nejbohatší desetině podle příjmu a podíl domácností v horních pěti desetinách na celkovém zdražení placeném domácnostmi (55 %).
