@@ -170,16 +170,7 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 
 Žádný nástroj sám nestačí. Přímá platba pomůže hned, ale dům na uhlí zůstane domem na uhlí. Výměna zdroje pomůže natrvalo, ale trvá roky.
 
-**Proč platba nemíří přímo na zranitelné domácnosti?** Zranitelnost, jak ji měříme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti) (domácnost ve spodních třech desetinách podle příjmu, které by ETS2 vzalo aspoň 1 % příjmu), stát ověřit neumí: nezná spotřebu domácností, a tedy ani to, o kolik by jim ETS2 topení zdražilo. Taková podmínka by navíc trestala úspory, protože kdo by ušetřil, ztratil by nárok. Pravidlo proto stojí na tom, co ověřit jde: na příjmu a hlavním zdroji vytápění. **Oprávněných domácností je tak víc než zranitelných:** platbu by dostalo asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, a protože uhlí od dřeva u ručních kotlů odlišit nejde, i část domů na dřevo. Mezi nimi je 210 tisíc zranitelných, 87 % všech zranitelných domácností. Zbytek peněz dostanou domácnosti, kterým ETS2 topení také zdraží, jen mají vyšší příjem nebo je zdražení stojí méně než 1 % příjmu, a domy na dřevo, kterým ho nezdraží.[^silc]
-
-<script type="application/json" id="graf-opravneni-data">{{ site.data.ets2.opravneni | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-opravneni"
-    title="Platbu by dostalo asi 1,1 milionu domácností, včetně většiny zranitelných"
-    caption="Jeden čtvereček = 10 tisíc domácností, červeně zranitelné domácnosti (základní scénář)"
-    alt="Počet domácností s nárokem na přímou platbu a počet zranitelných domácností mezi nimi a mimo ně"
-    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>'
-%}
+**Proč platba nemíří přímo na zranitelné domácnosti?** Zranitelnost, jak ji měříme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti) (domácnost ve spodních třech desetinách podle příjmu, které by ETS2 vzalo aspoň 1 % příjmu), stát ověřit neumí: nezná spotřebu domácností, a tedy ani to, o kolik by jim ETS2 topení zdražilo. Taková podmínka by navíc trestala úspory, protože kdo by ušetřil, ztratil by nárok. Pravidlo proto stojí na tom, co ověřit jde: na příjmu a hlavním zdroji vytápění. **Oprávněných domácností je tak víc než zranitelných:** platbu by dostalo asi 1,1 milionu domácností s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny, a protože uhlí od dřeva u ručních kotlů odlišit nejde, i část domů na dřevo. Mezi nimi je 210 tisíc zranitelných, 87 % všech zranitelných domácností. Zbytek peněz dostanou domácnosti, kterým ETS2 topení také zdraží, jen mají vyšší příjem nebo je zdražení stojí méně než 1 % příjmu, a domy na dřevo, kterým ho nezdraží.[^silc] Zranitelným domácnostem by tak šla asi čtvrtina peněz. To je cena za pravidlo, které stát dokáže ověřit a které přitom dosáhne skoro na všechny, kdo pomoc potřebují.
 
 **Kdo platbu nedostane:** domácnosti, které hlavně topí elektřinou (přímotopy, elektrokotel), tepelným čerpadlem, dřevem nebo peletami a byty na teple z velké teplárny v ETS1. ETS2 by jim hlavní zdroj vytápění nezdražilo.
 
