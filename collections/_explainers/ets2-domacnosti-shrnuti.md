@@ -33,7 +33,7 @@ perex: |
 - **Peníze zůstanou doma.** Za plyn a ropu posíláme peníze do zahraničí, elektřina a dřevo se vyrábějí převážně u nás. Povolenky ETS2 by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
 - **Peníze patří těm, kdo na změnu nemají.** Čím menší příjem, tím menší doplatek, nejchudším by stát zaplatil všechno. Peníze by šly rovnou firmě a celou změnou by domácnost provedl průvodce z obce.
 - **Než se to stihne, pomůže dočasná platba.** Měsíčně 300–870 Kč podle toho, čím domácnost topí, důchodcům s důchodem. Po roce 2032 by skončila.
-- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 16 miliard korun a zranitelným domácnostem by pokryla v průměru 61 % zdražení topení. Plošná by stála asi 66 miliard a pokryla by jen 46 %.
+- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 16 miliard korun a zranitelným domácnostem by pokryla v průměru 61 % zdražení topení. Plošná by stála asi 38 miliard v nových výdajích a pokryla by jen 37 %.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
@@ -126,7 +126,7 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi čtyřikrát víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by stála asi 66 miliard korun, cílená platba asi 16. Zranitelným domácnostem by za tu dobu pokryla v průměru 46 % zdražení topení, cílená platba 61 %.
+**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale víc než dvakrát tolik a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba asi 16. Zranitelným domácnostem by za tu dobu pokryla v průměru 37 % zdražení topení, cílená platba 61 %.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
