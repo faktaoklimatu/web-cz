@@ -2,6 +2,8 @@
 layout:      explainer
 title:       "Domácnostem, které na výměnu topení nemají, by pomohla dočasná platba. Peníze by na ni byly"
 slug:        "ets2-socialni-klimaticka-politika"
+series-id:   "serie-dekarbonizace-domacnosti"
+series-order: "II"
 published:   2026-12-01
 cover-source-author:      "Jirka Dl"
 cover-source-text:        "Wikimedia Commons"

@@ -309,6 +309,31 @@
         return top + plotH + 32;
     }, 'spotreba');
 
+    // Roční náklad na teplo pro rodinný dům (cena_tepla_rd.csv, 13_data_web.R): dnes a s ETS2, rozpětí podle
+    // sazby a účinnosti. Vodorovné pruhy od–do, u jednoho čísla jen značka.
+    mount('cena-tepla', function (svg, w, data) {
+        var BARVA = { 'Tepelné čerpadlo': fuel('tc').color, 'Plynový kotel': fuel('plyn').color, 'Kotel na uhlí': fuel('uhli').color };
+        var rows = data.map(function (d) { return { zdroj: d.zdroj, dnes: [+d.dnes_od, +d.dnes_do], ets2: [+d.ets2_od, +d.ets2_do] }; });
+        var top = head(svg, w, [{ label: 'Dnes', color: COL.ostatni }, { label: 'S povolenkou ETS2 (61 €/t)', color: COL.ets2 }]) + 6;
+        var lw = w < 480 ? 110 : 150, r = w < 480 ? 70 : 90, barH = 14, rowH = 64;
+        var x = d3.scaleLinear().domain([0, d3.max(rows, function (d) { return d.ets2[1]; }) * 1.05]).nice().range([lw, w - r]);
+        var fmt = function (v) { return cz(v / 1000, 0) + ' tis.'; };
+        var rozp = function (a) { return a[0] === a[1] ? fmt(a[0]) : cz(a[0] / 1000, 0) + '–' + fmt(a[1]); };
+        rows.forEach(function (d, i) {
+            var y0 = top + i * rowH;
+            svg.append('text').attr('x', 0).attr('y', y0 + barH + 8).attr('font-size', 14).attr('font-weight', 700).attr('fill', BARVA[d.zdroj]).text(d.zdroj);
+            [['dnes', COL.ostatni, 0], ['ets2', COL.ets2, barH + 6]].forEach(function (k) {
+                var a = d[k[0]], yy = y0 + k[2];
+                svg.append('rect').attr('x', x(a[0]) - (a[0] === a[1] ? 2 : 0)).attr('y', yy)
+                    .attr('width', Math.max(4, x(a[1]) - x(a[0]))).attr('height', barH).attr('rx', 3).attr('fill', k[1]);
+                svg.append('text').attr('x', x(a[1]) + 6).attr('y', yy + barH - 2).attr('font-size', 12).attr('fill', C.title).text(rozp(a));
+            });
+        });
+        var bottom = top + rows.length * rowH;
+        osaX(svg.append('g').attr('transform', 'translate(0,' + (bottom - 8) + ')'), x, x.ticks(w < 480 ? 3 : 5), function (v) { return cz(v / 1000, 0) + ' tis.'; });
+        return bottom + 26;
+    });
+
     var pohled = POHLEDY[0];
     var spotreba = mount('spotreba', kresliSpotrebu(function () { return pohled; }, 1.2));
     if (spotreba && DEV) prepinac('spotreba', POHLEDY, function (d) { pohled = d; spotreba(); });

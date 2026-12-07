@@ -125,15 +125,16 @@ subtopics:
   - 20-financni-sektor
   - klimaticke-finance
 
-- id:          "serie-ets2-domacnosti"
+- id:          "serie-dekarbonizace-domacnosti"
   series:      True
-  title:       "Sociální klimatická politika"
-  title-short: "Sociální klimatická politika"
+  title:       "Dekarbonizace domácností"
+  title-short: "Dekarbonizace domácností"
   series-short-lead: |
-    Tento text je součástí série o sociální klimatické politice: koho by zavedení ETS2 zasáhlo a jak mu pomoci. [pracovní znění]
+    Tento text je součástí série o dekarbonizaci domácností: jak domácnosti opouštějí uhlí a plyn, koho by zavedení ETS2 zasáhlo a jak mu pomoci.
   lead: |
-    [doplnit, pracovní návrh:] Zavedení ETS2 by zdražilo uhlí, plyn, benzín a naftu. První text ukazuje, které domácnosti by to zasáhlo nejvíc, druhý, jak jim lze pomoci a co z toho chystá Česko.
+    České domácnosti topí stále méně uhlím a plynem, přechod ale neprobíhá u všech. Série ukazuje, jak se spotřeba domácností mění, které domácnosti by zavedení ETS2 zasáhlo nejvíc a jak jim pomoci.
   content:
   - ets2-zranitelne-domacnosti
   - ets2-socialni-klimaticka-politika
+  - spotreba-fosilnich-paliv-domacnosti
 ---

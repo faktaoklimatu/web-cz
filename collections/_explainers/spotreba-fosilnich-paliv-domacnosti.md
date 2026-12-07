@@ -2,6 +2,8 @@
 layout:      explainer
 title:       "České domácnosti topí stále méně uhlím a plynem"
 slug:        "spotreba-fosilnich-paliv-domacnosti"
+series-id:   "serie-dekarbonizace-domacnosti"
+series-order: "III"
 published:   2026-12-01
 cover-source-author:      "alpha innotec"
 cover-source-text:        "Unsplash"

@@ -2,6 +2,8 @@
 layout:      explainer
 title:       "Statisíce domácností dávají za energie neúměrně moc. Na levnější topení nemají"
 slug:        "ets2-zranitelne-domacnosti"
+series-id:   "serie-dekarbonizace-domacnosti"
+series-order: "I"
 published:   2026-12-01
 cover-source-author:      "alpha innotec"
 cover-source-text:        "Unsplash"
@@ -75,7 +77,17 @@ ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok pozd�
 
 {% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
 
-Zavedení ETS2 by zdražilo uhlí a plyn (uhlí výrazně víc), takže přechod na jiný zdroj by se vyplatil ještě víc než dnes: teplo z tepelného čerpadla v sazbě pro tepelná čerpadla už dnes, tedy bez povolenek, vychází v provozních nákladech (bez ceny pořízení) zhruba o desetinu až dvě pětiny levněji než ze staršího plynového kotle a zhruba stejně jako ze starého kotle na uhlí. S povolenkou za 61 eur by bylo o pětinu až polovinu levnější než z plynu i z uhlí.[^cena-tepla] Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Pořízení je ale dražší a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné otopné těleso. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
+ETS2 by zdražilo uhlí a plyn, uhlí víc. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Pořízení je ale dražší a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné otopné těleso. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
+
+<script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-cena-tepla"
+    class="narrow-figure"
+    title="Topit tepelným čerpadlem vyjde levněji než plynem, s ETS2 i levněji než uhlím"
+    caption="Roční náklad na vytápění rodinného domu, který spotřebuje 15 MWh tepla ročně, Kč (provoz, bez ceny pořízení)"
+    alt="Roční náklad na teplo pro rodinný dům: tepelné čerpadlo 24–38 tisíc Kč dnes i s ETS2, plynový kotel 43 tisíc dnes a 49 tisíc s ETS2, kotel na uhlí 32–38 tisíc dnes a 47–55 tisíc s ETS2."
+    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, starší plynový kotel s účinností 85 %, starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂.'
+%}
 
 **Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti, které na čerpadlo nebo zateplení mají, by dostaly další důvod přejít. Ty, kterým na výměnu chybějí peníze, jak jsme popsali [výše](#kdo-si-dnes-nemůže-dovolit-levnější-topení), by jen platily víc.
 
