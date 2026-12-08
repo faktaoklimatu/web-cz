@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "slides" as s;
 
 // Layouts of the deck prosperita-ceskeho-prumyslu that only it uses. Sizes in
 // design px of the 1920 × 1080 slide, as in _slides.scss.
@@ -114,3 +115,6 @@ $red: #f4465b;
 
 // Slides 8 and 9: a two-line lead box on both, so their charts start at the same height.
 .slide.pcp-lead-2 .slide__lead { min-height: 2lh; }
+
+// Slides 14 and 15: the chart on eight columns, not the side layout's nine.
+.slide--side > .slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="nakupy-paliv"]) { width: s.cols(8); }

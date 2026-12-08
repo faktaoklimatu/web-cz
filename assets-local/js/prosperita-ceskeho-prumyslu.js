@@ -815,9 +815,8 @@
   const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
 
   const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas, "Elektřina CZ": FUEL.power };
-  // Wholesale price of a MWh by fuel, 2025 (light) and 2026; electricity split
-  // into the gas in the price-setting plant and the allowance (grey as the
-  // allowances in electricity on slide 17).
+  // Wholesale price of a MWh by fuel, 2025 (light) and 2026, each value above
+  // its bar in the bar's colour; in electricity the allowance hatched white.
   CHARTS["ceny-energie"] = async (el) => {
     const raw = await sheet("ceny_energie_docasne");
     const fuels = [...new Set(raw.map((d) => d.palivo))];
@@ -826,28 +825,21 @@
     const base = H - 90;
     const x = d3.scaleBand().domain(fuels).range([0, W]).paddingInner(0.25);
     const xy = d3.scaleBand().domain(years).range([0, x.bandwidth()]).paddingInner(0.1);
-    const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 110]);
+    const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 60]);
     const light = (c) => d3.interpolateRgb(c, "white")(0.45);
     raw.forEach((d) => {
       const bx = x(d.palivo) + xy(d.rok);
       const bw = xy.bandwidth();
       const v = +d.cena_eur_mwh;
-      const fade = d.rok === years[0];
+      const color = d.rok === years[0] ? light(PRICE_COLOR[d.palivo]) : PRICE_COLOR[d.palivo];
       const allow = num(d.z_toho_povolenka_eur_mwh);
       const tip = () => `<strong>${d.palivo} ${d.rok}</strong><br>${fmt(v)} €/MWh` + (allow ? `<br>z toho povolenka ${fmt(allow)} €/MWh` : "");
-      if (allow == null) {
-        rect(svg, bx, bx + bw, y(v), base - y(v), fade ? light(PRICE_COLOR[d.palivo]) : PRICE_COLOR[d.palivo]).call(hover, tip);
-      } else {
-        rect(svg, bx, bx + bw, y(v - allow), base - y(v - allow), fade ? light(FUEL.gas) : FUEL.gas).call(hover, tip);
-        rect(svg, bx, bx + bw, y(v), y(v - allow) - y(v), fade ? light(C.grey) : C.grey).call(hover, tip);
-      }
-      txt(svg, bx + bw / 2, y(v) - 22, fmt(v), { anchor: "middle", size: FS.value + 4, bold: true });
+      rect(svg, bx, bx + bw, y(v), base - y(v), color).call(hover, tip);
+      if (allow) rect(svg, bx, bx + bw, y(v), y(v - allow) - y(v), hatch(svg, "white", color)).call(hover, tip);
+      txt(svg, bx + bw / 2, y(v) - 22, fmt(v), { anchor: "middle", size: FS.value + 4, bold: true, color });
       txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
     });
-    hline(svg, base, 0, W, { color: C.grey, width: 1.5 });
     fuels.forEach((f) => txt(svg, x(f) + x.bandwidth() / 2, base + 66, f, { anchor: "middle", bold: true }));
-    legend(svg, [{ label: "cena plynu v elektrárně", color: FUEL.gas }, { label: "povolenka", color: C.grey }],
-      x("Elektřina CZ") - 40, 24, { vertical: true, size: FS.small, lineHeight: 34 });
   };
 
   // The same as a dumbbell (storage, after the appendix): 2025 a ring, 2026 a
@@ -915,7 +907,8 @@
         if (v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(color).l < 60 ? "white" : C.text });
         acc += v;
       });
-      txt(svg, x(acc) + 12, cy, fmt(acc), { size: FS.value + 4, bold: true });
+      // The unit once, at the first total.
+      txt(svg, x(acc) + 12, cy, fmt(acc) + (i ? "" : " mld. Kč"), { size: FS.value + 4, bold: true });
     });
   };
 
