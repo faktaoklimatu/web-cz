@@ -866,7 +866,7 @@
     const { svg, W, H } = canvas(el);
     const lw = LW;
     legend(svg, BILL.map(([label, color]) => ({ label, color })), 0, 14, { size: FS.small });
-    const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H - 60]).paddingInner(0.35);
+    const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H]).paddingInner(0.35);
     const bw = y.bandwidth();
     const x = d3.scaleLinear().domain([0, 35]).range([lw, W - 80]);
     data.forEach((d, i) => {
@@ -882,9 +882,6 @@
       });
       txt(svg, x(acc) + 12, cy, fmt(acc), { size: FS.value + 4, bold: true });
     });
-    hline(svg, H - 50, lw, x(35), { color: C.grey, width: 1.5 });
-    [0, 10, 20, 30].forEach((t) => txt(svg, x(t), H - 26, String(t), { anchor: "middle", size: FS.tick, color: C.grey }));
-    txt(svg, x(35), H - 26, "mld. Kč", { anchor: "end", size: FS.tick, color: C.grey });
   };
 
   // Industrial installations in the EU ETS, 2013–2025, in the look of the ETS
