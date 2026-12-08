@@ -1,5 +1,6 @@
 // ?dev=1 on a slide deck (slides.js loads this): a side panel to try the
-// paragraph styles and spacing of _slides.scss live. Values are design px of
+// paragraph styles and spacing of _slides.scss live, the deck's chart text
+// sizes and chart sizes, over the layout grid if wanted. Values are design px of
 // the 1920-wide canvas, as u() in the SCSS. Edits stay in this browser (until
 // Reset); "SCSS" lists them to copy into _slides.scss.
 (function () {
@@ -90,7 +91,22 @@
     const text = (fmt) => Object.entries(edits)
         .map(([sel, props]) => `${sel} { ${Object.entries(props).map(([p, v]) => `${p}: ${fmt(p, v)};`).join(" ")} }`)
         .join("\n");
+    // A deck whose JS publishes window.slideCharts ({ fontSize, redraw }) gets
+    // its chart text sizes in the panel, and its charts redrawn after each edit.
+    const charts = window.slideCharts;
+    const FS_KEY = KEY + "-fs:" + location.pathname;
+    const FS0 = charts ? { ...charts.fontSize } : {};
+    let fsEdits = {};
+    try { fsEdits = JSON.parse(localStorage.getItem(FS_KEY)) || {}; } catch (e) { /* private window */ }
+    if (charts && Object.keys(fsEdits).length) {
+        Object.assign(charts.fontSize, fsEdits);
+        charts.redraw();
+    }
+    let timer;
+    const redraw = () => { clearTimeout(timer); timer = setTimeout(() => (charts ? charts.redraw() : location.reload()), 300); };
+
     function apply() {
+        if (charts) redraw();
         own.textContent = text(css);
         try {
             localStorage.setItem(KEY, JSON.stringify(edits));
@@ -116,8 +132,11 @@
         #slides-dev button { flex: 1; font: inherit; }
         #slides-dev textarea { width: 100%; height: 160px; font: 11px/1.35 ui-monospace, monospace; }
         #slides-dev code { font-size: 11px; color: #777; }
+        #slides-dev label.grid-toggle { display: flex; gap: 6px; margin: 4px 0; }
+        #slides-dev label.grid-toggle input { width: auto; }
     </style>
     <div class="bar"><button data-do="scss">SCSS</button><button data-do="redraw">Prekresliť grafy</button><button data-do="reset">Reset</button></div>
+    <label class="grid-toggle"><input type="checkbox"> Mriežka (12 stĺpcov, okraje)</label>
     <textarea hidden readonly></textarea>`;
     const out = panel.querySelector("textarea");
     const hl = document.createElement("style");
@@ -171,11 +190,110 @@
     }
     own.sheet.disabled = false;
 
+    const FS_NAMES = { tick: "čísla na osiach", label: "popisky", value: "hodnoty", legend: "legenda", small: "poznámky" };
+    if (charts) {
+        panel.insertAdjacentHTML("beforeend", "<h2>Text v grafoch</h2>");
+        const box = document.createElement("details");
+        box.innerHTML = "<summary>Veľkosti písma <code>FS</code></summary>";
+        const mark = () => box.classList.toggle("changed", Object.keys(fsEdits).length > 0);
+        for (const [key, start] of Object.entries(FS0)) {
+            const row = document.createElement("label");
+            row.textContent = FS_NAMES[key] || key;
+            const input = Object.assign(document.createElement("input"), { type: "number", step: 1, value: fsEdits[key] ?? start });
+            row.classList.toggle("changed", key in fsEdits);
+            input.addEventListener("input", () => {
+                const v = +input.value;
+                if (v === start) delete fsEdits[key];
+                else fsEdits[key] = v;
+                charts.fontSize[key] = v;
+                try { localStorage.setItem(FS_KEY, JSON.stringify(fsEdits)); } catch (e) { /* private window */ }
+                row.classList.toggle("changed", key in fsEdits);
+                mark();
+                redraw();
+            });
+            row.appendChild(input);
+            box.appendChild(row);
+        }
+        mark();
+        panel.appendChild(box);
+    }
+
+    // ── Grid: the 12 columns and margins of _slides.scss over every slide ──
+    const COL = (1920 - 2 * 80 - 11 * 48) / 12;
+    const cq = (px) => `${round(px / D, 4)}cqw`;
+    const gridStyle = document.head.appendChild(document.createElement("style"));
+    const gridBox = panel.querySelector(".grid-toggle input");
+    function grid(on) {
+        gridStyle.textContent = on ? `#slide-deck .slide::before {
+            content: ""; position: absolute; z-index: 50; pointer-events: none;
+            top: ${cq(64)}; bottom: ${cq(28)}; left: ${cq(80)}; right: ${cq(80)};
+            border-top: 1px dashed #e6007e; border-bottom: 1px dashed #e6007e;
+            background: repeating-linear-gradient(to right, rgba(230, 0, 126, 0.09) 0 ${cq(COL)}, transparent ${cq(COL)} ${cq(COL + 48)}); }` : "";
+        try { localStorage.setItem(KEY + "-grid", on ? "1" : ""); } catch (e) { /* private window */ }
+    }
+    try { gridBox.checked = localStorage.getItem(KEY + "-grid") === "1"; } catch (e) { /* private window */ }
+    grid(gridBox.checked);
+    gridBox.addEventListener("change", () => grid(gridBox.checked));
+
+    // ── Charts of this deck: width in columns, height in design px ──
+    const CH_KEY = KEY + "-charts:" + location.pathname;
+    let chEdits = {};
+    try { chEdits = JSON.parse(localStorage.getItem(CH_KEY)) || {}; } catch (e) { /* private window */ }
+    const chStyle = document.head.appendChild(document.createElement("style"));
+    const colsPx = (n) => n * COL + (n - 1) * 48;
+    const chText = (live) => Object.entries(chEdits).map(([id, e]) => `${live ? "#slide-deck " : ""}.slide-chart[data-chart="${id}"] { `
+        + (e.cols ? `width: ${live ? cq(colsPx(e.cols)) : `cols(${e.cols})`}; ` : "")
+        + (e.h ? `flex: none; height: ${live ? cq(e.h) : `u(${e.h})`}; ` : "") + "}").join("\n");
+    function applyCharts() {
+        chStyle.textContent = chText(true);
+        try { localStorage.setItem(CH_KEY, JSON.stringify(chEdits)); } catch (e) { /* private window */ }
+    }
+    applyCharts();
+    if (charts && Object.keys(chEdits).length) redraw();
+    const chartEls = [...deck.querySelectorAll(".slide-chart[data-chart]")];
+    if (chartEls.length) {
+        panel.insertAdjacentHTML("beforeend", "<h2>Rozmery grafov</h2>");
+        const k = 1920 / deck.querySelector(".slide").offsetWidth;
+        for (const el of chartEls) {
+            const id = el.dataset.chart;
+            const box = document.createElement("details");
+            box.innerHTML = `<summary>${el.closest(".slide").dataset.number}: ${id}</summary>`;
+            box.addEventListener("mouseenter", () => { hl.textContent = `#slide-deck .slide-chart[data-chart="${id}"] { outline: 2px dashed #e6007e; outline-offset: 2px; }`; });
+            box.addEventListener("mouseleave", () => { hl.textContent = ""; });
+            const mark = () => box.classList.toggle("changed", !!chEdits[id]);
+            const now = { cols: round((el.offsetWidth * k + 48) / (COL + 48)), h: Math.round(el.offsetHeight * k) };
+            for (const [prop, name] of [["cols", "šírka (stĺpce)"], ["h", "výška (px)"]]) {
+                const row = document.createElement("label");
+                row.textContent = name;
+                const input = Object.assign(document.createElement("input"), {
+                    type: "number", step: prop === "cols" ? 1 : 10, min: prop === "cols" ? 1 : 0, max: prop === "cols" ? 12 : 1080,
+                    placeholder: `auto (${now[prop]})`, value: (chEdits[id] && chEdits[id][prop]) || "",
+                });
+                row.classList.toggle("changed", !!input.value);
+                input.addEventListener("input", () => {
+                    chEdits[id] = chEdits[id] || {};
+                    if (input.value) chEdits[id][prop] = +input.value;
+                    else delete chEdits[id][prop];
+                    if (!Object.keys(chEdits[id]).length) delete chEdits[id];
+                    row.classList.toggle("changed", !!input.value);
+                    mark();
+                    applyCharts();
+                    redraw();
+                });
+                row.appendChild(input);
+                box.appendChild(row);
+            }
+            mark();
+            panel.appendChild(box);
+        }
+    }
+
     panel.querySelector(".bar").addEventListener("click", (event) => {
         const action = event.target.dataset.do;
         if (action === "scss") {
             out.hidden = false;
-            out.value = text(scss) || "(žiadne zmeny)";
+            const fs = Object.entries(fsEdits).map(([k, v]) => `${k}: ${v}`).join(", ");
+            out.value = [text(scss), fs && `// JS prezentácie, FS: ${fs}`, chText(false)].filter(Boolean).join("\n") || "(žiadne zmeny)";
             out.select();
             if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
         } else if (action === "redraw") {
@@ -183,6 +301,7 @@
         } else if (action === "reset") {
             edits = {};
             apply();
+            try { localStorage.removeItem(FS_KEY); localStorage.removeItem(CH_KEY); } catch (e) { /* private window */ }
             location.reload();
         }
     });

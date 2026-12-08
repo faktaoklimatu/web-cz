@@ -26,7 +26,7 @@
   const LW = 360;
   const TH = {
     ...FoKTheme,
-    fontSize: { ...FoKTheme.fontSize, axisLabel: FS.tick, annotation: FS.small },
+    get fontSize() { return { ...FoKTheme.fontSize, axisLabel: FS.tick, annotation: FS.small }; },
     axis: { ...FoKTheme.axis, tickSize: 8, tickPadding: 12 },
   };
   const C = {
@@ -97,6 +97,7 @@
     const W = Math.round(el.clientWidth * k);
     const H = Math.round(el.clientHeight * k);
     // The id is what a chart-download.js button names (data-svg).
+    d3.select(el).selectAll("svg").remove();
     const svg = d3.select(el).append("svg")
       .attr("id", "svg-" + el.dataset.chart)
       .attr("viewBox", `0 0 ${W} ${H}`)
@@ -896,11 +897,15 @@
 
   // ── Start ────────────────────────────────────────────────────────────────
   // Text widths are measured for legends and labels, so wait for the fonts.
-  Promise.all(["400 22px Roboto", "700 22px Roboto"].map((f) => document.fonts.load(f))).then(() => {
+  const fonts = Promise.all(["400 22px Roboto", "700 22px Roboto"].map((f) => document.fonts.load(f)));
+  const drawAll = () => fonts.then(() => {
     document.querySelectorAll(".slide-chart[data-chart]").forEach((el) => {
       const draw = CHARTS[el.dataset.chart];
       if (!draw) return console.warn("Neznámý graf:", el.dataset.chart);
       Promise.resolve(draw(el)).catch((err) => console.error("Graf " + el.dataset.chart, err));
     });
   });
+  drawAll();
+  // ?dev=1: slides-dev.js changes the chart text sizes and redraws.
+  window.slideCharts = { fontSize: FS, redraw: drawAll };
 })();
