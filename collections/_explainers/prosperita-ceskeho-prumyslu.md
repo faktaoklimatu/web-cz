@@ -203,15 +203,7 @@ Ostatní obory
 {% include slide.html
   title="Energie nemá jednu cenovku"
   lead="Kolik stála MWh energie podle paliva, €/MWh (velkoobchod, průměr roku; 2026 leden–listopad)"
-  class="slide--side"
   chart="ceny-energie"
-  cards="
-Plyn je v Evropě 3–6× dražší než v USA
-: V roce 2026 evropský plyn zdražil o ~55 %, americký mírně zlevnil. Dopadá to na obory, které plyn spalují nebo z něj vyrábějí.
-
-Elektřinu zdražuje hlavně plyn
-: Povolenka tvoří asi čtvrtinu ceny a meziročně se skoro nezměnila. Zdražení elektřiny o ~40 % jde na vrub plynu v elektrárně, která cenu určuje.
-"
   source="Zdroj: OTE, ICE, INSEE, Argus a IEA (uhlí API2), Evropská komise (TTF), EIA, ESMA, ECB. 2026 = průměr leden–listopad, zčásti odhad."
 %}
 

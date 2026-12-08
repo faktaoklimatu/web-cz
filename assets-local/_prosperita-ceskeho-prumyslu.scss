@@ -116,5 +116,5 @@ $red: #f4465b;
 // Slides 8 and 9: a two-line lead box on both, so their charts start at the same height.
 .slide.pcp-lead-2 .slide__lead { min-height: 2lh; }
 
-// Slides 14 and 15: the chart on eight columns, not the side layout's nine.
-.slide--side > .slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="nakupy-paliv"]) { width: s.cols(8); }
+// Slide 15: the chart on eight columns, not the side layout's nine.
+.slide--side > .slide__body > .slide-chart[data-chart="nakupy-paliv"] { width: s.cols(8); }

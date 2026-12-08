@@ -815,17 +815,52 @@
   const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
 
   const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas, "Elektřina CZ": FUEL.power };
+  // A square bracket after faktaoklimatu/dataviz (dataviz.bracket): the spine
+  // at `at` from `from` to `to`, its ends turned `depth` back towards what it
+  // groups; side "top" (a horizontal run) or "right" (a vertical one).
+  function bracket(g, from, to, at, side, color, depth = 14) {
+    const p = (along, across) => (side === "top" ? [along, across] : [across, along]);
+    const back = side === "top" ? depth : -depth;
+    g.append("path").attr("d", `M${p(from, at + back)}L${p(from, at)}L${p(to, at)}L${p(to, at + back)}`)
+      .attr("fill", "none").attr("stroke", color).attr("stroke-width", 3);
+  }
+  // Text of [string, bold] runs wrapped to width w; returns the lines as runs
+  // for txt(), the words keeping their weight. A run without a leading space
+  // sticks to the word before it (". Zdražení"); "\n" starts a new line.
+  function richWrap(g, runs, w, size) {
+    const t = g.append("text").attr("font-size", size);
+    const width = (line) => {
+      t.selectAll("tspan").remove();
+      line.forEach(([str, bold]) => t.append("tspan").attr("font-weight", bold ? 700 : null).text(str));
+      return t.node().getComputedTextLength();
+    };
+    const words = runs.flatMap(([str, bold], r) => str.split(" ").filter(Boolean)
+      .map((word, k) => [word, bold, r > 0 && k === 0 && !str.startsWith(" ")]));
+    const out = [[]];
+    words.forEach(([word, bold, glue]) => {
+      const line = out[out.length - 1];
+      if (word === "\n") return out.push([]);
+      const next = line.concat([[(line.length && !glue ? " " : "") + word, bold]]);
+      if (line.length && !glue && width(next) > w) out.push([[word, bold]]);
+      else out[out.length - 1] = next;
+    });
+    t.remove();
+    return out.map((line) => line.map(([str, bold]) => [str, { bold }]));
+  }
+
   // Wholesale price of a MWh by fuel, 2025 (light) and 2026, each value above
-  // its bar in the bar's colour; in electricity the allowance hatched white.
+  // its bar in the bar's colour; in electricity the allowance hatched white and
+  // bracketed. The bars take the left three quarters, the notes the rest.
   CHARTS["ceny-energie"] = async (el) => {
     const raw = await sheet("ceny_energie_docasne");
     const fuels = [...new Set(raw.map((d) => d.palivo))];
     const years = [...new Set(raw.map((d) => d.rok))];
     const { svg, W, H } = canvas(el);
     const base = H - 90;
-    const x = d3.scaleBand().domain(fuels).range([0, W]).paddingInner(0.25);
+    const plotW = Math.round(W * 0.74);
+    const x = d3.scaleBand().domain(fuels).range([0, plotW]).paddingInner(0.25);
     const xy = d3.scaleBand().domain(years).range([0, x.bandwidth()]).paddingInner(0.1);
-    const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 60]);
+    const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 50]);
     const light = (c) => d3.interpolateRgb(c, "white")(0.45);
     raw.forEach((d) => {
       const bx = x(d.palivo) + xy(d.rok);
@@ -840,6 +875,33 @@
       txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
     });
     fuels.forEach((f) => txt(svg, x(f) + x.bandwidth() / 2, base + 66, f, { anchor: "middle", bold: true }));
+
+    const size = FS.small;
+    const lh = size * 1.3;
+    const note = (runs, x0, top, w, color) =>
+      richWrap(svg, runs, w, size).forEach((line, i) => txt(svg, x0, top + i * lh, line, { size, color, dy: "0.8em" }));
+
+    // Gas: a bracket over the EU and US pairs, the note above it.
+    const gasColor = d3.color(FUEL.gas).darker(0.6).formatHex();
+    const [g0, g1] = [x("Zemní plyn EU"), x("Zemní plyn USA") + x.bandwidth()];
+    const gasTop = y(d3.max(raw.filter((d) => d.palivo.startsWith("Zemní plyn")), (d) => +d.cena_eur_mwh)) - 80;
+    bracket(svg, g0, g1, gasTop, "top", gasColor);
+    const gasRuns = [["Plyn je v Evropě dražší než v USA.", true], [" \n", false],
+      [" V roce 2026 evropský plyn zdražil o polovinu, americký mírně zlevnil. Dopadá to na obory, které plyn spalují nebo z něj vyrábějí.", false]];
+    const gasLines = richWrap(svg, gasRuns, g1 - g0, size).length;
+    note(gasRuns, g0, gasTop - 26 - gasLines * lh, g1 - g0, gasColor);
+
+    // Electricity: the 2026 allowance bracketed on the right, the note below.
+    const el26 = raw.find((d) => d.palivo === "Elektřina CZ" && d.rok === years[1]);
+    const [v, allow] = [+el26.cena_eur_mwh, num(el26.z_toho_povolenka_eur_mwh)];
+    const powerColor = d3.color(FUEL.power).darker(0.4).formatHex();
+    const bx = x("Elektřina CZ") + xy(years[1]) + xy.bandwidth() + 24;
+    bracket(svg, y(v), y(v - allow), bx, "right", FUEL.power);
+    const nx = bx + 40;
+    lines(svg, nx, (y(v) + y(v - allow)) / 2, ["Cena", "povolenky"], { size, color: FUEL.power });
+    note([["Elektřinu zdražuje hlavně plyn.", true], [" \n", false], [" Povolenka", true], [" tvoří asi čtvrtinu ceny a meziročně", false],
+      [" se skoro nezměnila", true], [". Zdražení elektřiny o 40 % jde na vrub plynu v elektrárně, která cenu určuje.", false]],
+    nx, y(v - allow) + 100, W - nx, powerColor);
   };
 
   // The same as a dumbbell (storage, after the appendix): 2025 a ring, 2026 a
