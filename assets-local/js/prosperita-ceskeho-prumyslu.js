@@ -57,9 +57,9 @@
   const group = (nace) => (ENERGY.includes(nace) ? "energy" : CORE.includes(nace) ? "core" : "other");
   const groupColor = (nace) => C[group(nace)];
   const GROUPS = [
-    { label: "Energeticky náročné obory", color: C.energy },
-    { label: "Strojírenské exportní jádro", color: C.core },
-    { label: "Ostatní obory", color: C.other },
+    { label: "Energeticky náročné obory", get color() { return C.energy; } },
+    { label: "Strojírenské exportní jádro", get color() { return C.core; } },
+    { label: "Ostatní obory", get color() { return C.other; } },
   ];
   const GROUP_KEYS = ["energy", "core", "other"]; // order of GROUPS
   const byGroup = (data) => GROUP_KEYS.map((key, k) => ({ ...GROUPS[k], items: data.filter((d) => group(d.nace) === key) }));
@@ -906,6 +906,9 @@
     });
   });
   drawAll();
-  // ?dev=1: slides-dev.js changes the chart text sizes and redraws.
-  window.slideCharts = { fontSize: FS, redraw: drawAll };
+  // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
+  window.slideCharts = {
+    fontSize: FS, colors: C, redraw: drawAll,
+    colorNames: Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])),
+  };
 })();

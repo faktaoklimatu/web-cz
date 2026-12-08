@@ -92,16 +92,23 @@
         .map(([sel, props]) => `${sel} { ${Object.entries(props).map(([p, v]) => `${p}: ${fmt(p, v)};`).join(" ")} }`)
         .join("\n");
     // A deck whose JS publishes window.slideCharts ({ fontSize, redraw }) gets
-    // its chart text sizes in the panel, and its charts redrawn after each edit.
+    // its chart text sizes and colorNames' colours in the panel, and its
+    // charts redrawn after each edit.
     const charts = window.slideCharts;
-    const FS_KEY = KEY + "-fs:" + location.pathname;
-    const FS0 = charts ? { ...charts.fontSize } : {};
-    let fsEdits = {};
-    try { fsEdits = JSON.parse(localStorage.getItem(FS_KEY)) || {}; } catch (e) { /* private window */ }
-    if (charts && Object.keys(fsEdits).length) {
-        Object.assign(charts.fontSize, fsEdits);
-        charts.redraw();
+    const FS_NAMES = { tick: "čísla na osiach", label: "popisky", value: "hodnoty", legend: "legenda", small: "poznámky" };
+    const JS = !charts ? [] : [
+        { key: "fs", title: "Text v grafoch", summary: "Veľkosti písma <code>FS</code>", name: "FS",
+            obj: charts.fontSize, names: FS_NAMES, keys: Object.keys(charts.fontSize), type: "number" },
+        { key: "colors", title: "Farby v grafoch", summary: "Farby skupín <code>C</code>", name: "C",
+            obj: charts.colors || {}, names: charts.colorNames || {}, keys: Object.keys(charts.colorNames || {}), type: "color" },
+    ];
+    for (const j of JS) {
+        j.store = `${KEY}-${j.key}:${location.pathname}`;
+        j.start = Object.fromEntries(j.keys.map((k) => [k, j.type === "color" ? hex(j.obj[k]) : j.obj[k]]));
+        try { j.edits = JSON.parse(localStorage.getItem(j.store)) || {}; } catch (e) { j.edits = {}; }
+        Object.assign(j.obj, j.edits);
     }
+    if (JS.some((j) => Object.keys(j.edits).length)) charts.redraw();
     let timer;
     const redraw = () => { clearTimeout(timer); timer = setTimeout(() => (charts ? charts.redraw() : location.reload()), 300); };
 
@@ -190,24 +197,23 @@
     }
     own.sheet.disabled = false;
 
-    const FS_NAMES = { tick: "čísla na osiach", label: "popisky", value: "hodnoty", legend: "legenda", small: "poznámky" };
-    if (charts) {
-        panel.insertAdjacentHTML("beforeend", "<h2>Text v grafoch</h2>");
+    for (const j of JS) {
+        panel.insertAdjacentHTML("beforeend", `<h2>${j.title}</h2>`);
         const box = document.createElement("details");
-        box.innerHTML = "<summary>Veľkosti písma <code>FS</code></summary>";
-        const mark = () => box.classList.toggle("changed", Object.keys(fsEdits).length > 0);
-        for (const [key, start] of Object.entries(FS0)) {
+        box.innerHTML = `<summary>${j.summary}</summary>`;
+        const mark = () => box.classList.toggle("changed", Object.keys(j.edits).length > 0);
+        for (const [key, start] of Object.entries(j.start)) {
             const row = document.createElement("label");
-            row.textContent = FS_NAMES[key] || key;
-            const input = Object.assign(document.createElement("input"), { type: "number", step: 1, value: fsEdits[key] ?? start });
-            row.classList.toggle("changed", key in fsEdits);
+            row.textContent = j.names[key] || key;
+            const input = Object.assign(document.createElement("input"), { type: j.type, step: 1, value: j.edits[key] ?? start });
+            row.classList.toggle("changed", key in j.edits);
             input.addEventListener("input", () => {
-                const v = +input.value;
-                if (v === start) delete fsEdits[key];
-                else fsEdits[key] = v;
-                charts.fontSize[key] = v;
-                try { localStorage.setItem(FS_KEY, JSON.stringify(fsEdits)); } catch (e) { /* private window */ }
-                row.classList.toggle("changed", key in fsEdits);
+                const v = j.type === "number" ? +input.value : input.value;
+                if (v === start) delete j.edits[key];
+                else j.edits[key] = v;
+                j.obj[key] = v;
+                try { localStorage.setItem(j.store, JSON.stringify(j.edits)); } catch (e) { /* private window */ }
+                row.classList.toggle("changed", key in j.edits);
                 mark();
                 redraw();
             });
@@ -292,8 +298,9 @@
         const action = event.target.dataset.do;
         if (action === "scss") {
             out.hidden = false;
-            const fs = Object.entries(fsEdits).map(([k, v]) => `${k}: ${v}`).join(", ");
-            out.value = [text(scss), fs && `// JS prezentácie, FS: ${fs}`, chText(false)].filter(Boolean).join("\n") || "(žiadne zmeny)";
+            const js = JS.filter((j) => Object.keys(j.edits).length)
+                .map((j) => `// JS prezentácie, ${j.name}: ${Object.entries(j.edits).map(([k, v]) => `${k}: ${v}`).join(", ")}`);
+            out.value = [text(scss), ...js, chText(false)].filter(Boolean).join("\n") || "(žiadne zmeny)";
             out.select();
             if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
         } else if (action === "redraw") {
@@ -301,7 +308,7 @@
         } else if (action === "reset") {
             edits = {};
             apply();
-            try { localStorage.removeItem(FS_KEY); localStorage.removeItem(CH_KEY); } catch (e) { /* private window */ }
+            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); } catch (e) { /* private window */ }
             location.reload();
         }
     });
