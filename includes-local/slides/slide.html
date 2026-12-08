@@ -16,6 +16,8 @@
   cards        boxes under the charts, a Markdown definition list:
                Heading
                : Text
+  note         remark at the foot of the right column (slide--side), e.g. a
+               definition or the values off the chart
   source       line at the foot of the slide
   notes        speaker notes and sources (Markdown), a toggle under the slide
 {%- endcomment -%}
@@ -58,6 +60,9 @@
 {%- endif %}
 {%- if include.cards %}
 <div class="slide__cards">{{ include.cards | markdownify }}</div>
+{%- endif %}
+{%- if include.note %}
+<div class="slide__note">{{ include.note | markdownify }}</div>
 {%- endif %}
 {%- if include.source %}
 <div class="slide__source">{{ include.source | markdownify }}</div>

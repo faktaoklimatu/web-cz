@@ -288,6 +288,16 @@ $c-slide-section: #1f5264;
             margin-bottom: u(32);
         }
     }
+
+    // In the card column too, level with the foot of the chart.
+    > .slide__note {
+        grid-row: 3;
+        grid-column: 10 / span 3;
+        align-self: end;
+        font-size: u(20);
+        line-height: 1.35;
+        color: $c-slide-muted;
+    }
 }
 
 .slide__points {

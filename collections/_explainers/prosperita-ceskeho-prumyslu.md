@@ -114,7 +114,8 @@ Co je hrubá přidaná hodnota
 Automobily jsou víc než jedna dlaždice
 : K autoprůmyslu patří i dodavatelé v jiných dlaždicích – kovovýroba, pryž a plasty, elektro.
 "
-  source="Označení průmysl v této studii odpovídá zpracovatelskému průmyslu, který tvoří asi 21 % hrubé přidané hodnoty Česka. Obory vychází z klasifikace CZ-NACE, jejich přehled obsahuje příloha. Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
+  note="Označení průmysl v této studii odpovídá zpracovatelskému průmyslu, který tvoří asi 21 % hrubé přidané hodnoty Česka. Obory vychází z klasifikace CZ-NACE, jejich přehled obsahuje příloha."
+  source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
 
 {% include slide.html
@@ -136,11 +137,12 @@ Ostatní obory
 %}
 
 {% include slide.html
-  title="Většina oborů průmyslu roste"
+  title="Většina oborů českého průmyslu roste"
   lead="Změna hrubé přidané hodnoty ve stálých cenách, 2015 → 2025"
   class="slide--side pcp-as-cards pcp-lead-2"
   chart="vyvoj"
-  source="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %. Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
+  note="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %."
+  source="Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
 %}
 
 {% include slide.html
@@ -148,7 +150,8 @@ Ostatní obory
   lead="Změna HPH ve stálých cenách: Česko 2015 → 2025, Německo 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de"
   class="slide--side pcp-as-cards pcp-lead-2"
-  source="Německo za 2025 obory ještě nezveřejnilo. Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %. Zdroj: Eurostat nama_10_a64."
+  note="Německo za 2025 obory ještě nezveřejnilo. Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %."
+  source="Zdroj: Eurostat nama_10_a64."
 %}
 
 {% include slide-section.html
@@ -161,7 +164,9 @@ Ostatní obory
   title="Energie a mzdy: podíl na celkových nákladech"
   lead="Lidská práce, energie a kapitál se považují za hlavní nákladové položky pro každou firmu"
   chart="naklady"
-  source="Celkové náklady = mezispotřeba + náhrady zaměstnancům. Zdroj: ČSÚ, tabulky dodávek a užití 2024–2025 (2025 předběžně)"
+  class="slide--side"
+  note="Celkové náklady = mezispotřeba + náhrady zaměstnancům."
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024–2025 (2025 předběžně)"
 %}
 
 {% include slide.html
