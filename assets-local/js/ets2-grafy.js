@@ -185,14 +185,15 @@
     }
 
     // Řada přepínačů nad svg, jako v ostatních panelech (.seg v _chart-panel.scss)
-    function prepinac(name, options, onChange) {
+    function prepinac(name, options, onChange, start) {
+        start = start || 0;
         var el = document.getElementById('graf-' + name + '-svg');
         if (!el) return;
         var seg = d3.select(el.parentNode).insert('div', function () { return el; }).attr('class', 'seg').attr('role', 'group');
         seg.selectAll('button').data(options).join('button')
             .attr('type', 'button').text(function (d) { return d.label; })
-            .classed('active', function (d, i) { return i === 0; })
-            .attr('aria-pressed', function (d, i) { return String(i === 0); })
+            .classed('active', function (d, i) { return i === start; })
+            .attr('aria-pressed', function (d, i) { return String(i === start); })
             .on('click', function (ev, d) {
                 seg.selectAll('button').classed('active', false).attr('aria-pressed', 'false');
                 d3.select(this).classed('active', true).attr('aria-pressed', 'true');
@@ -597,18 +598,18 @@
 
     // Bodový graf: náklad (x) proti vrácené části zdražení (y), jeden bod = jedno pravidlo
     // pohled na část vráceného zdražení: plná výše (2028–2029), průměr za období, poslední rok 2032 (naše pravidla na 25 %)
-    // hlavní ukazatel (30. 11. 2026): zranitelné domácnosti, kterým i po platbě ETS2 bere aspoň 1 % příjmu (tis.); méně = lépe
-    var KOMP_POHLEDY = [{ key: 'zatez_tis', nk: 'naklad_mld', xlab: 'Stálo by v roce 2028, mld. Kč', label: '2028', cap: 'v roce 2028 (plná výše)' },
-                        { key: 'zatez_obdobi_tis', nk: 'naklad_obdobi_mld', xlab: 'Stálo by za celé období 2028–2032, mld. Kč', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
-                        { key: 'zatez_2032_tis', nk: 'naklad_2032_mld', xlab: 'Stálo by v roce 2032, mld. Kč', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
-    var kompPohled = KOMP_POHLEDY[0];
+    // hlavní ukazatel (8. 12. 2026): kolik % zdražení topení pomoc pokryje typické zranitelné domácnosti (medián, i ty bez pomoci)
+    var KOMP_POHLEDY = [{ key: 'typ_pct', nk: 'naklad_mld', xlab: 'Stálo by v roce 2028, mld. Kč', label: '2028', cap: 'v roce 2028 (plná výše)' },
+                        { key: 'typ_obdobi_pct', nk: 'naklad_obdobi_mld', xlab: 'Stálo by za celé období 2028–2032, mld. Kč', label: 'Průměr 2028–2032', cap: 'v průměru za roky 2028–2032' },
+                        { key: 'typ_2032_pct', nk: 'naklad_2032_mld', xlab: 'Stálo by v roce 2032, mld. Kč', label: '2032', cap: 'v roce 2032, kdy naše platba klesne na čtvrtinu' }];
+    var kompPohled = KOMP_POHLEDY[1];   // výchozí pohled: průměr 2028–2032 (8. 12. 2026)
     var kompenzace = mount('kompenzace', function (svg, w, data) {
-        var V = kompPohled.key, ZR = 240;   // zranitelné domácnosti celkem (tis., díl I; 11_kompenzace_parametry zatez1_bez_platby_tis); y = kolika pomoc vyrovná zdražení
+        var V = kompPohled.key;
         data = data.filter(function (d) { return !isNA(d[V]); });
-        var val = function (d) { return ZR - (+d[V]); };
+        var val = function (d) { return +d[V]; };
         var CIL = ['pal_vlastni_teplo_vse', 'pal_vlastni_teplo'];   // cílená pravidla, popisky nad sebou
         var isCil = function (d) { return CIL.indexOf(d.pravidlo) >= 0; };
-        var y = d3.scaleLinear().domain([0, 250]), pct = function (v) { return cz(v) + ' tis.'; };
+        var y = d3.scaleLinear().domain([0, 100]), pct = function (v) { return cz(v) + ' %'; };
         var m = { l: sirkaOsyY(svg, y, 5, pct), r: 12 };
         var top = caption(svg, svg.node().dataset.caption.replace(/v[\s\u00a0]letech plné výše/, kompPohled.cap), w) + 14;
         var plotH = Math.max(260, Math.min(380, w * 0.6));
@@ -616,14 +617,14 @@
         var xmax = Math.ceil(d3.max(data, function (d) { return +d[NK]; }) * 1.25 / 2) * 2;
         var x = d3.scaleLinear().domain([0, xmax]).range([m.l, w - m.r]);
         y.range([top + plotH, top]);
-        osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'zranitelných, kterým platba vyrovná zdražení', true, pct);
+        osaY(svg.insert('g', ':first-child').attr('transform', 'translate(' + m.l + ',0)'), y, 5, w - m.r - m.l, 'pokryje zdražení topení typické zranitelné domácnosti', true, pct);
         osaX(svg.append('g').attr('transform', 'translate(0,' + (y(0) + 6) + ')'), x, x.ticks(5), function (v) { return cz(v); });
         axisText(svg.append('text')).attr('x', w - m.r).attr('y', y(0) + 44).attr('text-anchor', 'end').text(kompPohled.xlab);
 
         // popisky: cílená pravidla pod sebou vpravo od hloučku s vodicí čarou, ostatní vedle bodu
                 var bodTip = function (d) {
             return '<b>' + d.popisek + '</b><br>' + kompPohled.xlab.replace(', mld. Kč', '') + ' ' + cz(d[NK], 1) + ' mld. Kč<br>zranitelným by šlo ' + d.k_zranitelnym_pct +
-                ' % peněz<br>vyrovnala by zdražení ' + cz(val(d)) + ' tis. z ' + ZR + ' tis. zranitelných (' + kompPohled.label + ')<br>zátěž aspoň 1 % příjmu by zůstala ' + cz(d[V]) + ' tis.<br>platba pokryje v průměru ' + (V === 'zatez_obdobi_tis' ? d.pokryti_obdobi_pct : d.pokryti_pct) + ' % jejich zdražení (' + (V === 'zatez_obdobi_tis' ? '2028–2032' : '2028') + ')<br>nedostalo by nic ' + d.nedostalo_pct + ' % zranitelných';
+                ' % peněz<br>typické zranitelné domácnosti pokryje ' + cz(val(d)) + ' % zdražení topení (' + kompPohled.label + ')<br>v roce 2028 by nedostalo nic ' + d.nedostalo_pct + ' % zranitelných';
         };
         svg.selectAll('circle.bod').data(data).join('circle').attr('class', 'bod')
             .attr('cx', function (d) { return x(+d[NK]); }).attr('cy', function (d) { return y(val(d)); }).attr('r', 7)
@@ -638,7 +639,7 @@
         });
         return y(0) + 52;
     });
-    if (kompenzace) prepinac('kompenzace', KOMP_POHLEDY, function (d) { kompPohled = d; kompenzace(); });
+    if (kompenzace) prepinac('kompenzace', KOMP_POHLEDY, function (d) { kompPohled = d; kompenzace(); }, 1);
 
     // Kolik by dostala zranitelná domácnost měsíčně: zdražení vytápění proti platbě podle návrhu PAQ a CVF a našeho návrhu
     mount('castky', function (svg, w, data) {

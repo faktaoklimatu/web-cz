@@ -29,11 +29,11 @@ perex: |
 
 {% include tldr.html title="Hlavní zjištění" content="
 - **Na drahé topení doplácejí hlavně důchodci.** Asi 240 tisíc domácností s nízkými příjmy topí uhlím, plynem nebo teplem z menší výtopny a ve víc než polovině z nich žije důchodce. Skoro polovina nemá rezervu ani na nečekaný výdaj.
-- **Jde to vyřešit trvale.** Zateplený dům s tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští cenový šok s uhlím a plynem nezasáhne. Topení tepelným čerpadlem vyjde levněji než plynem, s ETS2 i levněji než uhlím.
-- **Peníze zůstanou doma.** Za plyn a ropu posíláme peníze do zahraničí, elektřina a dřevo se vyrábějí převážně u nás. Povolenky ETS2 by Česku za roky 2028–2032 vynesly zhruba 155 miliard korun.
-- **Peníze patří těm, kdo na změnu nemají.** Čím menší příjem, tím menší doplatek, nejchudším by stát zaplatil všechno. Peníze by šly rovnou firmě a celou změnou by domácnost provedl průvodce z obce.
-- **Než se to stihne, pomůže dočasná platba.** Měsíčně 300–870 Kč podle toho, čím domácnost topí, důchodcům s důchodem. Po roce 2032 by skončila.
-- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 14 miliard korun a zranitelným domácnostem by pokryla v průměru 64 % zdražení topení. Plošná by stála asi 38 miliard v nových výdajích a pokryla by jen 46 %.
+- **Jde to vyřešit trvale.** Zateplený dům s tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští zdražení fosilních paliv nezasáhne. Topení tepelným čerpadlem vyjde levněji než plynem, s ETS2 by se zaplatila i samotná investice do tepelného čerpadla.
+- **Peníze zůstanou doma v Česku.** Za plyn a ropu posíláme peníze do zahraničí. Peníze za povolenky ETS2 by zůstaly v Česku a sloužily by k investicím do moderních technologií.
+- **Peníze patří těm, kdo na změnu nemají.** Čím menší příjem, tím menší schopnost investovat do zateplení. Peníze by šly rovnou firmě a celou změnou by domácnost provedl průvodce z obce.
+- **Než se to stihne, pomůže dočasná platba pro zranitelné.** Měsíčně 300–870 Kč podle toho, čím domácnost topí. Domácnostem by dočasně pomohla vypořádat se s cenovým šokem.
+- **Cílená pomoc vyjde levněji a pomůže víc.** Za roky 2028–2032 by cílená platba stála asi 14 miliard korun a typické zranitelné domácnosti by pokryla asi 71 % zdražení topení.[^typ] Plošný návrh od PAQ a CVF by stál asi 38 miliard v nových výdajích a pokryl by jen 37 %.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
@@ -111,7 +111,7 @@ Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce prá
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
-- **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 14 miliard korun, zlomek výnosu povolenek. Zranitelným domácnostem by v letech plné výše pokryla 85 % zdražení topení, za celé období v průměru 64 %.
+- **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 14 miliard korun, zlomek výnosu povolenek. Typické zranitelné domácnosti by v prvních letech pokryla skoro celé zdražení topení, za celé období asi 71 %.
 
 <script type="application/json" id="graf-prubeh-data">{{ site.data.ets2.prubeh_platby | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -126,14 +126,14 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi dvaapůlkrát tolik a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba asi 14. Zranitelným domácnostem by za tu dobu pokryla v průměru 46 % zdražení topení, cílená platba 64 %. Důchodcům by navíc pomohla až od roku 2029, kdy přijde valorizace, cílená platba už od roku 2028.
+**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale asi dvaapůlkrát tolik a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba asi 14. Typické zranitelné domácnosti by za tu dobu pokryl jen 37 % zdražení topení, cílená platba 71 %. U domácností důchodců je rozdíl ještě větší: 48 % proti 83 %, protože plošný návrh jim první rok nedá nic. Důchodci by dostali pomoc až v roce 2029 s valorizací, cílená platba by jim pomohla už od roku 2028.
 
 <script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-kompenzace"
     title="Cílená platba by za menší peníze pomohla víc zranitelným domácnostem"
-    caption="Pravidla přímé platby v základním scénáři: kolik by stála a kolika zranitelným domácnostem by vyrovnala zdražení vytápění (po platbě jim ETS2 nebere ani 1 % příjmu), v letech plné výše"
-    alt="Pravidla přímé platby: náklad proti počtu zranitelných domácností, kterým platba vyrovná zdražení"
+    caption="Pravidla přímé platby v základním scénáři: kolik by stála a kolik procent zdražení topení by pokryla typické zranitelné domácnosti, v letech plné výše"
+    alt="Pravidla přímé platby: náklad proti tomu, kolik procent zdražení topení by pokryla typické zranitelné domácnosti"
     source='výpočet Fakt o klimatu z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2024</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>.'
 %}
 
@@ -155,3 +155,4 @@ Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím top
 [^cde]: Centrum pro dopravu a energetiku, [Sociální klimatický plán. Co obsahuje a co v něm chybí?](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) (duben 2026).
 [^par]: Prêt avance rénovation, [Ministère de l'Économie](https://www.economie.gouv.fr/particuliers/pret-avance-renovation-energetique-financement-travaux) (2026); bez úroků prvních deset let, nejvýš 50 000 €.
 [^bilina]: [Těžba hnědého uhlí v dole Bílina skončí v roce 2033, potvrdil Český báňský úřad](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad), oEnergetice.cz (2025).
+[^typ]: Typická domácnost je medián: polovina zranitelných domácností by dostala víc, polovina méně. Počítají se i ty, které by nedostaly nic. Výpočet Fakt o klimatu z EU-SILC 2024, průměr let 2028–2032.
