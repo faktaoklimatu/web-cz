@@ -112,7 +112,7 @@ $c-slide-section: #1f5264;
     position: relative;
     flex: 1 1 0;
     min-height: 0;
-    margin-top: u(32);
+    margin-top: u(36);
     display: flex;
     flex-direction: column;
 }
@@ -277,7 +277,7 @@ $c-slide-section: #1f5264;
         grid-row: 3;
         grid-column: 10 / span 3;
         align-self: start;
-        margin-top: u(56);
+        margin-top: u(36);
 
         dl {
             display: block;
@@ -288,11 +288,6 @@ $c-slide-section: #1f5264;
             margin-bottom: u(32);
         }
     }
-}
-
-// Charts above texts (cards) get more air under the slide's heading.
-.slide:has(.slide__cards) .slide__body {
-    margin-top: u(56);
 }
 
 .slide__points {

@@ -35,7 +35,6 @@
         ["Medzery", [
             ["Okraje snímky", ".slide", ["padding-top", "padding-left", "padding-right", "padding-bottom"]],
             ["Graf pod leadom", ".slide__body", ["margin-top"]],
-            ["Graf pod leadom (snímka s kartami)", ".slide:has(.slide__cards) .slide__body", ["margin-top"]],
             ["Stĺpce: graf | karty vpravo", ".slide--side", ["column-gap"]],
             ["Karty vpravo", ".slide--side > .slide__cards", ["margin-top"]],
             ["Karty vpravo: medzera pod kartou", ".slide--side > .slide__cards dd", ["margin-bottom"]],

@@ -16,9 +16,9 @@ $red: #f4465b;
 .pcp-cz { color: #0a3385; }
 .pcp-de { color: #f89851; }
 
-// Slides 8 and 9: no cards; the chart starts where a card column would and spans
-// the full width (slide 8's notes sit right of the chart), so the two overlay.
-.slide.pcp-as-cards > .slide__body { margin-top: u(56); grid-column: 1 / -1; }
+// Slides 8 and 9: no cards; the chart spans the full width (slide 8's notes
+// sit right of the chart), so the two overlay.
+.slide.pcp-as-cards > .slide__body { grid-column: 1 / -1; }
 
 // Slide 16: sector names as headings of the panels, in the big number's colour.
 .pcp-ets-panels .slide-chart__subtitle {
