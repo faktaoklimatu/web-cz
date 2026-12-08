@@ -217,7 +217,6 @@ Ostatní obory
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
   class="pcp-ets-panels"
-  lead="Povolenky zdarma pokryjí u **cementu** 95 % emisí, u **skla a keramiky** 89 %, u **hutí a sléváren** 84 % a u **chemikálií** zhruba polovinu (2021–2025)"
   panels="
 zdarma-ocel: Hutě a slévárny |
 zdarma-cement: Cement |
