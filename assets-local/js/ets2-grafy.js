@@ -633,9 +633,10 @@
         // popisky vedle bodu; když by přetekly vpravo, jdou vlevo od bodu
         data.forEach(function (d) {
             var cx = x(+d[NK]), levo = cx > (m.l + w - m.r) / 2;
-            svg.append('text').attr('x', cx + (levo ? -12 : 12)).attr('y', y(val(d)) + 4)
+            svg.append('text').attr('x', cx + (levo ? -12 : 12)).attr('y', y(val(d)) + (val(d) === 0 ? -10 : 4))   // u nuly nad osou x
                 .attr('text-anchor', levo ? 'end' : 'start').attr('font-size', 12)
-                .attr('font-weight', isCil(d) ? 700 : 400).attr('fill', isCil(d) ? COL.ets2 : T.text).text(d.popisek);
+                .attr('font-weight', isCil(d) ? 700 : 400).attr('fill', isCil(d) ? COL.ets2 : T.text)
+                .text(d.popisek + (val(d) === 0 ? ' (' + d.nedostalo_pct + ' % zranitelných nedostane nic)' : ''));   // medián 0 = většina bez pomoci (8. 12. 2026)
         });
         return y(0) + 52;
     });
