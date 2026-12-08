@@ -11,7 +11,9 @@
 // names with underscores), copied here unchanged; a newer export replaces them
 // one to one. Exceptions: hph_zmena_docasne.csv (Eurostat, until Kuba's
 // export has it), registry_installations.csv (his out/), kraje.json and
-// ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified).
+// ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified),
+// ceny_energie_docasne.csv and nakupy_paliv_docasne.csv (read off Ondráš's draft
+// of 8. 12.; small segments and the allowance in electricity measured off the image).
 (function () {
   "use strict";
 
@@ -806,6 +808,78 @@
         acc += v;
       });
     });
+  };
+
+  // Ondráš's S14 and S15 after slide 13, on numbers read off his draft
+  // (*_docasne.csv) until the data come; fuels in slide 13's colours.
+  const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
+
+  // Wholesale price of a MWh by fuel, 2025 (light) and 2026; electricity split
+  // into the gas in the price-setting plant and the allowance (grey as the
+  // allowances in electricity on slide 17).
+  const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas };
+  CHARTS["ceny-energie"] = async (el) => {
+    const raw = await sheet("ceny_energie_docasne");
+    const fuels = [...new Set(raw.map((d) => d.palivo))];
+    const years = [...new Set(raw.map((d) => d.rok))];
+    const { svg, W, H } = canvas(el);
+    const base = H - 90;
+    const x = d3.scaleBand().domain(fuels).range([0, W]).paddingInner(0.25);
+    const xy = d3.scaleBand().domain(years).range([0, x.bandwidth()]).paddingInner(0.1);
+    const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 110]);
+    const light = (c) => d3.interpolateRgb(c, "white")(0.45);
+    raw.forEach((d) => {
+      const bx = x(d.palivo) + xy(d.rok);
+      const bw = xy.bandwidth();
+      const v = +d.cena_eur_mwh;
+      const fade = d.rok === years[0];
+      const allow = num(d.z_toho_povolenka_eur_mwh);
+      const tip = () => `<strong>${d.palivo} ${d.rok}</strong><br>${fmt(v)} €/MWh` + (allow ? `<br>z toho povolenka ${fmt(allow)} €/MWh` : "");
+      if (allow == null) {
+        rect(svg, bx, bx + bw, y(v), base - y(v), fade ? light(PRICE_COLOR[d.palivo]) : PRICE_COLOR[d.palivo]).call(hover, tip);
+      } else {
+        rect(svg, bx, bx + bw, y(v - allow), base - y(v - allow), fade ? light(FUEL.gas) : FUEL.gas).call(hover, tip);
+        rect(svg, bx, bx + bw, y(v), y(v - allow) - y(v), fade ? light(C.grey) : C.grey).call(hover, tip);
+      }
+      txt(svg, bx + bw / 2, y(v) - 22, fmt(v), { anchor: "middle", size: FS.value + 4, bold: true });
+      txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
+    });
+    hline(svg, base, 0, W, { color: C.grey, width: 1.5 });
+    fuels.forEach((f) => txt(svg, x(f) + x.bandwidth() / 2, base + 66, f, { anchor: "middle", bold: true }));
+    legend(svg, [{ label: "cena plynu v elektrárně", color: FUEL.gas }, { label: "povolenka", color: C.grey }],
+      x("Elektřina CZ") - 40, 24, { vertical: true, size: FS.small, lineHeight: 34 });
+  };
+
+  // Purchases of fuels and energy in bn CZK (intermediate consumption 2024),
+  // the six most energy-intensive branches, stacked by fuel with the total.
+  const BILL = [["Uhlí a koks", FUEL.coal], ["Ropné produkty", FUEL.oil], ["Zemní plyn", FUEL.gas], ["Elektřina", FUEL.power], ["Teplo", FUEL.heat]];
+  CHARTS["nakupy-paliv"] = async (el) => {
+    const raw = await sheet("nakupy_paliv_docasne");
+    const data = d3.groups(raw, (d) => d.obor).map(([name, v]) => ({
+      name, values: BILL.map(([fuel]) => +(v.find((d) => d.palivo === fuel)?.mld_kc ?? 0)),
+    }));
+    const { svg, W, H } = canvas(el);
+    const lw = LW;
+    legend(svg, BILL.map(([label, color]) => ({ label, color })), 0, 14, { size: FS.small });
+    const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H - 60]).paddingInner(0.35);
+    const bw = y.bandwidth();
+    const x = d3.scaleLinear().domain([0, 35]).range([lw, W - 80]);
+    data.forEach((d, i) => {
+      const cy = y(i) + bw / 2;
+      txt(svg, 0, cy, d.name);
+      let acc = 0;
+      d.values.forEach((v, k) => {
+        const [fuel, color] = BILL[k];
+        rect(svg, x(acc), x(acc + v), y(i), bw, color)
+          .call(hover, () => `<strong>${d.name}</strong><br>${fuel}: ${fmt(v, 1)} mld. Kč`);
+        if (v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(color).l < 60 ? "white" : C.text });
+        acc += v;
+      });
+      txt(svg, x(acc) + 12, cy, fmt(acc), { size: FS.value + 4, bold: true });
+    });
+    hline(svg, H - 50, lw, x(35), { color: C.grey, width: 1.5 });
+    [0, 10, 20, 30].forEach((t) => txt(svg, x(t), H - 26, String(t), { anchor: "middle", size: FS.tick, color: C.grey }));
+    txt(svg, x(35), H - 26, "mld. Kč", { anchor: "end", size: FS.tick, color: C.grey });
   };
 
   // Industrial installations in the EU ETS, 2013–2025, in the look of the ETS

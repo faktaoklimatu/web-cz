@@ -200,6 +200,39 @@ Ostatní obory
   source="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Zdroj: Eurostat env_ac_pefasu (2023)"
 %}
 
+{% include slide.html
+  title="Energie nemá jednu cenovku"
+  lead="Kolik stála MWh energie podle paliva, €/MWh (velkoobchod, průměr roku; 2026 leden–listopad)"
+  class="slide--side"
+  chart="ceny-energie"
+  cards="
+Plyn je v Evropě 3–6× dražší než v USA
+: V roce 2026 evropský plyn zdražil o ~55 %, americký mírně zlevnil. Dopadá to na obory, které plyn spalují nebo z něj vyrábějí.
+
+Elektřinu zdražuje hlavně plyn
+: Povolenka tvoří asi čtvrtinu ceny a meziročně se skoro nezměnila. Zdražení elektřiny o ~40 % jde na vrub plynu v elektrárně, která cenu určuje.
+"
+  source="Zdroj: OTE, ICE, INSEE, Argus a IEA (uhlí API2), Evropská komise (TTF), EIA, ESMA, ECB. 2026 = průměr leden–listopad, zčásti odhad."
+%}
+
+{% include slide.html
+  title="Kolik platí odvětví za energie – podle paliva"
+  lead="Nákupy paliv a energie, mld. Kč (mezispotřeba 2024). Šest energeticky nejnáročnějších oborů."
+  class="slide--side"
+  chart="nakupy-paliv"
+  cards="
+Hutě: hlavně uhlí a koks
+: Zhruba polovina jejich účtu za energie.
+
+Chemie a rafinerie: elektřina a ropné produkty
+: Ropa jako surovina tu není.
+
+Cement, sklo, keramika: hlavně plyn
+: Plyn tvoří polovinu jejich účtu.
+"
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), výpočet FoK. U chemie a rafinerií bez ropy a petrochemických surovin (odhad poměrem z Eurostat env_ac_pefasu 2023)."
+%}
+
 {% include slide-section.html
   letter="3"
   title="Jakou roli hrají emisní povolenky?"
