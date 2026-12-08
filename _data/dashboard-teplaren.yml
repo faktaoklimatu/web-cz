@@ -1,4 +1,4 @@
-timestamp: '2026-12-07'
+timestamp: '2026-12-08'
 highlights:
 - status: problematic
   number: 4
@@ -453,8 +453,8 @@ items:
   lon: 15.79
   lat: 50.13
   status: in-progress
-  status_text: Odchod od uhlí do roku 2029
-  notes: Uhelné bloky mají nahradit až 4 nové plynové zdroje (s paroplynovým cyklem) a dále nové zařízení pro energetické využití odpadu (všechno podpořeno z ModFondu). Diskutuje se také o výstavbě zdrojů na biomasu.
+  status_text: Odchod od uhlí do roku 2030
+  notes: Uhelné bloky mají nahradit až 4 nové plynové zdroje (s paroplynovým cyklem) a dále nové zařízení pro energetické využití odpadu (všechno podpořeno z ModFondu). Diskutuje se také o výstavbě zdrojů na biomasu. Podle informací z července 2026 chce elektrárna přestat spalovat hnědé uhlí do konce roku 2030, uhelné kotle se budou odstavovat postupně.
   owner: EPH
   owner_web: https://www.eop.cz/o-nas
   num_households: 60126
@@ -531,8 +531,8 @@ items:
   lon: 13.38
   lat: 49.75
   status: in-progress
-  status_text: Odchod od uhlí do roku 2028
-  notes: Postupný odklon od uhlí už probíhá delší dobu - v roce 2010 by kolaudován čistě biomasový kotel a v roce 2019 zařízení na energetické využití odpadu. V roce 2022 byl přestavěn uhelný kotel K6 na spalování až 80 % biomasy. Teplárna plánuje odejít od uhlí cca do roku 2028. Součástí plánu je postavit dva nové paroplynové zdroje (podpořeno ModFond, jeden z nich s provozní podporou) a kotel K6 upravit na 100% spalování biomasy.
+  status_text: Odchod od uhlí do roku 2029
+  notes: Postupný odklon od uhlí už probíhá delší dobu - v roce 2010 by kolaudován čistě biomasový kotel a v roce 2019 zařízení na energetické využití odpadu. V roce 2022 byl přestavěn uhelný kotel K6 na spalování až 80 % biomasy. Teplárna plánuje odejít od uhlí cca do roku 2029. Součástí plánu je postavit dva nové paroplynové zdroje (podpořeno ModFond, jeden z nich s provozní podporou) a kotel K6 upravit na 100% spalování biomasy. Nový paroplynový zdroj má být v provozu na začátku roku 2029, oba nové plynové zdroje do konce roku 2029.
   owner: město Plzeň
   owner_web: https://www.pltep.cz/
   num_households: 49919
@@ -1149,7 +1149,7 @@ items:
   lat: 49.23
   status: problematic
   status_text: Nejasný odchod od uhlí
-  notes: Teplárna provozuje dva uhelné kotle, ve kterých se v rostoucím objemu spoluspaluje biomasa (do 20 % paliva) a také kotle na zemní plyn. V roce 2021 získala dotaci z programu HEAT na výstavbu nového plynového kotle, který by nahradil jeden z uhelných kotlů, tuto stavbu ovšem zatím nezrealizovala. Na plynové zdroje získala v roce 2026 také provozní podporu, měly by být hotové do roku 2030. Kromě toho teplárna zvažuje spalování TAP. O datu úplného odchodu od uhlí nejsou věrohodné veřejné informace.
+  notes: Teplárna provozuje dva uhelné kotle, ve kterých se v rostoucím objemu spoluspaluje biomasa (do 20 % paliva) a také kotle na zemní plyn. V roce 2021 získala dotaci z programu HEAT na výstavbu nového plynového kotle, který by nahradil jeden z uhelných kotlů, tuto stavbu ovšem zatím nezrealizovala. Na plynové zdroje získala v roce 2026 také provozní podporu, měly by být hotové do roku 2030. Kromě toho teplárna zvažuje spalování TAP. O datu úplného odchodu od uhlí nejsou věrohodné veřejné informace. V říjnu 2026 oznámila skupina Sev.en prodej teplárny firmě Marius Pedersen, transakci musí ještě schválit ÚOHS.
   owner: Sev.en
   owner_web: https://www.7.cz/cz/skupina/teplarna-zlin.html
   num_households: 18473
