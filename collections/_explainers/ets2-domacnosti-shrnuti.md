@@ -103,7 +103,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Proč k tomu dočasná platba?
 
-**Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny.
+**Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Celou částku by dostaly domácnosti z nejchudších 30 %. S vyšším příjmem by plynule klesala a u domácností se středním příjmem by skončila, takže nikde nevznikne ostrá hranice, za kterou by se nevyplatilo vydělat víc.
 
 | Měsíčně | 2028 | 2029 | 2030 | 2031 | 2032 |
 |---|---|---|---|---|---|
