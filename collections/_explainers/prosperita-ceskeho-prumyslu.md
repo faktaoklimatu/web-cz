@@ -289,31 +289,16 @@ Velká výzva přijde s dekarbonizací.
 %}
 
 {% include slide.html
-  title="Česká ocel jsou dráty, tyče a kolejnice – její osud visí na stavbách a autech"
-  body="
-| Kdo vyrábí | Co | Kam míří |
-|---|---|---|
-| Třinecké železárny | Válcovaný drát – největší objem, ~940 kt | šrouby, pružiny, dráty |
-| Třinecké železárny | Tyčová ocel | pružné díly pro auta |
-| Třinecké železárny | Kolejnice, profily, trubky | železnice, stavby |
-| Nová Huť | Betonářská ocel, svodidla | stavby, silnice |
-| Dovoz | Plech na karoserie | automobilky |
-"
-  cols="1fr 1fr 1fr 1fr"
+  title="Ocel není jedna"
+  lead="Typy oceli podle odhadované spotřeby v EU"
+  class="slide--side"
+  chart="ocel-typy"
   cards="
-Liberty Ostrava (dnes Nová Huť)
-: 12/2023 zastavila výrobu po přerušení dodávek energie kvůli dluhům · 6/2024 úpadek · 10/2025 nový majitel. Pokles hutí nezpůsobily povolenky.
-
-Co rozhoduje
-: Poptávka staveb a aut – automotive dělá až třetinu objednávek Třince. A proměna technologie: z koksu a vysoké pece na elektrickou pec.
-
-Energie a povolenky
-: Energie 15,5 % nákladů. Povolenky dnes skoro nic, bezplatných ale ubývá; ocel je pod CBAM.
-
-Kde leží páky
-: Hlavně EU: financování dekarbonizace, CBAM i pro vývoz a výrobky z oceli, poptávka po nízkoemisní oceli.
+Výzvy pro české ocelářství
+: **Nízké marže na přeplněném trhu.** Evropské hutě jedou na ~65 % kapacit a soutěží mezi sebou i s levným dovozem. U komoditní oceli rozhoduje cena, u ušlechtilé jakost a vztahy s odběrateli.
+: **Přechod na elektrickou pec je riziková sázka.** S koncem povolenek zdarma nebude třinecká vysoká pec schopna konkurovat evropským elektrickým pecím – bez přechodu na elektřinu tedy nepřežije. Není ale jasné, jaké by byly její konkurenční výhody, zvlášť když sousední státy dotují elektřinu i nové pece.
 "
-  source="Zdroj: Třinecké železárny, ČTK, Forbes CZ, E15, Seznam Zprávy, ČT24; výroba Eurostat; náklady ČSÚ; povolenky EK Union Registry"
+  source="Plocha: odhad spotřeby v EU vč. odlitků (EUROFER, CAEF). Zdroj: EUROFER, OECD, Ocelářská unie, TŽ"
 %}
 
 {% include slide.html

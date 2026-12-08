@@ -10,7 +10,8 @@
 // segmentace-prumyslu, scripts/segmentace-prumyslu/data_slajdy/ (lowercase
 // names with underscores), copied here unchanged; a newer export replaces them
 // one to one. Exceptions: hph_zmena_docasne.csv (Eurostat, until Kuba's
-// export has it), registry_installations.csv (his out/) and kraje.json.
+// export has it), registry_installations.csv (his out/), kraje.json and
+// ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified).
 (function () {
   "use strict";
 
@@ -893,6 +894,76 @@
       txt(svg, px, py - 24, p.name, { anchor: "middle", size: FS.small, bold: true });
     });
     legend(svg, [{ label: "do 300 km od cementárny", color: C.energyLight }, { label: "cementárna", color: C.energy, kind: "dot" }], 10, H - 20, { size: FS.small });
+  };
+
+  // S21: steel types by estimated EU consumption, the area a tile's share; the
+  // types made in Czechia framed, their Czech maker in blue. Each tile its own blue.
+  const STEEL = {
+    fill: {
+      "Plechy a pásy": "#b7cbe0", "Betonářská ocel, drát, tyče": "#c2d4e7", "Trubky": "#c8d8ea", "Odlitky": "#bdd0e4",
+      "Tlusté plechy": "#bacde2", "Ušlechtilé tyče, drát": "#ceddec", "Kolejnice a profily": "#cbdaea", "Nerez, nástrojová ocel": "#d3e1ee",
+    },
+    frame: "#2f6fb3", maker: "#1d5fad",
+    // The tiles as in the deck's draft: sheets on the left, rebar over two columns
+    // of three; slice-and-dice keeps every area to its value.
+    layout: ["Plechy a pásy", ["Betonářská ocel, drát, tyče", [
+      ["Ušlechtilé tyče, drát", "Odlitky", "Nerez, nástrojová ocel"],
+      ["Trubky", "Tlusté plechy", "Kolejnice a profily"]]]],
+  };
+  // Items joined by sep into lines no wider than w; an item never breaks.
+  function pack(g, items, sep, w, attrs) {
+    const t = g.append("text").attr("font-size", attrs.size).attr("font-weight", attrs.bold ? 700 : null);
+    const width = (s) => t.text(s + sep.trim()).node().getComputedTextLength();
+    const out = items.reduce((acc, it) => {
+      const last = acc[acc.length - 1];
+      if (last != null && width(last + sep + it) <= w) acc[acc.length - 1] = last + sep + it;
+      else acc.push(it);
+      return acc;
+    }, []);
+    t.remove();
+    return out.map((s, i) => (i < out.length - 1 ? s + sep.trim() : s));
+  }
+  CHARTS["ocel-typy"] = async (el) => {
+    const data = await sheet("ocel_typy");
+    const { svg, W, H } = canvas(el);
+    const byType = new Map(data.map((d) => [d.typ, d]));
+    const tree = (x) => (Array.isArray(x) ? { children: x.map(tree) } : byType.get(x));
+    const root = d3.treemap().size([W, H]).paddingInner(6).round(true).tile(d3.treemapSliceDice)(
+      d3.hierarchy(tree(STEEL.layout)).sum((d) => +d.hodnota_mil_t || 0));
+    const bigOnes = data.map((d) => d.typ).slice(0, 2);
+    root.leaves().forEach(({ data: d, x0, y0, x1, y1 }) => {
+      const w = x1 - x0, h = y1 - y0;
+      const big = bigOnes.includes(d.typ);
+      const pad = big ? 28 : 16;
+      const tw = w - 2 * pad;
+      const g = svg.append("g").attr("transform", `translate(${x0},${y0})`);
+      const cz = !!d.cesky_vyrobce;
+      g.append("rect").attr("x", cz ? 1.5 : 0).attr("y", cz ? 1.5 : 0)
+        .attr("width", cz ? w - 3 : w).attr("height", cz ? h - 3 : h).attr("rx", 4)
+        .attr("fill", STEEL.fill[d.typ] || C.light)
+        .attr("stroke", cz ? STEEL.frame : null).attr("stroke-width", 3);
+      // [text, size, bold, colour, space above]
+      const out = [];
+      const name = { size: big ? 40 : 28, bold: true };
+      pack(g, d.typ.split(" "), " ", tw, name).forEach((s) => out.push([s, name.size, true, C.text, 0]));
+      if (cz) out.push([d.cesky_vyrobce, 25, true, STEEL.maker, 6]);
+      const makers = d.vyrobci.split(" · ");
+      const lh = FS.value * 1.25;
+      // A big tile with the room lists one maker a line.
+      const room = h - 2 * pad - out.reduce((s, l) => s + l[1] * 1.25 + l[4], 0) - (d.mimo_eu ? 2 * lh + 12 : 0);
+      const list = big && makers.length * lh <= room ? makers : pack(g, makers, ", ", tw, { size: FS.value });
+      list.forEach((s, k) => out.push([s, FS.value, false, C.grey, k ? 0 : 8]));
+      if (d.mimo_eu) {
+        const items = ("mimo EU: " + d.mimo_eu).split(", ");
+        pack(g, items, ", ", tw, { size: FS.value }).forEach((s, k) => out.push([s, FS.value, false, C.grey, k ? 0 : 12]));
+      }
+      let y = pad;
+      out.forEach(([s, size, bold, color, above]) => {
+        y += above;
+        txt(g, pad, y, s, { size, bold, color, dy: "0.8em" });
+        y += size * 1.25;
+      });
+    });
   };
 
   // ── Start ────────────────────────────────────────────────────────────────
