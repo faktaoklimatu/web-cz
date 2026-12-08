@@ -824,28 +824,40 @@
     g.append("path").attr("d", `M${p(from, at + back)}L${p(from, at)}L${p(to, at)}L${p(to, at + back)}`)
       .attr("fill", "none").attr("stroke", color).attr("stroke-width", 3);
   }
-  // Text of [string, bold] runs wrapped to width w; returns the lines as runs
-  // for txt(), the words keeping their weight. A run without a leading space
-  // sticks to the word before it (". Zdražení"); "\n" starts a new line.
-  function richWrap(g, runs, w, size) {
+  // Texts of a chart's notes from the slide (slide.html, chart-notes), as in
+  // faktaoklimatu/dataviz (frame.parseTexts): data-notes="id: text; id: text",
+  // **bold** inside, | for a new line.
+  const chartNotes = (el) => Object.fromEntries((el.dataset.notes ?? "").split(";")
+    .map((item) => item.match(/^\s*([^:]+?)\s*:\s*(.*?)\s*$/s)).filter(Boolean).map(([, key, text]) => [key, text]));
+  // A note's text wrapped to width w: lines of [string, { bold }] runs for txt().
+  function richWrap(g, text, w, size) {
     const t = g.append("text").attr("font-size", size);
     const width = (line) => {
       t.selectAll("tspan").remove();
-      line.forEach(([str, bold]) => t.append("tspan").attr("font-weight", bold ? 700 : null).text(str));
+      line.forEach(([str, o]) => t.append("tspan").attr("font-weight", o.bold ? 700 : null).text(str));
       return t.node().getComputedTextLength();
     };
-    const words = runs.flatMap(([str, bold], r) => str.split(" ").filter(Boolean)
-      .map((word, k) => [word, bold, r > 0 && k === 0 && !str.startsWith(" ")]));
-    const out = [[]];
-    words.forEach(([word, bold, glue]) => {
-      const line = out[out.length - 1];
-      if (word === "\n") return out.push([]);
-      const next = line.concat([[(line.length && !glue ? " " : "") + word, bold]]);
-      if (line.length && !glue && width(next) > w) out.push([[word, bold]]);
-      else out[out.length - 1] = next;
+    const out = [];
+    text.split("|").forEach((para) => {
+      // Words with their weight and whether a space comes before them ("**nezměnila**." has none).
+      const words = [];
+      let gap = false; // the run before ended in a space
+      para.split("**").forEach((run, k) => {
+        for (const [, space, word] of run.matchAll(/(\s*)(\S+)/g)) {
+          words.push([word, { bold: k % 2 === 1 }, !!space || gap || !words.length]);
+          gap = false;
+        }
+        gap = gap || /\s$/.test(run);
+      });
+      let line = [];
+      words.forEach(([word, o, space]) => {
+        const next = line.concat([[(line.length && space ? " " : "") + word, o]]);
+        if (line.length && space && width(next) > w) { out.push(line); line = [[word, o]]; } else line = next;
+      });
+      out.push(line);
     });
     t.remove();
-    return out.map((line) => line.map(([str, bold]) => [str, { bold }]));
+    return out;
   }
 
   // Wholesale price of a MWh by fuel, 2025 (light) and 2026, each value above
@@ -871,25 +883,28 @@
       const tip = () => `<strong>${d.palivo} ${d.rok}</strong><br>${fmt(v)} €/MWh` + (allow ? `<br>z toho povolenka ${fmt(allow)} €/MWh` : "");
       rect(svg, bx, bx + bw, y(v), base - y(v), color).call(hover, tip);
       if (allow) rect(svg, bx, bx + bw, y(v), y(v - allow) - y(v), hatch(svg, "white", color)).call(hover, tip);
-      txt(svg, bx + bw / 2, y(v) - 22, fmt(v), { anchor: "middle", size: FS.value + 4, bold: true, color });
+      // The unit once, at the first fuel's newer bar.
+      const unit = d.rok === years[1] && d.palivo === fuels[0];
+      txt(svg, bx + (unit ? 0 : bw / 2), y(v) - 22, unit ? [[fmt(v)], [" €/MWh", { size: FS.small }]] : fmt(v),
+        { anchor: unit ? "start" : "middle", size: FS.value + 4, bold: true, color });
       txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
     });
-    fuels.forEach((f) => txt(svg, x(f) + x.bandwidth() / 2, base + 66, f, { anchor: "middle", bold: true }));
+    fuels.forEach((f) => txt(svg, x(f), base + 66, f, { bold: true }));
 
     const size = FS.small;
     const lh = size * 1.3;
-    const note = (runs, x0, top, w, color) =>
-      richWrap(svg, runs, w, size).forEach((line, i) => txt(svg, x0, top + i * lh, line, { size, color, dy: "0.8em" }));
+    // The notes' texts are the slide's chart-notes: plyn, elektrina, povolenka.
+    const notes = chartNotes(el);
+    const note = (id, x0, top, w, color) => (notes[id] ? richWrap(svg, notes[id], w, size) : [])
+      .forEach((line, i) => txt(svg, x0, top + i * lh, line, { size, color, dy: "0.8em" }));
 
     // Gas: a bracket over the EU and US pairs, the note above it.
     const gasColor = d3.color(FUEL.gas).darker(0.6).formatHex();
     const [g0, g1] = [x("Zemní plyn EU"), x("Zemní plyn USA") + x.bandwidth()];
     const gasTop = y(d3.max(raw.filter((d) => d.palivo.startsWith("Zemní plyn")), (d) => +d.cena_eur_mwh)) - 80;
     bracket(svg, g0, g1, gasTop, "top", gasColor);
-    const gasRuns = [["Plyn je v Evropě dražší než v USA.", true], [" \n", false],
-      [" V roce 2026 evropský plyn zdražil o polovinu, americký mírně zlevnil. Dopadá to na obory, které plyn spalují nebo z něj vyrábějí.", false]];
-    const gasLines = richWrap(svg, gasRuns, g1 - g0, size).length;
-    note(gasRuns, g0, gasTop - 26 - gasLines * lh, g1 - g0, gasColor);
+    const gasLines = notes.plyn ? richWrap(svg, notes.plyn, g1 - g0, size).length : 0;
+    note("plyn", g0, gasTop - 26 - gasLines * lh, g1 - g0, gasColor);
 
     // Electricity: the 2026 allowance bracketed on the right, the note below.
     const el26 = raw.find((d) => d.palivo === "Elektřina CZ" && d.rok === years[1]);
@@ -898,10 +913,9 @@
     const bx = x("Elektřina CZ") + xy(years[1]) + xy.bandwidth() + 24;
     bracket(svg, y(v), y(v - allow), bx, "right", FUEL.power);
     const nx = bx + 40;
-    lines(svg, nx, (y(v) + y(v - allow)) / 2, ["Cena", "povolenky"], { size, color: FUEL.power });
-    note([["Elektřinu zdražuje hlavně plyn.", true], [" \n", false], [" Povolenka", true], [" tvoří asi čtvrtinu ceny a meziročně", false],
-      [" se skoro nezměnila", true], [". Zdražení elektřiny o 40 % jde na vrub plynu v elektrárně, která cenu určuje.", false]],
-    nx, y(v - allow) + 100, W - nx, powerColor);
+    const allowLines = notes.povolenka ? richWrap(svg, notes.povolenka, W - nx, size).length : 0;
+    note("povolenka", nx, (y(v) + y(v - allow)) / 2 - (allowLines * lh) / 2, W - nx, FUEL.power);
+    note("elektrina", nx, y(v - allow) + 100, W - nx, powerColor);
   };
 
   // The same as a dumbbell (storage, after the appendix): 2025 a ring, 2026 a
@@ -947,20 +961,34 @@
   // Purchases of fuels and energy in bn CZK (intermediate consumption 2024),
   // the six most energy-intensive branches, stacked by fuel with the total.
   const BILL = [["Uhlí a koks", FUEL.coal], ["Ropné produkty", FUEL.oil], ["Zemní plyn", FUEL.gas], ["Elektřina", FUEL.power], ["Teplo", FUEL.heat]];
+  // Under a branch's name, what its bill is mostly; the fuels named in bold
+  // and in their colours.
+  const fuelWord = (s, k) => [s, { bold: true, color: BILL[k][1] }];
+  const BILL_NOTE = {
+    C24: [["Zhruba polovinu účtu tvoří "], fuelWord("uhlí a koks", 0), ["."]],
+    "C19-20": [["Hlavně "], fuelWord("elektřina", 3), [" a "], fuelWord("ropné produkty", 1), [", ropa jako surovina tu není."]],
+    C23: [["Polovinu účtu tvoří "], fuelWord("plyn", 2), ["."]],
+  };
   CHARTS["nakupy-paliv"] = async (el) => {
     const raw = await sheet("nakupy_paliv_docasne");
     const data = d3.groups(raw, (d) => d.obor).map(([name, v]) => ({
-      name, values: BILL.map(([fuel]) => +(v.find((d) => d.palivo === fuel)?.mld_kc ?? 0)),
+      name, note: BILL_NOTE[v[0].nace], values: BILL.map(([fuel]) => +(v.find((d) => d.palivo === fuel)?.mld_kc ?? 0)),
     }));
     const { svg, W, H } = canvas(el);
-    const lw = LW;
     legend(svg, BILL.map(([label, color]) => ({ label, color })), 0, 14, { size: FS.small });
     const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H]).paddingInner(0.35);
     const bw = y.bandwidth();
-    const x = d3.scaleLinear().domain([0, 35]).range([lw, W - 80]);
+    // The label column as wide as its longest line.
+    const labels = data.map((d, i) => {
+      const cy = y(i) + bw / 2;
+      const lh = FS.small * 1.4;
+      const name = txt(svg, 0, d.note ? cy - lh / 2 : cy, d.name, { bold: true });
+      const note = d.note && txt(svg, 0, cy + lh / 2, d.note, { size: FS.small });
+      return Math.max(name.node().getComputedTextLength(), note ? note.node().getComputedTextLength() : 0);
+    });
+    const x = d3.scaleLinear().domain([0, 35]).range([d3.max(labels) + 40, W - 150]);
     data.forEach((d, i) => {
       const cy = y(i) + bw / 2;
-      txt(svg, 0, cy, d.name);
       let acc = 0;
       d.values.forEach((v, k) => {
         const [fuel, color] = BILL[k];

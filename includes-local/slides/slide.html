@@ -5,6 +5,8 @@
   lead         one-line takeaway under the heading
   chart        key of the one chart (the page script draws [data-chart="key"])
   chart-title  bold heading above the chart; chart-note adds a grey remark to it
+  chart-notes  texts the page script places in the chart, as in dataviz:
+               "id: text; id: text", **bold**, | for a new line
   wide         "true" lets the one chart use the full width (a table), not 4/5
   panels       several charts side by side: "key: subtitle | key: subtitle"
   cols         panel widths as CSS grid columns, e.g. "1fr 1.15fr 0.85fr";
@@ -41,7 +43,7 @@
 {%- if include.chart-note %} <small>{{ include.chart-note }}</small>{% endif %}</h3>
 {%- endif %}
 {%- if include.chart %}
-<div class="slide-chart{% if include.wide %} slide-chart--wide{% endif %}" data-chart="{{ include.chart }}"></div>
+<div class="slide-chart{% if include.wide %} slide-chart--wide{% endif %}" data-chart="{{ include.chart }}"{% if include.chart-notes %} data-notes="{{ include.chart-notes | escape }}"{% endif %}></div>
 {%- endif %}
 {%- if include.panels %}
 <div class="slide__panels">

@@ -204,24 +204,18 @@ Ostatní obory
   title="Energie nemá jednu cenovku"
   lead="Kolik stála MWh energie podle paliva, €/MWh (velkoobchod, průměr roku; 2026 leden–listopad)"
   chart="ceny-energie"
+  chart-notes="
+plyn: **Plyn je v Evropě dražší než v USA.**|V roce 2026 evropský plyn zdražil o polovinu, americký mírně zlevnil. Dopadá to na obory, které plyn spalují nebo z něj vyrábějí.;
+povolenka: Cena|povolenky;
+elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtvrtinu ceny a meziročně **se skoro nezměnila**. Zdražení elektřiny o 40 % jde na vrub plynu v elektrárně, která cenu určuje.
+"
   source="Zdroj: OTE, ICE, INSEE, Argus a IEA (uhlí API2), Evropská komise (TTF), EIA, ESMA, ECB. 2026 = průměr leden–listopad, zčásti odhad."
 %}
 
 {% include slide.html
   title="Kolik platí odvětví za energie – podle paliva"
   lead="Nákupy paliv a energie, mld. Kč (mezispotřeba 2024). Šest energeticky nejnáročnějších oborů."
-  class="slide--side"
   chart="nakupy-paliv"
-  cards="
-Hutě: hlavně uhlí a koks
-: Zhruba polovina jejich účtu za energie.
-
-Chemie a rafinerie: elektřina a ropné produkty
-: Ropa jako surovina tu není.
-
-Cement, sklo, keramika: hlavně plyn
-: Plyn tvoří polovinu jejich účtu.
-"
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), výpočet FoK. U chemie a rafinerií bez ropy a petrochemických surovin (odhad poměrem z Eurostat env_ac_pefasu 2023)."
 %}
 
