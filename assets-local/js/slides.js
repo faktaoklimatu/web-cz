@@ -6,6 +6,16 @@
     const deck = document.getElementById("slide-deck");
     if (!deck) return;
 
+    // ?dev=1: the style panel (slides-dev.js) beside the deck; the edits it
+    // keeps in this browser apply now, before the charts measure their slides.
+    if (new URLSearchParams(location.search).get("dev") === "1") {
+        const style = document.head.appendChild(document.createElement("style"));
+        style.id = "slides-dev-css";
+        try { style.textContent = localStorage.getItem("slides-dev-css") || ""; } catch (e) { /* private window */ }
+        document.body.style.marginRight = "360px";
+        document.body.appendChild(document.createElement("script")).src = "/assets-local/js/slides-dev.js";
+    }
+
     const slides = Array.from(deck.querySelectorAll(".slide"));
     slides.forEach((slide, i) => {
         slide.dataset.number = i + 1;
