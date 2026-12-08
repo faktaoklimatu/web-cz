@@ -104,17 +104,17 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 
 {% include slide.html
   title="Český průmysl je pestrá mozaika"
-  lead="Podíl oborů na hrubé přidané hodnotě zpracovatelského průmyslu, 2025"
+  lead="Hrubá přidaná hodnota podle průmyslových odvětví (2025)"
   class="slide--side"
   chart="treemap-sedy"
   cards="
 Co je hrubá přidaná hodnota
 : Hodnota produkce minus nakoupené vstupy (materiál, energie, služby). Zhruba to, z čeho obor platí mzdy, odpisy a zisk.
 
-Auta jsou víc než jedna dlaždice
+Automobily jsou víc než jedna dlaždice
 : K autoprůmyslu patří i dodavatelé v jiných dlaždicích – kovovýroba, pryž a plasty, elektro.
 "
-  source="Obory podle klasifikace CZ-NACE, přehled kódů v příloze. Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
+  source="Označení průmysl v této studii odpovídá zpracovatelskému průmyslu, který tvoří asi 21 % hrubé přidané hodnoty Česka. Obory vychází z klasifikace CZ-NACE, jejich přehled obsahuje příloha. Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
 
 {% include slide.html
@@ -137,25 +137,18 @@ Ostatní obory
 
 {% include slide.html
   title="Většina oborů průmyslu roste"
-  lead="Změna objemu výroby 2015 → 2025. Index průmyslové výroby měří objem produkce bez vlivu cen; neměří přidanou hodnotu ani zisk."
-  class="slide--side"
+  lead="Změna hrubé přidané hodnoty ve stálých cenách, 2015 → 2025"
+  class="slide--side pcp-as-cards pcp-lead-2"
   chart="vyvoj"
-  cards="
-Hutě −25 %
-: Konec 2023: Liberty Ostrava zastavila většinu výroby. Dlužila dodavateli energií, majitel (skupina GFG) byl ve finančních potížích. V roce 2024 skončila v úpadku.
-
-Papír +34 %
-: Roste, přestože patří k energeticky nejnáročnějším – skoro polovinu energie má z biomasy.
-"
-  source="Mimo graf: nábytek a ostatní +21 %, opravy a instalace +18 %, tisk −10 %. Zdroj: Eurostat sts_inpr_a. Potraviny = vážený průměr podoborů."
+  source="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %. Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
 %}
 
 {% include slide.html
   title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> – skoro ve všech oborech"
-  lead="Proč Německo: odebírá zhruba třetinu českého vývozu, má podobnou strukturu průmyslu a platí v něm stejná pravidla emisních povolenek."
+  lead="Změna HPH ve stálých cenách: Česko 2015 → 2025, Německo 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de"
-  class="slide--side pcp-as-cards"
-  source="Mimo graf (Česko / Německo): nábytek a ostatní +21 / −4 %, opravy a instalace +18 / +16 %, tisk −10 / −43 %. Zdroj: Eurostat sts_inpr_a. Objem výroby očištěný o pracovní dny; potraviny a nábytek = vážený průměr podoborů (váhy HPH 2021)."
+  class="slide--side pcp-as-cards pcp-lead-2"
+  source="Německo za 2025 obory ještě nezveřejnilo. Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %. Zdroj: Eurostat nama_10_a64."
 %}
 
 {% include slide-section.html
@@ -193,7 +186,7 @@ Strategická otázka pro čtyři obory
   class="slide--side"
   chart="mix-paliv"
   cards="
-Chemie
+Chemikálie
 : Graf počítá jen energii, ne surovinu pro plasty a další chemikálie. I tak chemie jede na uhlí, ropné produkty, teplo, plyn i elektřinu.
 
 Ostatní obory
@@ -209,24 +202,24 @@ Ostatní obory
 %}
 
 {% include slide.html
-  title="74 % emisí průmyslu kryjí povolenky zdarma"
-  lead="V letech 2021–2025 bylo v průměru **74 % emisí z průmyslu** pokryto tzv. bezplatnou alokací ETS. Průmysl za tyto povolenky neplatí."
+  title="Průmysl většinu svých emisí pokryje bezplatnými povolenkami"
+  lead="V letech 2021–2025 bylo **74 % emisí průmyslu** pokryto povolenkami, které průmyslové podniky dostávají bezplatně."
   chart="zdarma-podil"
   wide="true"
-  source="Procesní činnosti 21–99 + průmyslové spalovací zdroje. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
+  source="Výpočet zahrnuje jak procesní emise, tak emise z průmyslové energetiky. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
 %}
 
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
   class="pcp-ets-panels"
-  lead="Povolenky zdarma pokryjí u **cementu** 95 % emisí, u **skla a keramiky** 89 %, u **oceli** 84 % a u **chemie** zhruba polovinu (průměr 2021–2025)"
+  lead="Povolenky zdarma pokryjí u **cementu** 95 % emisí, u **skla a keramiky** 89 %, u **hutí a sléváren** 84 % a u **chemikálií** zhruba polovinu (2021–2025)"
   panels="
-zdarma-ocel: Výroba oceli |
-zdarma-cement: Výroba cementu |
+zdarma-ocel: Hutě a slévárny |
+zdarma-cement: Cement |
 zdarma-sklo: Sklo a keramika |
-zdarma-chemie: Chemikálie
+zdarma-chemie: Chemikálie včetně rafinerií
 "
-  source="Průmyslová zařízení v Česku. Ocel = hutě (C24); cement = výroba slínku a vápna; sklo a keramika = zbytek C23; chemie vč. rafinerií. Každý obor má vlastní měřítko. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
+  source="Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
 %}
 
 {% include slide.html
@@ -252,16 +245,6 @@ Povolenky přímo
 
 {% include slide.html
   title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
-  stats="
-Výroba 2015 → 2025
-: auta +48 %, stroje +3 %
-
-Energie
-: 1–3 % nákladů
-
-Povolenky přímo
-: 0 %
-"
   panels="
 auta-cina: Čínský průmysl: dovoz osobních aut z Číny do EU (mld. €) |
 auta-vyroba: Německý odbyt: výroba aut a vývoz aut a dílů do Německa (2015 = 100) |
@@ -283,52 +266,26 @@ Mzdy předbíhají produktivitu
 {% include slide.html
   title="Cement a cihly soutěží regionálně"
   lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než ~300 km."
-  stats="
-Výroba 2015 → 2025
-: 0 %
-
-Energie
-: 11,7 % nákladů
-
-Povolenky přímo
-: 0,0 %
-
-Zdarma
-: 90 %
-"
   chart="cement-mapa"
   cols="1fr 1fr 1fr 1fr"
   cards="
-Co rozhoduje
-: Domácí poptávka po stavbách. Cement se vozí na krátké vzdálenosti; dovoz i vývoz jsou malé a v rovnováze (~0,55 mil. t ze ~4 mil. t), hlavně se sousedy.
+Povolenky dnes dostávají z 80–90 % zdarma.
+: Se zaváděním CBAM bude bezplatná alokace ubývat, ale dovozu do ČR ze zemí mimo EU brání především vzdálenost – konkurence mimo EU nehrozí.
 
-Energie a povolenky
-: Asi 60 % emisí cementu vzniká z vápence, ne z paliva. Vyšší náklady ale cementárny promítnou do ceny: i o 75 % dražší cement zdraží dům jen asi o 1 %.
+Energie a povolenky zasahují srovnatelně všechny výrobce v regionu, takže jim konkurenceschopnost neberou.
+: Konkurenční výhodu lze získat lepší technologií.
 
-Cihly
-: Také regionální, pálí se plynem. Mají doma náhražky (beton, pórobeton, dřevo) – zdražení nemusí jít celé do ceny.
+O prosperitě rozhoduje poptávka po stavbách.
+: Určují ji úrokové sazby, stav ekonomiky a veřejné investice. Stavební hmoty tvoří jen zlomek ceny stavby: i kdyby nebyly povolenky zdarma, rodinný dům by zdražil o méně než 1 %.
 
-Kde leží páky
-: Méně slínku v cementu, zachytávání CO₂, stavební normy a veřejné zakázky.
+Velká výzva přijde s dekarbonizací.
+: Snižovat emise lze elektrifikací (cihelny), změnou výrobních postupů nebo CCS, což bude vyžadovat velké investice.
 "
   source="Zdroj: Svaz výrobců cementu ČR, GEM, IEA/GCCA, Sustainability by Numbers; ČSÚ, Eurostat, EK Union Registry"
 %}
 
 {% include slide.html
   title="Česká ocel jsou dráty, tyče a kolejnice – její osud visí na stavbách a autech"
-  stats="
-Výroba 2015 → 2025
-: −25 %
-
-Energie
-: 15,5 % nákladů
-
-Povolenky přímo
-: +0,2 %
-
-Zdarma
-: 87 %
-"
   body="
 | Kdo vyrábí | Co | Kam míří |
 |---|---|---|
@@ -357,19 +314,6 @@ Kde leží páky
 
 {% include slide.html
   title="Chemie není jedna: komoditní výroby zavírají, speciality rostou"
-  stats="
-Výroba 2015 → 2025
-: +1 %
-
-Energie
-: 14,9 % nákladů
-
-Povolenky přímo
-: +1,7 %\*
-
-Zdarma
-: 52 %
-"
   body="
 | Segment | Trend | Co ho tlačí |
 |---|---|---|
@@ -424,6 +368,14 @@ Kde leží páky
   letter="P"
   title="Příloha"
   subtitle="Podrobná data"
+%}
+
+{% include slide.html
+  title="Příloha: změna výroby za poslední dva roky"
+  lead="Změna objemu výroby 3Q 2024 → 3Q 2026. Zpracovatelský průmysl celkem +5 %."
+  class="slide--side"
+  chart="vyvoj-ctvrtleti"
+  source="Mimo graf: nábytek a ostatní +9 %, opravy a instalace +6 %, tisk +1 %. Zdroj: Eurostat sts_inpr_m, sezónně očištěno, čtvrtletí = průměr tří měsíců. Potraviny, textil a nábytek = vážený průměr podoborů."
 %}
 
 {% include slide.html

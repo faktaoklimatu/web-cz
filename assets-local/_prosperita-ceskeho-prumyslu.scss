@@ -16,8 +16,9 @@ $red: #f4465b;
 .pcp-cz { color: #0a3385; }
 .pcp-de { color: #f89851; }
 
-// Slide 9 has no cards, but its chart starts where slide 8's does, so the two overlay.
-.slide.pcp-as-cards .slide__body { margin-top: u(56); }
+// Slides 8 and 9: no cards; the chart starts where a card column would and spans
+// the full width (slide 8's notes sit right of the chart), so the two overlay.
+.slide.pcp-as-cards > .slide__body { margin-top: u(56); grid-column: 1 / -1; }
 
 // Slide 16: sector names as headings of the panels, in the big number's colour.
 .pcp-ets-panels .slide-chart__subtitle {
@@ -110,3 +111,6 @@ $red: #f4465b;
     dt:nth-of-type(3) { margin-top: auto; }
     dd:last-of-type { margin-bottom: 0; }
 }
+
+// Slides 8 and 9: a two-line lead box on both, so their charts start at the same height.
+.slide.pcp-lead-2 .slide__lead { min-height: 2lh; }

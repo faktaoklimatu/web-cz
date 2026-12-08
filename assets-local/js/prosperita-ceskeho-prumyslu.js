@@ -92,13 +92,15 @@
   const OUTPUT_Y = { domain: [65, 155], ticks: d3.range(70, 151, 10) };
 
   // ── Loading ──────────────────────────────────────────────────────────────
+  // Branch names on the slides where they differ from Kuba's files.
+  const RENAME = { Auta: "Automobily", "Ostatní doprava": "Ostatní dopravní prostředky", Chemie: "Chemikálie" };
   const files = new Map();
   function sheet(name) {
     if (!files.has(name)) {
       files.set(name, d3.text(DIR + name + ".csv").then((text) => {
         const lines = text.trimEnd().split(/\r?\n/);
         const blank = lines.findIndex((line) => !line.replace(/[",\s]/g, ""));
-        return d3.csvParse(lines.slice(blank + 1).join("\n"));
+        return d3.csvParse(lines.slice(blank + 1).join("\n"), (d) => (d.obor in RENAME ? { ...d, obor: RENAME[d.obor] } : d));
       }));
     }
     return files.get(name);
@@ -153,6 +155,14 @@
   }
 
   // Several lines centred on y (o.top: the first line sits on y instead).
+  // Greedy word wrap to at most n characters per line.
+  const wrap = (text, n) => text.split(" ").reduce((out, w) => {
+    const last = out[out.length - 1];
+    if (last && (last + " " + w).length <= n) out[out.length - 1] = last + " " + w;
+    else out.push(w);
+    return out;
+  }, []);
+
   function lines(g, x, y, list, o = {}) {
     const lh = (o.size || FS.label) * 1.2;
     const y0 = o.top ? y : y - ((list.length - 1) * lh) / 2;
@@ -185,6 +195,20 @@
     return g.append("line").attr("x1", x0).attr("x2", x1).attr("y1", y).attr("y2", y)
       .attr("stroke", o.color || C.light).attr("stroke-width", o.width || 2)
       .attr("stroke-dasharray", o.dashed ? "8 6" : null);
+  }
+
+  // A dark axis line from (x1, y1) to (x2, y2) with the open arrowhead of
+  // faktaoklimatu/dataviz (headSize 6 × stroke, headAngle 35°).
+  function axisArrow(g, x1, y1, x2, y2) {
+    const sw = 2.5;
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
+    const hs = 6 * sw;
+    const [c, s] = [Math.cos((35 * Math.PI) / 180), Math.sin((35 * Math.PI) / 180)];
+    const head = [[-ux * c + uy * s, -uy * c - ux * s], [-ux * c - uy * s, -uy * c + ux * s]];
+    g.append("line").attr("x1", x1).attr("y1", y1).attr("x2", x2).attr("y2", y2).attr("stroke", C.text).attr("stroke-width", sw);
+    g.append("path").attr("d", `M${x2 + head[0][0] * hs},${y2 + head[0][1] * hs}L${x2},${y2}L${x2 + head[1][0] * hs},${y2 + head[1][1] * hs}`)
+      .attr("fill", "none").attr("stroke", C.text).attr("stroke-width", sw).attr("stroke-linejoin", "miter");
   }
 
   function hover(sel, html) {
@@ -281,7 +305,7 @@
     if (Array.isArray(pos)) {
       const [dx, dy, anchor] = pos;
       const len = Math.hypot(dx, dy) || 1;
-      g.append("line")
+      if (o.leader !== false) g.append("line")
         .attr("x1", cx + (dx / len) * (r + 2)).attr("y1", cy + (dy / len) * (r + 2))
         .attr("x2", cx + dx - (anchor === "end" ? -6 : anchor === "start" ? 6 : 0)).attr("y2", cy + dy)
         .attr("stroke", C.light).attr("stroke-width", 1.5);
@@ -483,9 +507,8 @@
   };
 
   // 4 — change of output, the three groups under each other
-  // Change 2015 → 2025 per branch, rows by group as on slide 8. Slide 8: an
-  // arrow from 0 to the circle; with o.de (slide 9) a grey circle for Germany
-  // and no arrows.
+  // Change per branch, rows by group: a line from 0 to the circle; with o.de
+  // (slide 9) a second circle and line for Germany.
   // Small, mixed branches named in the slide's source line instead.
   const FOOTNOTED = ["C18", "C33", "C31_32"];
   // Slide 9: the countries, from the deck's emissions-chart colours.
@@ -494,14 +517,18 @@
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const head = 40;
-    const gap = 20;
+    const gap = 40;
     const r = 10;
     const blocks = byGroup(data.filter((d) => !FOOTNOTED.includes(d.nace)));
     // A fixed row height, not one from the canvas: slide 9's two-line source
     // leaves it a shorter canvas, and its Czech circles must sit where slide 8's do.
     const step = 30;
-    // One scale for slides 8 and 9 (Germany's Tisk −43 % included), so they overlay.
-    const x = d3.scaleLinear().domain([-45, 80]).range([lw + 100, W - 120]);
+    // One scale for slides 8 and 9 (Czech steel's −67 % included), so they overlay.
+    // A fixed range, not one from W: the chart keeps its size on a full-width slide,
+    // and slide 8's notes take the room to the right of it.
+    const x = d3.scaleLinear().domain([-70, 85]).range([lw + 100, lw + 826]);
+    const stem = (v, cy, color) => svg.append("line").attr("x1", x(0)).attr("x2", x(v)).attr("y1", cy).attr("y2", cy)
+      .attr("stroke", color).attr("stroke-width", 3);
     let top = 0;
     blocks.forEach((b) => {
       const grey = b.color === C.other; // the other branches recede, all in grey
@@ -516,30 +543,20 @@
           Object.assign(dots[0], { text: CZ_DE.cz, name: "Česko" });
           dots.push({ v: d.de, color: CZ_DE.de, text: CZ_DE.de, name: "Německo", label: sgn(d.de) + " %" });
         }
-        else if (Math.abs(x(d.v) - x(0)) > r + 30) { // room for the head
-          // The open head of faktaoklimatu/dataviz (src/modules/arrow.js, tokens/theme.yml
-          // arrow: headSize 6 = 6 × stroke, headAngle 35°, gap 4), scaled to the slide's stroke.
-          const dir = Math.sign(d.v);
-          const sw = 3;
-          const hs = 6 * sw;
-          const ha = (35 * Math.PI) / 180;
-          const tip = x(d.v) - dir * (r + 4 * sw / 2);
-          const v = tip - dir * sw / (2 * Math.sin(ha)); // mitre sticks out: set the vertex back
-          const bx = v - dir * hs * Math.cos(ha);
-          const by = hs * Math.sin(ha);
-          svg.append("line").attr("x1", x(0)).attr("x2", v).attr("y1", cy).attr("y2", cy)
-            .attr("stroke", b.color).attr("stroke-width", sw);
-          svg.append("path").attr("d", `M${bx},${cy - by}L${v},${cy}L${bx},${cy + by}`)
-            .attr("fill", "none").attr("stroke", b.color).attr("stroke-width", sw)
-            .attr("stroke-linecap", "butt").attr("stroke-linejoin", "miter").attr("stroke-miterlimit", 10);
-        }
+        // The longer line first, so the shorter one stays visible on top of it.
+        dots.slice().sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).forEach((p) => stem(p.v, cy, p.color));
+        // Slide 8: a note beside the row, top-aligned with it.
+        if (o.notes?.[d.nace]) lines(svg, x(85) + 60, cy, wrap(o.notes[d.nace], 52), { top: true, size: FS.small, color: C.text });
         // The circle further right is labelled to its right, the other to its left.
         const right = d3.max(dots, (p) => p.v);
         dots.slice().reverse().forEach((p) => {
           svg.append("circle").attr("cx", x(p.v)).attr("cy", cy).attr("r", p.ring ? r - 1.5 : r)
             .attr("fill", p.ring ? "white" : p.color).attr("stroke", p.ring ? p.color : null).attr("stroke-width", 3);
           const out = dots.length === 1 ? (p.v < 0 || +Math.abs(p.v).toFixed(0) === 0 ? -1 : 1) : (p.v === right && p !== dots.find((q) => q.v === right && q !== p) ? 1 : -1);
-          txt(svg, x(p.v) + out * (r + 8), cy, p.label, { anchor: out < 0 ? "end" : "start", size: FS.value, bold: p.bold, color: p.text || (p.bold && !grey ? C.text : C.grey) });
+          const lab = txt(svg, x(p.v) + out * (r + 8), cy, p.label, { anchor: out < 0 ? "end" : "start", size: FS.value, bold: p.bold, color: p.text || (p.bold && !grey ? C.text : C.grey) });
+          // White behind the label: the shorter line's label sits on the lines.
+          const bb = lab.node().getBBox();
+          svg.insert("rect", () => lab.node()).attr("x", bb.x - 4).attr("y", bb.y).attr("width", bb.width + 8).attr("height", bb.height).attr("fill", "white");
           // Slide 9: the country named over its circle in the top row, instead of a legend.
           if (p.name && top === 0 && i === 0) txt(svg, x(p.v), cy - r - 16, p.name, { anchor: "middle", size: FS.value, bold: true, color: p.color });
         });
@@ -551,7 +568,18 @@
   }
 
   CHARTS.vyvoj = async (el) => {
-    const data = (await sheet("vyroba_zmena"))
+    const data = (await sheet("hph_zmena_docasne"))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.cz_2015_2025_pct }))
+      .sort((a, b) => b.v - a.v);
+    changeRows(el, data, { notes: {
+      C24: "Konec 2023: Liberty Ostrava zastavila většinu výroby. Dlužila dodavateli energií, majitel (skupina GFG) byl ve finančních potížích. V roce 2024 skončila v úpadku.",
+      C17: "Roste, přestože patří k energeticky nejnáročnějším – skoro polovinu energie má z biomasy.",
+    } });
+  };
+
+  // Appendix: the same rows over the last two years (2024Q3 → 2026Q3), slide 8's scale.
+  CHARTS["vyvoj-ctvrtleti"] = async (el) => {
+    const data = (await sheet("vyroba_zmena_ctvrtleti")).filter((d) => d.nace !== "C")
       .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct }))
       .sort((a, b) => b.v - a.v);
     changeRows(el, data);
@@ -570,23 +598,31 @@
     const r = d3.scaleSqrt().domain([0, d3.max(data, (d) => d.hph)]).range([0, 58]);
     yAxis(svg, y, m.left, W - m.left - m.right, { ticks: [0, 5, 10, 15] });
     xAxis(svg, x, H - m.bottom, { ticks: [10, 15, 20, 25, 30], grid: H - m.bottom - m.top });
-    txt(svg, (m.left + W - m.right) / 2, H - 16, "Mzdy (náhrady zaměstnancům), % celkových nákladů", { anchor: "middle", size: FS.tick, color: C.grey });
-    const yTitle = txt(svg, m.left - 50, 18, "Nákupy energie, % celkových nákladů", { size: FS.tick, color: C.grey });
-    hline(svg, y(5), m.left, W - m.right, { color: C.grey, dashed: true });
-    txt(svg, W - m.right - 12, y(5) - 18, "5 % nákladů", { anchor: "end", size: FS.small, color: C.grey });
+    // Both axes as dark lines with an open arrowhead, titled at their ends.
+    axisArrow(svg, m.left, H - m.bottom, W - m.right + 10, H - m.bottom);
+    axisArrow(svg, m.left, H - m.bottom, m.left, m.top - 30);
+    txt(svg, W - m.right, H - 16, "Mzdy (náhrady zaměstnancům), % celkových nákladů", { anchor: "end", size: FS.label, bold: true });
+    const yTitle = txt(svg, m.left - 50, 18, "Nákupy energie, % celkových nákladů", { size: FS.label, bold: true });
     const pos = {
-      C24: "r", C20: "l", C23: "r", C17: "t", C22: "t", "C10-12": "l", C16: "b", "C13-15": "t",
-      C25: "b", C27: "t", C21: "b", C30: "l", C28: "b", C18: "r", C33: "r", C31_32: "b", C29: "r", C26: "b",
+      C24: "r", C20: "l", C23: "r", C17: "t", C22: "t", "C10-12": "l", C16: [10, -62, "start"], "C13-15": "t",
+      C25: "tr", C27: [10, -75, "start"], C21: [10, 50, "start"], C30: "bl", C28: "b", C18: "r", C33: "r", C31_32: "b", C29: "t", C26: "r",
     };
+    // Other branches underneath, then the rest; larger bubbles first in each layer.
+    const order = data.slice().sort((a, b) => (group(b.nace) === "other") - (group(a.nace) === "other") || b.hph - a.hph);
     const g = svg.append("g");
-    data.slice().sort((a, b) => b.hph - a.hph).forEach((d) => {
+    order.forEach((d) => {
       g.append("circle").datum(d).attr("cx", x(d.prace)).attr("cy", y(d.energie)).attr("r", r(d.hph))
-        .attr("fill", groupColor(d.nace)).attr("fill-opacity", 0.85).attr("stroke", "white").attr("stroke-width", 2)
+        .attr("fill", groupColor(d.nace)).attr("stroke", "white").attr("stroke-width", 2)
         .call(hover, (d) => `<strong>${d.name}</strong><br>Mzdy: ${pct(d.prace, 1)} nákladů<br>Energie: ${pct(d.energie, 1)} nákladů<br>HPH: ${fmt(d.hph)} mld. Kč`);
     });
-    data.forEach((d) => {
+    order.forEach((d) => {
       const strong = group(d.nace) !== "other";
-      bubbleLabel(svg, x(d.prace), y(d.energie), r(d.hph), d.name, pos[d.nace] || "t", { size: FS.small, bold: strong, color: strong ? groupColor(d.nace) : C.text });
+      const t = bubbleLabel(svg, x(d.prace), y(d.energie), r(d.hph), d.name, pos[d.nace] || "t", { leader: false, size: FS.small, bold: strong, color: strong ? groupColor(d.nace) : C.grey });
+      // Two lines where one would run into the neighbouring bubbles.
+      if (d.nace === "C27") {
+        t.text(null);
+        ["Elektrická", "zařízení"].forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
+      }
     });
     legend(svg, GROUPS, m.left - 50 + yTitle.node().getComputedTextLength() + 48, 18, { size: FS.small });
   };
@@ -1664,16 +1700,10 @@
   CHARTS["treemap-sedy"] = voronoi(false);
   CHARTS["treemap-barevny"] = voronoi(true);
 
-  // Small multiples: output index of the 18 branches in the three groups, each
-  // headed by its legend entry; Czechia dark grey, Germany dashed light grey;
-  // one y scale for all panels.
+  // Slide 9: slide 8's rows with Germany's change next to Czechia's.
   CHARTS["cz-de"] = async (el) => {
-    // Česko from the same file as slide 8, so its circles sit exactly where they do there.
-    const raw = await sheet("vyroba_index");
-    const de = (nace) => change(raw.filter((r) => r.zeme === "DE" && r.nace === nace)
-      .sort((a, b) => a.rok - b.rok).map((r) => +r.index));
-    const data = (await sheet("vyroba_zmena"))
-      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.zmena_pct, de: de(d.nace) }))
+    const data = (await sheet("hph_zmena_docasne"))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.cz_2015_2025_pct, de: +d.de_2015_2024_pct }))
       .sort((a, b) => b.v - a.v);
     changeRows(el, data, { de: true });
   };
@@ -1740,7 +1770,7 @@
     const big = o.side ? 200 : 96;
     const [bx, by] = o.side ? [0, H / 2 - 30] : [0, big * 0.4 + H * 0.2];
     txt(svg, bx, by, pct(share), { size: big, bold: true });
-    txt(svg, bx, by + big * 0.62, o.side ? `emisí kryly povolenky zdarma (průměr ${last5[0].year}–${last5[4].year})` : "povolenek zdarma", { size: o.side ? FS.small : FS.label, color: C.grey });
+    txt(svg, bx, by + big * 0.62, o.side ? `emisí pokryly povolenky zdarma (${last5[0].year}–${last5[4].year})` : "povolenek zdarma", { size: o.side ? FS.small : FS.label, color: C.grey });
     const box = o.side ? { x: W * 0.42, y: by - big * 0.36, w: W * 0.42, h: big * 0.72 } : { x: 0, y: by + big * 0.6 + 80, w: W - 220, h: Math.min(170, H - by - big * 0.6 - 130) };
     const first = data[0].year;
     const lastYear = data[data.length - 1].year;
