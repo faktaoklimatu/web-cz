@@ -38,11 +38,11 @@ perex: |
 
 {% include includes-local/ets2-blog/partner-idea.html %}
 
-## Kdo je v pasti?
+## Koho ohrožuje drahé uhlí a plyn?
 
-**Asi 240 tisíc domácností, tedy 5,3 % všech, topí draze a nemá na změnu.** V polovině z nich žije starobní důchodce, v rodinných domech ve třech z pěti. Jsou to domácnosti s nejnižšími příjmy, které topí uhlím, plynem nebo teplem z menší výtopny a kterým by ETS2 vzalo aspoň 1 % příjmu. Jde asi o 495 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často na periferiích, například na Broumovsku nebo Frýdlantsku. Skoro polovina z nich si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
+**Asi 240 tisíc domácností topí draze a nemá na změnu.** V polovině z nich žije starobní důchodce. Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny a kterým by ETS2 vzalo aspoň 1 % příjmu. Jde zhruba o 0,5 milionu lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z nich si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
 
-**Past je v tom, že na levnější topení nemají.** Tepelné čerpadlo nebo zateplení stojí stovky tisíc korun. Bohatší si nový kotel pořídí sami. Chudší zůstanou u uhlí a plynu, které se zdražují. Každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je proto zasáhne naplno.
+**Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají. Cena plynu je nejistá a hnědé uhlí možná za chvíli nebude. Každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je proto zasáhne naplno.
 
 Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
@@ -57,7 +57,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Jak z pasti ven?
 
-**Trvale pomůže jen jedno: topit méně uhlím a plynem.** Domácnost, která zateplí a přejde na tepelné čerpadlo nebo moderní kotel na dřevo či pelety, už při příští krizi nezaplatí víc. A ETS2 by se jí netýkalo. Provoz tepelného čerpadla vychází levněji už dnes a přechod se za dobu životnosti často vyplatí.
+**Trvale pomůže jen jedno: snížit energetickou náročnost.** Domácnost, která zateplí a přejde na tepelné čerpadlo nebo moderní kotel na dřevo či pelety, už při příští fosilní krizi nezaplatí víc. A ETS2 by se jí netýkalo. Provoz tepelného čerpadla vychází levněji už dnes a přechod se za dobu životnosti při dražším plynu či uhlí vyplatí.
 
 <script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -71,7 +71,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Kde na to vzít?
 
-**Peníze by byly.** Od roku 2028 by dodavatelé uhlí, plynu, benzínu a nafty museli kupovat povolenky ETS2. Česku by do roku 2032 přinesly zhruba 155 miliard korun.[^vynos] Asi 50 miliard by šlo na plán renovací a čistšího topení.[^skf] Zbytek musí stát podle evropských pravidel dát na klima a pomoc lidem, třeba na renovace, veřejnou dopravu nebo přímou podporu domácností s nízkými příjmy. Platba by z něj za pět let vzala asi 14 miliard, takže na ostatní by zbylo dost.
+**Stát má možnost získat zdroj financí pro moderní investice.** Od roku 2028 by fosilní paliva domácností byla zpoplatněna a příjem z nich by se reinvestoval do energetického přechodu. Povolenky ETS2 by Česku do roku 2032 přinesly zhruba 155 miliard korun na investice.[^vynos] Asi 50 miliard by šlo na plán renovací a čistšího topení.[^skf] Zbytek musí stát podle evropských pravidel dát na klima a pomoc lidem, třeba na renovace, veřejnou dopravu nebo přímou podporu domácností s nízkými příjmy. Navrhovaná dočasná pomoc pro nejzranitelnější by z něj za pět let vzala asi 14 miliard, takže na ostatní by zbylo dost.
 
 **Víc by platil ten, kdo víc spálí. Vrátilo by se to těm, kdo to potřebují.** Povolenku by v ceně paliva platil každý podle toho, kolik uhlí, plynu, benzínu a nafty spotřebuje. Domácnosti s vyššími příjmy jich spotřebují víc, hlavně kvůli autům: nejbohatší desetina by platila asi 410 Kč měsíčně, nejchudší asi 270 Kč. Víc než polovinu toho, co by zaplatily domácnosti, by nesla příjmově vyšší polovina. K tomu by přispěla i nákladní doprava a firmy. Cílená platba by část výnosu vrátila jen domácnostem s nízkými příjmy.[^decily]
 
@@ -86,28 +86,44 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Proč s tím neotálet?
 
-**Čím dřív domácnosti přejdou, tím dřív přestanou posílat peníze za plyn a ropu do zahraničí.** Plyn i ropu Česko skoro celé dováží. Domácnost, která zateplí a přejde na tepelné čerpadlo nebo kotel na dřevo či pelety, platí místo toho za elektřinu a palivo vyrobené převážně doma a peníze zůstávají v české ekonomice. Čekání přechod nezlevní: domácnosti jen déle zůstanou u paliv, jejichž cenu určují světové trhy. Kdo začne dřív, dřív přestane platit za dovoz a dřív bude odolný proti příští krizi.
+**Čím dřív domácnosti přejdou, tím dřív přestanou posílat peníze za plyn a ropu do zahraničí.** Plyn i ropu Česko skoro celé dováží. Domácnost, která zateplí a přejde na tepelné čerpadlo nebo kotel na dřevo či pelety, platí místo toho za technologie, které se často vyrábějí v Česku. Každou ušetřenou korunu navíc může utratit doma. Čekání přechod nezlevní: domácnosti jen déle zůstanou u paliv, jejichž cenu určují světové trhy. Kdo začne dřív, dřív přestane platit za dovoz a dřív bude investovat do vlastní ekonomiky.
 
 ## Komu by peníze měly jít?
 
-**Peníze z plánu by měly jít přednostně tam, kde by ETS2 zdražilo nejvíc a kde domácnost sama nepřejde.** Návrh Sociálního klimatického plánu zatím cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. To jde snadno doplnit. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje. Centrum pro dopravu a energetiku (CDE) upozorňuje, že dopady ETS2 se podle způsobu vytápění velmi liší a nejvíc by zasáhly příjmově chudé domácnosti a domácnosti topící uhlím. Se zdroji je proto podle něj „třeba pracovat důsledně a cíleně“.[^cde]
+**Peníze z plánu by měly jít přednostně tam, kde by ETS2 zdražilo nejvíc a kde domácnost sama nezvládne snížit svůj účet za energie.** Návrh Sociálního klimatického plánu zatím cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. To jde snadno doplnit. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje, přestože právě ty potřebují pomoc nejvíc. Centrum pro dopravu a energetiku (CDE) upozorňuje, že dopady ETS2 se podle způsobu vytápění velmi liší a nejvíc by zasáhly příjmově chudé domácnosti a domácnosti topící uhlím. Se zdroji je proto podle něj „třeba pracovat důsledně a cíleně“.[^cde]
 
-**Na prvním místě jsou rodinné domy na uhlí.** Zranitelných je asi 66 tisíc a ETS2 by jim zdražilo topení v průměru o 890 Kč měsíčně, víc než komukoli jinému. Pomůže jim hlavně výměna kotle za čistší zdroj. Je to i nejsnáz ověřitelná podpora: starý kotel se při výměně odveze, takže je jasné, že peníze šly tam, kam měly. **Domům na plyn může jako první krok stačit zateplení.** Spotřebu plynu sníží hned a později umožní menší a levnější tepelné čerpadlo.
+**Na prvním místě jsou rodinné domy na uhlí.** Zranitelných je asi 66 tisíc a ETS2 by jim zdražilo topení v průměru o 890 Kč měsíčně, víc než komukoli jinému. Pomůže jim hlavně výměna kotle za čistší zdroj. Je to i nejsnáz ověřitelná podpora: starý kotel se při výměně odveze, takže je jasné, že peníze šly tam, kam měly. **Domům na plyn může jako první krok stačit zateplení, třeba jen půdy nebo oken.** Spotřebu plynu sníží hned a později umožní menší a levnější tepelné čerpadlo.
 
 **U uhlí to spěchá i z dalšího důvodu.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Uhlím dnes topí asi 220 tisíc rodinných domů. Zda a za kolik pak pro ně bude tříděné uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
 
-**Těmto domácnostem ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Čím menší příjem, tím menší doplatek: někomu postačí dotace 60 nebo 80 %, nejchudším by stát zaplatil všechno. Spoluúčast lze navíc rozložit: ve Francii si majitelé mohou na renovaci půjčit a půjčku splatí až při prodeji domu nebo z dědictví.[^par] Vždy ale platí, že peníze jdou rovnou firmě a domácnost provede celou změnou průvodce z obce. Tak to dělají Rakousko a Slovinsko. Posílit kapacity obcí doporučuje i CDE.
+**Těmto domácnostem ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Čím menší příjem, tím menší doplatek: někomu postačí dotace 60 nebo 80 %, nejchudším by stát zaplatil všechno. Spoluúčast lze navíc rozložit: ve Francii si majitelé mohou na renovaci půjčit a půjčku splatí až při prodeji domu nebo z dědictví.[^par] Vždy ale platí, že domácnost nemusí nic předfinancovat a celou změnou ji provede poradce, například z místní akční skupiny nebo energetické poradny, jako už dnes u Nové zelené úsporám Light. Ve Slovinsku navíc stát stanovuje maximální ceny, aby se zakázky nenafukovaly.[^at-si] Posílit poradenství a kapacity obcí doporučuje i CDE.
 
-**Peníze by stačily.** Výměna zdroje ve všech 66 tisících domech na uhlí by do roku 2032 stála 4,0–5,3 miliardy korun ročně, síť průvodců asi čtvrt miliardy. Plán má asi 7 miliard ročně, takže by zbyly peníze i na zateplení, přednostně zranitelných domů na plyn. Podmínkou je, aby peníze dostali nejdřív ti, kdo by sami neinvestovali. Kdo na to má, zvládne přechod sám.
+**Peníze by stačily.** Výměna zdroje ve všech 66 tisících domech na uhlí by do roku 2032 stála 4,0–5,3 miliardy korun ročně, síť poradců asi čtvrt miliardy. Plán má asi 7 miliard ročně, takže by zbyly peníze i na zateplení, přednostně zranitelných domů na plyn. Podmínkou je, aby peníze dostali nejdřív ti, kdo by sami neinvestovali. Kdo na to má, zvládne přechod sám.
 
 
 ## Proč k tomu dočasná platba?
 
 **Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 870 Kč pro rodinný dům na uhlí, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny.
 
+| Měsíčně | 2028 | 2029 | 2030 | 2031 | 2032 |
+|---|---|---|---|---|---|
+| Rodinný dům na uhlí | 870 Kč | 870 Kč | 650 Kč | 440 Kč | 220 Kč |
+| Rodinný dům na plyn | 490 Kč | 490 Kč | 370 Kč | 250 Kč | 120 Kč |
+| Byt s plynovým kotlem | 340 Kč | 340 Kč | 260 Kč | 170 Kč | 85 Kč |
+| Byt na teple z menší výtopny | 300 Kč | 300 Kč | 230 Kč | 150 Kč | 75 Kč |
+{: .table}
+
+Domácnostem s důchodcem by se platba od roku 2029 snížila o valorizaci důchodu, která jim část zdražení vrátí sama, v průměru asi o 300 Kč měsíčně.
+
 **Platbu by dostalo asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce.** Jsou to domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny. Patřilo by mezi ně i 210 tisíc domácností v pasti (87 %).
 
-Návrh plánu s přímou podporou přesto nepočítá a veřejný ochránce práv mu vytýká, že v něm „chybí kompenzace pro toto kritické přechodné období“.[^ochrance]
+Návrh plánu s přímou podporou přesto nepočítá.
+
+„…chybí kompenzace pro toto kritické přechodné období.“
+{: .citace}
+
+veřejný ochránce práv[^ochrance]
+{: .citace-autor}
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
@@ -139,11 +155,11 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 ## Zvládneme to
 
-Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím topí, obce, které své lidi znají, a zkušenosti ze zahraničí, jak pomoc doručit. Jde to. Vláda by k tomu potřebovala tři rozhodnutí:
+Peníze by byly. Kontroly kotlů ukazují, kdo topí uhlím a dřevem. Síť poradců, kteří chudším domácnostem pomáhají s dotací, už v Česku funguje z Nové zelené úsporám Light. A ze zahraničí víme, jak pomoc doručit. Vláda by k tomu potřebovala tři rozhodnutí:
 
-1. v Sociálním klimatickém plánu poslat výměny kotlů hlavně domácnostem, které na ně nemají, nejchudším s plnou úhradou a s průvodcem;
+1. v Sociálním klimatickém plánu poslat výměny kotlů a zateplení hlavně domácnostem, které na ně samy nemají, s podporou podle příjmu a s poradcem;
 2. připravit zákon o dočasné platbě tak, aby od roku 2028 šla s důchodem, s dávkami na bydlení a na jednoduchou žádost;
-3. zaplatit ji z výnosu povolenek.
+3. využít výnos z povolenek tam, kde pomůže nejvíc: na trvalé snížení účtů za energie a na dočasnou platbu pro ty, kdo by na zdražení doplatili nejvíc.
 
 ## Poznámky a zdroje
 
@@ -156,3 +172,5 @@ Peníze by byly, máme kontroly kotlů, podle kterých jde poznat, kdo čím top
 [^par]: Prêt avance rénovation, [Ministère de l'Économie](https://www.economie.gouv.fr/particuliers/pret-avance-renovation-energetique-financement-travaux) (2026); bez úroků prvních deset let, nejvýš 50 000 €.
 [^bilina]: [Těžba hnědého uhlí v dole Bílina skončí v roce 2033, potvrdil Český báňský úřad](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad), oEnergetice.cz (2025).
 [^typ]: Typická domácnost je medián: polovina zranitelných domácností by dostala víc, polovina méně. Počítají se i ty, které by nedostaly nic. Výpočet Fakt o klimatu z EU-SILC 2024, průměr let 2028–2032.
+[^prijem]: Spodní tři desetiny domácností podle ekvivalizovaného příjmu, tedy příjmu přepočteného na spotřební jednotky. První dospělý má váhu 1, další členové od 14 let 0,5 a děti 0,3 (stupnice OECD, kterou používá ČSÚ). Hranice je 30. percentil.
+[^at-si]: [Sauber Heizen für Alle](https://www.umweltfoerderung.at/fileadmin/user_upload/umweltfoerderung/private/sauber_heizen_fuer_alle/SHFA2026_Infoblatt.pdf) (Rakousko), [ZERO 500](https://zero500.ekosklad.si/uploads/5b300c08-5c34-4700-a3cf-018ce424ed34/Javni-poziv-ZERO-500.pdf) (Slovinsko).
