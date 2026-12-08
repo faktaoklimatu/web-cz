@@ -896,20 +896,10 @@
     legend(svg, [{ label: "do 300 km od cementárny", color: C.energyLight }, { label: "cementárna", color: C.energy, kind: "dot" }], 10, H - 20, { size: FS.small });
   };
 
-  // S21: steel types by estimated EU consumption, the area a tile's share; the
-  // types made in Czechia framed, their Czech maker in blue. Each tile its own blue.
-  const STEEL = {
-    fill: {
-      "Plechy a pásy": "#b7cbe0", "Betonářská ocel, drát, tyče": "#c2d4e7", "Trubky": "#c8d8ea", "Odlitky": "#bdd0e4",
-      "Tlusté plechy": "#bacde2", "Ušlechtilé tyče, drát": "#ceddec", "Kolejnice a profily": "#cbdaea", "Nerez, nástrojová ocel": "#d3e1ee",
-    },
-    frame: "#2f6fb3", maker: "#1d5fad",
-    // The tiles as in the deck's draft: sheets on the left, rebar over two columns
-    // of three; slice-and-dice keeps every area to its value.
-    layout: ["Plechy a pásy", ["Betonářská ocel, drát, tyče", [
-      ["Ušlechtilé tyče, drát", "Odlitky", "Nerez, nástrojová ocel"],
-      ["Trubky", "Tlusté plechy", "Kolejnice a profily"]]]],
-  };
+  // S21: steel types by estimated EU consumption as a Voronoi treemap in slide
+  // 7's style: cells of one colour, white borders and centred white text; the
+  // Czech maker in bold, the others lighter.
+  const STEEL = "#0175ab";
   // Items joined by sep into lines no wider than w; an item never breaks.
   function pack(g, items, sep, w, attrs) {
     const t = g.append("text").attr("font-size", attrs.size).attr("font-weight", attrs.bold ? 700 : null);
@@ -926,41 +916,35 @@
   CHARTS["ocel-typy"] = async (el) => {
     const data = await sheet("ocel_typy");
     const { svg, W, H } = canvas(el);
-    const byType = new Map(data.map((d) => [d.typ, d]));
-    const tree = (x) => (Array.isArray(x) ? { children: x.map(tree) } : byType.get(x));
-    const root = d3.treemap().size([W, H]).paddingInner(6).round(true).tile(d3.treemapSliceDice)(
-      d3.hierarchy(tree(STEEL.layout)).sum((d) => +d.hodnota_mil_t || 0));
-    const bigOnes = data.map((d) => d.typ).slice(0, 2);
-    root.leaves().forEach(({ data: d, x0, y0, x1, y1 }) => {
-      const w = x1 - x0, h = y1 - y0;
-      const big = bigOnes.includes(d.typ);
-      const pad = big ? 28 : 16;
-      const tw = w - 2 * pad;
-      const g = svg.append("g").attr("transform", `translate(${x0},${y0})`);
-      const cz = !!d.cesky_vyrobce;
-      g.append("rect").attr("x", cz ? 1.5 : 0).attr("y", cz ? 1.5 : 0)
-        .attr("width", cz ? w - 3 : w).attr("height", cz ? h - 3 : h).attr("rx", 4)
-        .attr("fill", STEEL.fill[d.typ] || C.light)
-        .attr("stroke", cz ? STEEL.frame : null).attr("stroke-width", 3);
-      // [text, size, bold, colour, space above]
-      const out = [];
-      const name = { size: big ? 40 : 28, bold: true };
-      pack(g, d.typ.split(" "), " ", tw, name).forEach((s) => out.push([s, name.size, true, C.text, 0]));
-      if (cz) out.push([d.cesky_vyrobce, 25, true, STEEL.maker, 6]);
+    const root = d3.hierarchy({ children: data }).sum((d) => +d.hodnota_mil_t || 0);
+    d3.voronoiTreemap().clip([[0, 0], [0, H], [W, H], [W, 0]]).prng(seeded(5))
+      .convergenceRatio(0.001).maxIterationCount(200)(root);
+    const path = (d) => "M" + d.polygon.join("L") + "Z";
+    root.leaves().forEach((leaf) => svg.append("path").attr("d", path(leaf)).attr("fill", STEEL)
+      .attr("stroke", "white").attr("stroke-width", 2).attr("stroke-linejoin", "round"));
+    const g = svg.append("g").attr("pointer-events", "none");
+    root.leaves().forEach((leaf) => {
+      const d = leaf.data;
+      const big = leaf.value >= 20;
+      const area = Math.abs(d3.polygonArea(leaf.polygon));
+      const cellW = d3.max(leaf.polygon, (q) => q[0]) - d3.min(leaf.polygon, (q) => q[0]);
+      const tw = Math.min(Math.sqrt(area), cellW) * 0.85;
+      const name = { size: big ? 34 : 24, bold: true };
+      const small = FS.small;
+      // [text, size, bold, opacity, space above]
+      const out = pack(g, d.typ.split(" "), " ", tw, name).map((s) => [s, name.size, true, 1, 0]);
+      if (d.cesky_vyrobce) out.push([d.cesky_vyrobce, 22, true, 1, 6]);
       const makers = d.vyrobci.split(" · ");
-      const lh = FS.value * 1.25;
-      // A big tile with the room lists one maker a line.
-      const room = h - 2 * pad - out.reduce((s, l) => s + l[1] * 1.25 + l[4], 0) - (d.mimo_eu ? 2 * lh + 12 : 0);
-      const list = big && makers.length * lh <= room ? makers : pack(g, makers, ", ", tw, { size: FS.value });
-      list.forEach((s, k) => out.push([s, FS.value, false, C.grey, k ? 0 : 8]));
-      if (d.mimo_eu) {
-        const items = ("mimo EU: " + d.mimo_eu).split(", ");
-        pack(g, items, ", ", tw, { size: FS.value }).forEach((s, k) => out.push([s, FS.value, false, C.grey, k ? 0 : 12]));
-      }
-      let y = pad;
-      out.forEach(([s, size, bold, color, above]) => {
+      (big ? makers : pack(g, makers, ", ", tw, { size: small }))
+        .forEach((s, k) => out.push([s, small, false, 0.8, k ? 0 : 8]));
+      if (d.mimo_eu) pack(g, ("mimo EU: " + d.mimo_eu).split(", "), ", ", tw, { size: small })
+        .forEach((s, k) => out.push([s, small, false, 0.8, k ? 0 : 10]));
+      const height = d3.sum(out, (l) => l[1] * 1.25 + l[4]);
+      const [cx, cy] = d3.polygonCentroid(leaf.polygon);
+      let y = cy - height / 2;
+      out.forEach(([s, size, bold, opacity, above]) => {
         y += above;
-        txt(g, pad, y, s, { size, bold, color, dy: "0.8em" });
+        txt(g, cx, y, s, { size, bold, color: "white", anchor: "middle", dy: "0.8em" }).attr("fill-opacity", opacity);
         y += size * 1.25;
       });
     });

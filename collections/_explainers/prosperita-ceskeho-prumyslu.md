@@ -298,7 +298,8 @@ Výzvy pro české ocelářství
 : **Nízké marže na přeplněném trhu.** Evropské hutě jedou na ~65 % kapacit a soutěží mezi sebou i s levným dovozem. U komoditní oceli rozhoduje cena, u ušlechtilé jakost a vztahy s odběrateli.
 : **Přechod na elektrickou pec je riziková sázka.** S koncem povolenek zdarma nebude třinecká vysoká pec schopna konkurovat evropským elektrickým pecím – bez přechodu na elektřinu tedy nepřežije. Není ale jasné, jaké by byly její konkurenční výhody, zvlášť když sousední státy dotují elektřinu i nové pece.
 "
-  source="Plocha: odhad spotřeby v EU vč. odlitků (EUROFER, CAEF). Zdroj: EUROFER, OECD, Ocelářská unie, TŽ"
+  note="Plocha: odhad spotřeby v EU vč. odlitků (EUROFER, CAEF)."
+  source="Zdroj: EUROFER, OECD, Ocelářská unie, TŽ"
 %}
 
 {% include slide.html
