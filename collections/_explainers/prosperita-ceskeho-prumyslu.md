@@ -144,7 +144,7 @@ Ostatní obory
 %}
 
 {% include slide.html
-  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> – skoro ve všech oborech"
+  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
   lead="Změna HPH ve stálých cenách: Česko 2015 → 2025, Německo 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de"
   class="slide--side pcp-as-cards pcp-lead-2"
