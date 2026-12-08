@@ -98,7 +98,7 @@
     const FS_NAMES = { tick: "čísla na osiach", label: "popisky", value: "hodnoty", legend: "legenda", small: "poznámky" };
     const JS = !charts ? [] : [
         { key: "fs", title: "Text v grafoch", summary: "Veľkosti písma <code>FS</code>", name: "FS",
-            obj: charts.fontSize, names: FS_NAMES, keys: Object.keys(charts.fontSize), type: "number" },
+            obj: charts.fontSize, names: { ...FS_NAMES, ...charts.fontSizeNames }, keys: Object.keys(charts.fontSize), type: "number" },
         { key: "colors", title: "Farby v grafoch", summary: "Farby skupín <code>C</code>", name: "C",
             obj: charts.colors || {}, names: charts.colorNames || {}, keys: Object.keys(charts.colorNames || {}), type: "color" },
     ];
