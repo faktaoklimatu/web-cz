@@ -173,16 +173,16 @@
 
   // A dark axis line from (x1, y1) to (x2, y2) with the open arrowhead of
   // faktaoklimatu/dataviz (headSize 6 × stroke, headAngle 35°).
-  function axisArrow(g, x1, y1, x2, y2) {
+  function axisArrow(g, x1, y1, x2, y2, color = C.text) {
     const sw = 2.5;
     const len = Math.hypot(x2 - x1, y2 - y1);
     const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
     const hs = 6 * sw;
     const [c, s] = [Math.cos((35 * Math.PI) / 180), Math.sin((35 * Math.PI) / 180)];
     const head = [[-ux * c + uy * s, -uy * c - ux * s], [-ux * c - uy * s, -uy * c + ux * s]];
-    g.append("line").attr("x1", x1).attr("y1", y1).attr("x2", x2).attr("y2", y2).attr("stroke", C.text).attr("stroke-width", sw);
+    g.append("line").attr("x1", x1).attr("y1", y1).attr("x2", x2).attr("y2", y2).attr("stroke", color).attr("stroke-width", sw);
     g.append("path").attr("d", `M${x2 + head[0][0] * hs},${y2 + head[0][1] * hs}L${x2},${y2}L${x2 + head[1][0] * hs},${y2 + head[1][1] * hs}`)
-      .attr("fill", "none").attr("stroke", C.text).attr("stroke-width", sw).attr("stroke-linejoin", "miter");
+      .attr("fill", "none").attr("stroke", color).attr("stroke-width", sw).attr("stroke-linejoin", "miter");
   }
 
   function hover(sel, html) {
@@ -814,40 +814,45 @@
   // (*_docasne.csv) until the data come; fuels in slide 13's colours.
   const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
 
-  // Wholesale price of a MWh by fuel, 2025 (light) and 2026; electricity split
-  // into the gas in the price-setting plant and the allowance (grey as the
-  // allowances in electricity on slide 17).
-  const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas };
+  // Wholesale price of a MWh by fuel as a dumbbell: 2025 a ring, 2026 a dot in
+  // the fuel's colour, an arrow from one to the other.
+  const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas, "Elektřina CZ": FUEL.power };
   CHARTS["ceny-energie"] = async (el) => {
     const raw = await sheet("ceny_energie_docasne");
-    const fuels = [...new Set(raw.map((d) => d.palivo))];
-    const years = [...new Set(raw.map((d) => d.rok))];
+    const [y0, y1] = [...new Set(raw.map((d) => d.rok))];
+    const data = d3.groups(raw, (d) => d.palivo).map(([name, v]) => ({
+      name, color: PRICE_COLOR[name],
+      a: +v.find((d) => d.rok === y0).cena_eur_mwh, b: +v.find((d) => d.rok === y1).cena_eur_mwh,
+      allow: num(v.find((d) => d.rok === y1).z_toho_povolenka_eur_mwh),
+    }));
     const { svg, W, H } = canvas(el);
-    const base = H - 90;
-    const x = d3.scaleBand().domain(fuels).range([0, W]).paddingInner(0.25);
-    const xy = d3.scaleBand().domain(years).range([0, x.bandwidth()]).paddingInner(0.1);
-    const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 110]);
-    const light = (c) => d3.interpolateRgb(c, "white")(0.45);
-    raw.forEach((d) => {
-      const bx = x(d.palivo) + xy(d.rok);
-      const bw = xy.bandwidth();
-      const v = +d.cena_eur_mwh;
-      const fade = d.rok === years[0];
-      const allow = num(d.z_toho_povolenka_eur_mwh);
-      const tip = () => `<strong>${d.palivo} ${d.rok}</strong><br>${fmt(v)} €/MWh` + (allow ? `<br>z toho povolenka ${fmt(allow)} €/MWh` : "");
-      if (allow == null) {
-        rect(svg, bx, bx + bw, y(v), base - y(v), fade ? light(PRICE_COLOR[d.palivo]) : PRICE_COLOR[d.palivo]).call(hover, tip);
-      } else {
-        rect(svg, bx, bx + bw, y(v - allow), base - y(v - allow), fade ? light(FUEL.gas) : FUEL.gas).call(hover, tip);
-        rect(svg, bx, bx + bw, y(v), y(v - allow) - y(v), fade ? light(C.grey) : C.grey).call(hover, tip);
-      }
-      txt(svg, bx + bw / 2, y(v) - 22, fmt(v), { anchor: "middle", size: FS.value + 4, bold: true });
-      txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
+    const lw = 280;
+    const r = 13;
+    legend(svg, [{ label: y0, color: C.grey, kind: "ring" }, { label: `${y1} (leden–listopad)`, color: C.grey, kind: "dot" }], 0, 14, { size: FS.small });
+    const y = d3.scaleBand().domain(d3.range(data.length)).range([80, H - 60]);
+    const x = d3.scaleLinear().domain([0, 150]).range([lw, W - 60]);
+    hline(svg, H - 50, lw, x(150), { color: C.grey, width: 1.5 });
+    d3.range(0, 151, 25).forEach((t) => {
+      vline(svg, x(t), 80, H - 50, { color: C.grid, width: 1 });
+      txt(svg, x(t), H - 26, String(t), { anchor: "middle", size: FS.tick, color: C.grey });
     });
-    hline(svg, base, 0, W, { color: C.grey, width: 1.5 });
-    fuels.forEach((f) => txt(svg, x(f) + x.bandwidth() / 2, base + 66, f, { anchor: "middle", bold: true }));
-    legend(svg, [{ label: "cena plynu v elektrárně", color: FUEL.gas }, { label: "povolenka", color: C.grey }],
-      x("Elektřina CZ") - 40, 24, { vertical: true, size: FS.small, lineHeight: 34 });
+    txt(svg, x(150), H - 2, "€/MWh", { anchor: "end", size: FS.tick, color: C.grey });
+    data.forEach((d, i) => {
+      const cy = y(i) + y.bandwidth() / 2;
+      const [xa, xb] = [x(d.a), x(d.b)];
+      const dir = Math.sign(xb - xa) || 1;
+      txt(svg, 0, cy, d.name, { bold: true });
+      if (Math.abs(xb - xa) > 2 * r + 12) axisArrow(svg, xa + dir * (r + 4), cy, xb - dir * (r + 6), cy, d.color);
+      const tip = () => `<strong>${d.name}</strong><br>${y0}: ${fmt(d.a)} €/MWh<br>${y1}: ${fmt(d.b)} €/MWh`
+        + (d.allow ? `<br>z toho povolenka ${fmt(d.allow)} €/MWh` : "");
+      svg.append("circle").attr("cx", xa).attr("cy", cy).attr("r", r)
+        .attr("fill", "white").attr("stroke", d.color).attr("stroke-width", 4).call(hover, tip);
+      svg.append("circle").attr("cx", xb).attr("cy", cy).attr("r", r)
+        .attr("fill", d.color).attr("stroke", d.color).attr("stroke-width", 4).call(hover, tip);
+      // Each value outside its dot, away from the other one.
+      txt(svg, xa - dir * (r + 10), cy, fmt(d.a), { anchor: dir > 0 ? "end" : "start", size: FS.value, color: C.grey });
+      txt(svg, xb + dir * (r + 10), cy, fmt(d.b), { anchor: dir > 0 ? "start" : "end", size: FS.value + 4, bold: true });
+    });
   };
 
   // Purchases of fuels and energy in bn CZK (intermediate consumption 2024),
