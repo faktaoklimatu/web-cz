@@ -232,6 +232,90 @@
         panel.appendChild(box);
     }
 
+    // ── Notes with arrows (window.slideCharts.notes, as the dataviz ?dev=1 editor):
+    // drag a text to move it (dx, dy), the two ○ to bend its arrow (curve, along
+    // and across the line from the text to its point); gap in the panel.
+    const NOTE_KEY = KEY + "-notes:" + location.pathname;
+    let noteEdits = {};
+    if (charts && charts.notes) {
+        try { noteEdits = JSON.parse(localStorage.getItem(NOTE_KEY)) || {}; } catch (e) { /* private window */ }
+        for (const [id, o] of Object.entries(noteEdits)) charts.notes[id] = { ...charts.notes[id], ...o };
+        if (Object.keys(noteEdits).length) redraw();
+        panel.insertAdjacentHTML("beforeend", `<h2>Poznámky so šípkami</h2>
+            <label class="grid-toggle"><input type="checkbox" data-notes> Upraviť ťahaním: text, ○ ohyb šípky</label>
+            <div data-note-sel><code>Klikni na text poznámky.</code></div>`);
+        const SVG = "http://www.w3.org/2000/svg";
+        const toggle = panel.querySelector("[data-notes]");
+        const selBox = panel.querySelector("[data-note-sel]");
+        const edit = (id, o) => {
+            noteEdits[id] = { ...noteEdits[id], ...o };
+            Object.assign(charts.notes[id] = charts.notes[id] || {}, o);
+            try { localStorage.setItem(NOTE_KEY, JSON.stringify(noteEdits)); } catch (e) { /* private window */ }
+        };
+        const add = (parent, tag, attrs) => {
+            const el = parent.appendChild(document.createElementNS(SVG, tag));
+            for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+            return el;
+        };
+        const decorate = () => deck.querySelectorAll("[data-note]").forEach((node) => {
+            const a = node.__note;
+            if (!a || node.querySelector(".dev-handles")) return;
+            const layer = add(node, "g", { class: "dev-handles" });
+            const b = [...node.querySelectorAll("text")].map((t) => t.getBBox())
+                .reduce((p, q) => ({ x: Math.min(p.x, q.x), y: Math.min(p.y, q.y), r: Math.max(p.r, q.x + q.width), b: Math.max(p.b, q.y + q.height) }),
+                    { x: Infinity, y: Infinity, r: -Infinity, b: -Infinity });
+            add(layer, "rect", { x: b.x - 3, y: b.y - 3, width: b.r - b.x + 6, height: b.b - b.y + 6, fill: "transparent",
+                stroke: "#1a88ff", "stroke-dasharray": "3 2", "data-edit": "text", style: "cursor: move" });
+            [[a.start, a.c1], [a.target, a.c2]].forEach(([p, c]) => add(layer, "line",
+                { x1: p[0], y1: p[1], x2: c[0], y2: c[1], stroke: "#1a88ff", "stroke-width": 0.75, "stroke-dasharray": "2 2" }));
+            ["c1", "c2"].forEach((k) => add(layer, "circle",
+                { cx: a[k][0], cy: a[k][1], r: 6, fill: "white", stroke: "#1a88ff", "stroke-width": 1.5, "data-edit": k, style: "cursor: grab" }));
+        });
+        new MutationObserver(() => { if (toggle.checked) decorate(); }).observe(deck, { childList: true, subtree: true });
+        const select = (id) => {
+            const n = charts.notes[id] || {};
+            selBox.innerHTML = `<label>${id} – odstup hrotu od bodu<input type="number" step="1" value="${n.gap ?? 5}"></label>`;
+            selBox.querySelector("input").addEventListener("input", (e) => {
+                edit(id, { gap: +e.target.value });
+                charts.draw(deck.querySelector(`[data-note="${CSS.escape(id)}"]`).closest(".slide-chart"));
+            });
+        };
+        toggle.addEventListener("change", () => (toggle.checked ? decorate() : deck.querySelectorAll(".dev-handles").forEach((h) => h.remove())));
+        // The chord coordinates of a control point (dataviz.arrow.toCurve).
+        const toCurve = (s0, t, c) => {
+            const dx = t[0] - s0[0], dy = t[1] - s0[1], L2 = dx * dx + dy * dy || 1;
+            const rx = c[0] - s0[0], ry = c[1] - s0[1];
+            return [+((rx * dx + ry * dy) / L2).toFixed(3), +((-rx * dy + ry * dx) / L2).toFixed(3)];
+        };
+        document.addEventListener("pointerdown", (ev) => {
+            const kind = toggle.checked && ev.target.dataset && ev.target.dataset.edit;
+            const node = kind && ev.target.closest("[data-note]");
+            if (!node) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            const id = node.dataset.note, a = node.__note, el = node.closest(".slide-chart");
+            // Once: each redraw replaces the SVG, and a detached one has no CTM.
+            const m = node.ownerSVGElement.getScreenCTM().inverse();
+            const at = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [p.x, p.y]; };
+            const p0 = at(ev);
+            select(id);
+            let frame;
+            const move = (e) => {
+                const p = at(e), d = [p[0] - p0[0], p[1] - p0[1]];
+                if (kind === "text") edit(id, { dx: Math.round(a.n.dx + d[0]), dy: Math.round(a.n.dy + d[1]) });
+                else {
+                    const c = { c1: a.c1, c2: a.c2, [kind]: [a[kind][0] + d[0], a[kind][1] + d[1]] };
+                    edit(id, { curve: [toCurve(a.start, a.target, c.c1), toCurve(a.start, a.target, c.c2)] });
+                }
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => charts.draw(el));
+            };
+            const up = () => { document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); };
+            document.addEventListener("pointermove", move);
+            document.addEventListener("pointerup", up);
+        }, true);
+    }
+
     // ── Grid: the 12 columns and margins of _slides.scss over every slide ──
     const COL = (1920 - 2 * 80 - 11 * 48) / 12;
     const cq = (px) => `${round(px / D, 4)}cqw`;
@@ -308,6 +392,10 @@
             out.hidden = false;
             const js = JS.filter((j) => Object.keys(j.edits).length)
                 .map((j) => `// JS prezentácie, ${j.name}: ${Object.entries(j.edits).map(([k, v]) => `${k}: ${v}`).join(", ")}`);
+            if (Object.keys(noteEdits).length) {
+                js.push("// JS prezentácie, NOTES:\n" + Object.keys(noteEdits)
+                    .map((id) => `    "${id}": ${JSON.stringify(charts.notes[id]).replace(/"(\w+)":/g, "$1: ").replace(/,/g, ", ")},`).join("\n"));
+            }
             out.value = [text(scss), ...js, chText(false)].filter(Boolean).join("\n") || "(žiadne zmeny)";
             out.select();
             if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
@@ -316,7 +404,7 @@
         } else if (action === "reset") {
             edits = {};
             apply();
-            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); } catch (e) { /* private window */ }
+            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); localStorage.removeItem(NOTE_KEY); } catch (e) { /* private window */ }
             location.reload();
         }
     });

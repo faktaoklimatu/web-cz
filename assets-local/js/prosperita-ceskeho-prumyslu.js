@@ -48,7 +48,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72, noteAboveX: 130, noteAboveY: 30, noteBelowX: 60, noteBelowY: 40 };
+  const OPT = { zebra: true, groupGap: 72 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -183,15 +183,6 @@
     const head = [[-ux * c + uy * s, -uy * c - ux * s], [-ux * c - uy * s, -uy * c + ux * s]];
     g.append("path").attr("d", `M${x2 + head[0][0] * hs},${y2 + head[0][1] * hs}L${x2},${y2}L${x2 + head[1][0] * hs},${y2 + head[1][1] * hs}`)
       .attr("fill", "none").attr("stroke", color).attr("stroke-width", sw).attr("stroke-linejoin", "miter");
-  }
-
-  // A thin arrow from a note to what it is about: out of (x1, y1) level,
-  // bending into (x2, y2).
-  function noteArrow(g, x1, y1, x2, y2, color) {
-    const sw = 2;
-    g.append("path").attr("d", `M${x1},${y1}Q${x2},${y1} ${x2},${y2}`)
-      .attr("fill", "none").attr("stroke", color).attr("stroke-width", sw);
-    arrowHead(g, x2, y1, x2, y2, color, sw);
   }
 
   function hover(sel, html) {
@@ -354,9 +345,15 @@
   const FOOTNOTED = ["C18", "C33", "C31_32"];
   // Slide 9: the countries, from the deck's emissions-chart colours.
   const CZ_DE = { cz: "#0a3385", de: "#f89851" };
-  // Slide 8: where a note of the slide's chart-notes (keyed by NACE) sits by
-  // its branch's circle: "above" right of it, "below" under its row.
-  const ROW_NOTE = { C17: "above", C24: "below" };
+  // Slides 8A and 8C: where a note of the slide's chart-notes sits, keyed
+  // "chart:NACE". dx, dy: the first line's start from the branch's circle;
+  // curve: the arrow's bend as in dataviz.arrow (control points along and
+  // across the line from the text to the circle); gap: px between the tip and
+  // the circle. ?dev=1 edits them by dragging (slides-dev.js).
+  const NOTES = {
+    "vyvoj:C17": { dx: 130, dy: -42 }, "vyvoj:C24": { dx: 60, dy: 40 },
+    "vyvoj-vyroba:C17": { dx: 130, dy: -42 }, "vyvoj-vyroba:C24": { dx: 60, dy: 40 },
+  };
   function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
     const lw = LW;
@@ -407,7 +404,7 @@
           // Slide 9: the country named over its circle in the top row, instead of a legend.
           if (p.name && top === 0 && i === 0) txt(svg, x(p.v), cy - r - 16, p.name, { anchor: "middle", size: FS.value, bold: true, color: p.color });
         });
-        if (notes[d.nace]) rowNote(svg, x(d.v), cy, r, notes[d.nace], ROW_NOTE[d.nace] || "above", W, grey ? C.grey : b.color);
+        if (notes[d.nace]) rowNote(svg, el.dataset.chart + ":" + d.nace, x(d.v), cy, r, notes[d.nace], W, grey ? C.grey : b.color);
         if (o.de) svg.append("rect").attr("x", 0).attr("y", cy - step / 2).attr("width", W).attr("height", step).attr("fill", "transparent")
           .call(hover, () => `<strong>${d.name}</strong><br>Česko: ${sgn(d.v, 1)} %<br>Německo: ${sgn(d.de, 1)} %`);
       });
@@ -417,14 +414,23 @@
 
   // A note in the colour of its row, with an arrow to the circle; the text from
   // the slide (chart-notes), | for a new line.
-  function rowNote(g, cx, cy, r, text, at, W, color) {
+  function rowNote(g, key, cx, cy, r, text, W, color) {
+    const n = { dx: 60, dy: 40, gap: 5, ...NOTES[key] };
     const size = FS.small;
     const lh = size * 1.3;
-    const tx = cx + (at === "above" ? OPT.noteAboveX : OPT.noteBelowX);
-    const list = richWrap(g, text, W - tx, size);
-    const y0 = at === "above" ? Math.max(size * 0.6, cy - r - OPT.noteAboveY - (list.length - 1) * lh) : cy + OPT.noteBelowY;
-    list.forEach((line, i) => txt(g, tx, y0 + i * lh, line, { size, color }));
-    noteArrow(g, tx - 8, y0, cx + 2, at === "above" ? cy - r - 5 : cy + r + 5, color);
+    const [tx, ty] = [cx + n.dx, cy + n.dy];
+    const note = g.append("g").attr("data-note", key);
+    richWrap(note, text, W - tx, size).forEach((line, i) => txt(note, tx, ty + i * lh, line, { size, color }));
+    // Without a curve: out of the text level, into the circle upright.
+    const start = [tx - 8, ty];
+    const [dx, dy] = [cx - start[0], cy - start[1]];
+    const chord = ([u, v]) => [start[0] + u * dx - v * dy, start[1] + u * dy + v * dx];
+    const [c1, c2] = n.curve ? n.curve.map(chord) : [[start[0] + (dx * 2) / 3, start[1]], [cx, start[1] + dy / 3]];
+    const a = Math.atan2(cy - c2[1], cx - c2[0]);
+    const tip = [cx - (r + n.gap) * Math.cos(a), cy - (r + n.gap) * Math.sin(a)];
+    note.append("path").attr("d", `M${start}C${c1} ${c2} ${tip}`).attr("fill", "none").attr("stroke", color).attr("stroke-width", 2);
+    arrowHead(note, c2[0], c2[1], tip[0], tip[1], color, 2);
+    note.node().__note = { start, target: [cx, cy], c1, c2, n };
   }
 
   CHARTS.vyvoj = async (el) => {
@@ -1329,9 +1335,8 @@
   // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
-    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami",
-      noteAboveX: "8A: poznámka Papír – text vpravo od bodu", noteAboveY: "8A: poznámka Papír – text nad bodom",
-      noteBelowX: "8A: poznámka Hutě – text vpravo od bodu", noteBelowY: "8A: poznámka Hutě – text pod bodom" },
+    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami" },
+    notes: NOTES, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
       steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci" },
