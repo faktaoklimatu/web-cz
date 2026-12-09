@@ -40,9 +40,9 @@ perex: |
 
 ## Koho ohrožuje konec uhlí a drahý plyn?
 
-**Asi 240 tisíc domácností topí draze a nemá na změnu.** V polovině z celých 240 tisíc žije starobní důchodce. Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny[^vytopny] a kterým by ETS2 vzalo aspoň 1 % příjmu. Jde zhruba o 0,5 milionu lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 240 tisíc si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
+**Asi 240 tisíc domácností topí draze a nemá na změnu.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny[^vytopny] a kterým by ETS2 vzalo aspoň 1 % příjmu. V polovině z celých 240 tisíc žije starobní důchodce, jde zhruba o 0,5 milionu lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 240 tisíc si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
 
-**Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.[^plyn] Jenže uhlí končí: doly se zavírají a nejstarší kotle jsou zakázané.[^konec-uhli] A cena plynu je nejistá. Každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je proto zasáhne naplno.
+**Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.[^plyn] Hnědé uhlí na vytápění domácností ubývá: Sev.en výrobu tříděného uhlí ukončila v roce 2024 a těžba v dole Bílina má skončit nejpozději v roce 2033.[^konec-uhli] Cena plynu je nejistá a každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je proto zasáhne naplno.
 
 Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
@@ -88,7 +88,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Všechno to potrvá roky.** Najít poradce, připravit programy a zateplit nebo vyměnit kotle ve statisících domů nejde za jednu sezonu. Čím dřív se začne, tím víc času bude a tím líp a v klidu půjde vše nastavit.
 
-**Čím dřív domácnosti přejdou, tím dřív přestanou posílat peníze za plyn a ropu do zahraničí.** Plyn i ropu Česko skoro celé dováží. Domácnost, která zateplí a přejde na tepelné čerpadlo nebo kotel na dřevo či pelety, platí místo toho za technologie, které se často vyrábějí v Česku. Každou ušetřenou korunu navíc může utratit doma. Čekání přechod nezlevní: domácnosti jen déle zůstanou u paliv, jejichž cenu určují světové trhy. Kdo začne dřív, dřív přestane platit za dovoz a dřív bude investovat do vlastní ekonomiky.
+**Čím dřív domácnosti přejdou, tím dřív přestanou posílat peníze za plyn a ropu do zahraničí.** Skoro všechen zemní plyn i ropu Česko dováží. Domácnost, která zateplí a přejde na tepelné čerpadlo nebo kotel na dřevo či pelety, platí místo toho za technologie, které se často vyrábějí v Česku. Každou ušetřenou korunu navíc může utratit doma. Čekání přechod nezlevní: domácnosti jen déle zůstanou u paliv, jejichž cenu určují světové trhy. Kdo začne dřív, dřív přestane platit za dovoz a dřív bude investovat do vlastní ekonomiky.
 
 ## Komu by peníze měly jít?
 
@@ -167,7 +167,7 @@ Peníze by byly. Kontroly kotlů ukazují, kdo topí uhlím a dřevem. Síť por
 
 ## Poznámky a zdroje
 
-[^konec-uhli]: Uhlí pro domácnosti ubývá nezávisle na ETS2: od 1. září 2024 platí zákaz provozu kotlů na tuhá paliva 1. a 2. emisní třídy ([MŽP](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), těžba v dole Bílina skončí nejpozději v roce 2033 ([oEnergetice](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad)) a Severočeské doly přestanou těžit nejpozději v roce 2038 ([ČT24](https://ct24.ceskatelevize.cz/clanek/domaci/doporuceni-na-konec-uhli-v-roce-2038-nejspise-vezmou-ministri-jen-na-vedomi-rozhodnuti-nechaji-na-sv-33982)).
+[^konec-uhli]: Uhlí pro domácnosti ubývá nezávisle na ETS2: skupina Sev.en od roku 2024 tříděné uhlí pro domácí kotle nevyrábí, protože těžba v lomu ČSA končí ([Sev.en](https://www.7.cz/cz/media/aktuality/novinky/2024/20240103.html)); od 1. září 2024 platí zákaz provozu kotlů na tuhá paliva 1. a 2. emisní třídy ([MŽP](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), těžba v dole Bílina skončí nejpozději v roce 2033 ([oEnergetice](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad)) a Severočeské doly přestanou těžit nejpozději v roce 2038 ([ČT24](https://ct24.ceskatelevize.cz/clanek/domaci/doporuceni-na-konec-uhli-v-roce-2038-nejspise-vezmou-ministri-jen-na-vedomi-rozhodnuti-nechaji-na-sv-33982)).
 [^silc]: Výpočet Fakt o klimatu z [ČSÚ EU-SILC 2024](https://csu.gov.cz/zivotni-podminky); zranitelné domácnosti jsou ve spodních třech desetinách podle příjmu, 95% interval spolehlivosti 220–262 tisíc; postup a intervaly spolehlivosti v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti#metodika).
 [^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
 [^plyn]: Roční spotřeba plynu v rodinném domě 1 554 m³ a v bytě s vlastním plynovým kotlem 916 m³, veškerá spotřeba plynu v domácnosti (ČSÚ, šetření ENERGO 2021, tabulka 2-10).
