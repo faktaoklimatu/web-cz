@@ -69,7 +69,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
   Průmysl většinu dostává zdarma. S jejich ubýváním ale budou ocel a chemie tlačeny k drahým rozhodnutím.
 - **Každý segment má jinou hlavní výzvu.**
   Strojírenské jádro řeší konkurenci Číny a slabou německou poptávku. Pro ocel a komoditní chemii je problémem přeplněný evropský trh s nízkými maržemi.
-- **Konkurenceschopnost je potřeba řešit na úrovni EU a opatření cílit na reálné problémy jednotlivých oborů.**
+- **Konkurenceschopnost je potřeba řešit<br>na úrovni EU a opatření cílit na reálné<br>problémy jednotlivých oborů.**
 {: .pcp-claims}
 "
 %}
@@ -81,6 +81,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 2. Kolik obory platí za energii?
 3. Jakou roli hrají emisní povolenky?
 4. Co rozhoduje o prosperitě odvětví?
+5. Příloha
 {: .slide__toc}
 "
 %}

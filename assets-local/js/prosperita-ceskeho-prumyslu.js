@@ -50,7 +50,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72, mixGap: 18, billBottom: 50 };
+  const OPT = { zebra: true, groupGap: 72, mixGap: 18, mixGroupGap: 40, billBottom: 50 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -978,11 +978,10 @@
       };
     });
     const { svg, W, H } = canvas(el);
-    // The four energy-intensive rows OPT.mixGap apart; the export core and the
-    // other branches each after an equal, wider gap that fills the height.
-    const bw = ((H - 112) / data.length) * 0.62;
-    const wide = (H - 6 * bw - 3 * OPT.mixGap) / 2;
-    const top = (i) => (i < 4 ? i * (bw + OPT.mixGap) : 4 * bw + 3 * OPT.mixGap + (i - 3) * wide + (i - 4) * bw);
+    // The four energy-intensive rows OPT.mixGap apart, the export core and the
+    // other branches OPT.mixGroupGap; the bars take the rest of the height.
+    const bw = (H - 3 * OPT.mixGap - 2 * OPT.mixGroupGap) / 6;
+    const top = (i) => i * bw + Math.min(i, 3) * OPT.mixGap + Math.max(0, i - 3) * OPT.mixGroupGap;
     const x = d3.scaleLinear().domain([0, 100]).range([LW, W - 10]);
     const notes = chartNotes(el);
     data.forEach((d, i) => {
@@ -1453,7 +1452,7 @@
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
     options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami",
-      mixGap: "13: medzera medzi náročnými obormi", billBottom: "15: odsadenie grafu od spodu" },
+      mixGap: "13: medzera medzi náročnými obormi", mixGroupGap: "13: medzera medzi skupinami oborov", billBottom: "15: odsadenie grafu od spodu" },
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",

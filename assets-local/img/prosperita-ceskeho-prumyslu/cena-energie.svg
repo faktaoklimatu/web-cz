@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118.144172 118.144172">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #ab4285;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #fff;
+      }
+
+      .cls-1, .cls-3 {
+        stroke-miterlimit: 3.998193;
+      }
+
+      .cls-2 {
+        fill: #0a3385;
+        stroke-linejoin: round;
+        stroke-width: 1.999097px;
+      }
+
+      .cls-3 {
+        fill: #19ab9c;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <circle class="cls-2" cx="59.072086" cy="59.072086" r="58.072538"/>
+      <rect class="cls-1" x="36.219748" y="69.863608" width="17.732023" height="21.498242"/>
+      <rect class="cls-3" x="60.147297" y="23.958798" width="17.732023" height="67.403052"/>
+    </g>
+  </g>
+</svg>

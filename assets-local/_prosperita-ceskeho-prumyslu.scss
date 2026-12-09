@@ -109,8 +109,11 @@ $red: #f4465b;
         left: 0;
         width: 3lh;
         height: 3lh;
-        border-radius: 50%;
-        background: #c9d2d9;
+        background: center / contain no-repeat;
+    }
+
+    @each $i, $icon in (1: mozaika, 2: cena-energie, 3: povolenky, 4: vyzvy, 5: eu) {
+        li:nth-child(#{$i})::before { background-image: url("/assets-local/img/prosperita-ceskeho-prumyslu/#{$icon}.svg"); }
     }
 }
 
@@ -147,6 +150,7 @@ $red: #f4465b;
 
 // Slide 14: the chart 750 px tall, the rest of the slide room below it.
 .slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="ceny-energie-b"]) { flex: none; height: s.u(750); }
+.slide__body > .slide-chart[data-chart="mix-paliv"] { flex: none; height: s.u(700); }
 
 // Chart widths set in ?dev=1 (Rozmery grafov).
 .slide .slide__body > .slide-chart {
@@ -202,4 +206,12 @@ $red: #f4465b;
     > .slide__body { order: 1; }
     > .slide__source { order: 2; }
     > .slide__cards dl { margin: s.u(36) 0 0; }
+    > .slide__cards dt { font-size: s.u(36); }
+}
+
+// Slide 4: white dividers on the tint; the appendix row numbered P.
+.pcp-tint .slide__toc li {
+    border-color: white;
+
+    &:nth-child(5)::before { content: "P"; }
 }
