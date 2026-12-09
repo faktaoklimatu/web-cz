@@ -485,6 +485,24 @@ Kde leží páky
 %}
 
 {% include slide.html
+  title="Většina oborů českého průmyslu roste"
+  lead="Změna hrubé přidané hodnoty ve stálých cenách oproti roku 2015"
+  chart="vyvoj-rocne"
+  wide="true"
+  class="pcp-multiples"
+  source="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %. Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
+%}
+
+{% include slide.html
+  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  lead="Změna hrubé přidané hodnoty ve stálých cenách oproti roku 2015: Česko do 2025."
+  chart="cz-de-rocne"
+  wide="true"
+  class="pcp-lead-2 pcp-multiples"
+  source="Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %. Zdroj: Eurostat nama_10_a64."
+%}
+
+{% include slide.html
   title="Příloha: změna výroby za poslední dva roky"
   lead="Změna objemu výroby 3Q 2024 → 3Q 2026. Zpracovatelský průmysl celkem +5 %."
   class="slide--side"
