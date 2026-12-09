@@ -7,6 +7,8 @@
   subtitle  its continuation, same size in regular weight
   byline    author and occasion at the foot, e.g. "**Name,** event 2026"
   aside     remarks in a column right of the title (Markdown list)
+  chart     key of a chart the page script draws over the whole slide, e.g.
+            arrows from remarks to the title; chart-notes its texts
   class     extra class, e.g. slide--answers for a closing slide
   notes     speaker notes, a toggle under the slide
 {%- endcomment -%}
@@ -23,6 +25,9 @@
 {%- endif %}
 {%- if include.aside %}
 <div class="slide__aside">{{ include.aside | markdownify }}</div>
+{%- endif %}
+{%- if include.chart %}
+<div class="slide-chart" data-chart="{{ include.chart }}"{% if include.chart-notes %} data-notes="{{ include.chart-notes | escape }}"{% endif %}></div>
 {%- endif %}
 </section>
 {% include slide-notes.html notes=include.notes %}

@@ -22,7 +22,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34,
+  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24,
     steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -364,6 +364,9 @@
     "vyvoj:C17": { dx: 75, dy: -68, curve: [[0.446, 0.477], [0.715, 0.258]] },
     "vyvoj:C24": { dx: 65, dy: 38, curve: [[0.301, -0.192], [0.575, -0.253]] },
     "vyvoj-vyroba:C17": { dx: 130, dy: -42 }, "vyvoj-vyroba:C24": { dx: 60, dy: 40 },
+    "titulka:energie": { dx: 170, dy: -180, sx: -22, sy: 8, gap: 72, curve: [[0.14, 0.193], [0.567, 0.508]] },
+    "titulka:povolenky": { dx: 503, dy: 19, sx: -54, sy: 37, gap: 90, curve: [[0.268, 0.076], [0.532, 0.043]] },
+    "titulka:obory": { dx: 408, dy: 149, sx: -30, sy: 3, gap: 48, curve: [[0.309, -0.096], [0.578, 0.13]] },
   };
   function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
@@ -425,15 +428,17 @@
 
   // A note in the colour of its row, with an arrow to the circle; the text from
   // the slide (chart-notes), | for a new line.
-  function rowNote(g, key, cx, cy, r, text, W, color) {
-    const n = { dx: 60, dy: 40, gap: 5, ...NOTES[key] };
-    const size = FS.small;
-    const lh = size * 1.3;
+  // o: the text size and line height (in sizes); NOTES may start the arrow
+  // elsewhere than left of the first line (sx, sy from the text's anchor).
+  function rowNote(g, key, cx, cy, r, text, W, color, o = {}) {
+    const n = { dx: 60, dy: 40, gap: 5, sx: -8, sy: 0, ...NOTES[key] };
+    const size = o.size || FS.small;
+    const lh = size * (o.lh || 1.3);
     const [tx, ty] = [cx + n.dx, cy + n.dy];
     const note = g.append("g").attr("data-note", key);
     richWrap(note, text, W - tx, size).forEach((line, i) => txt(note, tx, ty + i * lh, line, { size, color }));
     // Without a curve: out of the text level, into the circle upright.
-    const start = [tx - 8, ty];
+    const start = [tx + n.sx, ty + n.sy];
     const [dx, dy] = [cx - start[0], cy - start[1]];
     const chord = ([u, v]) => [start[0] + u * dx - v * dy, start[1] + u * dy + v * dx];
     const [c1, c2] = n.curve ? n.curve.map(chord) : [[start[0] + (dx * 2) / 3, start[1]], [cx, start[1] + dy / 3]];
@@ -443,6 +448,21 @@
     arrowHead(note, c2[0], c2[1], tip[0], tip[1], color, 2);
     note.node().__note = { start, target: [cx, cy], c1, c2, n };
   }
+
+  // Deck S1: the questions right of the title (chart-notes, in order), each
+  // with an arrow to the end of a title line; drawn over the whole slide.
+  CHARTS.titulka = async (el) => {
+    const { svg, W } = canvas(el);
+    svg.attr("font-family", "Inter, system-ui, sans-serif");
+    const box = el.getBoundingClientRect(), k = 1920 / box.width;
+    const range = document.createRange();
+    range.selectNodeContents(el.closest(".slide").querySelector("h2"));
+    // Each title line: its right end and middle.
+    const ends = d3.groups([...range.getClientRects()].filter((r) => r.width), (r) => Math.round(r.top + r.height / 2))
+      .map(([mid, rs]) => [(d3.max(rs, (r) => r.right) - box.left) * k, (mid - box.top) * k]);
+    Object.entries(chartNotes(el)).forEach(([id, text], i) => ends[i]
+      && rowNote(svg, "titulka:" + id, ...ends[i], 0, text, W, "white", { size: FS.coverNote, lh: 1.2 }));
+  };
 
   CHARTS.vyvoj = async (el) => {
     const data = (await sheet("hph_zmena_docasne"))
@@ -1341,7 +1361,7 @@
 
   // ── Start ────────────────────────────────────────────────────────────────
   // Text widths are measured for legends and labels, so wait for the fonts.
-  const fonts = Promise.all(["400 22px Roboto", "700 22px Roboto"].map((f) => document.fonts.load(f)));
+  const fonts = Promise.all(["400 22px Roboto", "700 22px Roboto", "400 22px Inter", "700 22px Inter"].map((f) => document.fonts.load(f)));
   const draw = (el) => {
     const chart = CHARTS[el.dataset.chart];
     if (!chart) return console.warn("Neznámý graf:", el.dataset.chart);
@@ -1358,7 +1378,7 @@
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
-      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)" },
+      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)", coverNote: "1: otázky pri šípkach" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
   };
 })();

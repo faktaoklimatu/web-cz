@@ -29,15 +29,13 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 {% endcomment %}
 
 {% include slide-cover.html
-  logo="none"
-  title="Ohrožují ceny energií a povolenek český průmysl?"
-  subtitle="Co ceny energií a emisní povolenky doopravdy znamenají pro český průmysl – obor po oboru"
-  byline="**Fakta o klimatu** · Studie · DOPLNIT datum vydání"
-  aside="
-- **Kterých energií?** Ocelárny jedou na koksu, papírny na biomase, automobilky na elektřině.
-- **Kolik za povolenky průmysl opravdu platí?** Většinu emisí kryjí povolenky zdarma.
-- **Který průmysl?** Oborů jsou desítky a každý je na tom jinak.
-"
+  logo="/assets-local/logo-negative.svg"
+  class="pcp-cover"
+  title="Ohrožují ceny energií<br>a povolenek<br>český průmysl?"
+  subtitle="Co ceny energií a emisní povolenky<br>doopravdy znamenají pro český průmysl,<br>obor po oboru"
+  byline="**Ondráš Přibyla, Jakub Komárek, Kateřina Kolouch Grabovská**<br>prosinec 2026"
+  chart="titulka"
+  chart-notes="energie: **Kterých energií?**|Ocelárny jedou na koksu, papírny|na biomase, automobilky na elektřině; povolenky: **Kolik za povolenky průmysl**|**opravdu platí?** Většinu emisí kryjí|povolenky zdarma; obory: **Který průmysl?**|Oborů jsou desítky|a každý je na tom jinak"
 %}
 
 {% include slide.html

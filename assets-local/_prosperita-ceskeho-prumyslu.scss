@@ -130,3 +130,45 @@ $red: #f4465b;
     &[data-chart="vyvoj-rocne"], &[data-chart="cz-de-rocne"] { width: s.cols(10); }
     &[data-chart="vyvoj"] { width: s.cols(12); }
 }
+
+// S1 after the cover design: dark blue, the title and its subtitle in forced
+// lines, the questions with arrows drawn over the slide (CHARTS.titulka).
+.slide--title.pcp-cover {
+    justify-content: flex-start;
+    padding: u(371) u(108) 0;
+    background: #164b69;
+
+    .slide__logo {
+        top: u(91);
+        left: u(108);
+        height: u(82);
+    }
+
+    h2, .slide__subtitle {
+        max-width: none;
+        letter-spacing: 0;
+        color: white;
+    }
+
+    h2 {
+        font-size: u(90);
+        line-height: 1.09;
+    }
+
+    .slide__subtitle {
+        margin-top: u(44);
+        font-size: u(36);
+        line-height: 1.21;
+    }
+
+    .slide__byline {
+        left: u(108);
+        bottom: u(69);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(24);
+        line-height: 1.2;
+        color: white;
+
+        p { margin: 0; }
+    }
+}

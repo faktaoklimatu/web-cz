@@ -484,6 +484,15 @@ $c-slide-section: #1f5264;
         bottom: u(108);
         font-size: u(28);
     }
+
+    // A chart over the whole slide (arrows to the title) lets clicks through.
+    > .slide-chart {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+
+        text, .dev-handles { pointer-events: auto; }
+    }
 }
 
 // The title keeps the left part; remarks (questions, or a closing slide's
