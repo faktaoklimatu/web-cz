@@ -63,7 +63,7 @@ Ropu a plyn Česko téměř celé dováží,[^dovoz] takže světové cenové š
     title="Fosilní šoky stály domácnosti víc, než by stálo ETS2"
     caption="Náklad navíc pro typovou domácnost v rodinném domě s plynovým kotlem a pro typickou domácnost s autem na benzín (asi 600 litrů ročně), Kč měsíčně včetně DPH"
     alt="Plyn v rodinném domě: zdražení 2021–2023 asi 1 770 Kč měsíčně, ETS2 asi 450 Kč. Benzín: zdražení 2025–2026 asi 510 Kč měsíčně, ETS2 asi 190 Kč."
-    source='<a href="https://csu.gov.cz/produkty/spotreba-paliv-a-energii-v-domacnostech-energo-2021">ČSÚ ENERGO 2021</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">Eurostat nrg_pc_202</a>, ceny benzínu viz odkazy v textu, spotřeba benzínu: medián domácností s autem podle EU-SILC 2024 a Statistiky rodinných účtů; výpočet Fakt o klimatu.'
+    source='<a href="https://csu.gov.cz/produkty/spotreba-paliv-a-energii-v-domacnostech-energo-2021">ČSÚ ENERGO 2021</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">Eurostat nrg_pc_202</a>, ceny benzínu viz odkazy v textu, spotřeba benzínu: medián domácností s autem podle EU-SILC 2024 a Statistiky rodinných účtů; výpočet IDEA při CERGE-EI.'
 %}
 
 Rozdíl je i v tom, kam peníze odtečou. Za dražší ropu a plyn platíme zahraničním dodavatelům. Většina výnosu z ETS2 by zůstala v Česku a zbytek v EU. Dobře nastavené ETS2 a Sociální klimatický fond by posílaly peníze domácnostem, které potřebují pomoc, aby přechod zvládly. Pomoc by se platila z výnosu povolenek, ne z daní, byla by dočasná a vracela by jen přímý dopad ETS2. Domácnosti, které by ji nejvíc potřebovaly, by navíc mohly dostat i výměnu zdroje, která je ochrání natrvalo.
@@ -131,7 +131,7 @@ Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to 
     title="Rezervu na nečekaný výdaj nemá skoro polovina zranitelných domácností, u nezaměstnaných skoro žádná"
     caption="Zranitelné domácnosti podle pracovní aktivity, jeden čtvereček = 10 tisíc domácností; červeně domácnosti, které si nemohou dovolit zaplatit neočekávaný výdaj 15 600 Kč"
     alt="Zranitelné domácnosti důchodců, pracujících a nezaměstnaných a podíl těch, které si nemohou dovolit neočekávaný výdaj"
-    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; druh domácnosti podle pracovní aktivity podle ČSÚ (proměnná DOM_EA). Nezobrazeny ostatní ekonomicky neaktivní domácnosti, asi 7 tisíc.'
+    source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; druh domácnosti podle pracovní aktivity podle ČSÚ (proměnná DOM_EA). Nezobrazeny ostatní ekonomicky neaktivní domácnosti, asi 7 tisíc.'
 %}
 
 U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] v němž jsou od roku 2005. Reálně za ně platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily; část jich dostávají zdarma dodnes.[^ets1-teplo] Pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
@@ -146,7 +146,7 @@ Kartičky výše ukazují tři nejčastější typy zranitelných domácností; 
     title="Kolik domácností topí uhlím a plynem a kolik z nich je zranitelných"
     caption="Jeden čtvereček = 10 tisíc domácností, červeně zranitelné domácnosti (základní scénář)"
     alt="Velikost skupin domácností podle typu bydlení a vytápění a počet zranitelných domácností v nich"
-    source='výpočet Fakt o klimatu z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; byty na teple rozdělené na asi 380 tis. domácností napojených na zdroj v ETS2 a zbytek na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
+    source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; byty na teple rozdělené na asi 380 tis. domácností napojených na zdroj v ETS2 a zbytek na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
 %}
 
 ## Proč hodně záleží na mikroregionu?
@@ -214,9 +214,9 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 [^odklad]: [Notes from Poland](https://notesfrompoland.com/2025/11/05/poland-hails-success-in-delaying-new-eu-emissions-system/) (5. 11. 2025).
 [^cena-tepla]: Výpočet Fakt o klimatu: cena elektřiny [ČSÚ](https://csu.gov.cz/ceny-energii) v pásmu spotřeby 5–15 a nad 15 MWh (1. pololetí 2026) jako přiblížení sazby pro tepelná čerpadla, sezónní topný faktor 2,5–3, plynový kotel s účinností 85 %, uhelný 55–65 %. Dřevo, kterého se ETS2 netýká, zůstává nejlevnější.
 [^podminka-1]: Bez této podmínky by mezi zranitelné spadaly i chudé domácnosti, kterým by zavedení ETS2 skoro nic nevzalo, například byty na elektřinu nebo na teple z velké teplárny v ETS1. Ty jsou chudé už dnes a potřebují pomoc z jiných důvodů. Podmínka vybírá ty, kterým by chudobu prohloubilo právě ETS2, a podporu ze Sociálního klimatického fondu lze proto zacílit na dopad ETS2. Benzín a naftu do této podmínky nezapočítáváme: podpora ze Sociálního klimatického fondu by měla mířit hlavně na vytápění, kde domácnost nemá snadnou náhradu. Hranice 1 % je naše volba: odpovídá zhruba 250 Kč měsíčně u domácnosti s čistým příjmem 25 tisíc Kč.
-[^silc-rezerva]: Výpočet Fakt o klimatu z [EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), otázka na schopnost zaplatit neočekávaný výdaj.
+[^silc-rezerva]: Výpočet IDEA při CERGE-EI z [EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), otázka na schopnost zaplatit neočekávaný výdaj.
 [^ets1-teplo]: [Směrnice 2009/29/ES](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32009L0029), čl. 10a odst. 11: od roku 2013 bezplatné povolenky ve výši 80 % srovnávací hodnoty, v roce 2020 už jen 30 %; dálkové vytápění dostává 30 % i po roce 2020. Vývoj ceny povolenky: [Ember, Carbon Price Viewer](https://ember-energy.org/data/carbon-price-viewer/).
-[^kamna]: Výpočet Fakt o klimatu z [EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), převažující způsob vytápění: vlastní ústřední nebo etážové topení (kotel) proti lokálním topidlům (kamna).
+[^kamna]: Výpočet IDEA při CERGE-EI z [EU-SILC 2024](https://csu.gov.cz/zivotni-podminky), převažující způsob vytápění: vlastní ústřední nebo etážové topení (kotel) proti lokálním topidlům (kamna).
 [^energeticka-chudoba]: Podle [Ministerstva průmyslu a obchodu](https://mpo.gov.cz/cz/energetika/uspory-energie/dotace-a-setreni-energie/energeticka-chudoba/energeticka-chudoba--283379/) je domácnost energeticky chudá, pokud nemá dostatečný disponibilní příjem a přístup k základním energetickým službám kvůli vysokým výdajům za energie nebo vysoké energetické náročnosti bydlení. Výdajové kritérium je podíl výdajů za energie na příjmu vyšší než dvojnásobek mediánu (tzv. 2M). Definice obsahuje i další kritéria, například vlhkost v bytě; my z ní používáme jen výdajové.
 [^ets1-teplarny]: [Směrnice (EU) 2023/959](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023L0959) o systému pro obchodování s povolenkami na emise skleníkových plynů.
 [^sldb]: ČSÚ, [Sčítání lidu, domů a bytů 2021](https://vdb.czso.cz).
