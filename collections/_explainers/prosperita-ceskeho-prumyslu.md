@@ -247,12 +247,13 @@ Co je energetická náročnost
   class="slide--side"
   chart="mix-paliv"
   cards="
-Chemikálie
-: Graf počítá jen energii, ne surovinu pro plasty a další chemikálie. I tak chemie jede na uhlí, ropné produkty, teplo, plyn i elektřinu.
+Exportní strojírenské jádro
+: Obory strojírenského exportního jádra mají podobný energetický mix: zhruba polovinu tvoří elektřina, necelou třetinu zemní plyn. Zbytek jsou hlavně pohonné hmoty do firemních vozidel a strojů a teplo.
 
 Ostatní obory
-: Jedou hlavně na elektřinu a plyn. Rozpad všech 18 oborů je v příloze.
+: Energetický mix ostatních oborů se navzájem liší – dřevozpracující podniky topí hlavně dřevem, tiskárny a textilky plynem.
 "
+  note="Data jsou za rok 2023 a zahrnují tedy i Liberty Ostrava, která v prosinci 2023 zastavila výrobu."
   source="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Zdroj: Eurostat env_ac_pefasu (2023)"
 %}
 

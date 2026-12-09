@@ -12,7 +12,8 @@
 // one to one. Exceptions: hph_zmena_docasne.csv and hph_rocne_docasne.csv
 // (Eurostat nama_10_a64, B1G, CLV15_MEUR, until Kuba's export has them), registry_installations.csv (his out/), kraje.json and
 // ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified),
-// ceny_energie_docasne.csv (the table of 9. 12. from the Průmysl chat). nakupy_paliv.csv:
+// ceny_energie_docasne.csv (the table of 9. 12. from the Průmysl chat), energie_mix_docasne.csv
+// (Ondráš's energy mix 2023, from the same chat). nakupy_paliv.csv:
 // ČSÚ SUT 2024 (semidefinitivní), CZ-CPA3 supply-use table, own computation.
 (function () {
   "use strict";
@@ -935,51 +936,72 @@
     changeRows(el, data, { de: true });
   };
 
-  // Energy mix of the six most energy-intensive branches and the other twelve
-  // as one row (energie_skladba_6, deck S13), carriers as the file names them.
+  // Energy mix of the four energy-intensive branches, the export core as one
+  // row and the other branches as an empty one (they differ too much to
+  // average), energie_mix_docasne (Ondráš, 2023). Carriers in eight colour
+  // groups, each carrier its own segment; key at the side (mixKey).
   // Colours: the fuels of faktaoklimatu/dataviz (tokens/roles.yml).
   const MIX = [
-    { name: "Uhlí, koks a koksárenské plyny", color: "#923255" },
-    { name: "Ropa a ropné produkty", color: "#cb435c" },
+    { name: "Uhlí, koks a koksárenské plyny", color: "#923255",
+      parts: ["Černé uhlí (pro koksovny)", "Černé uhlí", "Hnědé uhlí", "Koks", "Koksárenský a vysokopecní plyn"] },
+    { name: "Ropa a pohonné hmoty", color: "#cb435c", parts: ["Ropné suroviny", "LPG a rafinérský plyn", "Pohonné hmoty"] },
     { name: "Zemní plyn", color: "#e57473" },
     { name: "Elektřina", color: "#0994c4" },
     { name: "Teplo", color: "#f3a65a" },
     { name: "Biomasa", color: "#d1ae7f" },
     { name: "Odpady", color: "#d3d7db" },
-    { name: "Ostatní", color: "#eceef0" },
+    { name: "Ostatní", color: "#eceef0", stroke: "#c4cad0" },
   ];
-  const MIX_TOP = ["C24", "C20", "C17", "C23", "C16", "C10-12"];
+  const mixGroup = (zdroj) => MIX.findIndex((c) => (c.parts || [c.name]).includes(zdroj));
+  const MIX_ROWS = ["C24", "C19-20", "C17", "C23", "jadro", "ostatni"];
   CHARTS["mix-paliv"] = async (el) => {
-    const raw = await sheet("energie_skladba_6");
-    const rowOf = (radek, name) => ({
-      name, nace: radek === "ostatni" ? null : radek,
-      shares: MIX.map((c) => +(raw.find((r) => r.radek === radek && r.zdroj === c.name)?.podil ?? 0)),
+    const raw = await sheet("energie_mix_docasne");
+    const data = MIX_ROWS.map((radek) => {
+      const rows = raw.filter((r) => r.radek === radek);
+      return {
+        name: rows[0]?.obor ?? "Ostatní obory",
+        // In group order, within a group as the file lists them.
+        parts: rows.map((r) => ({ zdroj: r.zdroj, k: mixGroup(r.zdroj), v: +r.podil })).sort((a, b) => a.k - b.k),
+      };
     });
-    const data = MIX_TOP.map((n) => rowOf(n, raw.find((r) => r.radek === n).obor))
-      .concat([rowOf("ostatni", "Ostatních 12 oborů")]);
     const { svg, W, H } = canvas(el);
-    const lw = LW;
-    // Seven rows only: they fill the height rather than keep the deck's bar thickness.
-    const y = d3.scaleBand().domain(d3.range(data.length)).range([100, H]).paddingInner(0.35);
-    const bw = y.bandwidth();
-    const x = d3.scaleLinear().domain([0, 100]).range([lw, W - 10]);
-    legend(svg, MIX.map((c) => ({ label: c.name, color: c.color })), 0, 14, { size: FS.small, columns: 4, columnWidth: W / 4, lineHeight: 36 });
+    // The export core and the other branches each set off by a wider gap.
+    const GAP = 56;
+    const step = (H - 2 * GAP) / data.length;
+    const bw = step * 0.62;
+    const top = (i) => i * step + (i >= 4 ? GAP : 0) + (i >= 5 ? GAP : 0) + (step - bw) / 2;
+    const x = d3.scaleLinear().domain([0, 100]).range([LW, W - 10]);
     data.forEach((d, i) => {
-      const cy = y(i) + bw / 2;
-      if (!d.nace) hline(svg, y(i) - 14, 0, W, { color: C.light, width: 1.5 });
+      const y = top(i), cy = y + bw / 2;
       txt(svg, 0, cy, d.name);
+      if (!d.parts.length) {
+        svg.append("rect").attr("x", x(0)).attr("y", y).attr("width", x(100) - x(0)).attr("height", bw)
+          .attr("fill", "none").attr("stroke", C.light).attr("stroke-width", 1.5);
+        return;
+      }
       let acc = 0;
-      d.shares.forEach((v, k) => {
-        rect(svg, x(acc), x(acc + v), y(i), bw, MIX[k].color)
-          .call(hover, () => `<strong>${d.name}</strong><br>${MIX[k].name}: ${pct(v, 1)}`);
-        if (v >= 7) txt(svg, x(acc + v / 2), cy, pct(v), { anchor: "middle", size: FS.small, color: d3.lab(MIX[k].color).l < 60 ? "white" : C.text });
-        acc += v;
+      d.parts.forEach((p) => {
+        const c = MIX[p.k];
+        rect(svg, x(acc), x(acc + p.v), y, bw, c.color).attr("stroke", "white").attr("stroke-width", 2)
+          .call(hover, () => `<strong>${d.name}</strong><br>${p.zdroj}: ${pct(p.v)}`);
+        if (p.v >= 7) txt(svg, x(acc + p.v / 2), cy, pct(p.v), { anchor: "middle", size: FS.small, color: d3.lab(c.color).l < 60 ? "white" : C.text });
+        acc += p.v;
       });
     });
+    mixKey(el);
   };
+  // S13's key above the side text (.slide__cards), as slide 11's: squares.
+  function mixKey(el) {
+    const box = el.closest(".slide").querySelector(".slide__cards");
+    box.querySelector(".pcp-legend")?.remove();
+    const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
+    const lh = FS.legend * 1.55;
+    const svg = d3.select(box).insert("svg", ":first-child").attr("class", "pcp-legend")
+      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(MIX.length * lh)}`).attr("width", "100%")
+      .attr("font-family", FoKTheme.font).attr("fill", C.text);
+    legend(svg, MIX.map((c) => ({ label: c.name, color: c.color, stroke: c.stroke })), 0, lh / 2, { vertical: true, lineHeight: lh });
+  }
 
-  // Ondráš's S14 and S15 after slide 13, on numbers read off his draft
-  // (*_docasne.csv) until the data come; fuels in slide 13's colours.
   const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
 
   const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas, "Elektřina CZ": FUEL.power };
