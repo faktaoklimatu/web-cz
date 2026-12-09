@@ -201,7 +201,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 Co je energetická náročnost
 : Kolik energie obor spotřebuje na každé euro, které vytvoří. Čím je vyšší, tím víc obor zasáhne zdražení energie – a tím náročnější a dražší pro něj bude přechod na čisté zdroje."
   note="Graf zahrnuje zdroje, které jsou vstupem pro energetické využití. Nezahrnuje tak energetické suroviny pro výrobu produktů nebo energii, která vzniká jako vedlejší produkt při spalování primárního zdroje."
-  source="Čisté užití energie pro energetické účely: bez surovin pro chemii a bez energie vyrobené v oboru. Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
+  source="Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
 %}
 
 {% include slide.html
