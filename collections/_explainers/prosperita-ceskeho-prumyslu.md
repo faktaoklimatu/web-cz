@@ -258,13 +258,24 @@ Ostatní obory
 
 {% include slide.html
   title="Energie nemá jednu cenovku"
-  lead="Kolik stála MWh energie podle paliva, €/MWh (velkoobchod, průměr roku; 2026 leden–listopad)"
+  lead="Kolik stála MWh energie podle paliva, €/MWh"
   chart="ceny-energie"
   chart-notes="
-plyn: **Plyn je v Evropě dražší než v USA.**|V roce 2026 evropský plyn zdražil o polovinu, americký mírně zlevnil. Dopadá to na obory, které plyn spalují nebo z něj vyrábějí.;
+plyn: **Plyn je v Evropě dražší než v USA.**|V roce 2026 plyn v Evropě zdražil o polovinu, zatímco ceny v USA se téměř nezměnily. To má zásadní dopad na obory, které plyn používají jako palivo či surovinu.;
 povolenka: Cena|povolenky;
-elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtvrtinu ceny a meziročně **se skoro nezměnila**. Zdražení elektřiny o 40 % jde na vrub plynu v elektrárně, která cenu určuje.
-"
+elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se proto přímo promítlo i do cen elektřiny. Emisní povolenky zdražují elektřinu o 25 - 30 €/MWh."
+  source="Zdroj: OTE, ICE, INSEE, Argus a IEA (uhlí API2), Evropská komise (TTF), EIA, ESMA, ECB. 2026 = průměr leden–listopad, zčásti odhad."
+%}
+
+{% include slide.html
+  title="Energie nemá jednu cenovku"
+  lead="Kolik stála MWh energie podle paliva, €/MWh"
+  variant="B"
+  chart="ceny-energie-b"
+  chart-notes="
+plyn: **Plyn je v Evropě dražší než v USA.**|V roce 2026 plyn v Evropě zdražil o polovinu, zatímco ceny v USA se téměř nezměnily. To má zásadní dopad na obory, které plyn používají jako palivo či surovinu.;
+povolenka: Cena|povolenky;
+elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se proto přímo promítlo i do cen elektřiny. Emisní povolenky zdražují elektřinu o 25 - 30 €/MWh."
   source="Zdroj: OTE, ICE, INSEE, Argus a IEA (uhlí API2), Evropská komise (TTF), EIA, ESMA, ECB. 2026 = průměr leden–listopad, zčásti odhad."
 %}
 
@@ -501,7 +512,7 @@ Kde leží páky
 
 {% include slide.html
   title="Energie nemá jednu cenovku"
-  lead="Kolik stála MWh energie podle paliva, €/MWh (velkoobchod, průměr roku; 2026 leden–listopad)"
+  lead="Kolik stála MWh energie podle paliva, €/MWh"
   class="slide--side"
   chart="ceny-energie-dumbbell"
   cards="

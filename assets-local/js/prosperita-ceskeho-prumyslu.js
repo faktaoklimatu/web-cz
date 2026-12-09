@@ -12,8 +12,7 @@
 // one to one. Exceptions: hph_zmena_docasne.csv and hph_rocne_docasne.csv
 // (Eurostat nama_10_a64, B1G, CLV15_MEUR, until Kuba's export has them), registry_installations.csv (his out/), kraje.json and
 // ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified),
-// ceny_energie_docasne.csv (read off Ondráš's draft of 8. 12.; small segments
-// and the allowance in electricity measured off the image). nakupy_paliv.csv:
+// ceny_energie_docasne.csv (the table of 9. 12. from the Průmysl chat). nakupy_paliv.csv:
 // ČSÚ SUT 2024 (semidefinitivní), CZ-CPA3 supply-use table, own computation.
 (function () {
   "use strict";
@@ -1031,14 +1030,19 @@
   // Wholesale price of a MWh by fuel, 2025 (light) and 2026, each value above
   // its bar in the bar's colour; in electricity the allowance hatched white and
   // bracketed. The bars take the left three quarters, the notes the rest.
-  CHARTS["ceny-energie"] = async (el) => {
+  // order: the fuels left to right (default as in the data). Electricity
+  // first (14B) leaves a band after it for the allowance bracket and puts
+  // its note in the right column.
+  async function priceBars(el, order) {
     const raw = await sheet("ceny_energie_docasne");
-    const fuels = [...new Set(raw.map((d) => d.palivo))];
+    const fuels = order || [...new Set(raw.map((d) => d.palivo))];
     const years = [...new Set(raw.map((d) => d.rok))];
+    const source = Object.fromEntries(raw.map((d) => [d.palivo, d.zdroj]));
     const { svg, W, H } = canvas(el);
-    const base = H - 90;
+    const base = H - 116;
     const plotW = Math.round(W * 0.74);
-    const x = d3.scaleBand().domain(fuels).range([0, plotW]).paddingInner(0.25);
+    const powerFirst = fuels[0] === "Elektřina CZ";
+    const x = d3.scaleBand().domain(powerFirst ? [fuels[0], "", ...fuels.slice(1)] : fuels).range([0, plotW]).paddingInner(0.25);
     const xy = d3.scaleBand().domain(years).range([0, x.bandwidth()]).paddingInner(0.1);
     const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 50]);
     const light = (c) => d3.interpolateRgb(c, "white")(0.45);
@@ -1057,7 +1061,10 @@
         { anchor: unit ? "start" : "middle", size: FS.value + 4, bold: true, color });
       txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
     });
-    fuels.forEach((f) => txt(svg, x(f), base + 66, f, { bold: true }));
+    fuels.forEach((f) => {
+      txt(svg, x(f), base + 66, f, { bold: true });
+      if (source[f]) txt(svg, x(f), base + 96, source[f], { size: FS.small, color: C.grey });
+    });
 
     const size = FS.small;
     const lh = size * 1.3;
@@ -1081,10 +1088,14 @@
     const bx = x("Elektřina CZ") + xy(years[1]) + xy.bandwidth() + 24;
     bracket(svg, y(v), y(v - allow), bx, "right", FUEL.power);
     const nx = bx + 40;
-    const allowLines = notes.povolenka ? richWrap(svg, notes.povolenka, W - nx, size).length : 0;
-    note("povolenka", nx, (y(v) + y(v - allow)) / 2 - (allowLines * lh) / 2, W - nx, FUEL.power);
-    note("elektrina", nx, y(v - allow) + 100, W - nx, powerColor);
-  };
+    const pw = powerFirst ? x(fuels[1]) - nx - 12 : W - nx;
+    const allowLines = notes.povolenka ? richWrap(svg, notes.povolenka, pw, size).length : 0;
+    note("povolenka", nx, (y(v) + y(v - allow)) / 2 - (allowLines * lh) / 2, pw, FUEL.power);
+    const ex = powerFirst ? plotW + 40 : nx;
+    note("elektrina", ex, y(v - allow) + 100, W - ex, powerColor);
+  }
+  CHARTS["ceny-energie"] = (el) => priceBars(el);
+  CHARTS["ceny-energie-b"] = (el) => priceBars(el, ["Elektřina CZ", "Zemní plyn EU", "Zemní plyn USA", "Ropa", "Černé uhlí"]);
 
   // The same as a dumbbell (storage, after the appendix): 2025 a ring, 2026 a
   // dot in the fuel's colour, an arrow from one to the other.

@@ -122,11 +122,11 @@ $red: #f4465b;
 .pcp-multiples > .slide__body { margin-bottom: s.u(40); }
 
 // Slide 14: the chart 750 px tall, the rest of the slide room below it.
-.slide__body > .slide-chart[data-chart="ceny-energie"] { flex: none; height: s.u(750); }
+.slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="ceny-energie-b"]) { flex: none; height: s.u(750); }
 
 // Chart widths set in ?dev=1 (Rozmery grafov).
 .slide .slide__body > .slide-chart {
-    &[data-chart="ceny-energie"] { width: s.cols(11); }
+    &[data-chart="ceny-energie"], &[data-chart="ceny-energie-b"] { width: s.cols(11); }
     &[data-chart="vyvoj-rocne"], &[data-chart="cz-de-rocne"] { width: s.cols(10); }
     &[data-chart="vyvoj"] { width: s.cols(12); }
 }

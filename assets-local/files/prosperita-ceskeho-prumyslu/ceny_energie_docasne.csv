@@ -1,11 +1,11 @@
-palivo,rok,cena_eur_mwh,z_toho_povolenka_eur_mwh
-Černé uhlí,2025,13,
-Černé uhlí,2026,15,
-Ropa,2025,35,
-Ropa,2026,46,
-Zemní plyn EU,2025,36,
-Zemní plyn EU,2026,56,
-Zemní plyn USA,2025,11,
-Zemní plyn USA,2026,10,
-Elektřina CZ,2025,96,27
-Elektřina CZ,2026,134,29
+palivo,zdroj,rok,cena_eur_mwh,z_toho_povolenka_eur_mwh
+Černé uhlí,API2,2024,15,
+Černé uhlí,API2,2026,15,
+Ropa,Brent,2024,43,
+Ropa,Brent,2026,46,
+Zemní plyn EU,TTF,2024,34,
+Zemní plyn EU,TTF,2026,56,
+Zemní plyn USA,Henry Hub,2024,7,
+Zemní plyn USA,Henry Hub,2026,10,
+Elektřina CZ,"OTE, denní trh",2024,85,24
+Elektřina CZ,"OTE, denní trh",2026,133,29
