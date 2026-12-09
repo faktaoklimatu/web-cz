@@ -371,7 +371,7 @@ Kompenzace nákladů (šrafy)
 
 {% include slide.html
   eyebrow="Strojírenské exportní jádro"
-  class="pcp-eyebrow-core"
+  class="pcp-eyebrow-core pcp-cards-first"
   title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
   panels="
 auta-cina: Čínský průmysl: dovoz osobních aut z Číny do EU (mld. €) |

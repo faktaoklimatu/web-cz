@@ -196,3 +196,10 @@ $red: #f4465b;
         p { margin: 0; }
     }
 }
+
+// Slide 21: the challenges first, the illustrative charts under them.
+.pcp-cards-first {
+    > .slide__body { order: 1; }
+    > .slide__source { order: 2; }
+    > .slide__cards dl { margin: s.u(36) 0 0; }
+}

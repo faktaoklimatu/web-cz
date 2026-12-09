@@ -746,14 +746,13 @@
   CHARTS["auta-vyroba"] = async (el) => {
     const d = (await sheet("vyroba_index")).filter((r) => r.nace === "C29");
     const of = (zeme) => d.filter((r) => r.zeme === zeme).map((r) => ({ year: +r.rok, v: +r.index }));
-    const [cz, de] = [of("CZ"), of("DE")];
+    const de = of("DE");
     // Vývoz aut a dílů (HS 87) z Česka do Německa ve stálých cenách (data-analysis 16_vyvoz_nemecko.R).
     const vyvoz = (await sheet("nemecko_vyvoz_rocne")).filter((r) => r.skupina_zbozi === "Auta a díly")
       .map((r) => ({ year: +r.rok, v: +r.vyvoz_cz_index }));
     indexChart(el, [
-      { name: "Výroba Česko", values: cz, color: C.cz, label: label("Výroba Česko", cz) },
-      { name: "Výroba Německo", values: de, color: C.other, dots: false, width: 4, label: label("Výroba Německo", de) },
-      { name: "Vývoz do Německa", values: vyvoz, color: C.core, dots: false, dashed: true, label: ["Vývoz do", label("Německa", vyvoz)] },
+      { name: "Výroba Německo", values: de, color: C.grey, dots: false, label: label("Výroba Německo", de) },
+      { name: "Vývoz do Německa", values: vyvoz, color: C.text, dots: false, label: ["Vývoz Česka do", label("Německa", vyvoz)] },
     ], { domain: [65, 155], ticks: d3.range(70, 151, 10), right: 250 });
   };
 
@@ -764,8 +763,8 @@
     const out = d.map((r) => ({ year: +r.rok, v: +r.hph_na_prac }));
     const top = Math.ceil(d3.max(cost, (p) => p.v) / 20) * 20;
     indexChart(el, [
-      { name: "Náklady práce na zaměstnance", values: cost, color: C.energy, label: ["Náklady práce na", label("zaměstnance", cost)] },
-      { name: "Přidaná hodnota na pracujícího", values: out, color: C.core, label: ["Přidaná hodnota", label("na pracujícího", out)] },
+      { name: "Náklady práce na zaměstnance", values: cost, color: C.text, dots: false, label: ["Náklady práce na", label("zaměstnance", cost)] },
+      { name: "Přidaná hodnota na pracujícího", values: out, color: C.grey, dots: false, label: ["Přidaná hodnota", label("na pracujícího", out)] },
     ], { domain: [95, top], ticks: d3.range(100, top + 1, 20), right: 230 });
   };
   CHARTS["auta-cina"] = async (el) => {
@@ -777,9 +776,9 @@
     yAxis(svg, y, m.left, W - m.left - m.right, { ticks: [0, 5, 10, 15] });
     xAxis(svg, x, H - m.bottom, { format: (v) => String(v).slice(2) });
     data.forEach((d) => {
-      rect(svg, x(d.year), x(d.year) + x.bandwidth(), y(d.v), y(0) - y(d.v), d.year >= 2022 ? C.energy : C.energyLight)
+      rect(svg, x(d.year), x(d.year) + x.bandwidth(), y(d.v), y(0) - y(d.v), C.grey)
         .call(hover, () => `<strong>${d.year}</strong><br>${fmt(d.v, 1)} mld. €`);
-      txt(svg, x(d.year) + x.bandwidth() / 2, y(d.v) - 16, fmt(d.v, 1), { anchor: "middle", size: FS.small });
+      if (d === data[0] || d === data[data.length - 1]) txt(svg, x(d.year) + x.bandwidth() / 2, y(d.v) - 16, fmt(d.v, 1), { anchor: "middle", size: FS.small });
     });
   };
 
