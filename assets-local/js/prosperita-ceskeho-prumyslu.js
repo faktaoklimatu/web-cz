@@ -650,13 +650,13 @@
     })).sort((a, b) => (a.nace === "C") - (b.nace === "C") || b.rest + b.gross - (a.rest + a.gross));
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const head = 100;
+    const head = 126;
     const y = rows(data.length, head + 6, H, 0.22);
     const bw = y.bandwidth();
     const marks = { C24: "²", C20: "¹" };
     const comp = hatch(svg, C.grey, "white");
     const cols = [
-      { key: "direct", title: ["Povolenky přímo"], color: ETS.emissions, domain: [-0.5, 2] },
+      { key: "direct", title: ["Povolenky přímo", "(spalování", "a procesy", "v podniku)"], color: ETS.emissions, domain: [-0.5, 2] },
       { key: "indirect", title: ["Povolenky v ceně", "elektřiny", "šrafy: kompenzace"], color: C.grey, domain: [0, 2] },
       { key: "rest", title: ["Ostatní náklady", "na energie"], color: "#dfe2e5", domain: [0, 15] },
     ];

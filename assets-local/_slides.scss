@@ -320,6 +320,53 @@ $c-slide-section: #1f5264;
     }
 }
 
+// Contents: the deck's questions, each with its number in the section slides'
+// circle and the slide it starts on (slides.js), in the middle of the slide.
+.slide__toc {
+    max-width: cols(9);
+    margin: auto 0;
+    padding: 0;
+    counter-reset: toc;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: u(32);
+        padding: u(28) 0;
+        border-bottom: 1px solid #dfe2e5;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(44);
+        font-weight: 700;
+        line-height: 1.2;
+        color: $c-slide-section;
+        counter-increment: toc;
+
+        &:first-child { border-top: 1px solid #dfe2e5; }
+
+        &::before {
+            content: counter(toc);
+            flex: none;
+            width: u(72);
+            height: u(72);
+            border-radius: 50%;
+            background: $c-slide-section;
+            color: white;
+            font-size: u(36);
+            line-height: u(72);
+            text-align: center;
+        }
+
+        &::after {
+            content: attr(data-slide);
+            margin-left: auto;
+            font-size: u(28);
+            font-weight: 400;
+            color: $c-slide-muted;
+        }
+    }
+}
+
 .slide__points {
     flex: 1 1 0;
     display: grid;

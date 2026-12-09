@@ -80,11 +80,11 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
   title="Jak na to půjdeme"
   lead="Čtyři otázky. Na každou nejdřív krátká odpověď, pak data."
   body="
-1. ### Jak se českému průmyslu daří?
-2. ### Kolik obory platí za energii?
-3. ### Jakou roli hrají emisní povolenky?
-4. ### Co rozhoduje o prosperitě odvětví?
-{: .slide__points}
+1. Jak se českému průmyslu daří?
+2. Kolik obory platí za energii?
+3. Jakou roli hrají emisní povolenky?
+4. Co rozhoduje o prosperitě odvětví?
+{: .slide__toc}
 "
   source="Na konci: přehled oborů a kódů CZ-NACE, metodika, zdroje a data ke stažení."
 %}
@@ -339,15 +339,19 @@ zdarma-chemie-ctverec: Chemikálie včetně rafinerií
   title="Hlavní náklad je energie, ne povolenky"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
+  chart-title="Podíl na celkových nákladech oboru v roce 2024"
   chart="naklady-ets"
   cards="
-Povolenky v ceně elektřiny
-: Elektřina ze sítě × 0,85 t/MWh × 65 €/t, po odečtení kompenzace. Horní odhad.
-
 Povolenky přímo
-: (Ověřené emise − povolenky zdarma) × 65 €/t. Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
+
+Povolenky v ceně elektřiny
+: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
+
+Kompenzace nákladů (šrafy)
+: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
 "
-  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+  source="Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad. Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
 %}
 
 {% include slide-section.html

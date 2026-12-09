@@ -35,6 +35,11 @@
         slide.hidden = k > 0;
     }));
     const shown = () => slides.filter((slide) => !slide.hidden);
+    // A contents list (.slide__toc) gets the numbers of the section slides, in order.
+    const sections = slides.filter((slide) => slide.classList.contains("slide--section"));
+    deck.querySelectorAll(".slide__toc > li").forEach((li, i) => {
+        if (sections[i]) li.dataset.slide = sections[i].dataset.number;
+    });
 
     function choose(slide) {
         if (!slide.hidden) return;

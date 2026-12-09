@@ -22,6 +22,7 @@
             ["Text karty", ".slide__cards dl dd", TYPE],
             ["Zdroj", ".slide__source", TYPE],
             ["Poznámka vpravo dole", ".slide--side > .slide__note", TYPE],
+            ["Obsah: otázka", ".slide__toc li", TYPE],
             ["Body: nadpis", ".slide__points h3", TYPE],
             ["Body: text", ".slide__points li", TYPE],
             ["Tabuľka", ".slide__body table", TYPE],
