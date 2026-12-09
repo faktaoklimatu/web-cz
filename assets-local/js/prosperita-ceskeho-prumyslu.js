@@ -48,7 +48,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72 };
+  const OPT = { zebra: true, groupGap: 72, noteAboveX: 130, noteAboveY: 30, noteBelowX: 60, noteBelowY: 40 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -420,9 +420,9 @@
   function rowNote(g, cx, cy, r, text, at, W, color) {
     const size = FS.small;
     const lh = size * 1.3;
-    const tx = cx + (at === "above" ? 130 : 60);
+    const tx = cx + (at === "above" ? OPT.noteAboveX : OPT.noteBelowX);
     const list = richWrap(g, text, W - tx, size);
-    const y0 = at === "above" ? Math.max(size * 0.6, cy - r - 30 - (list.length - 1) * lh) : cy + 40;
+    const y0 = at === "above" ? Math.max(size * 0.6, cy - r - OPT.noteAboveY - (list.length - 1) * lh) : cy + OPT.noteBelowY;
     list.forEach((line, i) => txt(g, tx, y0 + i * lh, line, { size, color }));
     noteArrow(g, tx - 8, y0, cx + 2, at === "above" ? cy - r - 5 : cy + r + 5, color);
   }
@@ -1329,7 +1329,9 @@
   // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
-    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami" },
+    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami",
+      noteAboveX: "8A: poznámka Papír – text vpravo od bodu", noteAboveY: "8A: poznámka Papír – text nad bodom",
+      noteBelowX: "8A: poznámka Hutě – text vpravo od bodu", noteBelowY: "8A: poznámka Hutě – text pod bodom" },
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
       steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci" },
