@@ -123,7 +123,7 @@ Důchodcům by část zdražení od roku 2029 vrátila valorizace důchodu, v pr
 
 **Platbu by dostalo asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce.** Jsou to domácnosti s nízkými příjmy, které topí uhlím, dřevem, plynem nebo teplem z menší výtopny. Patřilo by mezi ně i 200 tisíc domácností v pasti (82 %).
 
-**Dům s kotlem by dostal stejně, ať pálí uhlí, nebo dřevo.** Úřad nepozná, co kdo v kotli pálí, a třetina domácností s kotlem pálí obojí. Dřevem přitom topí zhruba stejně chudé domácnosti jako uhlím. Domům, které zůstanou u uhlí, by platba vyrovnala asi 44 % zdražení. Zbytek je motivace přejít na dřevo nebo jiný zdroj: kdo přejde, platbu si nechá a ušetří.[^tuha]
+**Dům s kotlem by dostal stejně, ať pálí uhlí, nebo dřevo.** Úřad nepozná, co kdo v kotli pálí, a třetina domácností s kotlem pálí obojí. Peníze přitom nejdou mimo cíl: dřevem topí spíš chudší domácnosti. Třetina z nich patří k 30 % nejchudších, u domů na plyn je to čtvrtina a u domů s tepelným čerpadlem pětina. Domům, které zůstanou u uhlí, by platba vyrovnala asi 44 % zdražení. Kdo z uhlí přejde na dřevo nebo jiný zdroj, platbu si nechá a ušetří, takže přechod se mu vyplatí.[^tuha]
 
 **Kdo topí zakázaným kotlem, platbu by nedostal.** Kotle 1. a 2. emisní třídy jsou zakázané od září 2024 a stále jich topí asi 100–150 tisíc.[^zakaz-kotlu] Chudým domácnostem s takovým kotlem by měl stát přednostně vyměnit kotel, ne platit za jeho provoz.
 
