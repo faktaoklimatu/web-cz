@@ -509,7 +509,7 @@
     axisArrow(svg, m.left, H - m.bottom, W - m.right + 10, H - m.bottom);
     axisArrow(svg, m.left, H - m.bottom, m.left, m.top - 30);
     txt(svg, W - m.right, H - 16, "Mzdy (náhrady zaměstnancům), % celkových nákladů", { anchor: "end", size: FS.label, bold: true });
-    const yTitle = txt(svg, m.left - 50, 18, "Nákupy energie, % celkových nákladů", { size: FS.label, bold: true });
+    txt(svg, m.left - 50, 18, "Nákupy energie, % celkových nákladů", { size: FS.label, bold: true });
     const pos = {
       C24: "r", C20: "l", C23: "r", C17: "t", C22: "t", "C10-12": "l", C16: [10, -62, "start"], "C13-15": "t",
       C25: "tr", C27: [10, -75, "start"], C21: [10, 50, "start"], C30: "bl", C28: "b", C18: "r", C33: "r", C31_32: "b", C29: "t", C26: "r",
@@ -531,8 +531,20 @@
         ["Elektrická", "zařízení"].forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
       }
     });
-    legend(svg, GROUPS, m.left - 50 + yTitle.node().getComputedTextLength() + 48, 18, { size: FS.small });
+    sideLegend(el, GROUPS);
   };
+
+  // A legend under the slide's side text (.slide__cards), in design px like the charts.
+  function sideLegend(el, items) {
+    const box = el.closest(".slide").querySelector(".slide__cards");
+    box.querySelector(".pcp-legend")?.remove();
+    const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
+    const lh = FS.legend * 1.55;
+    const svg = d3.select(box).append("svg").attr("class", "pcp-legend")
+      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(items.length * lh)}`).attr("width", "100%")
+      .attr("font-family", FoKTheme.font).attr("fill", C.text);
+    legend(svg, items, 0, lh / 2, { vertical: true, lineHeight: lh });
+  }
 
   // 6 — energy intensity and main energy carrier
   // Carriers as named in energie_skladba.csv (palivo), in stacking order.
@@ -563,17 +575,18 @@
     }).sort((a, b) => b.tj - a.tj);
   }
 
+  // In kWh per euro: TJ per million euro / 3.6.
   CHARTS.energie = async (el) => {
-    const data = await energyRows();
+    const data = (await energyRows()).map((d) => ({ ...d, kwh: d.tj / 3.6 }));
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const y = rows(data.length, 0, H);
-    const x = d3.scaleLinear().domain([0, 70]).range([lw, lw + (W - lw) * 0.62]);
+    const x = d3.scaleLinear().domain([0, 20]).range([lw, lw + (W - lw) * 0.62]);
     data.forEach((d, i) => {
       const cy = y(i) + y.bandwidth() / 2;
       txt(svg, 0, cy, d.name);
-      rect(svg, x(0), x(d.tj), y(i), y.bandwidth(), groupColor(d.nace));
-      txt(svg, x(d.tj) + 10, cy, fmtTJ(d.tj) + (i ? "" : " TJ na mil. € HPH"), { size: FS.value });
+      rect(svg, x(0), x(d.kwh), y(i), y.bandwidth(), groupColor(d.nace));
+      txt(svg, x(d.kwh) + 10, cy, fmt(d.kwh, d.kwh >= 10 ? 0 : 1) + (i ? "" : " kWh na € HPH"), { size: FS.value });
     });
     legend(svg, GROUPS, W - 330, H - 120, { vertical: true });
   };

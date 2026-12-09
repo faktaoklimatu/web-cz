@@ -184,25 +184,23 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   title="Energie a mzdy: podíl na celkových nákladech"
-  lead="Lidská práce, energie a kapitál se považují za hlavní nákladové položky pro každou firmu"
+  lead="Lidská práce, energie a kapitál jsou hlavními nákladovými položkami oborů"
   chart="naklady"
   class="slide--side"
+  cards="Pro většinu oborů jsou mzdy několikanásobně větší položka než energie. Zdražení energie o 10 % zvedne náklady automobilky o desetinu procenta, stejné zvýšení mezd o celé procento. Pro většinu oborů tedy rozhoduje o konkurenceschopnosti cena práce vůči produktivitě a cena surovin, dílů či služeb."
   note="Celkové náklady = mezispotřeba + náhrady zaměstnancům."
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024–2025 (2025 předběžně)"
 %}
 
 {% include slide.html
   title="Kolik energie potřebuje obor, aby vytvořil euro přidané hodnoty"
-  lead="Spotřeba energie na milion eur hrubé přidané hodnoty"
+  lead="Hutě, chemie, papírny a výroba cementu, skla a keramiky spotřebují víc než 4 kWh na euro"
   class="slide--side"
   chart="energie"
   cards="
 Co je energetická náročnost
-: Kolik energie obor spotřebuje na každé euro, které vytvoří. Čím je vyšší, tím víc obor zasáhne zdražení energie – a tím náročnější a dražší pro něj bude přechod na čisté zdroje.
-
-Strategická otázka pro čtyři obory
-: Pro hutě, chemii, papír a cement, sklo, keramiku je cena energie strategická otázka, pro ostatní jedna z mnoha položek.
-"
+: Kolik energie obor spotřebuje na každé euro, které vytvoří. Čím je vyšší, tím víc obor zasáhne zdražení energie – a tím náročnější a dražší pro něj bude přechod na čisté zdroje."
+  note="Graf zahrnuje zdroje, které jsou vstupem pro energetické využití. Nezahrnuje tak energetické suroviny pro výrobu produktů nebo energii, která vzniká jako vedlejší produkt při spalování primárního zdroje."
   source="Čisté užití energie pro energetické účely: bez surovin pro chemii a bez energie vyrobené v oboru. Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
 %}
 

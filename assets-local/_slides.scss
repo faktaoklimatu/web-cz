@@ -287,6 +287,13 @@ $c-slide-section: #1f5264;
         dd {
             margin-bottom: u(32);
         }
+
+        // Text without a heading, in the cards' size.
+        > p {
+            margin-bottom: u(32);
+            font-size: u(23);
+            line-height: 1.3;
+        }
     }
 
     // In the card column too, level with the foot of the chart.
