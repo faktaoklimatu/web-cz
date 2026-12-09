@@ -13,6 +13,9 @@ $red: #f4465b;
 
 // A group named in text, in its colour.
 .pcp-energy { color: $red; }
+// Eyebrows naming a group (slide.html eyebrow), in its colour.
+.pcp-eyebrow-core .slide__eyebrow { color: #8546af; }
+.pcp-eyebrow-energy .slide__eyebrow { color: $red; }
 // Slide 9: the countries in the colours of their circles (CZ_DE in the script).
 .pcp-cz { color: #0a3385; }
 .pcp-de { color: #f89851; }
@@ -26,6 +29,14 @@ $red: #f4465b;
     font-size: u(34);
     font-weight: 700;
     color: #3a3a45;
+}
+
+// Slide 18A: name, number and label of each sector, the four in the middle
+// of the slide's height.
+.pcp-ets-big {
+    > .slide__body { justify-content: center; }
+    .slide__panels { flex: none; }
+    .slide-chart { flex: none; height: u(150); }
 }
 
 // Headlines quoted as clippings: two rows of three.
@@ -112,3 +123,10 @@ $red: #f4465b;
 
 // Slide 14: the chart 750 px tall, the rest of the slide room below it.
 .slide__body > .slide-chart[data-chart="ceny-energie"] { flex: none; height: s.u(750); }
+
+// Chart widths set in ?dev=1 (Rozmery grafov).
+.slide .slide__body > .slide-chart {
+    &[data-chart="ceny-energie"] { width: s.cols(11); }
+    &[data-chart="vyvoj-rocne"], &[data-chart="cz-de-rocne"] { width: s.cols(10); }
+    &[data-chart="vyvoj"] { width: s.cols(12); }
+}

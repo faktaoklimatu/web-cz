@@ -102,6 +102,19 @@ $c-slide-section: #1f5264;
     color: $c-slide-text;
 }
 
+// Above the title, inside it (slide.html eyebrow): no extra row in the grids.
+.slide__eyebrow {
+    display: block;
+    margin-bottom: u(12);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: u(24);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $c-slide-muted;
+}
+
 .slide__lead {
     margin-top: u(16);
     font-size: u(34);

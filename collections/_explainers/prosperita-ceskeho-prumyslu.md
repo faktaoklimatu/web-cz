@@ -74,7 +74,6 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 - **Konkurenceschopnost je potřeba řešit na úrovni EU a opatření cílit na reálné problémy jednotlivých oborů.**
 {: .pcp-claims}
 "
-  source="Data a zdroje jsou u jednotlivých bloků."
 %}
 
 {% include slide.html
@@ -285,6 +284,7 @@ elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtv
 %}
 
 {% include slide-statement.html
+  class="pcp-ets-statement"
   kicker="V letech 2021–2025 bylo"
   number="74 %"
   text="**emisí průmyslu** pokryto povolenkami,<br>které průmyslové podniky dostávají **bezplatně**."
@@ -311,7 +311,7 @@ elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtv
 
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
-  class="pcp-ets-panels"
+  class="pcp-ets-panels pcp-ets-big"
   panels="
 zdarma-ocel: Hutě a slévárny |
 zdarma-cement: Cement |
@@ -357,6 +357,8 @@ Povolenky přímo
 %}
 
 {% include slide.html
+  eyebrow="Strojírenské exportní jádro"
+  class="pcp-eyebrow-core"
   title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
   panels="
 auta-cina: Čínský průmysl: dovoz osobních aut z Číny do EU (mld. €) |
@@ -377,6 +379,8 @@ Mzdy předbíhají produktivitu
 %}
 
 {% include slide.html
+  eyebrow="Energeticky náročné obory"
+  class="pcp-eyebrow-energy"
   title="Cement a cihly soutěží regionálně"
   lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než ~300 km."
   chart="cement-mapa"
@@ -398,9 +402,10 @@ Velká výzva přijde s dekarbonizací.
 %}
 
 {% include slide.html
+  eyebrow="Energeticky náročné obory"
   title="Ocel není jedna"
   lead="Typy oceli podle odhadované spotřeby v EU"
-  class="slide--side"
+  class="slide--side pcp-eyebrow-energy"
   chart="ocel-typy"
   cards="
 Výzvy pro české ocelářství
@@ -412,6 +417,8 @@ Výzvy pro české ocelářství
 %}
 
 {% include slide.html
+  eyebrow="Energeticky náročné obory"
+  class="pcp-eyebrow-energy"
   title="Chemie není jedna: komoditní výroby zavírají, speciality rostou"
   body="
 | Segment | Trend | Co ho tlačí |

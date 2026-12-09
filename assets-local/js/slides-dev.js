@@ -13,6 +13,7 @@
     // [label, selector as compiled from _slides.scss, properties]
     const GROUPS = [
         ["Odstavcové štýly", [
+            ["Eyebrow nad nadpisom", ".slide__eyebrow", TYPE],
             ["Nadpis snímky", ".slide__title", TYPE],
             ["Lead", ".slide__lead", TYPE],
             ["Nadpis grafu", ".slide-chart__title", TYPE],

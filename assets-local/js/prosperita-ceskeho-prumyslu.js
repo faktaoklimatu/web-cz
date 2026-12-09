@@ -21,7 +21,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80,
+  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96,
     steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -351,7 +351,8 @@
   // across the line from the text to the circle); gap: px between the tip and
   // the circle. ?dev=1 edits them by dragging (slides-dev.js).
   const NOTES = {
-    "vyvoj:C17": { dx: 130, dy: -42 }, "vyvoj:C24": { dx: 60, dy: 40 },
+    "vyvoj:C17": { dx: 75, dy: -68, curve: [[0.446, 0.477], [0.715, 0.258]] },
+    "vyvoj:C24": { dx: 65, dy: 38, curve: [[0.301, -0.192], [0.575, -0.253]] },
     "vyvoj-vyroba:C17": { dx: 130, dy: -42 }, "vyvoj-vyroba:C24": { dx: 60, dy: 40 },
   };
   function changeRows(el, data, o = {}) {
@@ -1148,14 +1149,14 @@
   // the last five years as one big number (sum of free allowances / sum of
   // verified emissions), beside (o.side) or above sparklines 2013–2025:
   // emissions as a line, free allocation as steps.
-  function etsBig(svg, data, W, H, o = {}) {
+  function etsBig(svg, data, W, H) {
     const last5 = data.slice(-5);
     const share = (d3.sum(last5, (d) => d.a) / d3.sum(last5, (d) => d.e)) * 100;
-    const big = o.side ? 200 : 96;
-    const [bx, by] = o.side ? [0, H / 2 - 30] : [0, big * 0.4 + H * 0.2];
+    const big = 200;
+    const [bx, by] = [0, H / 2 - 30];
     txt(svg, bx, by, pct(share), { size: big, bold: true });
-    txt(svg, bx, by + big * 0.62, o.side ? `emisí pokryly povolenky zdarma (${last5[0].year}–${last5[4].year})` : "povolenek zdarma", { size: o.side ? FS.small : FS.label, color: C.grey });
-    const box = o.side ? { x: W * 0.42, y: by - big * 0.36, w: W * 0.42, h: big * 0.72 } : { x: 0, y: by + big * 0.6 + 80, w: W - 220, h: Math.min(170, H - by - big * 0.6 - 130) };
+    txt(svg, bx, by + big * 0.62, `emisí pokryly povolenky zdarma (${last5[0].year}–${last5[4].year})`, { size: FS.small, color: C.grey });
+    const box = { x: W * 0.42, y: by - big * 0.36, w: W * 0.42, h: big * 0.72 };
     const first = data[0].year;
     const lastYear = data[data.length - 1].year;
     const x = d3.scaleLinear().domain([first, lastYear + 1]).range([box.x, box.x + box.w]);
@@ -1179,7 +1180,7 @@
   // Deck S15: all industrial installations.
   CHARTS["zdarma-podil"] = async (el) => {
     const { svg, W, H } = canvas(el);
-    etsBig(svg, await etsYears(), W, H, { side: true });
+    etsBig(svg, await etsYears(), W, H);
   };
 
   // The share covered by free allocation as a square: emissions the whole
@@ -1212,9 +1213,12 @@
   // Deck S16: one panel per sector, each on its own scale.
   const ETS_SECTORS = { "zdarma-ocel": "Výroba oceli", "zdarma-cement": "Výroba cementu", "zdarma-sklo": "Sklo a keramika", "zdarma-chemie": "Chemikálie" };
   Object.keys(ETS_SECTORS).forEach((key) => {
+    // Slide 18A: the sector's share (last five years) as a big number.
     CHARTS[key] = async (el) => {
-      const { svg, W, H } = canvas(el);
-      etsBig(svg, await etsYears(ETS_SECTORS[key]), W, H);
+      const { share } = lastShare(await etsYears(ETS_SECTORS[key]));
+      const { svg } = canvas(el);
+      txt(svg, 0, FS.etsBig * 0.36, pct(share), { size: FS.etsBig, bold: true, color: ETS.emissions });
+      txt(svg, 0, FS.etsBig * 0.98, "povolenek zdarma", { size: FS.label, color: ETS.emissions });
     };
     // Slide 18B: the sector's square (last five years), its share at the foot,
     // white on the dark part, dark where the dark part is too low for it.
@@ -1339,7 +1343,7 @@
     notes: NOTES, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
-      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci" },
+      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
   };
 })();
