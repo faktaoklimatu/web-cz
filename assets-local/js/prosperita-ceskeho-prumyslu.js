@@ -604,27 +604,40 @@
   };
 
   // Slide 11's key above the side text (.slide__cards), in design px like the
-  // charts: what the bubble size means, then the groups as dots named in their colours.
+  // charts: the groups as dots named in their colours, then what the bubble size means.
   function sideKey(el, r) {
     const box = el.closest(".slide").querySelector(".slide__cards");
     box.querySelector(".pcp-legend")?.remove();
     const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
     const sizes = [100, 500];
     const lh = FS.legend * 1.55;
-    const base = 72 + r(sizes[1]) * 2; // foot of the circles, a gap under the heading
-    const top = base + 40; // the groups
+    const head = GROUPS.length * lh + 32; // "Hrubá přidaná hodnota" under the groups
+    const base = head + FS.small + 28 + r(sizes[1]) * 2; // foot of the circles
     const svg = d3.select(box).insert("svg", ":first-child").attr("class", "pcp-legend")
-      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(top + GROUPS.length * lh)}`).attr("width", "100%")
+      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(base + 4)}`).attr("width", "100%")
       .attr("font-family", FoKTheme.font).attr("fill", C.text);
-    txt(svg, 0, 0, "Hrubá přidaná hodnota", { size: FS.legend, dy: "0.8em" });
+    const groups = GROUPS.map((b, i) => ({ label: b.label, color: b.color, kind: "dot", textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color }));
+    legend(svg, groups, 0, lh / 2, { vertical: true, lineHeight: lh });
+    txt(svg, 0, head, "Hrubá přidaná hodnota", { size: FS.small, color: C.grey, dy: "0.8em" });
     sizes.forEach((v) => {
       svg.append("circle").attr("cx", r(sizes[1])).attr("cy", base - r(v)).attr("r", r(v))
         .attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.5);
       hline(svg, base - 2 * r(v), r(sizes[1]), r(sizes[1]) * 2 + 24, { color: C.grey, width: 1 });
       txt(svg, r(sizes[1]) * 2 + 32, base - 2 * r(v), fmt(v) + " mld. Kč", { size: FS.small, color: C.grey });
     });
-    const groups = GROUPS.map((b, i) => ({ label: b.label, color: b.color, kind: "dot", textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color }));
-    legend(svg, groups, 0, top + lh / 2, { vertical: true, lineHeight: lh });
+  }
+
+  // A key of squares in the side column (.slide__cards), labels in their
+  // colours (textColor to override): above the text, or below it.
+  function cardsKey(el, items, o = {}) {
+    const box = el.closest(".slide").querySelector(".slide__cards");
+    box.querySelector(".pcp-legend")?.remove();
+    const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
+    const lh = FS.legend * 1.55;
+    const svg = d3.select(box).insert("svg", o.below ? null : ":first-child").attr("class", "pcp-legend")
+      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(items.length * lh)}`).attr("width", "100%")
+      .attr("font-family", FoKTheme.font).attr("fill", C.text);
+    legend(svg, items.map((it) => ({ ...it, textColor: it.textColor ?? it.color })), 0, lh / 2, { vertical: true, lineHeight: lh });
   }
 
   // 6 — energy intensity and main energy carrier
@@ -662,14 +675,14 @@
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const y = rows(data.length, 0, H);
-    const x = d3.scaleLinear().domain([0, 20]).range([lw, lw + (W - lw) * 0.62]);
+    const x = d3.scaleLinear().domain([0, 20]).range([lw, W - 110]);
     data.forEach((d, i) => {
       const cy = y(i) + y.bandwidth() / 2;
       txt(svg, 0, cy, d.name);
       rect(svg, x(0), x(d.kwh), y(i), y.bandwidth(), groupColor(d.nace));
-      txt(svg, x(d.kwh) + 10, cy, fmt(d.kwh, d.kwh >= 10 ? 0 : 1) + (i ? "" : " kWh/€"), { size: FS.value });
+      txt(svg, x(d.kwh) + 10, cy, fmt(d.kwh, d.kwh >= 10 ? 0 : d.kwh < 1 ? 2 : 1) + (i ? "" : " kWh/€"), { size: FS.value });
     });
-    legend(svg, GROUPS, W - 330, H - 120, { vertical: true });
+    cardsKey(el, GROUPS.map((b, i) => ({ label: b.label, color: b.color, textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color })), { below: true });
   };
 
   // Energy and ETS costs as % of total costs (deck S17), three columns on one
@@ -939,7 +952,7 @@
   // Energy mix of the four energy-intensive branches, the export core as one
   // row and the other branches as an empty one (they differ too much to
   // average), energie_mix_docasne (Ondráš, 2023). Carriers in eight colour
-  // groups, each carrier its own segment; key at the side (mixKey).
+  // groups, each carrier its own segment; key at the side (cardsKey).
   // Colours: the fuels of faktaoklimatu/dataviz (tokens/roles.yml).
   const MIX = [
     { name: "Uhlí, koks a koksárenské plyny", color: "#923255",
@@ -988,19 +1001,8 @@
         acc += p.v;
       });
     });
-    mixKey(el);
+    cardsKey(el, MIX.map((c) => ({ label: c.name, color: c.color, stroke: c.stroke, textColor: c.stroke ? C.grey : undefined })));
   };
-  // S13's key above the side text (.slide__cards), as slide 11's: squares.
-  function mixKey(el) {
-    const box = el.closest(".slide").querySelector(".slide__cards");
-    box.querySelector(".pcp-legend")?.remove();
-    const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
-    const lh = FS.legend * 1.55;
-    const svg = d3.select(box).insert("svg", ":first-child").attr("class", "pcp-legend")
-      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(MIX.length * lh)}`).attr("width", "100%")
-      .attr("font-family", FoKTheme.font).attr("fill", C.text);
-    legend(svg, MIX.map((c) => ({ label: c.name, color: c.color, stroke: c.stroke })), 0, lh / 2, { vertical: true, lineHeight: lh });
-  }
 
   const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
 

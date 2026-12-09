@@ -222,7 +222,6 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
   chart="naklady"
   class="slide--side"
   cards="Pro většinu oborů jsou mzdy několikanásobně větší položka než energie. Zdražení energie o 10 % zvedne náklady automobilky o desetinu procenta, stejné zvýšení mezd o celé procento. Pro většinu oborů tedy rozhoduje o konkurenceschopnosti cena práce vůči produktivitě a cena surovin, dílů či služeb."
-  note="Celkové náklady = mezispotřeba + náhrady zaměstnancům."
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024–2025 (2025 předběžně)"
 %}
 
