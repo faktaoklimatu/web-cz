@@ -23,7 +23,7 @@ extra-scripts:
 
 {% comment %}
 Jedna snímka = jeden include, texty v Markdownu. Parametry popisují
-web-core/_includes/slide.html, slide-section.html a slide-cover.html;
+web-core/_includes/slide.html, slide-section.html, slide-statement.html a slide-cover.html;
 grafy (chart, panels) kreslí assets-local/js/prosperita-ceskeho-prumyslu.js,
 vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.scss.
 {% endcomment %}
@@ -289,7 +289,14 @@ elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtv
   subtitle="Dnes malou: většinu emisí průmyslu kryjí povolenky zdarma."
 %}
 
+{% include slide-statement.html
+  kicker="V letech 2021–2025 bylo"
+  number="74 %"
+  text="**emisí průmyslu** pokryto povolenkami,<br>které průmyslové podniky dostávají **bezplatně**."
+%}
+
 {% include slide.html
+  variant="B"
   title="Průmysl většinu svých emisí pokryje bezplatnými povolenkami"
   lead="V letech 2021–2025 bylo **74 % emisí průmyslu** pokryto povolenkami, které průmyslové podniky dostávají bezplatně."
   chart="zdarma-podil"

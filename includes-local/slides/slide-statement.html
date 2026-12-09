@@ -1,0 +1,19 @@
+{%- comment -%}
+  One figure on an empty slide: a short lead-in, the figure very large, the
+  sentence it belongs to. Text parameters are Markdown, <br> breaks a line.
+
+  kicker    the lead-in above the figure, e.g. "V letech 2021–2025 bylo"
+  number    the figure (required), e.g. "74 %"
+  text      the sentence under it, **bold** for its key words
+  notes     speaker notes, a toggle under the slide
+{%- endcomment -%}
+<section class="slide slide--statement">
+{%- if include.kicker %}
+<div class="slide__kicker">{{ include.kicker | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+{%- endif %}
+<div class="slide__number">{{ include.number }}</div>
+{%- if include.text %}
+<div class="slide__statement">{{ include.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+{%- endif %}
+</section>
+{% include slide-notes.html notes=include.notes %}

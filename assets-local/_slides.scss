@@ -519,6 +519,26 @@ $c-slide-section: #1f5264;
     }
 }
 
+// One figure on an empty slide (slide-statement.html), flush left, centred in the height.
+.slide--statement {
+    justify-content: center;
+    font-family: "Inter", system-ui, sans-serif;
+    color: $c-slide-text;
+
+    .slide__kicker,
+    .slide__statement {
+        font-size: u(52);
+        line-height: 1.25;
+    }
+
+    .slide__number {
+        margin: u(28) 0 u(44);
+        font-size: u(220);
+        font-weight: 700;
+        line-height: 1;
+    }
+}
+
 // Speaker notes and text between slides: ordinary explainer text, not part of
 // the picture.
 .slide-deck > :not(.slide):not(.slide-foot) {
