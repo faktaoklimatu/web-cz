@@ -52,23 +52,23 @@ Nejde jen o peníze. Část domácností se nechce vázat na zdroj, který jim m
 
 {% include preview-box.html title="Související explainer" slug="emisni-povolenky-ets-2" %}
 
-Cílem ETS2 je přenést na domácnosti a další menší spotřebitele stejnou motivaci k úsporám a přechodu na čistší zdroje, jakou mají elektrárny, teplárny a velký průmysl v systému povolenek od roku 2005. Druhý evropský systém emisních povolenek by se týkal paliv pro vytápění budov, pro silniční dopravu a pro menší průmyslové a energetické provozy. Ty ve stávajícím systému povolenek (ETS1) nejsou. Jejich dodavatelé by za každé prodané palivo museli odevzdat povolenky za emise, které vzniknou jeho spálením u koncového spotřebitele, a cenu by promítli do koncových cen uhlí, plynu, benzínu a nafty.
+Druhý systém emisních povolenek (ETS2) by se týkal paliv pro vytápění budov, silniční dopravu a menší provozy. Povolenky by kupovali dodavatelé uhlí, plynu, benzínu a nafty a jejich cenu by promítli do cen paliv. Velké elektrárny, teplárny a průmysl platí povolenky už od roku 2005.
 
-Ropu a plyn Česko téměř celé dováží,[^dovoz] takže světové cenové šoky dopadají přímo na domácnosti. Plynová krize v letech 2022–2023 i uzavření Hormuzského průlivu v roce 2026[^hormuz] je stály víc, než by je stálo zavedení ETS2.
+Ropu a plyn Česko téměř celé dováží,[^dovoz] takže domácnosti na plynu a s autem zasahují cenové šoky ze zahraničí. Plynová krize v letech 2022–2023 i uzavření Hormuzského průlivu v roce 2026[^hormuz] je stály víc, než by stálo ETS2. U uhlí je to jinak: těží se doma a ETS2 by ho zdražilo nejvíc ze všech paliv.
 
 <script type="application/json" id="graf-soky-data">{{ site.data.ets2.soky | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-soky"
     class="narrow-figure"
-    title="Fosilní šoky stály domácnosti víc, než by stálo ETS2"
+    title="Plyn a benzín zdražily šoky ze zahraničí víc, než by je zdražilo ETS2"
     caption="Náklad navíc pro typovou domácnost v rodinném domě s plynovým kotlem a pro typickou domácnost s autem na benzín (asi 600 litrů ročně), Kč měsíčně včetně DPH"
     alt="Plyn v rodinném domě: zdražení 2021–2023 asi 1 770 Kč měsíčně, ETS2 asi 450 Kč. Benzín: zdražení 2025–2026 asi 510 Kč měsíčně, ETS2 asi 190 Kč."
     source='<a href="https://csu.gov.cz/produkty/spotreba-paliv-a-energii-v-domacnostech-energo-2021">ČSÚ ENERGO 2021</a>, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">Eurostat nrg_pc_202</a>, ceny benzínu viz odkazy v textu, spotřeba benzínu: medián domácností s autem podle EU-SILC 2024 a Statistiky rodinných účtů; výpočet IDEA při CERGE-EI.'
 %}
 
-Rozdíl je i v tom, kam peníze odtečou. Za dražší ropu a plyn platíme zahraničním dodavatelům. Většina výnosu z ETS2 by zůstala v Česku a zbytek v EU. Dobře nastavené ETS2 a Sociální klimatický fond by posílaly peníze domácnostem, které potřebují pomoc, aby přechod zvládly. Pomoc by se platila z výnosu povolenek, ne z daní, byla by dočasná a vracela by jen přímý dopad ETS2. Domácnosti, které by ji nejvíc potřebovaly, by navíc mohly dostat i výměnu zdroje, která je ochrání natrvalo.
+Rozdíl je v tom, kam peníze odtečou. Za dražší ropu a plyn platíme do zahraničí. Většina výnosu z povolenek ETS2 by zůstala v Česku. Stát by z něj, ne z daní, mohl zaplatit dočasnou pomoc domácnostem, které zdražení zasáhne nejvíc, a výměnu zdroje, která je ochrání natrvalo.
 
-Každé tepelné čerpadlo místo kotle na fosilní paliva a každá cesta veřejnou dopravou nebo elektroautem místo spalovacího motoru chrání domácnost před dalším šokem, který nemá pod kontrolou.
+Domácnost, která topí levnějším vlastním zdrojem nebo spotřebuje méně, už světové ceny uhlí, plynu a benzínu tolik netrápí.
 {: .callout}
 
 ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok později, než se původně plánovalo.[^odklad] [V našem základním scénáři](#metodika) počítáme s cenou povolenky 61 eur za tunu CO₂ v roce 2028. Pravidla ETS2 mají cenu držet kolem 45 eur v cenách roku 2020; po přepočtu inflací je to v roce 2028 právě asi 61 eur. Pevný strop to ale není: když cena přesáhne tuto hranici, EU uvolní další povolenky, a cena ji tak může i překročit. Dopady na domácnosti rostou s cenou zhruba úměrně: při o pětinu vyšší ceně povolenky by byly zhruba o pětinu vyšší. Při 61 eurech by vytápění rodinného domu hnědým uhlím zdražilo o 33–42 % a vytápění plynem o 12–13 %. U uhlí zdražení záleží i na tom, zda domácnost přitápí dřevem, které ETS2 nepodléhá.
