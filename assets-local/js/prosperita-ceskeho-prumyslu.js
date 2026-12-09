@@ -21,7 +21,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96,
+  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34,
     steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -1217,8 +1217,9 @@
     CHARTS[key] = async (el) => {
       const { share } = lastShare(await etsYears(ETS_SECTORS[key]));
       const { svg } = canvas(el);
-      txt(svg, 0, FS.etsBig * 0.36, pct(share), { size: FS.etsBig, bold: true, color: ETS.emissions });
-      txt(svg, 0, FS.etsBig * 0.98, "povolenek zdarma", { size: FS.label, color: ETS.emissions });
+      txt(svg, 0, FS.etsBig * 0.36, pct(share), { size: FS.etsBig, bold: true, color: ETS.emissions })
+        .attr("font-family", "Inter, system-ui, sans-serif");
+      txt(svg, 0, FS.etsBig * 0.86 + FS.etsBigLabel * 0.5, "povolenek zdarma", { size: FS.etsBigLabel, color: ETS.emissions });
     };
     // Slide 18B: the sector's square (last five years), its share at the foot,
     // white on the dark part, dark where the dark part is too low for it.
@@ -1343,7 +1344,7 @@
     notes: NOTES, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
-      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo" },
+      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
   };
 })();
