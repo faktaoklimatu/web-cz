@@ -94,7 +94,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Peníze z plánu by měly jít přednostně tam, kde by ETS2 zdražilo nejvíc a kde domácnost sama nezvládne snížit svůj účet za energie.** Návrh Sociálního klimatického plánu zatím cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje. Podle Centra pro dopravu a energetiku (CDE) by přitom ETS2 nejvíc zasáhlo chudé domácnosti a ty, které topí uhlím.[^cde]
 
-**Úplně první na řadě by měly být domácnosti se zakázaným kotlem.** Mezi zranitelnými jich je odhadem 8–13 tisíc. Dočasnou platbu by nedostaly, a bez pomoci jim zůstane jen volba mezi pokutou a zimou.
+**Úplně první na řadě by měly být domácnosti se zakázaným kotlem.** Mezi zranitelnými je odhadem 8–13 tisíc domácností, které topí kotlem 1. nebo 2. emisní třídy, zakázaným od září 2024. Dočasnou platbu by nedostaly, a bez pomoci jim zůstane jen volba mezi pokutou a zimou.
 
 **Na prvním místě jsou rodinné domy na uhlí.** Zranitelných je asi 66 tisíc a ETS2 by jim zdražilo topení v průměru o 890 Kč měsíčně, víc než komukoli jinému. Pomůže jim hlavně výměna kotle za čistší zdroj. Je to i nejsnáz ověřitelná podpora: starý kotel se při výměně odveze, takže je jasné, že peníze šly tam, kam měly. **Domům na plyn může jako první krok stačit zateplení, třeba jen půdy nebo oken.** Spotřebu plynu sníží hned a později umožní menší a levnější tepelné čerpadlo.
 
