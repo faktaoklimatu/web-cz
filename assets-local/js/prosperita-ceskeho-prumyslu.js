@@ -21,7 +21,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 72,
+  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80,
     steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -456,46 +456,55 @@
   // small multiples, change against 2015 (an index 2015 = 100, labelled −50 %,
   // 0 %, +50 %), in four columns – the export core (two), the energy-intensive
   // branches, the rest; with o.de Germany's line under Czechia's (9A's colours).
-  async function changePanels(el, o = {}) {
-    const items = (await annual(o.vyroba)).filter((d) => !FOOTNOTED.includes(d.nace));
+  // The grid of slides 8B, 9B, 8D and 9D: the branches (in their order) in four
+  // columns – the export core (two), the energy-intensive branches, the rest –
+  // group headings above (o.dark: in text colour), a name over each panel;
+  // draw(g, d, { pw, ph, titleH, first, last }) fills a panel under its name.
+  function branchGrid(svg, W, H, items, o, draw) {
     const of = (key) => items.filter((d) => group(d.nace) === key);
     const core = of("core");
     const columns = [core.slice(0, 4), core.slice(4), of("energy"), of("other")];
-    const { svg, W, H } = canvas(el);
-    const left = 76;
+    const left = o.left ?? 0;
     const headH = 44;
     const titleH = 30;
-    const axisH = 30;
     // The export core's two columns 36 apart, the groups OPT.groupGap apart.
     const pw = (W - left - 36 - 2 * OPT.groupGap) / 4;
     const colX = [0, pw + 36, 2 * pw + 36 + OPT.groupGap, 3 * pw + 36 + 2 * OPT.groupGap].map((v) => left + v);
-    const rowH = (H - headH - axisH) / 4;
+    const rowH = (H - headH - (o.bottom ?? 0)) / 4;
     const ph = rowH - titleH - 8;
-    const x = d3.scaleLinear().domain([2015, 2025]).range([0, pw]);
-    const y = d3.scaleLinear().domain([10, 200]).range([ph, 0]);
-    const line = d3.line().x((d) => x(d.year)).y((d) => y(d.v));
-    const end = (s) => sgn(s.at(-1).v - 100) + " %";
     [[0, "core"], [2, "energy"], [3, "other"]].forEach(([c, key]) => {
       const b = GROUPS[GROUP_KEYS.indexOf(key)];
       txt(svg, colX[c], headH / 2 - 6, b.label, { bold: true, size: FS.label + 3,
-        color: key === "other" ? C.grey : o.de ? C.text : b.color });
+        color: key === "other" ? C.grey : o.dark ? C.text : b.color });
     });
     columns.forEach((col, c) => col.forEach((d, r) => {
+      const g = svg.append("g").attr("transform", `translate(${colX[c]},${headH + r * rowH + titleH})`);
+      txt(g, 0, -titleH / 2, d.name, { color: group(d.nace) === "other" ? C.grey : C.text });
+      draw(g, d, { pw, ph, titleH, first: c === 0, last: r === col.length - 1 });
+    }));
+  }
+
+  async function changePanels(el, o = {}) {
+    const items = (await annual(o.vyroba)).filter((d) => !FOOTNOTED.includes(d.nace));
+    const { svg, W, H } = canvas(el);
+    const end = (s) => sgn(s.at(-1).v - 100) + " %";
+    branchGrid(svg, W, H, items, { left: 76, bottom: 30, dark: o.de }, (g, d, { pw, ph, titleH, first, last }) => {
+      const x = d3.scaleLinear().domain([2015, 2025]).range([0, pw]);
+      const y = d3.scaleLinear().domain([10, 200]).range([ph, 0]);
+      const line = d3.line().x((p) => x(p.year)).y((p) => y(p.v));
       const grey = group(d.nace) === "other";
       const czColor = o.de ? CZ_DE.cz : groupColor(d.nace);
-      const g = svg.append("g").attr("transform", `translate(${colX[c]},${headH + r * rowH + titleH})`);
-      txt(g, 0, -titleH / 2, d.name, { color: grey ? C.grey : C.text });
       txt(g, pw, -titleH / 2, o.de ? [[end(d.cz), { color: CZ_DE.cz }], ["  "], [end(d.de), { color: CZ_DE.de }]] : end(d.cz),
         { anchor: "end", bold: true, size: FS.value, color: grey && !o.de ? C.grey : czColor });
       [50, 100, 150].forEach((t) => {
         hline(g, y(t), 0, pw, { color: t === 100 ? C.light : C.grid, width: t === 100 ? 2 : 1 });
-        if (c === 0) txt(g, -10, y(t), sgn(t - 100) + " %", { anchor: "end", size: FS.tick, color: C.grey });
+        if (first) txt(g, -10, y(t), sgn(t - 100) + " %", { anchor: "end", size: FS.tick, color: C.grey });
       });
-      if (r === col.length - 1) [[2015, "start"], [2020, "middle"], [2025, "end"]]
+      if (last) [[2015, "start"], [2020, "middle"], [2025, "end"]]
         .forEach(([t, anchor]) => txt(g, x(t), ph + 22, String(t), { anchor, size: FS.tick, color: C.grey }));
       (o.de ? [[d.de, CZ_DE.de], [d.cz, czColor]] : [[d.cz, czColor]]).forEach(([s, color]) => g.append("path")
         .attr("d", line(s)).attr("fill", "none").attr("stroke", color).attr("stroke-width", 4).attr("stroke-linejoin", "round"));
-    }));
+    });
   }
   CHARTS["vyvoj-rocne"] = (el) => changePanels(el);
   CHARTS["cz-de-rocne"] = (el) => changePanels(el, { de: true });
@@ -1168,22 +1177,13 @@
   };
 
   // The share covered by free allocation as a square: emissions the whole
-  // square, the covered part dark at its foot, the rest light above. `text`
-  // (**bold**, | a new line) sits in white Inter at the top of the dark part,
-  // under `big` (a figure in large type) if given.
-  function shareSquare(svg, x, y, side, share, text, big) {
-    const top = y + side * (1 - share / 100);
-    rect(svg, x, x + side, y, side - (top - y), ETS.uncovered);
+  // square, the covered part dark at its foot (full above 100 %), the rest
+  // light above. Returns a group for its text, in Inter, and the dark part's top.
+  function shareSquare(svg, x, y, side, share) {
+    const top = y + side * (1 - Math.min(share, 100) / 100);
+    rect(svg, x, x + side, y, top - y, ETS.uncovered);
     rect(svg, x, x + side, top, y + side - top, ETS.emissions);
-    const g = svg.append("g").attr("font-family", "Inter, system-ui, sans-serif");
-    const pad = 24;
-    const lines = richWrap(g, text, side - 2 * pad, FS.label);
-    let ty = top + pad;
-    if (big) {
-      txt(g, x + pad, ty, big, { size: FS.etsShare, bold: true, color: "white", dy: "0.8em" });
-      ty += FS.etsShare + 16;
-    }
-    lines.forEach((line, i) => txt(g, x + pad, ty + i * FS.label * 1.25, line, { size: FS.label, color: "white", dy: "0.8em" }));
+    return { g: svg.append("g").attr("font-family", "Inter, system-ui, sans-serif"), top };
   }
   const lastShare = (data) => {
     const last5 = data.slice(-5);
@@ -1198,7 +1198,9 @@
     el.style.width = el.style.height = (100 * side) / slide.getBoundingClientRect().width + "cqw";
     const { share } = lastShare(await etsYears());
     const { svg, W } = canvas(el);
-    shareSquare(svg, 0, 0, W, share, chartNotes(el).popisek || "");
+    const { g, top } = shareSquare(svg, 0, 0, W, share);
+    richWrap(g, chartNotes(el).popisek || "", W - 48, FS.label)
+      .forEach((line, i) => txt(g, 24, top + 24 + i * FS.label * 1.25, line, { size: FS.label, color: "white", dy: "0.8em" }));
   };
 
   // Deck S16: one panel per sector, each on its own scale.
@@ -1208,11 +1210,15 @@
       const { svg, W, H } = canvas(el);
       etsBig(svg, await etsYears(ETS_SECTORS[key]), W, H);
     };
-    // Slide 18B: the sector's square (last five years), its share in it.
-    CHARTS[key + "-cisla"] = async (el) => {
-      const { share, from, to } = lastShare(await etsYears(ETS_SECTORS[key]));
+    // Slide 18B: the sector's square (last five years), its share at the foot,
+    // white on the dark part, dark where the dark part is too low for it.
+    CHARTS[key + "-ctverec"] = async (el) => {
+      const { share } = lastShare(await etsYears(ETS_SECTORS[key]));
       const { svg, W, H } = canvas(el);
-      shareSquare(svg, 0, 0, Math.min(W, H), share, `emisí pokryly povolenky zdarma|(${from}–${to})`, pct(share));
+      const side = Math.min(W, H);
+      const sq = shareSquare(svg, 0, 0, side, share);
+      const fits = side - sq.top >= FS.etsShare + 24;
+      txt(sq.g, 24, side - 24, pct(share), { size: FS.etsShare, bold: true, color: fits ? "white" : ETS.emissions, dy: 0 });
     };
   });
 

@@ -307,8 +307,8 @@ elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtv
 
 {% include slide.html
   variant="C"
-  title="Průmysl většinu svých emisí pokryje bezplatnými povolenkami"
-  lead="V letech 2021–2025 bylo **74 % emisí průmyslu** pokryto povolenkami, které průmyslové podniky dostávají bezplatně."
+  title="V letech 2021–2025 bylo **74 % emisí průmyslu** pokryto povolenkami, které průmyslové podniky dostávají bezplatně."
+  lead="Průmysl většinu svých emisí pokryje bezplatnými povolenkami"
   chart="zdarma-podil"
   wide="true"
   source="Výpočet zahrnuje jak procesní emise, tak emise z průmyslové energetiky. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
@@ -332,12 +332,12 @@ zdarma-chemie: Chemikálie včetně rafinerií
   lead="Kolik emisí pokryly v letech 2021–2025 povolenky zdarma"
   class="pcp-ets-panels"
   panels="
-zdarma-ocel-cisla: Hutě a slévárny |
-zdarma-cement-cisla: Cement |
-zdarma-sklo-cisla: Sklo a keramika |
-zdarma-chemie-cisla: Chemikálie včetně rafinerií
+zdarma-ocel-ctverec: Hutě a slévárny |
+zdarma-cement-ctverec: Cement |
+zdarma-sklo-ctverec: Sklo a keramika |
+zdarma-chemie-ctverec: Chemikálie včetně rafinerií
 "
-  source="Podíl = povolenky zdarma / ověřené emise za celé období. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
+  source="Podíl = povolenky zdarma / ověřené emise za celé období; tmavá část čtverce. Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
 
 {% include slide.html
