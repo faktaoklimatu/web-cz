@@ -364,9 +364,9 @@
     "vyvoj:C17": { dx: 75, dy: -68, curve: [[0.446, 0.477], [0.715, 0.258]] },
     "vyvoj:C24": { dx: 65, dy: 38, curve: [[0.301, -0.192], [0.575, -0.253]] },
     "vyvoj-vyroba:C17": { dx: 130, dy: -42 }, "vyvoj-vyroba:C24": { dx: 60, dy: 40 },
-    "titulka:obory": { ox: -152, oy: -88, dx: 212, dy: -107, sx: -53, sy: 6, gap: 0, curve: [[0.281, 0.198], [0.776, 0.363]] },
-    "titulka:povolenky": { ox: 46, oy: 46, dx: 308, dy: -29, sx: -35, sy: 3, gap: 0, curve: [[0.338, 0.044], [0.682, -0.233]] },
-    "titulka:energie": { ox: 76, oy: 7, dx: 359, dy: 105, sx: -38, sy: 3, gap: 0, curve: [[0.338, -0.18], [0.655, 0.251]] },
+    "titulka:obory": { ox: -147, oy: -78, dx: 199, dy: -113, sx: -42, sy: 14, gap: 0, curve: [[0.279, 0.222], [0.759, 0.335]] },
+    "titulka:povolenky": { ox: 43, oy: 4, dx: 217, dy: 83, sx: -25, sy: 7, gap: 0, curve: [[0.337, -0.247], [0.656, 0.277]] },
+    "titulka:energie": { ox: 11, oy: 60, dx: 148, dy: 71, sx: -26, sy: -5, gap: 0, curve: [[0.293, -0.229], [0.744, -0.34]] },
   };
   function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
