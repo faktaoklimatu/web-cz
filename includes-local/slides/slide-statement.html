@@ -2,12 +2,20 @@
   One figure on an empty slide: a short lead-in, the figure very large, the
   sentence it belongs to. Text parameters are Markdown, <br> breaks a line.
 
-  kicker    the lead-in above the figure, e.g. "V letech 2021–2025 bylo"
-  number    the figure (required), e.g. "74 %"
-  text      the sentence under it, **bold** for its key words
-  notes     speaker notes, a toggle under the slide
+  kicker       the lead-in above the figure, e.g. "V letech 2021–2025 bylo"
+  number       the figure (required), e.g. "74 %"
+  text         the sentence under it, **bold** for its key words
+  chart        key of a chart left of the text, a square as tall as the text
+  chart-notes  texts the page script places in that chart, as in slide.html
+  class        extra class, e.g. a colour for the figure
+  variant      a letter ("B"): an alternative to the slide above, as in slide.html
+  notes        speaker notes, a toggle under the slide
 {%- endcomment -%}
-<section class="slide slide--statement">
+<section class="slide slide--statement{% if include.class %} {{ include.class }}{% endif %}"{% if include.variant %} data-variant="{{ include.variant }}"{% endif %}>
+{%- if include.chart %}
+<div class="slide-chart" data-chart="{{ include.chart }}"{% if include.chart-notes %} data-notes="{{ include.chart-notes | escape }}"{% endif %}></div>
+{%- endif %}
+<div class="slide__statement-body">
 {%- if include.kicker %}
 <div class="slide__kicker">{{ include.kicker | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
 {%- endif %}
@@ -15,5 +23,6 @@
 {%- if include.text %}
 <div class="slide__statement">{{ include.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
 {%- endif %}
+</div>
 </section>
 {% include slide-notes.html notes=include.notes %}
