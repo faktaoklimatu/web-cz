@@ -278,6 +278,14 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní výpočet. Nezahrnuje biomasu ani odpady jako palivo."
 %}
 
+{% include slide.html
+  variant="B"
+  title="Odhad dopadu zdražení energií"
+  lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
+  chart="nakupy-odhad"
+  source="Zjednodušený odhad. Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
+%}
+
 {% include slide-section.html
   letter="3"
   title="Jakou roli hrají emisní povolenky?"

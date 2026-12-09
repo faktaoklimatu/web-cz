@@ -13,7 +13,8 @@
 // (Eurostat nama_10_a64, B1G, CLV15_MEUR, until Kuba's export has them), registry_installations.csv (his out/), kraje.json and
 // ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified),
 // ceny_energie_docasne.csv (the table of 9. 12. from the Průmysl chat), energie_mix_docasne.csv
-// (Ondráš's energy mix 2023, from the same chat). nakupy_paliv.csv:
+// (Ondráš's energy mix 2023, from the same chat), nakupy_paliv_odhad.csv (his
+// estimate at 2026 prices, same chat). nakupy_paliv.csv:
 // ČSÚ SUT 2024 (semidefinitivní), CZ-CPA3 supply-use table, own computation.
 (function () {
   "use strict";
@@ -1214,6 +1215,37 @@
       });
       // The unit once, at the first total.
       txt(svg, x(acc) + 12, cy, fmt(acc) + (i ? "" : " mld. Kč"), { size: FS.value + 4, bold: true });
+    });
+  };
+
+  // Deck S15B: each branch's bill of 2024 and an estimate at 2026 prices
+  // (hatched), nakupy_paliv_odhad (Ondráš); fuels as in BILL.
+  CHARTS["nakupy-odhad"] = async (el) => {
+    const raw = await sheet("nakupy_paliv_odhad");
+    const cols = ["uhli_koks", "ropne_produkty", "zemni_plyn", "elektrina", "teplo"];
+    const obory = [...new Set(raw.map((d) => d.obor))];
+    const { svg, W, H } = canvas(el);
+    const hatched = BILL.map(([, color]) => hatch(svg, "white", color));
+    legend(svg, BILL.map(([label, color]) => ({ label, color }))
+      .concat([{ label: "odhad pro ceny roku 2026", color: hatch(svg, C.grey, "white"), stroke: C.grey }]), 0, 14, { size: FS.small });
+    const y = d3.scaleBand().domain(obory).range([90, H - OPT.billBottom]).paddingInner(0.3);
+    const bh = (y.bandwidth() - 8) / 2;
+    const names = obory.map((o) => txt(svg, 0, y(o) + y.bandwidth() / 2, o, { bold: true, size: FS.sector }).node().getComputedTextLength());
+    const x = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.celkem)]).range([d3.max(names) + 170, W - 190]);
+    raw.forEach((d, i) => {
+      const est = d.rok !== "2024";
+      const by = y(d.obor) + (est ? bh + 8 : 0), cy = by + bh / 2;
+      txt(svg, x(0) - 14, cy, est ? "2026 odhad" : "2024", { anchor: "end", size: FS.small, color: C.grey });
+      let acc = 0;
+      cols.forEach((c, k) => {
+        const v = +d[c];
+        const tip = () => `<strong>${d.obor} ${est ? "2026 (odhad)" : "2024"}</strong><br>${BILL[k][0]}: ${fmt(v, 1)} mld. Kč`;
+        rect(svg, x(acc), x(acc + v), by, bh, est ? hatched[k] : BILL[k][1]).call(hover, tip);
+        if (!est && v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(BILL[k][1]).l < 60 ? "white" : C.text });
+        acc += v;
+      });
+      const total = txt(svg, x(acc) + 12, cy, fmt(+d.celkem) + (i ? "" : " mld. Kč"), { size: FS.value + 4, bold: true });
+      if (est) txt(svg, x(acc) + 24 + total.node().getComputedTextLength(), cy, `+${d.zmena_pct} %`, { size: FS.value + 4, color: C.grey });
     });
   };
 
