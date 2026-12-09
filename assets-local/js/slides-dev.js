@@ -2,7 +2,7 @@
 // paragraph styles and spacing of _slides.scss live, the deck's chart text
 // sizes and chart sizes, over the layout grid if wanted. Values are design px of
 // the 1920-wide canvas, as u() in the SCSS. Edits stay in this browser (until
-// Reset); "SCSS" lists them to copy into _slides.scss.
+// Reset); "SCSS" lists them to copy into _slides.scss, "Texty" the edited texts.
 (function () {
     const deck = document.getElementById("slide-deck");
     const KEY = "slides-dev";
@@ -151,7 +151,7 @@
         #slides-dev label.grid-toggle { display: flex; gap: 6px; margin: 4px 0; }
         #slides-dev label.grid-toggle input { width: auto; }
     </style>
-    <div class="bar"><button data-do="scss">SCSS</button><button data-do="redraw">Prekresliť grafy</button><button data-do="reset">Reset</button></div>
+    <div class="bar"><button data-do="scss">SCSS</button><button data-do="texts">Texty</button><button data-do="redraw">Prekresliť grafy</button><button data-do="reset">Reset</button></div>
     <label class="grid-toggle"><input type="checkbox"> Mriežka (12 stĺpcov, okraje)</label>
     <textarea hidden readonly></textarea>`;
     const out = panel.querySelector("textarea");
@@ -318,6 +318,76 @@
         }, true);
     }
 
+    // ── Texts: with the box on, a slide's text is typed into (Enter ends,
+    // Shift+Enter a <br>, Cmd+B bold); a chart's text asks in a dialog. "Texty"
+    // lists old → new, for the .md and the deck JS. Keyed by slide and old text.
+    const TEXT_KEY = KEY + "-texts:" + location.pathname;
+    let texts = {};
+    try { texts = JSON.parse(localStorage.getItem(TEXT_KEY)) || {}; } catch (e) { /* private window */ }
+    const saveTexts = () => { try { localStorage.setItem(TEXT_KEY, JSON.stringify(texts)); } catch (e) { /* private window */ } };
+    // Markdown of the rendered text: **bold**, *italic*, <br>; nbsp as a space.
+    const md = (n) => [...n.childNodes].map((c) => (c.nodeType === 3 ? c.data : c.nodeName === "BR" ? "<br>"
+        : /^(B|STRONG)$/.test(c.nodeName) ? `**${md(c)}**` : /^(I|EM)$/.test(c.nodeName) ? `*${md(c)}*` : md(c)))
+        .join("").replace(/\s+/g, " ").trim();
+    // The title's own text apart from the eyebrow in it.
+    deck.querySelectorAll(".slide__title > .slide__eyebrow").forEach((eb) => {
+        const span = document.createElement("span");
+        while (eb.nextSibling) span.appendChild(eb.nextSibling);
+        eb.after(span);
+    });
+    const TEXT_SEL = "h2, h3, p, li, dt, dd, th, td, .slide__eyebrow, .slide__title > span, .slide__letter, .slide__number, .slide__kicker, .slide__statement, .slide__byline";
+    const blocks = [...deck.querySelectorAll(".slide")].flatMap((slide) => [...slide.querySelectorAll(TEXT_SEL)]
+        .filter((el) => !el.closest(".slide-chart") && !el.querySelector(TEXT_SEL) && md(el))
+        .map((el) => ({ el, key: slide.dataset.number + "|" + md(el) })));
+    // An edit the .md now has (its old text gone) is done.
+    for (const [k, e] of Object.entries(texts)) {
+        if (e.chart) {
+            if (charts && charts.texts) (charts.texts[e.chart] = charts.texts[e.chart] || {})[e.old] = e.new;
+            continue;
+        }
+        const b = blocks.find((x) => x.key === k);
+        if (b) b.el.innerHTML = e.html;
+        else delete texts[k];
+    }
+    saveTexts();
+    if (Object.values(texts).some((e) => e.chart)) redraw();
+    panel.insertAdjacentHTML("beforeend", `<h2>Texty</h2>
+        <label class="grid-toggle"><input type="checkbox" data-texts> Upraviť texty kliknutím</label>`);
+    const textBox = panel.querySelector("[data-texts]");
+    const textStyle = document.head.appendChild(document.createElement("style"));
+    textBox.addEventListener("change", () => {
+        blocks.forEach(({ el }) => (textBox.checked ? Object.assign(el, { contentEditable: "true", spellcheck: false }) : el.removeAttribute("contenteditable")));
+        textStyle.textContent = textBox.checked ? `#slide-deck [contenteditable]:hover, #slide-deck [contenteditable]:focus { outline: 1px dashed #1a88ff; outline-offset: 2px; }
+            #slide-deck .slide-chart text[data-src] { cursor: text; } #slide-deck .slide-chart text[data-src]:hover { opacity: .6; }` : "";
+    });
+    deck.addEventListener("input", (ev) => {
+        const b = blocks.find((x) => x.el === ev.target);
+        if (!b) return;
+        const [slide, old] = b.key.split(/\|(.*)/s), now = md(b.el);
+        const cls = (b.el.closest("[class*='slide__'], [class*='slide-chart__']") || b.el).className.split(" ")[0];
+        if (now === old) delete texts[b.key];
+        else texts[b.key] = { slide, where: cls, old, new: now, html: b.el.innerHTML };
+        saveTexts();
+    });
+    deck.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" && !ev.shiftKey && ev.target.isContentEditable) { ev.preventDefault(); ev.target.blur(); }
+    });
+    deck.addEventListener("click", (ev) => {
+        const t = textBox.checked && charts && charts.texts && ev.target.closest(".slide-chart text[data-src]");
+        if (!t) return;
+        const el = t.closest(".slide-chart"), chart = el.dataset.chart, old = t.dataset.src;
+        const own = charts.texts[chart] = charts.texts[chart] || {};
+        const v = prompt(`${chart}: **tučné**, | nový riadok v poznámke`, own[old] ?? old);
+        if (v == null) return;
+        const key = "graf " + chart + "|" + old;
+        if (v === old) { delete own[old]; delete texts[key]; } else {
+            own[old] = v;
+            texts[key] = { slide: el.closest(".slide").dataset.number, chart, old, new: v };
+        }
+        saveTexts();
+        charts.draw(el);
+    });
+
     // ── Grid: the 12 columns and margins of _slides.scss over every slide ──
     const COL = (1920 - 2 * 80 - 11 * 48) / 12;
     const cq = (px) => `${round(px / D, 4)}cqw`;
@@ -401,12 +471,18 @@
             out.value = [text(scss), ...js, chText(false)].filter(Boolean).join("\n") || "(žiadne zmeny)";
             out.select();
             if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
+        } else if (action === "texts") {
+            out.hidden = false;
+            const list = Object.values(texts).map((e) => `slajd ${e.slide}, ${e.chart ? "graf " + e.chart : e.where}: „${e.old}“ → „${e.new}“`);
+            out.value = list.length ? [`Oprav texty prezentácie ${location.pathname} (starý → nový):`, ...list].join("\n") : "(žiadne zmeny textov)";
+            out.select();
+            if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
         } else if (action === "redraw") {
             location.reload();
         } else if (action === "reset") {
             edits = {};
             apply();
-            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); localStorage.removeItem(NOTE_KEY); } catch (e) { /* private window */ }
+            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); localStorage.removeItem(NOTE_KEY); localStorage.removeItem(TEXT_KEY); } catch (e) { /* private window */ }
             location.reload();
         }
     });

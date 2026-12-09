@@ -115,9 +115,18 @@
     return { svg, W, H };
   }
 
-  // Text; `parts` is a string or a list of [string, options] runs.
+  // ?dev=1 text edits, { chart: { original: new } } (slides-dev.js); **bold** as in chart-notes.
+  const TEXTS = {};
+  const runs = (s) => s.split("**").map((r, k) => [r, { bold: k % 2 === 1 }]).filter(([r]) => r);
+  const edited = (g, src) => { const el = g.node().closest(".slide-chart"); return el && (TEXTS[el.dataset.chart] || {})[src]; };
+
+  // Text; `parts` is a string or a list of [string, options] runs. An edited
+  // one comes as plain runs (ponytail: per-run colours dropped, fine for dev).
   function txt(g, x, y, parts, o = {}) {
-    const t = g.append("text")
+    const src = parts.src ?? (typeof parts === "string" ? parts : parts.map(([s, po = {}]) => (po.bold ? `**${s}**` : s)).join(""));
+    const ed = parts.src == null ? edited(g, src) : null;
+    if (ed != null) parts = runs(ed);
+    const t = g.append("text").attr("data-src", src)
       .attr("x", x).attr("y", y).attr("dy", o.dy ?? "0.35em")
       .attr("text-anchor", o.anchor || "start")
       .attr("font-size", o.size || FS.label)
@@ -965,7 +974,10 @@
   const chartNotes = (el) => Object.fromEntries((el.dataset.notes ?? "").split(";")
     .map((item) => item.match(/^\s*([^:]+?)\s*:\s*(.*?)\s*$/s)).filter(Boolean).map(([, key, text]) => [key, text]));
   // A note's text wrapped to width w: lines of [string, { bold }] runs for txt().
+  // Each line knows its whole text (src), so ?dev=1 edits the note, not the line.
   function richWrap(g, text, w, size) {
+    const src = text;
+    text = edited(g, text) ?? text;
     const t = g.append("text").attr("font-size", size);
     const width = (line) => {
       t.selectAll("tspan").remove();
@@ -992,6 +1004,7 @@
       out.push(line);
     });
     t.remove();
+    out.forEach((line) => { line.src = src; });
     return out;
   }
 
@@ -1342,7 +1355,7 @@
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
     options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami" },
-    notes: NOTES, draw,
+    notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
       steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)" },
