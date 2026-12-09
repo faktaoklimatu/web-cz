@@ -71,6 +71,7 @@ text:
     notes: "Poznámky"
     download: "Stáhnout"
     present-here: "Promítat odtud"
+    variant: "Varianta"
   related:
     title: "Související infografiky a studie"
     caption: "Zaujala vás naše práce? Prozkoumejte další související infografiky a studie:"

@@ -516,6 +516,13 @@ $c-slide-section: #1f5264;
     margin-top: 0.5rem;
 }
 
+// A variant not shown (slides.js) takes its line and notes with it.
+.slide[hidden],
+.slide[hidden] + .slide-foot,
+.slide[hidden] + .slide-foot + .slide-notes {
+    display: none;
+}
+
 // Under each slide (slides.js): "Download: PNG, SVG" and "Present from here",
 // in the look of the site's chart footer (includes-local/chart-foot.html in web-cz).
 .slide-foot {
@@ -541,6 +548,11 @@ $c-slide-section: #1f5264;
 
         &:hover {
             text-decoration: underline;
+        }
+
+        &[aria-pressed="true"] {
+            font-weight: 700;
+            color: #4a5568;
         }
     }
 }

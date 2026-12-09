@@ -1,6 +1,6 @@
 // Slides layout: numbers the slides (shown in their corner, #snimka-3 links),
-// puts a line under each (download the slide as PNG or SVG, present from it)
-// and runs the fullscreen presentation mode. Scaling needs no script, see
+// puts a line under each (download the slide as PNG or SVG, present from it,
+// switch between its variants) and runs the fullscreen presentation mode. Scaling needs no script, see
 // _slides.scss.
 (function () {
     const deck = document.getElementById("slide-deck");
@@ -16,15 +16,39 @@
         document.body.appendChild(document.createElement("script")).src = "/assets-local/js/slides-dev.js";
     }
 
+    // A slide with data-variant ("B", slide.html) is an alternative to the slide
+    // before it: they share a number (8A, 8B) and one of them shows at a time,
+    // the first until the reader switches. Presenting and printing take the
+    // shown one; a newly shown slide fires "slideshown" for its charts.
     const slides = Array.from(deck.querySelectorAll(".slide"));
-    slides.forEach((slide, i) => {
-        slide.dataset.number = i + 1;
-        if (!slide.id) slide.id = "snimka-" + (i + 1);
+    const groups = [];
+    slides.forEach((slide) => {
+        if (slide.dataset.variant && groups.length) groups[groups.length - 1].push(slide);
+        else groups.push([slide]);
     });
+    const groupOf = new Map();
+    groups.forEach((group, i) => group.forEach((slide, k) => {
+        groupOf.set(slide, group);
+        slide.dataset.letter = group.length > 1 ? slide.dataset.variant || "A" : "";
+        slide.dataset.number = i + 1 + slide.dataset.letter;
+        if (!slide.id) slide.id = "snimka-" + (i + 1) + (k ? slide.dataset.letter.toLowerCase() : "");
+        slide.hidden = k > 0;
+    }));
+    const shown = () => slides.filter((slide) => !slide.hidden);
+
+    function choose(slide) {
+        if (!slide.hidden) return;
+        groupOf.get(slide).forEach((other) => { other.hidden = other !== slide; });
+        slide.dispatchEvent(new CustomEvent("slideshown", { bubbles: true }));
+    }
+
     // The ids did not exist yet when the browser tried to follow the URL hash.
     if (location.hash) {
         const target = document.getElementById(location.hash.slice(1));
-        if (target) target.scrollIntoView();
+        if (target) {
+            if (target.matches(".slide")) choose(target);
+            target.scrollIntoView();
+        }
     }
 
     let current = 0;
@@ -56,7 +80,7 @@
         link.click();
     }
 
-    slides.forEach((slide, i) => {
+    slides.forEach((slide) => {
         const foot = document.createElement("div");
         foot.className = "slide-foot";
         const downloads = document.createElement("span");
@@ -72,8 +96,23 @@
         const present = document.createElement("button");
         present.type = "button";
         present.textContent = "▶ " + (deck.dataset.labelPresentHere || "Present from here");
-        present.addEventListener("click", () => start(i));
+        present.addEventListener("click", () => start(slide));
         foot.append(downloads, present);
+        // Each variant's own line: its letter pressed, the others' switch to them.
+        const group = groupOf.get(slide);
+        if (group.length > 1) {
+            const variants = document.createElement("span");
+            variants.append((deck.dataset.labelVariant || "Variant") + ": ");
+            group.forEach((other) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = other.dataset.letter;
+                button.setAttribute("aria-pressed", other === slide);
+                button.addEventListener("click", () => choose(other));
+                variants.append(button, " ");
+            });
+            foot.prepend(variants);
+        }
         slide.after(foot);
     });
 
@@ -94,8 +133,9 @@
     deck.appendChild(controls);
 
     function show(index) {
-        current = Math.max(0, Math.min(slides.length - 1, index));
-        slides.forEach((slide, i) => slide.classList.toggle("is-current", i === current));
+        const list = shown();
+        current = Math.max(0, Math.min(list.length - 1, index));
+        slides.forEach((slide) => slide.classList.toggle("is-current", slide === list[current]));
     }
 
     function presenting() {
@@ -104,8 +144,9 @@
 
     function start(from) {
         // Start from the given slide, or from the one the reader has scrolled to.
-        const first = Number.isInteger(from) ? from
-            : slides.findIndex((slide) => slide.getBoundingClientRect().bottom > window.innerHeight / 3);
+        const list = shown();
+        const first = from ? list.indexOf(from)
+            : list.findIndex((slide) => slide.getBoundingClientRect().bottom > window.innerHeight / 3);
         show(first < 0 ? 0 : first);
         deck.classList.add("is-presenting");
         document.documentElement.classList.add("slides-presenting");
@@ -121,7 +162,7 @@
         document.documentElement.classList.remove("slides-presenting");
         slides.forEach((slide) => slide.classList.remove("is-current"));
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-        slides[current].scrollIntoView();
+        shown()[current].scrollIntoView();
     }
 
     // The PDF is the browser's own "Save as PDF": the print styles in
@@ -143,7 +184,7 @@
         };
         if (event.key in steps) show(current + steps[event.key]);
         else if (event.key === "Home") show(0);
-        else if (event.key === "End") show(slides.length - 1);
+        else if (event.key === "End") show(shown().length - 1);
         else if (event.key === "Escape") stop();
         else return;
         event.preventDefault();

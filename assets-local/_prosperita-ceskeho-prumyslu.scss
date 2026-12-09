@@ -103,13 +103,12 @@ $red: #f4465b;
     dt:nth-of-type(3), dd:nth-of-type(3) { color: #6c757d; }
 }
 
-// Slide 7: the cards run the chart's height, the rest's card at its foot.
+// Slide 7: the cards run the chart's height.
 .slide--side.pcp-groups > .slide__cards {
     align-self: stretch;
     display: flex;
 
     dl { display: flex; flex-direction: column; }
-    dt:nth-of-type(3) { margin-top: auto; }
     dd:last-of-type { margin-bottom: 0; }
 }
 

@@ -111,10 +111,9 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 Co je hrubá přidaná hodnota
 : Hodnota produkce minus nakoupené vstupy (materiál, energie, služby). Zhruba to, z čeho obor platí mzdy, odpisy a zisk.
 
-Automobily jsou víc než jedna dlaždice
-: K autoprůmyslu patří i dodavatelé v jiných dlaždicích – kovovýroba, pryž a plasty, elektro.
+Jak číst rozdělení na obory?
+: Graf zachycuje zpracovatelský průmysl (asi 21 % HPH Česka) členěný podle CZ-NACE. Jednotlivé obory nepředstavují jednolité provozy – třeba pod „chemií“ se skrývá základní petrochemie i výroba barev nebo výbušnin. Obory zároveň nefungují izolovaně, ale jsou provázány dodavatelsko-odběratelskými vztahy. (Detailní rozpad oborů viz příloha.)
 "
-  note="Označení průmysl v této studii odpovídá zpracovatelskému průmyslu, který tvoří asi 21 % hrubé přidané hodnoty Česka. Obory vychází z klasifikace CZ-NACE, jejich přehled obsahuje příloha."
   source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
 
@@ -141,8 +140,21 @@ Ostatní obory
   lead="Změna hrubé přidané hodnoty ve stálých cenách, 2015 → 2025"
   class="slide--side pcp-as-cards pcp-lead-2"
   chart="vyvoj"
+  chart-notes="
+C17: Papír roste, přestože patří k energeticky nejnáročnějším.|Skoro polovinu energie má z biomasy.;
+C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
+"
   note="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %."
   source="Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
+%}
+
+{% include slide.html
+  variant="B"
+  title="Většina oborů českého průmyslu roste"
+  lead="Hrubá přidaná hodnota ve stálých cenách, 2015 = 100"
+  chart="vyvoj-rocne"
+  wide="true"
+  source="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %. Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
 %}
 
 {% include slide.html
@@ -152,6 +164,16 @@ Ostatní obory
   class="slide--side pcp-as-cards pcp-lead-2"
   note="Německo za 2025 obory ještě nezveřejnilo. Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %."
   source="Zdroj: Eurostat nama_10_a64."
+%}
+
+{% include slide.html
+  variant="B"
+  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  lead="Hrubá přidaná hodnota ve stálých cenách, 2015 = 100: Česko do 2025, Německo do 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
+  chart="cz-de-rocne"
+  wide="true"
+  class="pcp-lead-2"
+  source="Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %. Zdroj: Eurostat nama_10_a64."
 %}
 
 {% include slide-section.html

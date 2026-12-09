@@ -101,7 +101,9 @@
             obj: charts.fontSize, names: { ...FS_NAMES, ...charts.fontSizeNames }, keys: Object.keys(charts.fontSize), type: "number" },
         { key: "colors", title: "Farby v grafoch", summary: "Farby skupín <code>C</code>", name: "C",
             obj: charts.colors || {}, names: charts.colorNames || {}, keys: Object.keys(charts.colorNames || {}), type: "color" },
-    ];
+        { key: "options", title: "Prepínače v grafoch", summary: "Zapnúť, vypnúť", name: "options",
+            obj: charts.options || {}, names: charts.optionNames || {}, keys: Object.keys(charts.options || {}), type: "checkbox" },
+    ].filter((j) => j.keys.length);
     for (const j of JS) {
         j.store = `${KEY}-${j.key}:${location.pathname}`;
         j.start = Object.fromEntries(j.keys.map((k) => [k, j.type === "color" ? hex(j.obj[k]) : j.obj[k]]));
@@ -205,10 +207,10 @@
         for (const [key, start] of Object.entries(j.start)) {
             const row = document.createElement("label");
             row.textContent = j.names[key] || key;
-            const input = Object.assign(document.createElement("input"), { type: j.type, step: 1, value: j.edits[key] ?? start });
+            const input = Object.assign(document.createElement("input"), { type: j.type, step: 1, value: j.edits[key] ?? start, checked: j.edits[key] ?? start });
             row.classList.toggle("changed", key in j.edits);
             input.addEventListener("input", () => {
-                const v = j.type === "number" ? +input.value : input.value;
+                const v = j.type === "number" ? +input.value : j.type === "checkbox" ? input.checked : input.value;
                 if (v === start) delete j.edits[key];
                 else j.edits[key] = v;
                 j.obj[key] = v;

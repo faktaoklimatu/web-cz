@@ -2,6 +2,9 @@
   One content slide of the slides layout. Text parameters are Markdown.
 
   title        heading of the slide (required)
+  variant      a letter ("B") makes this slide an alternative to the slide above
+               it: they share one number (8A, 8B) and show one at a time,
+               switched under the slide (slides.js)
   lead         one-line takeaway under the heading
   chart        key of the one chart (the page script draws [data-chart="key"])
   chart-title  bold heading above the chart; chart-note adds a grey remark to it
@@ -28,7 +31,7 @@
 {%- capture cols %}repeat({{ panels | size }}, 1fr){% endcapture %}
 {%- endif %}
 {%- comment %} The panel widths sit on the slide, so the cards below line up with the charts. {% endcomment %}
-<section class="slide{% if include.class %} {{ include.class }}{% endif %}"{% if include.panels or include.cols %} style="--cols: {{ include.cols | default: cols }}"{% endif %}>
+<section class="slide{% if include.class %} {{ include.class }}{% endif %}"{% if include.variant %} data-variant="{{ include.variant }}"{% endif %}{% if include.panels or include.cols %} style="--cols: {{ include.cols | default: cols }}"{% endif %}>
 <h2 class="slide__title">{{ include.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h2>
 {%- if include.lead %}
 <div class="slide__lead">{{ include.lead | markdownify }}</div>
