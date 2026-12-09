@@ -169,7 +169,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 {% include slide.html
   variant="B"
   title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
-  lead="Hrubá přidaná hodnota ve stálých cenách, 2015 = 100: Česko do 2025, Německo do 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
+  lead="Hrubá přidaná hodnota ve stálých cenách, 2015 = 100: Česko do 2025."
   chart="cz-de-rocne"
   wide="true"
   class="pcp-lead-2"
@@ -192,7 +192,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 %}
 
 {% include slide.html
-  title="Čtyři obory potřebují na každé euro přidané hodnoty mnohem víc energie než ostatní"
+  title="Kolik energie potřebuje obor, aby vytvořil euro přidané hodnoty"
   lead="Spotřeba energie na milion eur hrubé přidané hodnoty"
   class="slide--side"
   chart="energie"
