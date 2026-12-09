@@ -28,8 +28,8 @@ C23,"Cement, sklo, keramika",Koks,5
 C23,"Cement, sklo, keramika",Pohonné hmoty,4
 C23,"Cement, sklo, keramika",Černé uhlí,4
 C23,"Cement, sklo, keramika",Ostatní,2
-jadro,Exportní strojírenské jádro,Elektřina,45
-jadro,Exportní strojírenské jádro,Zemní plyn,30
-jadro,Exportní strojírenské jádro,Pohonné hmoty,13
-jadro,Exportní strojírenské jádro,Teplo,9
-jadro,Exportní strojírenské jádro,Ostatní,3
+jadro,Strojírenské exportní jádro,Elektřina,45
+jadro,Strojírenské exportní jádro,Zemní plyn,30
+jadro,Strojírenské exportní jádro,Pohonné hmoty,13
+jadro,Strojírenské exportní jádro,Teplo,9
+jadro,Strojírenské exportní jádro,Ostatní,3

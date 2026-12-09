@@ -22,7 +22,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24,
+  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24, sector: 26,
     steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -49,7 +49,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72 };
+  const OPT = { zebra: true, groupGap: 72, mixGap: 18, billBottom: 50 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -648,11 +648,11 @@
     ["Uhlí a koks", "#3a3a45"],
     ["Koksárenský a vysokopecní plyn", "#8a949c"],
     ["Ostatní ropné produkty", "#9a7350"],
-    ["Teplo", "#8546af"],
+    ["Teplo", "#997bb0"],
     ["Biomasa", "#00aa95"],
-    ["Odpady", "#d3d7db"],
+    ["Odpady", "#f3a65a"],
   ];
-  const DARK_CARRIERS = ["#0d80d8", "#3a3a45", "#9a7350", "#8546af", "#00aa95"];
+  const DARK_CARRIERS = ["#0d80d8", "#3a3a45", "#9a7350", "#997bb0", "#00aa95"];
   const CARRIER_SHORT = { "Zemní plyn": "plyn", "Ostatní ropné produkty": "ropné prod.", "Koksárenský a vysokopecní plyn": "koksárenský plyn" };
 
   // Intensity and main carrier from energie_narocnost (energy use only), the
@@ -792,9 +792,9 @@
     "Uhlí a koks": "#923255",
     "Koksárenský a vysokopecní plyn": "#b98a9b",
     "Ostatní ropné produkty": "#cb435c",
-    "Teplo": "#f3a65a",
+    "Teplo": "#997bb0",
     "Biomasa": "#d1ae7f",
-    "Odpady": "#d3d7db",
+    "Odpady": "#f3a65a",
     "Energetická náročnost": "#8a949c",
   };
   const energyMix = (plain) => async (el) => {
@@ -960,9 +960,9 @@
     { name: "Ropa a pohonné hmoty", color: "#cb435c", parts: ["Ropné suroviny", "LPG a rafinérský plyn", "Pohonné hmoty"] },
     { name: "Zemní plyn", color: "#e57473" },
     { name: "Elektřina", color: "#0994c4" },
-    { name: "Teplo", color: "#f3a65a" },
+    { name: "Teplo", color: "#997bb0" },
     { name: "Biomasa", color: "#d1ae7f" },
-    { name: "Odpady", color: "#d3d7db" },
+    { name: "Odpady", color: "#f3a65a" },
     { name: "Ostatní", color: "#eceef0", stroke: "#c4cad0" },
   ];
   const mixGroup = (zdroj) => MIX.findIndex((c) => (c.parts || [c.name]).includes(zdroj));
@@ -978,22 +978,29 @@
       };
     });
     const { svg, W, H } = canvas(el);
-    // The export core and the other branches each set off by a wider gap.
-    const GAP = 56;
-    const step = (H - 2 * GAP) / data.length;
-    const bw = step * 0.62;
-    const top = (i) => i * step + (i >= 4 ? GAP : 0) + (i >= 5 ? GAP : 0) + (step - bw) / 2;
+    // The four energy-intensive rows OPT.mixGap apart; the export core and the
+    // other branches each after an equal, wider gap that fills the height.
+    const bw = ((H - 112) / data.length) * 0.62;
+    const wide = (H - 6 * bw - 3 * OPT.mixGap) / 2;
+    const top = (i) => (i < 4 ? i * (bw + OPT.mixGap) : 4 * bw + 3 * OPT.mixGap + (i - 3) * wide + (i - 4) * bw);
     const x = d3.scaleLinear().domain([0, 100]).range([LW, W - 10]);
+    const notes = chartNotes(el);
     data.forEach((d, i) => {
       const y = top(i), cy = y + bw / 2;
-      txt(svg, 0, cy, d.name);
+      txt(svg, 0, cy, d.name, { size: FS.sector, bold: true });
+      // The other branches: a grey bar with the slide's note (chart-notes "ostatni") in it.
       if (!d.parts.length) {
-        svg.append("rect").attr("x", x(0)).attr("y", y).attr("width", x(100) - x(0)).attr("height", bw)
-          .attr("fill", "none").attr("stroke", C.light).attr("stroke-width", 1.5);
+        rect(svg, x(0), x(100), y, bw, "#dfe2e5");
+        const lines = richWrap(svg, notes.ostatni || "", x(100) - x(0) - 48, FS.small);
+        const lh = FS.small * 1.3;
+        lines.forEach((line, j) => txt(svg, x(0) + 24, cy + (j - (lines.length - 1) / 2) * lh, line, { size: FS.small }));
         return;
       }
+      // Coal, coke and coke-oven gases as one segment; the other carriers each their own.
+      const parts = d3.groups(d.parts, (p) => (p.k === 0 ? "coal" : p.zdroj))
+        .map(([, ps]) => ({ zdroj: ps.length > 1 ? MIX[0].name : ps[0].zdroj, k: ps[0].k, v: d3.sum(ps, (p) => p.v) }));
       let acc = 0;
-      d.parts.forEach((p) => {
+      parts.forEach((p) => {
         const c = MIX[p.k];
         rect(svg, x(acc), x(acc + p.v), y, bw, c.color).attr("stroke", "white").attr("stroke-width", 2)
           .call(hover, () => `<strong>${d.name}</strong><br>${p.zdroj}: ${pct(p.v)}`);
@@ -1184,13 +1191,13 @@
     }));
     const { svg, W, H } = canvas(el);
     legend(svg, BILL.map(([label, color]) => ({ label, color })), 0, 14, { size: FS.small });
-    const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H]).paddingInner(0.35);
+    const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H - OPT.billBottom]).paddingInner(0.35);
     const bw = y.bandwidth();
     // The label column as wide as its longest line.
     const labels = data.map((d, i) => {
       const cy = y(i) + bw / 2;
       const lh = FS.small * 1.4;
-      const name = txt(svg, 0, d.note ? cy - lh / 2 : cy, d.name, { bold: true });
+      const name = txt(svg, 0, d.note ? cy - lh / 2 : cy, d.name, { bold: true, size: FS.sector });
       const note = d.note && txt(svg, 0, cy + lh / 2, d.note, { size: FS.small });
       return Math.max(name.node().getComputedTextLength(), note ? note.node().getComputedTextLength() : 0);
     });
@@ -1414,11 +1421,12 @@
   // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
-    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami" },
+    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami",
+      mixGap: "13: medzera medzi náročnými obormi", billBottom: "15: odsadenie grafu od spodu" },
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
-      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)", coverNote: "1: otázky pri šípkach" },
+      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)", coverNote: "1: otázky pri šípkach", sector: "13, 15: názvy oborov" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
   };
 })();

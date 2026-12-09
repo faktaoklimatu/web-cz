@@ -238,18 +238,12 @@ Co je energetická náročnost
 %}
 
 {% include slide.html
-  title="Každý náročný obor potřebuje jiné řešení"
-  chart-title="Skladba užité energie podle zdroje"
-  chart-note="(% užití energie, 2023)"
+  title="Každý obor potřebuje jiný mix energií"
+  lead="Skladba spotřebované energie podle paliva"
   class="slide--side"
   chart="mix-paliv"
-  cards="
-Exportní strojírenské jádro
-: Obory strojírenského exportního jádra mají podobný energetický mix: zhruba polovinu tvoří elektřina, necelou třetinu zemní plyn. Zbytek jsou hlavně pohonné hmoty do firemních vozidel a strojů a teplo.
-
-Ostatní obory
-: Energetický mix ostatních oborů se navzájem liší – dřevozpracující podniky topí hlavně dřevem, tiskárny a textilky plynem.
-"
+  chart-notes="ostatni: Energetický mix ostatních oborů se navzájem liší – dřevozpracující podniky topí hlavně dřevem, tiskárny a textilky plynem."
+  cards="Obory strojírenského exportního jádra mají podobný energetický mix: zhruba polovinu tvoří elektřina, necelou třetinu zemní plyn. Zbytek jsou hlavně pohonné hmoty do firemních vozidel a strojů a teplo."
   note="Data jsou za rok 2023 a zahrnují tedy i Liberty Ostrava, která v prosinci 2023 zastavila výrobu."
   source="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Zdroj: Eurostat env_ac_pefasu (2023)"
 %}
