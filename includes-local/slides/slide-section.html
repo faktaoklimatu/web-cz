@@ -1,11 +1,11 @@
 {%- comment -%}
-  Section divider of the slides layout: a letter in a circle and the
-  section's heading. Text parameters are Markdown.
+  Section divider of the slides layout: the section's question with its
+  letter in a circle above it, and the answer under it. Text parameters are
+  Markdown.
 
-  letter    A, B, … shown in the circle
-  title     heading (required)
-  subtitle  bold line under it
-  tagline   plain line under that
+  letter    1, 2, A, … shown in the circle
+  title     the question (required)
+  subtitle  the answer, one or more paragraphs
   notes     speaker notes, a toggle under the slide
 {%- endcomment -%}
 <section class="slide slide--section">
@@ -13,9 +13,6 @@
 <h2>{{ include.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h2>
 {%- if include.subtitle %}
 <div class="slide__subtitle">{{ include.subtitle | markdownify }}</div>
-{%- endif %}
-{%- if include.tagline %}
-<div class="slide__tagline">{{ include.tagline | markdownify }}</div>
 {%- endif %}
 </section>
 {% include slide-notes.html notes=include.notes %}

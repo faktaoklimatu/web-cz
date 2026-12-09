@@ -464,30 +464,35 @@ $c-slide-section: #1f5264;
 }
 
 // Section divider: a letter in a circle and the section's question, flush left.
+// The question a quarter of the way down (three quarters of the height above
+// the foot), its letter as an eyebrow, the answer under it.
 .slide--section {
     align-items: flex-start;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-top: u(170);
     padding-left: u($margin);
     padding-right: u($margin);
     text-align: left;
     background: $c-slide-tint;
     color: $c-slide-section;
 
+    // The circle grows with the font size.
     .slide__letter {
-        width: u(144);
-        height: u(144);
+        width: 1.75em;
+        height: 1.75em;
         border-radius: 50%;
         background: $c-slide-section;
         color: white;
         font-family: "Inter", system-ui, sans-serif;
-        font-size: u(80);
+        font-size: u(32);
         font-weight: 700;
-        line-height: u(144);
+        line-height: 1.75em;
         text-align: center;
     }
 
     h2 {
-        margin: u(56) 0 0;
+        max-width: cols(10);
+        margin: u(32) 0 0;
         font-family: "Inter", system-ui, sans-serif;
         font-size: u(88);
         font-weight: 700;
@@ -496,16 +501,16 @@ $c-slide-section: #1f5264;
     }
 
     .slide__subtitle {
-        margin-top: u(24);
+        max-width: cols(10);
+        margin-top: u(40);
         font-family: "Inter", system-ui, sans-serif;
         font-size: u(44);
-        font-weight: 700;
-    }
+        font-weight: 400;
+        line-height: 1.35;
 
-    .slide__tagline {
-        margin-top: u(16);
-        font-size: u(36);
-        color: $c-slide-text;
+        p + p {
+            margin-top: u(24);
+        }
     }
 }
 

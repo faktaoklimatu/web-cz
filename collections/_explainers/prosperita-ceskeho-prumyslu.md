@@ -98,8 +98,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 {% include slide-section.html
   letter="1"
   title="Jak se českému průmyslu daří?"
-  subtitle="Většina oborů roste – a rychleji než v Německu. Ale ne všechny: průmysl není jeden."
-  tagline="21 % hrubé přidané hodnoty Česka · 1,3 mil. zaměstnanců · 18 sledovaných oborů"
+  subtitle="Průmysl je ve skutečnosti mozaika oborů a každý z nich řeší odlišnou situaci. Většina oborů v českém průmyslu roste rychleji než v německém."
 %}
 
 {% include slide.html
@@ -179,7 +178,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 {% include slide-section.html
   letter="2"
   title="Kolik obory platí za energii?"
-  subtitle="Většina do 5 % svých nákladů. Výrazně víc jen hutě, chemie a výroba cementu, skla a keramiky."
+  subtitle="Většina oborů platí za energie do 5 % nákladů a řádově významnější náklad jsou další suroviny nebo mzdy. Výrazně více nákladů stojí energie jen pro hutě, chemický průmysl a výrobu cementu, skla a keramiky."
 %}
 
 {% include slide.html
