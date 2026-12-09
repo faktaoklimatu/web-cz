@@ -110,7 +110,7 @@ Elektroauto by ETS2 nezatížilo, protože elektřina spadá pod stávající sy
 
 ## Kdo by potřeboval pomoc s vytápěním?
 
-Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 240 tisíc domácností, většinou ve třech skupinách:** rodinné domy na plyn (asi 85 tisíc), rodinné domy na uhlí (asi 65 tisíc) a byty s plynovým kotlem nebo na teple z menší výtopny (asi 55 tisíc). **Víc než polovina z nich (56 %) jsou domácnosti s důchodcem.**
+Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 240 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 85 tisíc), rodinné domy na uhlí (asi 65 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (56 %) jsou domácnosti s důchodcem.**
 
 **Zranitelnost posuzujeme podle vytápění, ne podle dopravy.** Topit se musí a domácnost je v krátké době odkázaná na kotel, který má. Výměna stojí desítky až stovky tisíc korun. Doprava zatěžuje rozpočty méně a nerovnoměrně: auto má jen asi 56 % zranitelných domácností, ale dvě třetiny všech domácností, a zdražení tankování se dá zčásti omezit tím, že člověk jezdí méně. Dopravní chudoba je skutečná, hlavně na venkově, potřebuje ale jiné nástroje (veřejnou dopravu, sdílení, příspěvky na dojíždění). Proto ji rozebíráme zvlášť v rámečku o dopravě výše.
 
@@ -138,7 +138,7 @@ U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW u�
 
 {% include includes-local/ets2-blog/typove-domacnosti.html %}
 
-Kartičky výše ukazují tři nejčastější typy zranitelných domácností; čtvrtou, menší skupinou jsou byty na teple z menší výtopny (asi 30 tisíc). Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 220 tisíc, zranitelný je ale skoro každý třetí. Domů na plyn je čtyřikrát víc a zranitelný je zhruba každý desátý, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen asi 7 tisíc, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
+Kartičky výše ukazují tři typické zranitelné domácnosti; byty na teple z menší výtopny rozebíráme v odstavci o dálkovém teple výše. Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 220 tisíc, zranitelný je ale skoro každý třetí. Domů na plyn je čtyřikrát víc a zranitelný je zhruba každý desátý, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen asi 7 tisíc, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
 
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
 {% include includes-local/chart-panel.html
