@@ -29,7 +29,7 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Domácnostem, které na výměnu topení nemají, by pomohla dočasná měsíční platba podle toho, čím topí:** 500 Kč pro rodinný dům s kotlem na uhlí nebo dřevo, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny. Byla by to most do doby, než se k domácnostem dostane výměna zdroje nebo zateplení: od roku 2030 by klesala a po roce 2032 skončila. Platba by nepodléhala exekuci a nezapočítávala by se do příjmu pro jiné dávky.
+- **Domácnostem, které na výměnu topení nemají, by pomohla dočasná měsíční platba podle toho, čím topí:** 500 Kč pro rodinný dům s kotlem na uhlí nebo dřevo, 490 Kč na plyn, 340 Kč pro byt s plynovým kotlem a 290 Kč pro byt na teple z menší výtopny, z uhelné výtopny 540 Kč. Byla by to most do doby, než se k domácnostem dostane výměna zdroje nebo zateplení: od roku 2030 by klesala a po roce 2032 skončila. Platba by nepodléhala exekuci a nezapočítávala by se do příjmu pro jiné dávky.
 - **Platba by motivaci k přechodu nesnížila.** Je to pevná částka, takže každá ušetřená tuna uhlí nebo kubík plynu by se domácnosti vyplatila stejně jako bez ní a cenový signál ETS2 by zůstal. Postupně by klesala, takže domácnost ví, že se vyplatí zdroj vyměnit. A nárok by se řídil tím, čím domácnost topila při zavedení ETS2 v roce 2028, takže po výměně kotle by platbu neztratila.
 - **Za roky 2028–2032 by stála asi 11 miliard korun a dostalo by ji asi 1,1 milionu domácností s nízkými příjmy, zhruba 2,7 milionu lidí.** Je to zlomek výnosu z povolenek za stejné období (zhruba 155 miliard). Typické zranitelné domácnosti by platba v prvních letech pokryla asi tři čtvrtiny zdražení topení (77 %), za celé období asi 59 %. Domům, které zůstanou u uhlí, by vyrovnala méně, v prvním roce asi 44 %.[^typ]
 - **Těžší než najít peníze je doručit je.** Stát neví, čím kdo topí, ani kdo s kým žije. Navrhujeme proto tři cesty: přidat platbu k dávkám na bydlení, vyplácet ji s důchodem a ostatním nabídnout jednoduchou žádost, se kterou pomohou obce.
@@ -45,7 +45,7 @@ perex: |
 
 ETS2 by domácnostem zdražilo vytápění hned od roku 2028, výměna kotle nebo zateplení ale trvá roky. **Pomohou jim proto dvě věci: dlouhodobě investice do výměny zdrojů a renovací, které odstraní příčinu, a krátkodobě most, který jim pomůže platit vyšší účty, než se k nim investice dostanou.** Na potřebu chránit zranitelné domácnosti při přechodu upozorňuje i Evropská komise,[^ek-chudoba] a [nařízení o Sociálním klimatickém fondu](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0955) proto státům na přechodné období dovoluje vyplácet dočasné přímé platby.
 
-**Navrhujeme proto dočasnou měsíční platbu** domácnostem s nízkými příjmy podle toho, čím topí, od 300 do 500 Kč. Za roky 2028–2032 by stála asi 11 miliard korun, zlomek výnosu povolenek. Jak by vypadala, jak ji doručit a jak zaplatit, popisujeme [níže](#jaká-je-rozumná-cesta-pro-česko).
+**Navrhujeme proto dočasnou měsíční platbu** domácnostem s nízkými příjmy podle toho, čím topí, od 290 do 540 Kč. Za roky 2028–2032 by stála asi 11 miliard korun, zlomek výnosu povolenek. Jak by vypadala, jak ji doručit a jak zaplatit, popisujeme [níže](#jaká-je-rozumná-cesta-pro-česko).
 
 ## Co zatím obsahuje český plán?
 
@@ -181,7 +181,7 @@ Zdroje: [Klimabonusgesetz](https://gesetzefinden.at/bundesrecht/bundesgesetze/kl
 | | plyn | tuhá paliva | teplo ze zdroje v ETS2 |
 |---|---|---|---|
 | rodinný dům | 490 Kč | 500 Kč | – |
-| byt | 340 Kč | – | 300 Kč |
+| byt | 340 Kč | – | 290 Kč, z uhelné výtopny 540 Kč |
 {: .table .tabulka-vlevo}
 
 Částky jsou měsíční. U plynu a tepla odpovídají průměrnému zdražení hlavního zdroje vytápění zranitelných domácností v dané skupině, u tuhých paliv je to jednotná částka (víc níže). Benzín a naftu platba nevyrovnává. Kdyby o platbu požádali všichni oprávnění, stála by v plné výši 4,7 mld. Kč ročně, dostalo by ji 82 % zranitelných domácností a typické zranitelné domácnosti by pokryla 77 % zdražení vytápění. Skutečný náklad bude nižší, protože část oprávněných, kterým platba nepřijde automaticky s důchodem, o ni nepožádá; o stejnou část bude ale nižší i pomoc. **Platba by se řídila jen hlavním zdrojem vytápění**, protože ten jde doložit. Zbylých 18 % zranitelných (asi 44 tisíc) by proto nedostalo nic. Většina z nich topí hlavně elektřinou nebo teplem z velké teplárny a ETS2 by jim zdražilo jen plyn nebo uhlí, které používají vedle hlavního zdroje, například na vaření, ohřev vody nebo přitápění. Asi 13 tisíc topí zakázaným kotlem (víc níže).[^silc]
@@ -198,7 +198,7 @@ Platbu by stát doplnil do Sociálního klimatického plánu a navýšení zapla
 
 **Proč platbu nedostanou byty na teple z velkých tepláren?** Velké teplárny jsou v systému povolenek od roku 2005,[^eu-ets] ETS2 by jejich teplo nezdražilo. Jejich zákazníci sice povolenky v ceně tepla platí už dnes, teplárny ale část povolenek pro teplo domácnostem dostávají zdarma.[^teplo-povolenky] Nařízení o fondu navíc přímou podporu příjmu omezuje na přímý dopad ETS2,[^skf] takže by ji celou musel platit stát. Domácnostem na teple z velkých tepláren lépe pomohou dávky na bydlení a renovace bytových domů, se kterými plán počítá. Odchod samotných tepláren od uhlí navíc podporují desítky miliard z Modernizačního fondu ([program HEAT](https://sfzp.gov.cz/dotace-a-pujcky/modernizacni-fond/)), což jejich zákazníky ochrání před dalším zdražováním povolenek ETS1.
 
-**Byty na teple z menších výtopen** si zdroj samy vyměnit nemohou, o něm rozhoduje provozovatel výtopny. Platba by pro ně byla mostem přes cenový šok při zavedení ETS2, ne k výměně vlastního kotle. Pevná částka přitom zachovává důvod šetřit teplem. Zdroj tepla by potvrdil jeho dodavatel. Dlouhodobě je chrání dávky na bydlení, které počítají se skutečnými náklady na bydlení, a zateplení domu.
+**Byty na teple z menších výtopen** si zdroj samy vyměnit nemohou, o něm rozhoduje provozovatel výtopny. Platba by pro ně byla mostem přes cenový šok při zavedení ETS2, ne k výměně vlastního kotle. Pevná částka přitom zachovává důvod šetřit teplem. Zdroj tepla by potvrdil jeho dodavatel. **Částka by se řídila tím, čím výtopna topí.** Uhelná výtopna vypouští na každý gigajoule tepla asi dvakrát víc CO₂ než plynová, a ETS2 by její teplo zdražilo zhruba dvakrát víc. Byty na teple z výtopny, která topí aspoň z poloviny uhlím, by proto dostaly 540 Kč, ostatní 290 Kč. Palivo každé výtopny hlásí její provozovatel Energetickému regulačnímu úřadu, takže domácnost nemusí nic dokládat. Jde o 53 míst dodávky se 4 % tepla z malých zdrojů. Výtopny, které topí hlavně biomasou, by ETS2 zdražilo asi o 20 Kč měsíčně, platbu proto nedostanou.[^eru-pasma] Dlouhodobě je chrání dávky na bydlení, které počítají se skutečnými náklady na bydlení, a zateplení domu.
 
 **Navrhujeme tři kanály podle toho, co už stát o domácnosti ví:**
 
@@ -319,7 +319,7 @@ Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje 
 | | Návrh PAQ a CVF | Náš návrh |
 |---|---|---|
 | Kdo dostane peníze | každý pracující a důchodce | domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny |
-| Kolik měsíčně | 100 Kč na pracujícího; důchodcům od roku 2029 automatická valorizace | 300–500 Kč na domácnost podle paliva |
+| Kolik měsíčně | 100 Kč na pracujícího; důchodcům od roku 2029 automatická valorizace | 290–540 Kč na domácnost podle paliva |
 | Nové výdaje | 7,6 mld. Kč každý rok, za roky 2028–2032 asi 38 mld. Kč (valorizace přijde i bez návrhu) | 4,7 mld. Kč v roce 2028, pak klesá; za roky 2028–2032 asi 11 mld. Kč |
 | Zranitelná domácnost dostane v průměru (2028) | asi 150 Kč, na uhlí 100 Kč (od roku 2029 s valorizací asi 290 a 260 Kč) | asi 360 Kč, na uhlí 410 Kč |
 {: .table .tabulka-vlevo}
@@ -368,6 +368,8 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^zakaz-kotlu]: Zákon č. 201/2012 Sb., o ochraně ovzduší; pokuta až 50 tisíc Kč, i opakovaně. Počet podle [MŽP (květen 2024)](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf), ke kontrolám [sdělení MŽP (listopad 2025)](https://mzp.gov.cz/system/files/2025-11/OOO-Sdeleni_kontrola_kotlu-20251107.pdf).
 
 [^zakaz-odhad]: V roce 2022 topilo 316 tisíc kotlů 1. a 2. třídy, z toho 196 tisíc prohořívacích a 120 tisíc odhořívacích ([Lyčka, TZB-info 2023](https://vytapeni.tzb-info.cz/vytapime-pevnymi-palivy/25102-kolik-malych-kotlu-na-pevna-paliva-vytapi-nase-domacnosti)), k zákazu v září 2024 asi 150 tisíc (MŽP). Předpokládáme, že obou typů ubylo stejně, a na uhlí a biomasu je dělíme podle paliva u daného typu kotle: asi 58 tisíc zakázaných kotlů na uhlí (18 % ze všech) a 92 tisíc na biomasu (26 % ze všech). Předpokládáme také, že zakázané kotle mají chudší domácnosti stejně často jako ostatní. Podle šetření ČSÚ ENERGO 2021 je to tak: ruční kotel na tuhá paliva pořízený před rokem 2014 (od té doby se smějí prodávat jen kotle 3. třídy a vyšší) má 52 % domácností s kotlem ve spodních třech desetinách podle příjmu a 48 % ostatních. Novější odhady počtu zakázaných kotlů: asi 100 tisíc ([oEnergetice, květen 2026](https://oenergetice.cz/energetika-v-cr/cesi-dal-pouzivaji-100000-starych-kotlu-v-lete-podle-vyrobcu-vymeny-zrychli)) a 140–150 tisíc jako hlavní zdroj vytápění ([oEnergetice, duben 2026](https://oenergetice.cz/teplarenstvi/k-vymene-stale-zbyva-az-150-tisic-kotlu-firmy-cekaji-napor-po-lete)), oba podle výrobců a asociací.
+
+[^eru-pasma]: [ERÚ, Výsledné ceny tepelné energie 2024](https://eru.gov.cz/vysledne-ceny-tepelne-energie-v-cr-2024), podíl paliv a výkon cenových lokalit; zdroje do 20 MW. Emise na GJ dodaného tepla: plynové a smíšené výtopny asi 72 kg CO₂, uhelné asi 135 kg, výtopny hlavně na biomase asi 5 kg. Částka pásma je průměrné zdražení tepla zranitelných domácností přepočtené poměrem emisí; výpočet Fakt o klimatu.
 
 [^kotle]: ČSÚ ENERGO 2021, výpočet Fakt o klimatu: z asi 620 tisíc domácností s kotlem na tuhá paliva pálí 33 % uhlí i biomasu, 19 % jen uhlí a 44 % jen biomasu. Uhlí pálí i 80 % domácností s automatickým kotlem a 31 % se zplyňovacím. Odhad počtu kotlů podle typu: [Lyčka, TZB-info 2023](https://vytapeni.tzb-info.cz/vytapime-pevnymi-palivy/25102-kolik-malych-kotlu-na-pevna-paliva-vytapi-nase-domacnosti).
 
