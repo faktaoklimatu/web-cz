@@ -115,5 +115,8 @@ $red: #f4465b;
 // Slides 8 and 9: a two-line lead box on both, so their charts start at the same height.
 .slide.pcp-lead-2 .slide__lead { min-height: 2lh; }
 
+// Slides 8B and 9B: more room between the small multiples and the source line.
+.pcp-multiples > .slide__body { margin-bottom: s.u(40); }
+
 // Slide 14: the chart 750 px tall, the rest of the slide room below it.
 .slide__body > .slide-chart[data-chart="ceny-energie"] { flex: none; height: s.u(750); }

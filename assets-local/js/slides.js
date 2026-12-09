@@ -53,26 +53,30 @@
 
     let current = 0;
 
-    // A slide is HTML with charts in it, so the file is the slide itself:
-    // html-to-image copies it with its computed styles into an SVG
-    // (foreignObject), and draws that onto a canvas for the PNG.
-    const HTML_TO_IMAGE = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
-    let htmlToImageLoaded;
-    function htmlToImageLib() {
-        htmlToImageLoaded = htmlToImageLoaded || new Promise((resolve, reject) => {
+    // PNG: html-to-image copies the slide with its computed styles into an
+    // SVG foreignObject and draws that onto a canvas. SVG: slides-svg.js
+    // rebuilds the slide as plain vectors and text, which Illustrator reads.
+    const scripts = {};
+    function loadScript(src, global) {
+        scripts[src] = scripts[src] || new Promise((resolve, reject) => {
             const script = document.createElement("script");
-            script.src = HTML_TO_IMAGE;
-            script.onload = () => resolve(window.htmlToImage);
+            script.src = src;
+            script.onload = () => resolve(window[global]);
             script.onerror = reject;
             document.head.appendChild(script);
         });
-        return htmlToImageLoaded;
+        return scripts[src];
     }
 
     async function download(slide, format) {
-        const lib = await htmlToImageLib();
-        const options = { pixelRatio: 1920 / slide.offsetWidth, backgroundColor: "white" };
-        const url = format === "png" ? await lib.toPng(slide, options) : await lib.toSvg(slide, options);
+        let url;
+        if (format === "png") {
+            const lib = await loadScript("https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js", "htmlToImage");
+            url = await lib.toPng(slide, { pixelRatio: 1920 / slide.offsetWidth, backgroundColor: "white" });
+        } else {
+            const toSvg = await loadScript("/assets-local/js/slides-svg.js", "slideToSvg");
+            url = URL.createObjectURL(new Blob([await toSvg(slide)], { type: "image/svg+xml" }));
+        }
         const link = document.createElement("a");
         const slug = location.pathname.split("/").filter(Boolean).pop() || "snimek";
         link.download = `${slug.replace(/\.html$/, "")}-${slide.dataset.number}.${format}`;

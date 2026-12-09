@@ -48,7 +48,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true };
+  const OPT = { zebra: true, groupGap: 72 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -435,7 +435,7 @@
   };
 
   // Slides 8B and 9B: slide 8's branches as small multiples, value added
-  // 2015 = 100, in four columns – the export core (two), the energy-intensive
+  // as change against 2015 (an index 2015 = 100, labelled −50 %, 0 %, +50 %), in four columns – the export core (two), the energy-intensive
   // branches, the rest; with o.de Germany's line under Czechia's (9A's colours).
   async function changePanels(el, o = {}) {
     const byBranch = d3.group(await sheet("hph_rocne_docasne"), (d) => d.nace, (d) => d.zeme);
@@ -447,12 +447,13 @@
     const core = of("core");
     const columns = [core.slice(0, 4), core.slice(4), of("energy"), of("other")];
     const { svg, W, H } = canvas(el);
-    const left = 56;
+    const left = 76;
     const headH = 44;
     const titleH = 30;
     const axisH = 30;
-    const colW = (W - left) / 4;
-    const pw = colW - 36;
+    // The export core's two columns 36 apart, the groups OPT.groupGap apart.
+    const pw = (W - left - 36 - 2 * OPT.groupGap) / 4;
+    const colX = [0, pw + 36, 2 * pw + 36 + OPT.groupGap, 3 * pw + 36 + 2 * OPT.groupGap].map((v) => left + v);
     const rowH = (H - headH - axisH) / 4;
     const ph = rowH - titleH - 8;
     const x = d3.scaleLinear().domain([2015, 2025]).range([0, pw]);
@@ -461,19 +462,19 @@
     const end = (s) => sgn(s.at(-1).v - 100) + " %";
     [[0, "core"], [2, "energy"], [3, "other"]].forEach(([c, key]) => {
       const b = GROUPS[GROUP_KEYS.indexOf(key)];
-      txt(svg, left + c * colW, headH / 2 - 6, b.label, { bold: true, size: FS.label + 3,
+      txt(svg, colX[c], headH / 2 - 6, b.label, { bold: true, size: FS.label + 3,
         color: key === "other" ? C.grey : o.de ? C.text : b.color });
     });
     columns.forEach((col, c) => col.forEach((d, r) => {
       const grey = group(d.nace) === "other";
       const czColor = o.de ? CZ_DE.cz : groupColor(d.nace);
-      const g = svg.append("g").attr("transform", `translate(${left + c * colW},${headH + r * rowH + titleH})`);
+      const g = svg.append("g").attr("transform", `translate(${colX[c]},${headH + r * rowH + titleH})`);
       txt(g, 0, -titleH / 2, d.name, { color: grey ? C.grey : C.text });
       txt(g, pw, -titleH / 2, o.de ? [[end(d.cz), { color: CZ_DE.cz }], ["  "], [end(d.de), { color: CZ_DE.de }]] : end(d.cz),
         { anchor: "end", bold: true, size: FS.value, color: grey && !o.de ? C.grey : czColor });
       [50, 100, 150].forEach((t) => {
         hline(g, y(t), 0, pw, { color: t === 100 ? C.light : C.grid, width: t === 100 ? 2 : 1 });
-        if (c === 0) txt(g, -10, y(t), fmt(t), { anchor: "end", size: FS.tick, color: C.grey });
+        if (c === 0) txt(g, -10, y(t), sgn(t - 100) + " %", { anchor: "end", size: FS.tick, color: C.grey });
       });
       if (r === col.length - 1) [[2015, "start"], [2020, "middle"], [2025, "end"]]
         .forEach(([t, anchor]) => txt(g, x(t), ph + 22, String(t), { anchor, size: FS.tick, color: C.grey }));
@@ -531,19 +532,33 @@
         ["Elektrická", "zařízení"].forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
       }
     });
-    sideLegend(el, GROUPS);
+    // The groups as dots, named in their colours; below, what the size means.
+    const groups = GROUPS.map((b, k) => ({ label: b.label, color: b.color, kind: "dot", textColor: GROUP_KEYS[k] === "other" ? C.grey : b.color }));
+    const sizes = [100, 500];
+    sideLegend(el, groups, r(sizes[1]) * 2 + 70, (svg, y0) => {
+      txt(svg, 0, y0, "Velikost kruhu: hrubá přidaná hodnota", { size: FS.legend });
+      const base = y0 + 24 + r(sizes[1]) * 2;
+      sizes.forEach((v) => {
+        svg.append("circle").attr("cx", r(sizes[1])).attr("cy", base - r(v)).attr("r", r(v))
+          .attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.5);
+        hline(svg, base - 2 * r(v), r(sizes[1]), r(sizes[1]) * 2 + 24, { color: C.grey, width: 1 });
+        txt(svg, r(sizes[1]) * 2 + 32, base - 2 * r(v), fmt(v) + " mld. Kč", { size: FS.small, color: C.grey });
+      });
+    });
   };
 
-  // A legend under the slide's side text (.slide__cards), in design px like the charts.
-  function sideLegend(el, items) {
+  // A legend under the slide's side text (.slide__cards), in design px like
+  // the charts; `more` draws below the items, in `extra` px of height.
+  function sideLegend(el, items, extra = 0, more = null) {
     const box = el.closest(".slide").querySelector(".slide__cards");
     box.querySelector(".pcp-legend")?.remove();
     const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
     const lh = FS.legend * 1.55;
     const svg = d3.select(box).append("svg").attr("class", "pcp-legend")
-      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(items.length * lh)}`).attr("width", "100%")
+      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(items.length * lh + extra)}`).attr("width", "100%")
       .attr("font-family", FoKTheme.font).attr("fill", C.text);
     legend(svg, items, 0, lh / 2, { vertical: true, lineHeight: lh });
+    if (more) more(svg, items.length * lh + 20);
   }
 
   // 6 — energy intensity and main energy carrier
@@ -1253,7 +1268,8 @@
   // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
-    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok" },
+    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami" },
+    styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
       steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
