@@ -1,4 +1,4 @@
 pravidlo,popisek,naklad_mld,naklad_obdobi_mld,k_zranitelnym_pct,nedostalo_pct,vyrovnano_pct,vyrovnano_obdobi_pct,vyrovnano_2032_pct,zatez_tis,zatez_obdobi_tis,zatez_2032_tis,pokryti_pct,pokryti_obdobi_pct,typ_pct,typ_obdobi_pct,typ_2032_pct,typ_duch_obdobi_pct,naklad_2032_mld
 davky_bydleni,Jen příjemcům dávek na bydlení,1.6,8,18,83,12,12,12,201,201,201,17,17,0,0,0,0,1.6
 paq_balik,Návrh PAQ a CVF,7.6,37.8,6,50,20,38,43,170,113,99,26,46,0,37,46,48,7.6
-pal_vlastni_teplo,Náš návrh,5,12.4,26,19,65,54,32,59,77,123,77,59,92,68,34,81,0.6
+pal_vlastni_teplo,Náš návrh,4.7,11.3,22,18,56,47,30,73,89,128,63,50,77,59,33,73,0.5
