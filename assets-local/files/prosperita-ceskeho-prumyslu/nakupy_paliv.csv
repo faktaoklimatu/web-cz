@@ -1,0 +1,36 @@
+nace,obor,palivo,mld_kc
+C24,Hutě a slévárny,Uhlí a koks,16.4
+C24,Hutě a slévárny,Ropné produkty,1.6
+C24,Hutě a slévárny,Zemní plyn,5.6
+C24,Hutě a slévárny,Elektřina,8.6
+C24,Hutě a slévárny,Teplo,0.4
+C20,Chemikálie a rafinerie,Uhlí a koks,2.6
+C20,Chemikálie a rafinerie,Ropné produkty,9.6
+C20,Chemikálie a rafinerie,Zemní plyn,6.4
+C20,Chemikálie a rafinerie,Elektřina,10.9
+C20,Chemikálie a rafinerie,Teplo,3.4
+C17,Papír,Uhlí a koks,0
+C17,Papír,Ropné produkty,0.5
+C17,Papír,Zemní plyn,3.0
+C17,Papír,Elektřina,1.5
+C17,Papír,Teplo,0.1
+C23,"Cement, sklo, keramika",Uhlí a koks,0.5
+C23,"Cement, sklo, keramika",Ropné produkty,3.7
+C23,"Cement, sklo, keramika",Zemní plyn,9.7
+C23,"Cement, sklo, keramika",Elektřina,5.0
+C23,"Cement, sklo, keramika",Teplo,0.3
+C16,Dřevo,Uhlí a koks,0
+C16,Dřevo,Ropné produkty,1.3
+C16,Dřevo,Zemní plyn,0.7
+C16,Dřevo,Elektřina,1.8
+C16,Dřevo,Teplo,0.1
+C10-12,Potraviny a nápoje,Uhlí a koks,0
+C10-12,Potraviny a nápoje,Ropné produkty,3.2
+C10-12,Potraviny a nápoje,Zemní plyn,7.0
+C10-12,Potraviny a nápoje,Elektřina,7.9
+C10-12,Potraviny a nápoje,Teplo,1.6
+C-export,Exportní jádro,Uhlí a koks,0.1
+C-export,Exportní jádro,Ropné produkty,7.1
+C-export,Exportní jádro,Zemní plyn,13.2
+C-export,Exportní jádro,Elektřina,24.7
+C-export,Exportní jádro,Teplo,3.0

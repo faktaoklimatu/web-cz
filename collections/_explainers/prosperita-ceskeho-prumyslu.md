@@ -272,9 +272,9 @@ elektrina: **Elektřinu zdražuje hlavně plyn.**|**Povolenka** tvoří asi čtv
 
 {% include slide.html
   title="Kolik platí odvětví za energie – podle paliva"
-  lead="Nákupy paliv a energie, mld. Kč (mezispotřeba 2024). Šest energeticky nejnáročnějších oborů."
+  lead="Nákupy paliv a energie (2024). Šest energeticky nejnáročnějších oborů a exportní jádro."
   chart="nakupy-paliv"
-  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), výpočet FoK. U chemie a rafinerií bez ropy a petrochemických surovin (odhad poměrem z Eurostat env_ac_pefasu 2023)."
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní výpočet. Nezahrnuje biomasu ani odpady jako palivo."
 %}
 
 {% include slide-section.html

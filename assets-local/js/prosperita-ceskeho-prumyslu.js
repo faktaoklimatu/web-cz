@@ -12,8 +12,9 @@
 // one to one. Exceptions: hph_zmena_docasne.csv and hph_rocne_docasne.csv
 // (Eurostat nama_10_a64, B1G, CLV15_MEUR, until Kuba's export has them), registry_installations.csv (his out/), kraje.json and
 // ocel_typy.csv (an estimate from Slide-ocel.md of the Průmysl chat, to be verified),
-// ceny_energie_docasne.csv and nakupy_paliv_docasne.csv (read off Ondráš's draft
-// of 8. 12.; small segments and the allowance in electricity measured off the image).
+// ceny_energie_docasne.csv (read off Ondráš's draft of 8. 12.; small segments
+// and the allowance in electricity measured off the image). nakupy_paliv.csv:
+// ČSÚ SUT 2024 (semidefinitivní), CZ-CPA3 supply-use table, own computation.
 (function () {
   "use strict";
 
@@ -1100,11 +1101,11 @@
   const fuelWord = (s, k) => [s, { bold: true, color: BILL[k][1] }];
   const BILL_NOTE = {
     C24: [["Zhruba polovinu účtu tvoří "], fuelWord("uhlí a koks", 0), ["."]],
-    "C19-20": [["Hlavně "], fuelWord("elektřina", 3), [" a "], fuelWord("ropné produkty", 1), [", ropa jako surovina tu není."]],
+    C20: [["Hlavně "], fuelWord("elektřina", 3), [" a "], fuelWord("ropné produkty", 1), [", bez ropy jako suroviny."]],
     C23: [["Polovinu účtu tvoří "], fuelWord("plyn", 2), ["."]],
   };
   CHARTS["nakupy-paliv"] = async (el) => {
-    const raw = await sheet("nakupy_paliv_docasne");
+    const raw = await sheet("nakupy_paliv");
     const data = d3.groups(raw, (d) => d.obor).map(([name, v]) => ({
       name, note: BILL_NOTE[v[0].nace], values: BILL.map(([fuel]) => +(v.find((d) => d.palivo === fuel)?.mld_kc ?? 0)),
     }));
