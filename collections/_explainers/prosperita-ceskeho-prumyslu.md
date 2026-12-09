@@ -59,6 +59,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
+  class="pcp-tint"
   body="
 - **Průmysl není jeden, je potřeba rozlišovat jednotlivé obory.**
   Problém s energií a povolenkami se týká jen malé části průmyslu, zatímco většina oborů jako automotiv nebo strojírenství mají jiné starosti.
@@ -74,8 +75,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
-  title="Jak na to půjdeme"
-  lead="Čtyři otázky. Na každou nejdřív krátká odpověď, pak data."
+  class="pcp-tint"
   body="
 1. Jak se českému průmyslu daří?
 2. Kolik obory platí za energii?
@@ -83,7 +83,6 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 4. Co rozhoduje o prosperitě odvětví?
 {: .slide__toc}
 "
-  source="Na konci: přehled oborů a kódů CZ-NACE, metodika, zdroje a data ke stažení."
 %}
 
 {% include slide-section.html

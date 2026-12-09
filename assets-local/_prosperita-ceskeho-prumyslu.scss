@@ -75,8 +75,13 @@ $red: #f4465b;
     }
 }
 
-// Slide 3 without a heading: the claims, 3/4 of the slide wide.
+// Slides 3 and 4 on the tint of the section slides.
+.slide.pcp-tint { background: s.$c-slide-tint; }
+
+// Slide 3 without a heading: the claims, 3/4 of the slide wide, in the middle
+// of its height, each after a grey circle three lines tall (for an icon).
 .slide__body:has(> .pcp-claims) {
+    flex: 1;
     justify-content: center;
 }
 
@@ -89,6 +94,24 @@ $red: #f4465b;
     list-style: none;
     font-size: u(34);
     line-height: 1.35;
+    color: #164b69;
+
+    li {
+        position: relative;
+        min-height: 3lh;
+        padding-left: calc(3lh + #{u(40)});
+    }
+
+    li::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3lh;
+        height: 3lh;
+        border-radius: 50%;
+        background: #c9d2d9;
+    }
 }
 
 // Cards that name the deck's three groups get the group's colour as a square:
