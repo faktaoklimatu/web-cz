@@ -151,8 +151,9 @@
         #slides-dev label.grid-toggle { display: flex; gap: 6px; margin: 4px 0; }
         #slides-dev label.grid-toggle input { width: auto; }
     </style>
-    <div class="bar"><button data-do="scss">SCSS</button><button data-do="texts">Texty</button><button data-do="redraw">Prekresliť grafy</button><button data-do="reset">Reset</button></div>
-    <label class="grid-toggle"><input type="checkbox"> Mriežka (12 stĺpcov, okraje)</label>
+    <div class="bar"><button data-do="texts">Texty</button><button data-do="scss">SCSS</button><button data-do="redraw">Prekresliť grafy</button><button data-do="reset">Reset</button></div>
+    <label class="grid-toggle"><input type="checkbox" data-texts> Upraviť texty kliknutím</label>
+    <label class="grid-toggle"><input type="checkbox" data-grid> Mriežka (12 stĺpcov, okraje)</label>
     <textarea hidden readonly></textarea>`;
     const out = panel.querySelector("textarea");
     const hl = document.createElement("style");
@@ -351,8 +352,6 @@
     }
     saveTexts();
     if (Object.values(texts).some((e) => e.chart)) redraw();
-    panel.insertAdjacentHTML("beforeend", `<h2>Texty</h2>
-        <label class="grid-toggle"><input type="checkbox" data-texts> Upraviť texty kliknutím</label>`);
     const textBox = panel.querySelector("[data-texts]");
     const textStyle = document.head.appendChild(document.createElement("style"));
     textBox.addEventListener("change", () => {
@@ -392,7 +391,7 @@
     const COL = (1920 - 2 * 80 - 11 * 48) / 12;
     const cq = (px) => `${round(px / D, 4)}cqw`;
     const gridStyle = document.head.appendChild(document.createElement("style"));
-    const gridBox = panel.querySelector(".grid-toggle input");
+    const gridBox = panel.querySelector("[data-grid]");
     function grid(on) {
         gridStyle.textContent = on ? `#slide-deck .slide::before {
             content: ""; position: absolute; z-index: 50; pointer-events: none;
