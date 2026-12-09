@@ -526,8 +526,8 @@
     // Both axes as dark lines with an open arrowhead, titled at their ends.
     axisArrow(svg, m.left, H - m.bottom, W - m.right + 10, H - m.bottom);
     axisArrow(svg, m.left, H - m.bottom, m.left, m.top - 30);
-    txt(svg, W - m.right, H - 16, "Mzdy (náhrady zaměstnancům), % celkových nákladů", { anchor: "end", size: FS.label, bold: true });
-    txt(svg, m.left - 50, 18, "Nákupy energie, % celkových nákladů", { size: FS.label, bold: true });
+    txt(svg, W - m.right, H - 16, "Mzdy", { anchor: "end", size: FS.label, bold: true });
+    txt(svg, m.left - 50, 18, "Energie", { size: FS.label, bold: true });
     const pos = {
       C24: "r", C20: "l", C23: "r", C17: "t", C22: "t", "C10-12": "l", C16: [10, -62, "start"], "C13-15": "t",
       C25: "tr", C27: [10, -75, "start"], C21: [10, 50, "start"], C30: "bl", C28: "b", C18: "r", C33: "r", C31_32: "b", C29: "t", C26: "r",
