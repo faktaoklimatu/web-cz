@@ -549,33 +549,31 @@
         ["Elektrická", "zařízení"].forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
       }
     });
-    // The groups as dots, named in their colours; below, what the size means.
-    const groups = GROUPS.map((b, k) => ({ label: b.label, color: b.color, kind: "dot", textColor: GROUP_KEYS[k] === "other" ? C.grey : b.color }));
-    const sizes = [100, 500];
-    sideLegend(el, groups, r(sizes[1]) * 2 + 70, (svg, y0) => {
-      txt(svg, 0, y0, "Velikost kruhu: hrubá přidaná hodnota", { size: FS.legend });
-      const base = y0 + 24 + r(sizes[1]) * 2;
-      sizes.forEach((v) => {
-        svg.append("circle").attr("cx", r(sizes[1])).attr("cy", base - r(v)).attr("r", r(v))
-          .attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.5);
-        hline(svg, base - 2 * r(v), r(sizes[1]), r(sizes[1]) * 2 + 24, { color: C.grey, width: 1 });
-        txt(svg, r(sizes[1]) * 2 + 32, base - 2 * r(v), fmt(v) + " mld. Kč", { size: FS.small, color: C.grey });
-      });
-    });
+    sideKey(el, r);
   };
 
-  // A legend under the slide's side text (.slide__cards), in design px like
-  // the charts; `more` draws below the items, in `extra` px of height.
-  function sideLegend(el, items, extra = 0, more = null) {
+  // Slide 11's key above the side text (.slide__cards), in design px like the
+  // charts: what the bubble size means, then the groups as dots named in their colours.
+  function sideKey(el, r) {
     const box = el.closest(".slide").querySelector(".slide__cards");
     box.querySelector(".pcp-legend")?.remove();
     const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
+    const sizes = [100, 500];
     const lh = FS.legend * 1.55;
-    const svg = d3.select(box).append("svg").attr("class", "pcp-legend")
-      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(items.length * lh + extra)}`).attr("width", "100%")
+    const base = 72 + r(sizes[1]) * 2; // foot of the circles, a gap under the heading
+    const top = base + 40; // the groups
+    const svg = d3.select(box).insert("svg", ":first-child").attr("class", "pcp-legend")
+      .attr("viewBox", `0 0 ${Math.round(box.clientWidth * k)} ${Math.ceil(top + GROUPS.length * lh)}`).attr("width", "100%")
       .attr("font-family", FoKTheme.font).attr("fill", C.text);
-    legend(svg, items, 0, lh / 2, { vertical: true, lineHeight: lh });
-    if (more) more(svg, items.length * lh + 20);
+    txt(svg, 0, 0, "Hrubá přidaná hodnota", { size: FS.legend, dy: "0.8em" });
+    sizes.forEach((v) => {
+      svg.append("circle").attr("cx", r(sizes[1])).attr("cy", base - r(v)).attr("r", r(v))
+        .attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.5);
+      hline(svg, base - 2 * r(v), r(sizes[1]), r(sizes[1]) * 2 + 24, { color: C.grey, width: 1 });
+      txt(svg, r(sizes[1]) * 2 + 32, base - 2 * r(v), fmt(v) + " mld. Kč", { size: FS.small, color: C.grey });
+    });
+    const groups = GROUPS.map((b, i) => ({ label: b.label, color: b.color, kind: "dot", textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color }));
+    legend(svg, groups, 0, top + lh / 2, { vertical: true, lineHeight: lh });
   }
 
   // 6 — energy intensity and main energy carrier
@@ -1170,14 +1168,16 @@
   };
 
   // The share covered by free allocation as a square: emissions the whole
-  // square, the covered part dark at its foot, the rest light above. `lines`
-  // (richWrap runs) sit in white at the top of the dark part, under `big`
-  // (a figure in large type) if given.
-  function shareSquare(g, x, y, side, share, lines, big) {
+  // square, the covered part dark at its foot, the rest light above. `text`
+  // (**bold**, | a new line) sits in white Inter at the top of the dark part,
+  // under `big` (a figure in large type) if given.
+  function shareSquare(svg, x, y, side, share, text, big) {
     const top = y + side * (1 - share / 100);
-    rect(g, x, x + side, y, side - (top - y), ETS.uncovered);
-    rect(g, x, x + side, top, y + side - top, ETS.emissions);
+    rect(svg, x, x + side, y, side - (top - y), ETS.uncovered);
+    rect(svg, x, x + side, top, y + side - top, ETS.emissions);
+    const g = svg.append("g").attr("font-family", "Inter, system-ui, sans-serif");
     const pad = 24;
+    const lines = richWrap(g, text, side - 2 * pad, FS.label);
     let ty = top + pad;
     if (big) {
       txt(g, x + pad, ty, big, { size: FS.etsShare, bold: true, color: "white", dy: "0.8em" });
@@ -1198,7 +1198,7 @@
     el.style.width = el.style.height = (100 * side) / slide.getBoundingClientRect().width + "cqw";
     const { share } = lastShare(await etsYears());
     const { svg, W } = canvas(el);
-    shareSquare(svg, 0, 0, W, share, richWrap(svg, chartNotes(el).popisek || "", W - 48, FS.label));
+    shareSquare(svg, 0, 0, W, share, chartNotes(el).popisek || "");
   };
 
   // Deck S16: one panel per sector, each on its own scale.
@@ -1212,7 +1212,7 @@
     CHARTS[key + "-cisla"] = async (el) => {
       const { share, from, to } = lastShare(await etsYears(ETS_SECTORS[key]));
       const { svg, W, H } = canvas(el);
-      shareSquare(svg, 0, 0, Math.min(W, H), share, [[["emisí pokryly povolenky zdarma"]], [[`(${from}–${to})`]]], pct(share));
+      shareSquare(svg, 0, 0, Math.min(W, H), share, `emisí pokryly povolenky zdarma|(${from}–${to})`, pct(share));
     };
   });
 

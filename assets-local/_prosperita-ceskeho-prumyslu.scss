@@ -115,6 +115,9 @@ $red: #f4465b;
 // Slides 8 and 9: a two-line lead box on both, so their charts start at the same height.
 .slide.pcp-lead-2 .slide__lead { min-height: 2lh; }
 
+// Slide 11: the key (drawn by the page script) above the side text.
+.slide__cards > .pcp-legend { display: block; margin-bottom: s.u(40); }
+
 // Slide 17B: the figure and its key words in the colour of emissions (ETS.emissions).
 .pcp-ets-statement .slide__number,
 .pcp-ets-statement .slide__statement strong { color: #1b4c6f; }
