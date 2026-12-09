@@ -21,7 +21,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20,
+  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 120,
     steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -618,7 +618,7 @@
       const cy = y(i) + y.bandwidth() / 2;
       txt(svg, 0, cy, d.name);
       rect(svg, x(0), x(d.kwh), y(i), y.bandwidth(), groupColor(d.nace));
-      txt(svg, x(d.kwh) + 10, cy, fmt(d.kwh, d.kwh >= 10 ? 0 : 1) + (i ? "" : " kWh na € HPH"), { size: FS.value });
+      txt(svg, x(d.kwh) + 10, cy, fmt(d.kwh, d.kwh >= 10 ? 0 : 1) + (i ? "" : " kWh/€"), { size: FS.value });
     });
     legend(svg, GROUPS, W - 330, H - 120, { vertical: true });
   };
@@ -1176,6 +1176,18 @@
       const { svg, W, H } = canvas(el);
       etsBig(svg, await etsYears(ETS_SECTORS[key]), W, H);
     };
+    // Slide 18B: the share of emissions covered by free allocation as big
+    // numbers, one per ETS phase (sum of free allowances / sum of emissions).
+    CHARTS[key + "-cisla"] = async (el) => {
+      const data = await etsYears(ETS_SECTORS[key]);
+      const { svg } = canvas(el);
+      [[2013, 2020], [2021, 2025]].forEach(([from, to], i) => {
+        const span = data.filter((d) => d.year >= from && d.year <= to);
+        const y = 30 + i * (FS.etsShare + 110);
+        txt(svg, 0, y, `${from}–${to}`, { size: FS.label, color: C.grey });
+        txt(svg, 0, y + 30, pct((d3.sum(span, (d) => d.a) / d3.sum(span, (d) => d.e)) * 100), { size: FS.etsShare, bold: true, dy: "0.8em", color: i ? C.text : C.grey });
+      });
+    };
   });
 
   // Cement plants and the area within 300 km of them: cement travels short.
@@ -1288,7 +1300,7 @@
     options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami" },
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
-      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia" },
+      steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: veľké čísla" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
   };
 })();

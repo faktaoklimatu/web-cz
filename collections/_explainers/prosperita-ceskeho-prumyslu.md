@@ -237,14 +237,14 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 %}
 
 {% include slide.html
-  title="Kolik energie potřebuje obor, aby vytvořil euro přidané hodnoty"
-  lead="Hutě, chemie, papírny a výroba cementu, skla a keramiky spotřebují víc než 4 kWh na euro"
+  title="Spotřeba energie na euro přidané hodnoty"
+  lead="Hutě, chemie, papírny a výroba cementu, skla a keramiky spotřebují víc než 4 kWh/€"
   class="slide--side"
   chart="energie"
   cards="
 Co je energetická náročnost
 : Kolik energie obor spotřebuje na každé euro, které vytvoří. Čím je vyšší, tím víc obor zasáhne zdražení energie – a tím náročnější a dražší pro něj bude přechod na čisté zdroje."
-  note="Graf zahrnuje zdroje, které jsou vstupem pro energetické využití. Nezahrnuje tak energetické suroviny pro výrobu produktů nebo energii, která vzniká jako vedlejší produkt při spalování primárního zdroje."
+  note="Graf ukazuje energii, kterou obory spotřebují jako palivo, elektřinu nebo teplo. Nezahrnuje ropu a plyn, které jsou v chemickém průmyslu použité jako suroviny na výrobu plastů a hnojiv – ty jsou surovinou, ne palivem. Plyny z koksoven a vysokých pecí, které hutě znovu využijí, jsou započteny pouze jednou."
   source="Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
 %}
 
@@ -314,6 +314,20 @@ zdarma-sklo: Sklo a keramika |
 zdarma-chemie: Chemikálie včetně rafinerií
 "
   source="Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
+%}
+
+{% include slide.html
+  variant="B"
+  title="Podíl povolenek zdarma v jednotlivých oborech"
+  lead="Kolik emisí pokryly povolenky zdarma: 3. fáze EU ETS (2013–2020) a 4. fáze (2021–2025)"
+  class="pcp-ets-panels"
+  panels="
+zdarma-ocel-cisla: Hutě a slévárny |
+zdarma-cement-cisla: Cement |
+zdarma-sklo-cisla: Sklo a keramika |
+zdarma-chemie-cisla: Chemikálie včetně rafinerií
+"
+  source="Podíl = povolenky zdarma / ověřené emise za celé období. Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
 %}
 
 {% include slide.html
