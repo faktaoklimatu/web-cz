@@ -434,15 +434,30 @@
     changeRows(el, data);
   };
 
-  // Slides 8B and 9B: slide 8's branches as small multiples, value added
-  // as change against 2015 (an index 2015 = 100, labelled −50 %, 0 %, +50 %), in four columns – the export core (two), the energy-intensive
+  // Annual series of each branch for Czechia and Germany, 2015 = 100: value
+  // added, or with `vyroba` the industrial production index (Kuba's vyroba_index).
+  async function annual(vyroba) {
+    const byBranch = d3.group(await sheet(vyroba ? "vyroba_index" : "hph_rocne_docasne"), (d) => d.nace, (d) => d.zeme);
+    const index = (list) => list && list.filter((d) => num(vyroba ? d.index : d.hph_mil_eur_2015) != null)
+      .map((d) => ({ year: +d.rok, v: vyroba ? +d.index : (100 * d.hph_mil_eur_2015) / list[0].hph_mil_eur_2015 }));
+    return [...byBranch].map(([nace, by]) => ({ nace, name: by.get("CZ")[0].obor, cz: index(by.get("CZ")), de: index(by.get("DE")) }))
+      .sort((a, b) => b.cz.at(-1).v - a.cz.at(-1).v);
+  }
+
+  // Slides 8C and 9C: slide 8's rows from the production index, change 2015 → last year.
+  async function productionRows(el, o = {}) {
+    const data = (await annual(true)).map((d) => ({ nace: d.nace, name: d.name, v: d.cz.at(-1).v - 100, de: d.de.at(-1).v - 100 }));
+    changeRows(el, data, o);
+  }
+  CHARTS["vyvoj-vyroba"] = (el) => productionRows(el);
+  CHARTS["cz-de-vyroba"] = (el) => productionRows(el, { de: true });
+
+  // Slides 8B, 9B (value added) and 8D, 9D (o.vyroba): slide 8's branches as
+  // small multiples, change against 2015 (an index 2015 = 100, labelled −50 %,
+  // 0 %, +50 %), in four columns – the export core (two), the energy-intensive
   // branches, the rest; with o.de Germany's line under Czechia's (9A's colours).
   async function changePanels(el, o = {}) {
-    const byBranch = d3.group(await sheet("hph_rocne_docasne"), (d) => d.nace, (d) => d.zeme);
-    const index = (list) => list && list.map((d) => ({ year: +d.rok, v: (100 * d.hph_mil_eur_2015) / list[0].hph_mil_eur_2015 }));
-    const items = [...byBranch].filter(([nace]) => !FOOTNOTED.includes(nace))
-      .map(([nace, by]) => ({ nace, name: by.get("CZ")[0].obor, cz: index(by.get("CZ")), de: index(by.get("DE")) }))
-      .sort((a, b) => b.cz.at(-1).v - a.cz.at(-1).v);
+    const items = (await annual(o.vyroba)).filter((d) => !FOOTNOTED.includes(d.nace));
     const of = (key) => items.filter((d) => group(d.nace) === key);
     const core = of("core");
     const columns = [core.slice(0, 4), core.slice(4), of("energy"), of("other")];
@@ -484,6 +499,8 @@
   }
   CHARTS["vyvoj-rocne"] = (el) => changePanels(el);
   CHARTS["cz-de-rocne"] = (el) => changePanels(el, { de: true });
+  CHARTS["vyvoj-vyroba-rocne"] = (el) => changePanels(el, { vyroba: true });
+  CHARTS["cz-de-vyroba-rocne"] = (el) => changePanels(el, { de: true, vyroba: true });
 
   // Appendix: the same rows over the last two years (2024Q3 → 2026Q3), slide 8's scale.
   CHARTS["vyvoj-ctvrtleti"] = async (el) => {

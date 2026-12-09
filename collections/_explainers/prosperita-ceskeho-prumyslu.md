@@ -158,6 +158,30 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 %}
 
 {% include slide.html
+  variant="C"
+  title="Většina oborů českého průmyslu roste"
+  lead="Změna indexu průmyslové výroby, 2015 → 2025"
+  class="slide--side pcp-as-cards pcp-lead-2"
+  chart="vyvoj-vyroba"
+  chart-notes="
+C17: Papír roste, přestože patří k energeticky nejnáročnějším.|Skoro polovinu energie má z biomasy.;
+C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
+"
+  note="Mimo graf: nábytek a ostatní +21 %, opravy a instalace +18 %, tisk −10 %."
+  source="Zdroj: Eurostat sts_inpr_a (očištěno o pracovní dny)."
+%}
+
+{% include slide.html
+  variant="D"
+  title="Většina oborů českého průmyslu roste"
+  lead="Změna indexu průmyslové výroby oproti roku 2015"
+  chart="vyvoj-vyroba-rocne"
+  wide="true"
+  class="pcp-multiples"
+  source="Mimo graf: nábytek a ostatní +21 %, opravy a instalace +18 %, tisk −10 %. Zdroj: Eurostat sts_inpr_a (očištěno o pracovní dny)."
+%}
+
+{% include slide.html
   title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
   lead="Změna HPH ve stálých cenách: Česko 2015 → 2025, Německo 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de"
@@ -174,6 +198,26 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
   wide="true"
   class="pcp-lead-2 pcp-multiples"
   source="Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %. Zdroj: Eurostat nama_10_a64."
+%}
+
+{% include slide.html
+  variant="C"
+  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  lead="Změna indexu průmyslové výroby, 2015 → 2025. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
+  chart="cz-de-vyroba"
+  class="slide--side pcp-as-cards pcp-lead-2"
+  note="Mimo graf (Česko / Německo): nábytek a ostatní +21 / −4 %, opravy a instalace +18 / +16 %, tisk −10 / −43 %."
+  source="Zdroj: Eurostat sts_inpr_a (očištěno o pracovní dny)."
+%}
+
+{% include slide.html
+  variant="D"
+  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  lead="Změna indexu průmyslové výroby oproti roku 2015."
+  chart="cz-de-vyroba-rocne"
+  wide="true"
+  class="pcp-lead-2 pcp-multiples"
+  source="Mimo graf (Česko / Německo): nábytek a ostatní +21 / −4 %, opravy a instalace +18 / +16 %, tisk −10 / −43 %. Zdroj: Eurostat sts_inpr_a (očištěno o pracovní dny)."
 %}
 
 {% include slide-section.html
