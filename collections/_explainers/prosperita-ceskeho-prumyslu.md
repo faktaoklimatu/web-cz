@@ -31,11 +31,11 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 {% include slide-cover.html
   logo="/assets-local/logo-negative.svg"
   class="pcp-cover"
-  title="Ohrožují ceny energií<br>a povolenek<br>český průmysl?"
-  subtitle="Co ceny energií a emisní povolenky<br>doopravdy znamenají pro český průmysl,<br>obor po oboru"
+  title="Ohrožují český průmysl<br>ceny povolenek<br>a energií?"
+  subtitle="Co ceny energií a emisní povolenky<br>doopravdy znamenají pro sektory<br>českého průmyslu."
   byline="**Ondráš Přibyla, Jakub Komárek, Kateřina Kolouch Grabovská**<br>prosinec 2026"
   chart="titulka"
-  chart-notes="energie: **Kterých energií?**|Ocelárny jedou na koksu, papírny|na biomase, automobilky na elektřině; povolenky: **Kolik za povolenky průmysl**|**opravdu platí?** Většinu emisí kryjí|povolenky zdarma; obory: **Který průmysl?**|Oborů jsou desítky|a každý je na tom jinak"
+  chart-notes="obory: **Který průmysl?**|Oborů jsou desítky|a každý je na tom jinak; povolenky: **Kolik za povolenky průmysl**|**opravdu platí?** Většinu emisí kryjí|povolenky zdarma; energie: **Kterých energií?**|Ocelárny jedou na koksu, papírny|na biomase, automobilky na elektřině"
 %}
 
 {% include slide.html
@@ -473,11 +473,11 @@ Kde leží páky
 {% include slide-cover.html
   logo="/assets-local/logo-negative.svg"
   class="pcp-cover"
-  title="Ohrožují ceny energií<br>a povolenek<br>český průmysl?"
-  subtitle="Co ceny energií a emisní povolenky<br>doopravdy znamenají pro český průmysl,<br>obor po oboru"
+  title="Ohrožují český průmysl<br>ceny povolenek<br>a energií?"
+  subtitle="Co ceny energií a emisní povolenky<br>doopravdy znamenají pro sektory<br>českého průmyslu."
   byline="**Ondráš Přibyla, Jakub Komárek, Kateřina Kolouch Grabovská**<br>prosinec 2026"
   chart="titulka"
-  chart-notes="energie: **Energie:**|pro většinu oborů ne – je u nich|do 5 % nákladů.; povolenky: **Povolenky:** dnes skoro nic,|zhruba půl procenta nákladů.; obory: **Průmysl:**|většina oborů roste.|Výzvu má každý segment jinou."
+  chart-notes="obory: **Průmysl:**|většina oborů roste.|Výzvu má každý segment jinou.; povolenky: **Povolenky:** dnes skoro nic,|zhruba půl procenta nákladů.; energie: **Energie:**|pro většinu oborů ne – je u nich|do 5 % nákladů."
 %}
 
 {% include slide-section.html

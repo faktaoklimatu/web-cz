@@ -363,9 +363,9 @@
     "vyvoj:C17": { dx: 75, dy: -68, curve: [[0.446, 0.477], [0.715, 0.258]] },
     "vyvoj:C24": { dx: 65, dy: 38, curve: [[0.301, -0.192], [0.575, -0.253]] },
     "vyvoj-vyroba:C17": { dx: 130, dy: -42 }, "vyvoj-vyroba:C24": { dx: 60, dy: 40 },
-    "titulka:energie": { dx: 170, dy: -180, sx: -22, sy: 8, gap: 72, curve: [[0.14, 0.193], [0.567, 0.508]] },
-    "titulka:povolenky": { dx: 503, dy: 19, sx: -54, sy: 37, gap: 90, curve: [[0.268, 0.076], [0.532, 0.043]] },
-    "titulka:obory": { dx: 408, dy: 149, sx: -30, sy: 3, gap: 48, curve: [[0.309, -0.096], [0.578, 0.13]] },
+    "titulka:obory": { ox: -152, oy: -88, dx: 212, dy: -107, sx: -53, sy: 6, gap: 0, curve: [[0.281, 0.198], [0.776, 0.363]] },
+    "titulka:povolenky": { ox: 46, oy: 46, dx: 308, dy: -29, sx: -35, sy: 3, gap: 0, curve: [[0.338, 0.044], [0.682, -0.233]] },
+    "titulka:energie": { ox: 76, oy: 7, dx: 359, dy: 105, sx: -38, sy: 3, gap: 0, curve: [[0.338, -0.18], [0.655, 0.251]] },
   };
   function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
@@ -427,8 +427,9 @@
 
   // A note in the colour of its row, with an arrow to the circle; the text from
   // the slide (chart-notes), | for a new line.
-  // o: the text size and line height (in sizes); NOTES may start the arrow
-  // elsewhere than left of the first line (sx, sy from the text's anchor).
+  // o: the text size, line height (in sizes) and dashes of the arrow; NOTES
+  // may start the arrow elsewhere than left of the first line (sx, sy from
+  // the text's anchor).
   function rowNote(g, key, cx, cy, r, text, W, color, o = {}) {
     const n = { dx: 60, dy: 40, gap: 5, sx: -8, sy: 0, ...NOTES[key] };
     const size = o.size || FS.small;
@@ -443,13 +444,15 @@
     const [c1, c2] = n.curve ? n.curve.map(chord) : [[start[0] + (dx * 2) / 3, start[1]], [cx, start[1] + dy / 3]];
     const a = Math.atan2(cy - c2[1], cx - c2[0]);
     const tip = [cx - (r + n.gap) * Math.cos(a), cy - (r + n.gap) * Math.sin(a)];
-    note.append("path").attr("d", `M${start}C${c1} ${c2} ${tip}`).attr("fill", "none").attr("stroke", color).attr("stroke-width", 2);
+    note.append("path").attr("d", `M${start}C${c1} ${c2} ${tip}`).attr("fill", "none").attr("stroke", color).attr("stroke-width", 2)
+      .attr("stroke-dasharray", o.dash || null);
     arrowHead(note, c2[0], c2[1], tip[0], tip[1], color, 2);
     note.node().__note = { start, target: [cx, cy], c1, c2, n };
   }
 
   // Deck S1: the questions right of the title (chart-notes, in order), each
-  // with an arrow to the end of a title line; drawn over the whole slide.
+  // with an arrow to the end of a title line (moved by NOTES ox, oy); drawn
+  // over the whole slide.
   CHARTS.titulka = async (el) => {
     const { svg, W } = canvas(el);
     svg.attr("font-family", "Inter, system-ui, sans-serif");
@@ -459,8 +462,10 @@
     // Each title line: its right end and middle.
     const ends = d3.groups([...range.getClientRects()].filter((r) => r.width), (r) => Math.round(r.top + r.height / 2))
       .map(([mid, rs]) => [(d3.max(rs, (r) => r.right) - box.left) * k, (mid - box.top) * k]);
-    Object.entries(chartNotes(el)).forEach(([id, text], i) => ends[i]
-      && rowNote(svg, "titulka:" + id, ...ends[i], 0, text, W, "white", { size: FS.coverNote, lh: 1.2 }));
+    Object.entries(chartNotes(el)).forEach(([id, text], i) => {
+      const key = "titulka:" + id, n = NOTES[key] || {};
+      if (ends[i]) rowNote(svg, key, ends[i][0] + (n.ox || 0), ends[i][1] + (n.oy || 0), 0, text, W, "#b0f3fe", { size: FS.coverNote, lh: 1.2, dash: "10 4" });
+    });
   };
 
   CHARTS.vyvoj = async (el) => {
