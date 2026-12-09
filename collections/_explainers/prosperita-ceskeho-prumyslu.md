@@ -460,16 +460,13 @@ Kde leží páky
 %}
 
 {% include slide-cover.html
-  logo="none"
-  class="slide--answers"
-  title="Ohrožují ceny energií a povolenek český průmysl?"
-  subtitle="Plošná opatření míjí cíl. Každý segment potřebuje jiné řešení – a konkurenci s Čínou a strategická odvětví je potřeba řešit na úrovni EU."
-  byline="**Fakta o klimatu** · faktaoklimatu.cz"
-  aside="
-- **Energie:** pro většinu oborů ne – je u nich do 5 % nákladů.
-- **Povolenky:** dnes skoro nic, zhruba půl procenta nákladů.
-- **Průmysl:** většina oborů roste. Výzvu má každý segment jinou.
-"
+  logo="/assets-local/logo-negative.svg"
+  class="pcp-cover"
+  title="Ohrožují ceny energií<br>a povolenek<br>český průmysl?"
+  subtitle="Co ceny energií a emisní povolenky<br>doopravdy znamenají pro český průmysl,<br>obor po oboru"
+  byline="**Ondráš Přibyla, Jakub Komárek, Kateřina Kolouch Grabovská**<br>prosinec 2026"
+  chart="titulka"
+  chart-notes="energie: **Energie:**|pro většinu oborů ne – je u nich|do 5 % nákladů.; povolenky: **Povolenky:** dnes skoro nic,|zhruba půl procenta nákladů.; obory: **Průmysl:**|většina oborů roste.|Výzvu má každý segment jinou."
 %}
 
 {% include slide-section.html
