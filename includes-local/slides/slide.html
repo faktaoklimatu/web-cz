@@ -1,7 +1,7 @@
 {%- comment -%}
   One content slide of the slides layout. Text parameters are Markdown.
 
-  title        heading of the slide (required)
+  title        heading of the slide; leave it out on a slide of claims
   variant      a letter ("B") makes this slide an alternative to the slide above
                it: they share one number (8A, 8B) and show one at a time,
                switched under the slide (slides.js)
@@ -32,7 +32,9 @@
 {%- endif %}
 {%- comment %} The panel widths sit on the slide, so the cards below line up with the charts. {% endcomment %}
 <section class="slide{% if include.class %} {{ include.class }}{% endif %}"{% if include.variant %} data-variant="{{ include.variant }}"{% endif %}{% if include.panels or include.cols %} style="--cols: {{ include.cols | default: cols }}"{% endif %}>
+{%- if include.title %}
 <h2 class="slide__title">{{ include.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h2>
+{%- endif %}
 {%- if include.lead %}
 <div class="slide__lead">{{ include.lead | markdownify }}</div>
 {%- endif %}

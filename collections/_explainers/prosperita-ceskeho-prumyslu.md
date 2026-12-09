@@ -62,22 +62,17 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
-  title="Krátká odpověď: pro většinu oborů ne"
-  lead="Průmysl není jeden. Čtyři zjištění, ke kterým nás data dovedla."
   body="
-1. ### 16 z 18
-   **Většina oborů roste – a rychleji než v Německu.**
-   V 16 z 18 oborů si česká výroba za deset let vedla lépe než německá. Výjimkou jsou hutě a ostatní doprava.
-2. ### do 5 %
-   **Energie je pro většinu oborů menší náklad, než se říká.**
-   Výrazně víc za ni platí jen hutě, chemie a výroba cementu, skla a keramiky.
-3. ### ~0,5 %
-   **Emisní povolenky dnes o konkurenceschopnosti nerozhodují.**
-   Většinu emisí průmyslu (72 %) kryjí povolenky zdarma. Bezplatných ale bude ubývat.
-4. ### Cíleně
-   **Proto potřebujeme cílená opatření, ne plošná.**
-   Každý segment čelí jiné výzvě: exportní jádro Číně a slabšímu Německu, ocel a chemie proměně výroby. Čínu a strategická odvětví řešit na úrovni EU.
-{: .pcp-findings}
+- **Průmysl není jeden, je potřeba rozlišovat jednotlivé obory.**
+  Problém s energií a povolenkami se týká jen malé části průmyslu, zatímco většina oborů jako automotiv nebo strojírenství mají jiné starosti.
+- **Pro většinu oborů jsou náklady za energie malá položka,**
+  tzn. do 5 % nákladů, zatímco mzdy jsou několikanásobně víc. Kde energie bolí, je to hlavně cena plynu.
+- **Povolenky zatím o konkurenceschopnosti nerozhodují.**
+  Průmysl většinu dostává zdarma. S jejich ubýváním ale budou ocel a chemie tlačeny k drahým rozhodnutím.
+- **Každý segment má jinou hlavní výzvu.**
+  Strojírenské jádro řeší konkurenci Číny a slabou německou poptávku. Pro ocel a komoditní chemii je problémem přeplněný evropský trh s nízkými maržemi.
+- **Konkurenceschopnost je potřeba řešit na úrovni EU a opatření cílit na reálné problémy jednotlivých oborů.**
+{: .pcp-claims}
 "
   source="Data a zdroje jsou u jednotlivých bloků."
 %}

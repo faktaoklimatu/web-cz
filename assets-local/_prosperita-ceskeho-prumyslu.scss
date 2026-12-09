@@ -64,35 +64,20 @@ $red: #f4465b;
     }
 }
 
-// Four findings: a large figure over a bold claim and a sentence.
-.slide .pcp-findings {
+// Slide 3 without a heading: the claims, 3/4 of the slide wide.
+.slide__body:has(> .pcp-claims) {
+    justify-content: center;
+}
+
+.slide .pcp-claims {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: u(48);
-    margin: u(24) 0 0;
+    gap: u(40);
+    max-width: s.cols(9);
+    margin: 0;
     padding: 0;
     list-style: none;
-    font-size: u(24);
-
-    h3 {
-        margin: 0 0 u(20);
-        font-family: "Inter", system-ui, sans-serif;
-        font-size: u(64);
-        font-weight: 800;
-        text-transform: none;
-        color: $accent;
-    }
-
-    strong {
-        display: block;
-        margin-bottom: u(12);
-        font-size: u(28);
-        line-height: 1.25;
-    }
-
-    li:last-child h3 {
-        color: $red;
-    }
+    font-size: u(34);
+    line-height: 1.35;
 }
 
 // Cards that name the deck's three groups get the group's colour as a square:
