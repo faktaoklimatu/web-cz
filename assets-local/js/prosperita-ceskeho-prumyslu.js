@@ -23,7 +23,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24, sector: 26,
+  const FS = { tick: 22, label: 26, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24, sector: 26,
     steelTitle: 28, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -50,7 +50,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72, mixGap: 20, mixGroupGap: 60, stemWidth: 2.25 };
+  const OPT = { zebra: true, groupGap: 72, mixGap: 20, mixGroupGap: 60, stemWidth: 2.25, etsGap: 130 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -371,6 +371,14 @@
     "titulka:obory": { ox: -147, oy: -78, dx: 199, dy: -113, sx: -42, sy: 14, gap: 0, curve: [[0.279, 0.222], [0.759, 0.335]] },
     "titulka:povolenky": { ox: 43, oy: 4, dx: 217, dy: 83, sx: -25, sy: 7, gap: 0, curve: [[0.337, -0.247], [0.656, 0.277]] },
     "titulka:energie": { ox: 11, oy: 60, dx: 148, dy: 71, sx: -26, sy: -5, gap: 0, curve: [[0.293, -0.229], [0.744, -0.34]] },
+    "naklady:C31_32": { dx: -103, dy: -8 }, "naklady:C33": { dx: 27, dy: -34 }, "naklady:C18": { dx: -8, dy: -20 },
+    "naklady:C13-15": { dx: 70, dy: 13 }, "naklady:C28": { dx: -10, dy: -1 }, "naklady:C25": { dx: -8, dy: -16 },
+    "naklady:C21": { dx: -4, dy: -6 }, "naklady:C27": { dx: -7, dy: 10 }, "naklady:C22": { dx: 43, dy: -4 },
+    "naklady:C16": { dx: 12, dy: 79 }, "naklady:C10-12": { dx: 5, dy: 16 }, "naklady:C17": { dx: 20, dy: -4 },
+    "naklady:C26": { dx: 11, dy: 2 }, "naklady:C29": { dx: -30, dy: -5 }, "naklady:C24": { dx: -9, dy: 30 },
+    "naklady:C20": { dx: 13, dy: 27 }, "naklady:C23": { dx: -14, dy: -35 },
+    "energie-popisky:hute": { dx: -30, dy: 70, sx: 30, sy: -24, gap: 0 },
+    "energie-popisky:auta": { dx: 110, dy: -14, sx: -12, sy: 14 },
   };
   function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
@@ -441,7 +449,7 @@
     const lh = size * (o.lh || 1.3);
     const [tx, ty] = [cx + n.dx, cy + n.dy];
     const note = g.append("g").attr("data-note", key);
-    richWrap(note, text, W - tx, size).forEach((line, i) => txt(note, tx, ty + i * lh, line, { size, color }));
+    richWrap(note, text, W - tx, size, o.colorOf).forEach((line, i) => txt(note, tx, ty + i * lh, line, { size, color: o.textColor || color }));
     // Without a curve: out of the text level, into the circle upright.
     const start = [tx + n.sx, ty + n.sy];
     const [dx, dy] = [cx - start[0], cy - start[1]];
@@ -623,9 +631,10 @@
       const t = bubbleLabel(lg, x(d.prace) + n.dx, y(d.energie) + n.dy, r(d.hph), d.name, pos[d.nace] || "t",
         { leader: false, size: strong ? FS.small : FS.small - 2, bold: strong, color: groupColor(d.nace) });
       // Two lines where one would run into the neighbouring bubbles.
-      if (d.nace === "C27") {
+      const two = { C27: ["Elektrická", "zařízení"], "C13-15": ["Textil", "a oděvy"] }[d.nace];
+      if (two) {
         t.text(null);
-        ["Elektrická", "zařízení"].forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
+        two.forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
       }
       lg.node().__note = { n };
     });
@@ -719,22 +728,16 @@
       cardsKey(el, GROUPS.map((b, i) => ({ label: b.label, color: b.color, textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color })), { below: true });
       return;
     }
+    // The notes point at the foot of Hutě's bar and past Automobily's value;
+    // where they sit is NOTES "energie-popisky:hute" / ":auta". A bold run
+    // naming a group is in its colour.
     const notes = chartNotes(el);
-    const lh = FS.label * 1.3;
     const bw = y.bandwidth();
-    // Hutě: the text under its bar, right of the short ones, an arrow up to the bar.
-    const hx = x(7);
-    const hTop = y(2);
-    richWrap(svg, notes.hute || "", W - 20 - hx, FS.label)
-      .forEach((line, j) => txt(svg, hx, hTop + j * lh, line, { dy: "0.8em" }));
-    axisArrow(svg, hx + 30, hTop - 10, hx + 30, y(0) + bw + 8);
-    // Automobily: the text to the right, an arrow left to the value.
+    const groupOf = (run) => GROUPS.find((g) => g.label.toLowerCase() === run.toLowerCase())?.color;
+    const o = { size: FS.label, textColor: C.text, colorOf: groupOf };
+    rowNote(svg, "energie-popisky:hute", x(7) + 30, y(0) + bw, 4, notes.hute || "", W, C.text, o);
     const a = data.findIndex((d) => d.nace === "C29");
-    const ay = y(a) + bw / 2;
-    const ax = x(data[a].kwh) + 80;
-    const aLines = richWrap(svg, notes.auta || "", W - 20 - (ax + 120), FS.label);
-    aLines.forEach((line, j) => txt(svg, ax + 120, ay + (j - (aLines.length - 1) / 2) * lh, line));
-    axisArrow(svg, ax + 104, ay, ax, ay);
+    rowNote(svg, "energie-popisky:auta", x(data[a].kwh) + 70, y(a) + bw / 2, 4, notes.auta || "", W, C.core, { size: FS.label });
   }
   CHARTS.energie = (el) => energyChart(el, false);
   CHARTS["energie-popisky"] = (el) => energyChart(el, true);
@@ -761,9 +764,16 @@
     const band = rows(n, top, H - totalGap, 0.22);
     return { y: (i) => band(i) + (i === n - 1 ? totalGap : 0), bw: band.bandwidth() };
   }
-  const etsTitle = (svg, x, lines_, color, anchor) => lines(svg, x, 14, lines_, { size: FS.label, weight: 500, lh: 1.1, color, top: true, anchor });
-  CHARTS["naklady-ets"] = async (el) => {
-    const data = await etsCosts();
+  const etsTitle = (svg, x, lines_, color, anchor) => lines(svg, x, 12, lines_, { size: FS.small, weight: 500, lh: 1.1, color, top: true, anchor });
+  // grouped (19C): the branches under the headings of slide 8A, each group
+  // sorted as in 19A; a heading takes a row.
+  async function etsTable(el, grouped) {
+    let data = await etsCosts();
+    const heads = [];
+    if (grouped) {
+      const total = data[data.length - 1];
+      data = byGroup(data.slice(0, -1)).flatMap((b) => { heads.push(b); return [b, ...b.items]; }).concat([total]);
+    }
     const { svg, W, H } = canvas(el);
     const lw = LW;
     const head = 70;
@@ -775,7 +785,7 @@
       { key: "rest", title: ["Ostatní náklady", "na energie"], domain: [0, 15] },
     ];
     // One scale for all three: a percentage point is equally long everywhere.
-    const gap = 110;
+    const gap = OPT.etsGap;
     const unit = (W - lw - 20 - gap * cols.length) / d3.sum(cols, (c) => c.domain[1] - c.domain[0]);
     let x0 = lw + 10;
     cols.forEach((c) => {
@@ -784,6 +794,7 @@
       x0 += unit * (c.domain[1] - c.domain[0]) + gap;
       etsTitle(svg, x(0), c.title, color);
       data.forEach((d, i) => {
+        if (heads.includes(d)) return;
         const v = d[c.key];
         const cy = y(i) + bw / 2;
         if (v == null) return txt(svg, x(0) + 10, cy, "—", { size: FS.value, color: C.light });
@@ -802,9 +813,12 @@
       });
     });
     data.forEach((d, i) => {
-      txt(svg, 0, y(i) + bw / 2, d.name, { bold: d.nace === "C" });
+      if (heads.includes(d)) txt(svg, 0, y(i) + bw / 2, d.label, { bold: true, color: d.color === C.other ? C.grey : d.color });
+      else txt(svg, 0, y(i) + bw / 2, d.name, { bold: d.nace === "C" });
     });
-  };
+  }
+  CHARTS["naklady-ets"] = (el) => etsTable(el, false);
+  CHARTS["naklady-ets-c"] = (el) => etsTable(el, true);
 
   // Deck S19B: the same as one bar per branch from a zero line in the middle:
   // the allowances to the left (direct, in electricity, its compensation
@@ -825,9 +839,9 @@
     vline(svg, x0, head - 10, H, { color: C.grey });
     etsTitle(svg, x0 + 12, ["Ostatní náklady", "na energie"], ETS_COST.rest);
     [["Povolenky přímo", ETS_COST.direct], ["Povolenky v ceně elektřiny", ETS_COST.indirect], ["z toho kompenzace", comp]].forEach(([label, fill], k) => {
-      const cy = 8 + k * FS.label * 1.15 + FS.label / 2;
+      const cy = 8 + k * FS.small * 1.3 + FS.small / 2;
       svg.append("rect").attr("x", x0 - 30).attr("y", cy - 9).attr("width", 18).attr("height", 18).attr("fill", fill);
-      txt(svg, x0 - 40, cy, label, { anchor: "end", size: FS.label, weight: 500, color: k === 2 ? ETS_COST.indirect : fill });
+      txt(svg, x0 - 40, cy, label, { anchor: "end", size: FS.small, weight: 500, color: k === 2 ? ETS_COST.indirect : fill });
     });
     data.forEach((d, i) => {
       const cy = y(i) + bw / 2;
@@ -1536,7 +1550,7 @@
     defs.append("clipPath").attr("id", clip).append("rect").attr("width", W).attr("height", H);
     const map = svg.append("g").attr("clip-path", `url(#${clip})`);
     map.append("g").selectAll("path").data(geo.features).join("path")
-      .attr("d", path).attr("fill", (d) => (d.properties.iso2 === "CZ" ? "#cfd5da" : "#e6e9ec")).attr("stroke", "white").attr("stroke-width", 1.5);
+      .attr("d", path).attr("fill", (d) => (d.properties.iso2 === "CZ" ? "#e9dfcc" : "#f4efe5")).attr("stroke", "white").attr("stroke-width", 1.5);
     // One shape: the circles filled in a group with the opacity, so overlaps do
     // not darken; each circle's edge masked where another circle covers it.
     const area = map.append("g").attr("opacity", 0.25);
@@ -1551,9 +1565,9 @@
     });
     CEMENT_PLANTS.forEach((p) => {
       const [px, py] = projection([p.lon, p.lat]);
-      icon(svg, INDUSTRY, px, py, 14, C.energy);
+      icon(svg, INDUSTRY, px, py, 18, C.energy);
       const [dx, dy, anchor] = p.label;
-      txt(svg, px + dx, py + dy, p.name, { anchor, size: FS.small - 5 });
+      txt(svg, px + dx * 1.3, py + dy * 1.3, p.name, { anchor, size: FS.small - 2 });
     });
   };
 
@@ -1651,7 +1665,7 @@
   // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
-    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", stemWidth: "8A, 9A: hrúbka čiar k bodkám", groupGap: "8B, 9B: medzera medzi skupinami",
+    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", stemWidth: "8A, 9A: hrúbka čiar k bodkám", etsGap: "19: medzera medzi stĺpcami", groupGap: "8B, 9B: medzera medzi skupinami",
       mixGap: "13, 15: medzera medzi obormi", mixGroupGap: "13, 15: medzera medzi skupinami oborov" },
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],

@@ -139,6 +139,9 @@ $red: #f4465b;
 // Slide 14: the chart 750 px tall, the rest of the slide room below it.
 .slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="ceny-energie-b"]) { flex: none; height: s.u(750); }
 
+// Slide 13: the chart 670 px tall (?dev=1).
+.slide--side > .slide__body > .slide-chart[data-chart="mix-paliv"] { flex: none; height: s.u(670); }
+
 // Slides 13, 15A and 15B (fuelRows): the key level with the first bar, the
 // text below it apart from the key.
 .pcp-fuel > .slide__cards {
@@ -234,9 +237,9 @@ $red: #f4465b;
     }
 }
 
-// Slide 22: the texts on eight columns, the map a square on the last two.
+// Slide 22: the texts on eight columns, the map a square on columns 9–11, at the top.
 .slide--side.pcp-map-right {
-    > .slide__body { grid-column: 11 / span 2; align-self: center; }
+    > .slide__body { grid-column: 9 / span 3; align-self: start; }
     > .slide__body > .slide-chart { flex: none; aspect-ratio: 1; }
     > .slide__cards { grid-column: 1 / span 8; align-self: center; margin-top: 0; }
     > .slide__cards dt { font-size: s.u(28); }
