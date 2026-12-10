@@ -34,7 +34,8 @@
         if (!slide.id) slide.id = "snimka-" + (i + 1) + (k ? slide.dataset.letter.toLowerCase() : "");
         slide.hidden = k > 0;
     }));
-    const shown = () => slides.filter((slide) => !slide.hidden);
+    // A slide with data-skip (slide.html skip) stays in the deck but not in the presentation.
+    const shown = () => slides.filter((slide) => !slide.hidden && !slide.hasAttribute("data-skip"));
     // A contents list (.slide__toc) gets the numbers of the section slides, in order.
     const sections = slides.filter((slide) => slide.classList.contains("slide--section"));
     deck.querySelectorAll(".slide__toc > li").forEach((li, i) => {

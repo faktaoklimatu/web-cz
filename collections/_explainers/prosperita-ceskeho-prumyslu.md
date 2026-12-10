@@ -53,7 +53,8 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
-  class="pcp-tint"
+  eyebrow="Shrnutí"
+  class="pcp-tint pcp-eyebrow-dark"
   body="
 - **Průmysl není jeden, je potřeba rozlišovat jednotlivé obory.**
   Problém s energií a povolenkami se týká jen malé části průmyslu, zatímco většina oborů jako automotiv nebo strojírenství mají jiné starosti.
@@ -140,14 +141,14 @@ Ostatní obory
 
 {% include slide.html
   title="Většina oborů českého průmyslu roste"
-  lead="Změna hrubé přidané hodnoty ve stálých cenách, 2015 → 2025"
+  lead="Změna hrubé přidané hodnoty ve stálých cenách, 2015 → 2024"
   class="slide--side pcp-as-cards pcp-lead-2"
   chart="vyvoj"
   chart-notes="
 C17: Papír roste, přestože patří k energeticky nejnáročnějším.|Skoro polovinu energie má z biomasy.;
 C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 "
-  note="Mimo graf: nábytek a ostatní +49 %, opravy a instalace +4 %, tisk −32 %."
+  note="Mimo graf: nábytek a ostatní +43 %, opravy a instalace −2 %, tisk −29 %."
   source="Zdroj: Eurostat nama_10_a64 (řetězené objemy, 2015)."
 %}
 
@@ -187,10 +188,10 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
-  lead="Změna HPH ve stálých cenách: Česko 2015 → 2025, Německo 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
+  lead="Změna HPH ve stálých cenách, 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de"
   class="slide--side pcp-as-cards pcp-lead-2"
-  note="Německo za 2025 obory ještě nezveřejnilo. Mimo graf (Česko / Německo): nábytek a ostatní +49 / +17 %, opravy a instalace +4 / +5 %, tisk −32 / −11 %."
+  note="Mimo graf (Česko / Německo): nábytek a ostatní +43 / +17 %, opravy a instalace −2 / +5 %, tisk −29 / −11 %."
   source="Zdroj: Eurostat nama_10_a64."
 %}
 
@@ -265,7 +266,7 @@ Co je energetická náročnost
 
 {% include slide.html
   title="Každý obor potřebuje jiný mix energií"
-  lead="Skladba spotřebované energie podle paliva"
+  lead="Skladba spotřebované energie podle paliva, 2023"
   class="slide--side pcp-fuel"
   chart="mix-paliv"
   chart-notes="jadro: Obory strojírenského exportního jádra mají podobný energetický mix:|zhruba **polovinu tvoří elektřina**, necelou **třetinu zemní plyn**.|Zbytek jsou hlavně **pohonné hmoty** do firemních vozidel a strojů a **teplo**.;
@@ -397,6 +398,7 @@ zdarma-chemie-ctverec: Chemikálie včetně rafinerií
 
 {% include slide.html
   title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  skip="true"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets"
@@ -419,6 +421,7 @@ Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotele
 {% include slide.html
   variant="B"
   title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  skip="true"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets-b"
@@ -441,6 +444,7 @@ Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotele
 {% include slide.html
   variant="C"
   title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  skip="true"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets-c"

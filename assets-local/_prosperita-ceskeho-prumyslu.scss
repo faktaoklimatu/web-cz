@@ -58,7 +58,7 @@ $red: #f4465b;
     img { display: block; width: 100%; }
 
     @each $i, $l, $t, $w in (1, 0, 5.8, 28.1), (2, 36.9, 0.5, 25.5), (3, 70.6, 0, 29.4),
-        (4, 23.2, 29.5, 34), (5, 2.6, 52.1, 24.8), (6, 66.3, 62.2, 30.5) {
+        (4, 19.8, 23.4, 40.8), (5, 2.6, 52.1, 24.8), (6, 66.3, 62.2, 30.5) {
         a:nth-child(#{$i}) { left: $l * 1%; top: $t * 1%; width: $w * 1%; }
     }
 }
@@ -298,3 +298,9 @@ $red: #f4465b;
 // Slide 19: words of the title in the colours of their columns (ETS_COST).
 .pcp-c-energie { color: #eda04d; }
 .pcp-c-povolenky { color: #244b6d; }
+
+// Slide 3: the eyebrow without a heading, in the claims' dark blue.
+.pcp-eyebrow-dark .slide__eyebrow {
+    color: #164b69;
+    font-weight: 600;
+}

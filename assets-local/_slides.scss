@@ -637,6 +637,14 @@ $c-slide-section: #1f5264;
     display: none;
 }
 
+// A skipped slide (slide.html skip): greyed in the deck, left out of the
+// presentation (slides.js) and the PDF.
+.slide[data-skip] {
+    opacity: 0.4;
+
+    &::after { content: attr(data-number) " skrytý"; }
+}
+
 // Under each slide (slides.js): "Download: PNG, SVG" and "Present from here",
 // in the look of the site's chart footer (includes-local/chart-foot.html in web-cz).
 .slide-foot {
@@ -768,5 +776,9 @@ html.slides-presenting {
         margin: 0;
         border: none;
         break-after: page;
+    }
+
+    .slide[data-skip] {
+        display: none;
     }
 }

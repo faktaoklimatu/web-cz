@@ -7,6 +7,8 @@
   variant      a letter ("B") makes this slide an alternative to the slide above
                it: they share one number (8A, 8B) and show one at a time,
                switched under the slide (slides.js)
+  skip         "true" keeps the slide in the deck, greyed, but presenting and
+               the PDF leave it out
   lead         one-line takeaway under the heading
   chart        key of the one chart (the page script draws [data-chart="key"])
   chart-title  bold heading above the chart; chart-note adds a grey remark to it
@@ -33,10 +35,12 @@
 {%- capture cols %}repeat({{ panels | size }}, 1fr){% endcapture %}
 {%- endif %}
 {%- comment %} The panel widths sit on the slide, so the cards below line up with the charts. {% endcomment %}
-<section class="slide{% if include.class %} {{ include.class }}{% endif %}"{% if include.variant %} data-variant="{{ include.variant }}"{% endif %}{% if include.panels or include.cols %} style="--cols: {{ include.cols | default: cols }}"{% endif %}>
+<section class="slide{% if include.class %} {{ include.class }}{% endif %}"{% if include.variant %} data-variant="{{ include.variant }}"{% endif %}{% if include.skip %} data-skip{% endif %}{% if include.panels or include.cols %} style="--cols: {{ include.cols | default: cols }}"{% endif %}>
 {%- if include.title %}
 <h2 class="slide__title">
 {%- if include.eyebrow %}<span class="slide__eyebrow">{{ include.eyebrow | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}{{ include.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h2>
+{%- elsif include.eyebrow %}
+<p class="slide__eyebrow">{{ include.eyebrow | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
 {%- endif %}
 {%- if include.lead %}
 <div class="slide__lead">{{ include.lead | markdownify }}</div>

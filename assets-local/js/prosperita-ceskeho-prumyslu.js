@@ -377,8 +377,8 @@
     "naklady:C16": { dx: 12, dy: 79 }, "naklady:C10-12": { dx: 5, dy: 16 }, "naklady:C17": { dx: 20, dy: -4 },
     "naklady:C26": { dx: 11, dy: 2 }, "naklady:C29": { dx: -30, dy: -5 }, "naklady:C24": { dx: -9, dy: 30 },
     "naklady:C20": { dx: 13, dy: 27 }, "naklady:C23": { dx: -14, dy: -35 },
-    "energie-popisky:hute": { dx: -30, dy: 70, sx: 30, sy: -24, gap: 0 },
-    "energie-popisky:auta": { dx: 110, dy: -14, sx: -12, sy: 14 },
+    "energie-popisky:hute": { dx: 132, dy: 114, sx: -12, sy: 0, curve: [[0.466, -0.306], [0.764, -0.296]], gap: 25 },
+    "energie-popisky:auta": { dx: 183, dy: 54, sx: -12, sy: 14, curve: [[0.354, -0.063], [0.441, 0.164]], gap: 50 },
   };
   function changeRows(el, data, o = {}) {
     const { svg, W, H } = canvas(el);
@@ -483,7 +483,7 @@
 
   CHARTS.vyvoj = async (el) => {
     const data = (await sheet("hph_zmena_docasne"))
-      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.cz_2015_2025_pct }))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.cz_2015_2024_pct }))
       .sort((a, b) => b.v - a.v);
     changeRows(el, data);
   };
@@ -1064,7 +1064,7 @@
   // Slide 9: slide 8's rows with Germany's change next to Czechia's.
   CHARTS["cz-de"] = async (el) => {
     const data = (await sheet("hph_zmena_docasne"))
-      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.cz_2015_2025_pct, de: +d.de_2015_2024_pct }))
+      .map((d) => ({ nace: d.nace, name: d.obor, v: +d.cz_2015_2024_pct, de: +d.de_2015_2024_pct }))
       .sort((a, b) => b.v - a.v);
     changeRows(el, data, { de: true });
   };
@@ -1234,8 +1234,8 @@
       const tip = () => `<strong>${d.palivo} ${d.rok}</strong><br>${fmt(v)} €/MWh` + (allow ? `<br>z toho povolenka ${fmt(allow)} €/MWh` : "");
       rect(svg, bx, bx + bw, y(v), base - y(v), color).call(hover, tip);
       if (allow) rect(svg, bx, bx + bw, y(v), y(v - allow) - y(v), hatch(svg, "white", color)).call(hover, tip);
-      // The unit once, at the first fuel's newer bar.
-      const unit = d.rok === years[1] && d.palivo === fuels[0];
+      // The unit once, at electricity's newer bar.
+      const unit = d.rok === years[1] && d.palivo === "Elektřina v Česku";
       txt(svg, bx + (unit ? 0 : bw / 2), y(v) - 22, unit ? [[fmt(v)], [" €/MWh", { size: FS.small }]] : fmt(v),
         { anchor: unit ? "start" : "middle", size: FS.value + 4, bold: true, color });
       txt(svg, bx + bw / 2, base + 24, d.rok, { anchor: "middle", size: FS.small, color: C.grey });
@@ -1245,7 +1245,7 @@
       if (source[f]) txt(svg, x(f), base + 96, source[f], { size: FS.small, color: C.grey });
     });
 
-    const size = FS.small;
+    const size = FS.small + 4;
     const lh = size * 1.3;
     // The notes' texts are the slide's chart-notes: plyn, elektrina, povolenka.
     const notes = chartNotes(el);
