@@ -244,7 +244,7 @@
         try { noteEdits = JSON.parse(localStorage.getItem(NOTE_KEY)) || {}; } catch (e) { /* private window */ }
         for (const [id, o] of Object.entries(noteEdits)) charts.notes[id] = { ...charts.notes[id], ...o };
         if (Object.keys(noteEdits).length) redraw();
-        panel.insertAdjacentHTML("beforeend", `<h2>Poznámky so šípkami</h2>
+        panel.insertAdjacentHTML("beforeend", `<h2>Poznámky a popisky</h2>
             <label class="grid-toggle"><input type="checkbox" data-notes> Upraviť ťahaním: text, ○ ohyb šípky</label>
             <div data-note-sel><code>Klikni na text poznámky.</code></div>`);
         const SVG = "http://www.w3.org/2000/svg";
@@ -269,6 +269,8 @@
                     { x: Infinity, y: Infinity, r: -Infinity, b: -Infinity });
             add(layer, "rect", { x: b.x - 3, y: b.y - 3, width: b.r - b.x + 6, height: b.b - b.y + 6, fill: "transparent",
                 stroke: "#1a88ff", "stroke-dasharray": "3 2", "data-edit": "text", style: "cursor: move" });
+            // A label without an arrow (slide 11's bubbles) only moves.
+            if (!a.c1) return;
             [[a.start, a.c1], [a.target, a.c2]].forEach(([p, c]) => add(layer, "line",
                 { x1: p[0], y1: p[1], x2: c[0], y2: c[1], stroke: "#1a88ff", "stroke-width": 0.75, "stroke-dasharray": "2 2" }));
             ["c1", "c2"].forEach((k) => add(layer, "circle",

@@ -392,14 +392,36 @@ zdarma-cement-ctverec: Cement |
 zdarma-sklo-ctverec: Sklo a keramika |
 zdarma-chemie-ctverec: Chemikálie včetně rafinerií
 "
-  source="Podíl = povolenky zdarma / ověřené emise za celé období; tmavá část čtverce. Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
+  source="Podíl = povolenky zdarma / ověřené emise za celé období; tmavá část čtverce. Plocha čtverce odpovídá emisím oboru. Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
 
 {% include slide.html
-  title="Hlavní náklad je energie, ne povolenky"
+  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets"
+  cards="
+Povolenky přímo
+: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
+
+Povolenky v ceně elektřiny
+: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
+
+Kompenzace nákladů (šrafy)
+: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
+
+Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+{: .pcp-side-note}
+"
+  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+%}
+
+{% include slide.html
+  variant="B"
+  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
+  class="slide--side"
+  chart="naklady-ets-b"
   cards="
 Povolenky přímo
 : Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.

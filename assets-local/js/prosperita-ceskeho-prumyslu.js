@@ -50,7 +50,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72, mixGap: 20, mixGroupGap: 60 };
+  const OPT = { zebra: true, groupGap: 72, mixGap: 20, mixGroupGap: 60, stemWidth: 2.25 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -102,9 +102,12 @@
   const tip = fokTooltip(FoKTheme);
 
   function canvas(el) {
+    // Not rounded: a viewBox off the box by a fraction rescales the drawing,
+    // and slides meant to overlay (8A, 9A) would not.
     const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
-    const W = Math.round(el.clientWidth * k);
-    const H = Math.round(el.clientHeight * k);
+    const box = el.getBoundingClientRect();
+    const W = box.width * k;
+    const H = box.height * k;
     // The id is what a chart-download.js button names (data-svg).
     d3.select(el).selectAll("svg").remove();
     const svg = d3.select(el).append("svg")
@@ -131,7 +134,7 @@
       .attr("x", x).attr("y", y).attr("dy", o.dy ?? "0.35em")
       .attr("text-anchor", o.anchor || "start")
       .attr("font-size", o.size || FS.label)
-      .attr("font-weight", o.bold ? 700 : null)
+      .attr("font-weight", o.weight ?? (o.bold ? 700 : null))
       .attr("fill", o.color || C.text);
     if (typeof parts === "string") return t.text(parts);
     parts.forEach(([s, po = {}]) => t.append("tspan")
@@ -144,7 +147,7 @@
 
   // Several lines centred on y (o.top: the first line sits on y instead).
   function lines(g, x, y, list, o = {}) {
-    const lh = (o.size || FS.label) * 1.2;
+    const lh = (o.size || FS.label) * (o.lh || 1.2);
     const y0 = o.top ? y : y - ((list.length - 1) * lh) / 2;
     list.forEach((line, i) => txt(g, x, y0 + i * lh, line, o));
   }
@@ -386,7 +389,7 @@
     // steel's "−67 %" lets it, so the names stay near their circles.
     const x = d3.scaleLinear().domain([-70, 85]).range([lw - 60, lw + 666]);
     const stem = (v, cy, color) => svg.append("line").attr("x1", x(0)).attr("x2", x(v)).attr("y1", cy).attr("y2", cy)
-      .attr("stroke", color).attr("stroke-width", 3);
+      .attr("stroke", color).attr("stroke-width", OPT.stemWidth);
     let top = 0;
     blocks.forEach((b) => {
       const grey = b.color === C.other; // the other branches recede, all in grey
@@ -563,23 +566,43 @@
   };
 
   // Energy vs. labour share of costs, ČSÚ supply and use tables 2024–25
-  // (deck S11). Bubble = value added.
+  // (deck S11). Bubble = value added. The plot on eight of the chart's nine
+  // columns, the x axis's title in the ninth; above 5 % energy the background
+  // turns towards the energy-intensive red. Labels at their pos, moved by
+  // NOTES "naklady:NACE" dx, dy (?dev=1 drags them, slides-dev.js).
+  const COST_AXIS = (svg, x, y, title, anchor = "start") => {
+    txt(svg, x, y, title, { size: FS.sector + 4, bold: true, anchor });
+    txt(svg, x, y + 34, "Podíl na nákladech", { size: FS.label, color: C.grey, anchor });
+  };
   CHARTS.naklady = async (el) => {
     const data = (await sheet("naklady_energie_prace")).filter((d) => d.nace !== "C").map((d) => ({
       nace: d.nace, name: d.obor, hph: +d.hph_mld_kc, prace: +d.prace_pct, energie: +d.energie_pct,
     }));
-    const { svg, W, H } = canvas(el);
-    const m = { top: 60, right: 20, bottom: 90, left: 70 };
-    const x = d3.scaleLinear().domain([8, 31]).range([m.left, W - m.right]);
-    const y = d3.scaleLinear().domain([-0.5, 17]).range([H - m.bottom, m.top]);
+    const { svg, H } = canvas(el);
+    const m = { top: 110, bottom: 56, left: 76, right: 8 * 102.67 + 7 * 48 };
+    const x = d3.scaleLinear().domain([8, 31]).range([m.left, m.right]);
+    const y = d3.scaleLinear().domain([0, 17]).range([H - m.bottom, m.top]);
     const r = d3.scaleSqrt().domain([0, d3.max(data, (d) => d.hph)]).range([0, 58]);
-    yAxis(svg, y, m.left, W - m.left - m.right, { ticks: [0, 5, 10, 15] });
-    xAxis(svg, x, H - m.bottom, { ticks: [10, 15, 20, 25, 30], grid: H - m.bottom - m.top });
-    // Both axes as dark lines with an open arrowhead, titled at their ends.
-    axisArrow(svg, m.left, H - m.bottom, W - m.right + 10, H - m.bottom);
-    axisArrow(svg, m.left, H - m.bottom, m.left, m.top - 30);
-    txt(svg, W - m.right, H - 16, "Mzdy", { anchor: "end", size: FS.label, bold: true });
-    txt(svg, m.left - 50, 18, "Energie", { size: FS.label, bold: true });
+    // The red, 15 % strong at the top, nothing at 5 %; under everything.
+    const grad = uid("energie");
+    svg.append("defs").append("linearGradient").attr("id", grad).attr("gradientUnits", "userSpaceOnUse")
+      .attr("x1", 0).attr("x2", 0).attr("y1", y(5)).attr("y2", y(17))
+      .selectAll("stop").data([[0, 0], [1, 0.15]]).join("stop")
+      .attr("offset", (d) => d[0]).attr("stop-color", C.energy).attr("stop-opacity", (d) => d[1]);
+    svg.append("rect").attr("x", m.left).attr("y", y(17)).attr("width", m.right - m.left).attr("height", y(5) - y(17)).attr("fill", `url(#${grad})`);
+    // Both axes as dark lines with an open arrowhead, titled at their ends; ticks outside.
+    axisArrow(svg, m.left, y(0), m.right + 10, y(0));
+    axisArrow(svg, m.left, y(0), m.left, m.top - 30);
+    [0, 5, 10, 15].forEach((v) => {
+      svg.append("line").attr("x1", m.left - 10).attr("x2", m.left).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", C.text).attr("stroke-width", 2);
+      txt(svg, m.left - 18, y(v), pct(v), { anchor: "end", size: FS.tick, color: C.grey });
+    });
+    [10, 15, 20, 25, 30].forEach((v) => {
+      svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", y(0)).attr("y2", y(0) + 10).attr("stroke", C.text).attr("stroke-width", 2);
+      txt(svg, x(v), y(0) + 32, pct(v), { anchor: "middle", size: FS.tick, color: C.grey });
+    });
+    COST_AXIS(svg, m.right + 30, y(0) - 4, "Mzdy");
+    COST_AXIS(svg, 0, 18, "Energie");
     const pos = {
       C24: "r", C20: "l", C23: "r", C17: "t", C22: "t", "C10-12": "l", C16: [10, -62, "start"], "C13-15": "t",
       C25: "tr", C27: [10, -75, "start"], C21: [10, 50, "start"], C30: "bl", C28: "b", C18: "r", C33: "r", C31_32: "b", C29: "t", C26: "r",
@@ -594,12 +617,17 @@
     });
     order.forEach((d) => {
       const strong = group(d.nace) !== "other";
-      const t = bubbleLabel(svg, x(d.prace), y(d.energie), r(d.hph), d.name, pos[d.nace] || "t", { leader: false, size: FS.small, bold: strong, color: strong ? groupColor(d.nace) : C.grey });
+      const key = "naklady:" + d.nace;
+      const n = { dx: 0, dy: 0, ...NOTES[key] };
+      const lg = svg.append("g").attr("data-note", key);
+      const t = bubbleLabel(lg, x(d.prace) + n.dx, y(d.energie) + n.dy, r(d.hph), d.name, pos[d.nace] || "t",
+        { leader: false, size: strong ? FS.small : FS.small - 2, bold: strong, color: groupColor(d.nace) });
       // Two lines where one would run into the neighbouring bubbles.
       if (d.nace === "C27") {
         t.text(null);
         ["Elektrická", "zařízení"].forEach((w, i) => t.append("tspan").attr("x", t.attr("x")).attr("dy", i ? "1.2em" : 0).text(w));
       }
+      lg.node().__note = { n };
     });
     sideKey(el, r);
   };
@@ -711,40 +739,50 @@
   CHARTS.energie = (el) => energyChart(el, false);
   CHARTS["energie-popisky"] = (el) => energyChart(el, true);
 
-  // Energy and ETS costs as % of total costs (deck S17), three columns on one
+  // Energy and ETS costs as % of total costs (deck S19), three columns on one
   // scale: direct allowances (net, steel at the best estimate), allowances in
   // the price of grid electricity (the compensation hatched: paid, refunded
-  // by the state), the rest of energy purchases.
-  CHARTS["naklady-ets"] = async (el) => {
+  // by the state), the rest of energy purchases. Each column's title and
+  // values in its colour; the slide's title takes two of them (.pcp-c-*).
+  const ETS_COST = { direct: "#244b6d", indirect: "#3492c2", rest: "#eda04d" };
+  const ETS_ZERO = "#9aa3ab";
+  async function etsCosts() {
     const raw = await sheet("naklady_ets");
-    const data = raw.map((d) => ({
+    return raw.map((d) => ({
       nace: d.nace, name: d.nace === "C" ? "Průmysl celkem" : d.obor,
       indirect: +d.nepr_ets, gross: +d.nepr_ets_pred_kompenzaci, rest: +d.energie - +d.nepr_ets_pred_kompenzaci,
       direct: num(d.nace === "C24" ? d.prime_ets_nejlepsi : d.prime_ets),
     })).sort((a, b) => (a.nace === "C") - (b.nace === "C") || b.rest + b.gross - (a.rest + a.gross));
+  }
+  const ETS_MARKS = { C24: "²", C20: "¹" };
+  // Průmysl celkem (sorted last) set apart by a gap instead of a line.
+  function etsRows(n, top, H) {
+    const totalGap = 36;
+    const band = rows(n, top, H - totalGap, 0.22);
+    return { y: (i) => band(i) + (i === n - 1 ? totalGap : 0), bw: band.bandwidth() };
+  }
+  const etsTitle = (svg, x, lines_, color, anchor) => lines(svg, x, 14, lines_, { size: FS.label, weight: 500, lh: 1.1, color, top: true, anchor });
+  CHARTS["naklady-ets"] = async (el) => {
+    const data = await etsCosts();
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const head = 84, totalGap = 36;
-    // Průmysl celkem (sorted last) set apart by a gap instead of a line.
-    const band = rows(data.length, head + 6, H - totalGap, 0.22);
-    const y = (i) => band(i) + (i === data.length - 1 ? totalGap : 0);
-    const bw = band.bandwidth();
-    const marks = { C24: "²", C20: "¹" };
-    const comp = hatch(svg, "white", C.grey);
+    const head = 70;
+    const { y, bw } = etsRows(data.length, head, H);
+    const comp = hatch(svg, "white", ETS_COST.indirect);
     const cols = [
-      { key: "direct", title: ["Povolenky", "přímo"], color: ETS.emissions, domain: [-0.5, 2] },
-      { key: "indirect", title: ["Povolenky", "v ceně elektřiny"], color: C.grey, domain: [0, 2] },
-      { key: "rest", title: ["Ostatní náklady", "na energie"], color: "#dfe2e5", domain: [0, 15] },
+      { key: "direct", title: ["Povolenky", "přímo"], domain: [-0.5, 2] },
+      { key: "indirect", title: ["Povolenky", "v ceně elektřiny"], domain: [0, 2] },
+      { key: "rest", title: ["Ostatní náklady", "na energie"], domain: [0, 15] },
     ];
     // One scale for all three: a percentage point is equally long everywhere.
     const gap = 110;
     const unit = (W - lw - 20 - gap * cols.length) / d3.sum(cols, (c) => c.domain[1] - c.domain[0]);
     let x0 = lw + 10;
     cols.forEach((c) => {
+      const color = ETS_COST[c.key];
       const x = d3.scaleLinear().domain(c.domain).range([x0, x0 + unit * (c.domain[1] - c.domain[0])]);
       x0 += unit * (c.domain[1] - c.domain[0]) + gap;
-      lines(svg, x(0), 8, c.title, { size: FS.small, color: C.grey, top: true });
-      vline(svg, x(0), head, H);
+      etsTitle(svg, x(0), c.title, color);
       data.forEach((d, i) => {
         const v = d[c.key];
         const cy = y(i) + bw / 2;
@@ -752,18 +790,60 @@
         const tip = c.key === "indirect"
           ? () => `<strong>${d.name}</strong><br>Povolenky v ceně elektřiny: ${pct(d.gross, 1)} nákladů<br>z toho kompenzace: ${pct(d.gross - v, 1)}`
           : () => `<strong>${d.name}</strong><br>${c.title.join(" ")}: ${pct(v, 1)} nákladů`;
-        rect(svg, x(0), x(v), y(i), bw, c.color).call(hover, tip);
+        rect(svg, x(0), x(v), y(i), bw, color).call(hover, tip);
         let end = Math.max(0, v);
         if (c.key === "indirect" && d.gross > v) {
           rect(svg, x(v), x(d.gross), y(i), bw, comp).call(hover, tip);
           end = d.gross;
         }
-        const s = (c.key === "direct" ? sgn(v, 1) : fmt(c.key === "indirect" ? d.gross : v, 1)) + " %" + (c.key === "direct" ? marks[d.nace] || "" : "");
-        txt(svg, x(end) + 10, cy, s, { size: FS.value, bold: d.nace === "C" });
+        const zero = +v.toFixed(1) === 0 && c.key === "direct";
+        const s = (c.key === "direct" ? (zero ? fmt(0, 1) : sgn(v, 1)) : fmt(c.key === "indirect" ? d.gross : v, 1)) + " %" + (c.key === "direct" ? ETS_MARKS[d.nace] || "" : "");
+        txt(svg, x(end) + 10, cy, s, { size: FS.value, bold: d.nace === "C", color: zero ? ETS_ZERO : color });
       });
     });
     data.forEach((d, i) => {
       txt(svg, 0, y(i) + bw / 2, d.name, { bold: d.nace === "C" });
+    });
+  };
+
+  // Deck S19B: the same as one bar per branch from a zero line in the middle:
+  // the allowances to the left (direct, in electricity, its compensation
+  // hatched), the rest of energy to the right.
+  CHARTS["naklady-ets-b"] = async (el) => {
+    const data = await etsCosts();
+    const { svg, W, H } = canvas(el);
+    const lw = LW;
+    const head = 100;
+    const { y, bw } = etsRows(data.length, head, H);
+    const comp = hatch(svg, "white", ETS_COST.indirect);
+    const left = (d) => Math.max(0, d.direct ?? 0) + d.gross;
+    const [lmax, rmax] = [d3.max(data, left), d3.max(data, (d) => d.rest)];
+    const room = 80; // a value's label beyond each end
+    const unit = (W - lw - 2 * room) / (lmax + rmax);
+    const x0 = lw + room + unit * lmax;
+    const x = (v) => x0 + unit * v;
+    vline(svg, x0, head - 10, H, { color: C.grey });
+    etsTitle(svg, x0 + 12, ["Ostatní náklady", "na energie"], ETS_COST.rest);
+    [["Povolenky přímo", ETS_COST.direct], ["Povolenky v ceně elektřiny", ETS_COST.indirect], ["z toho kompenzace", comp]].forEach(([label, fill], k) => {
+      const cy = 8 + k * FS.label * 1.15 + FS.label / 2;
+      svg.append("rect").attr("x", x0 - 30).attr("y", cy - 9).attr("width", 18).attr("height", 18).attr("fill", fill);
+      txt(svg, x0 - 40, cy, label, { anchor: "end", size: FS.label, weight: 500, color: k === 2 ? ETS_COST.indirect : fill });
+    });
+    data.forEach((d, i) => {
+      const cy = y(i) + bw / 2;
+      const strong = d.nace === "C";
+      txt(svg, 0, cy, d.name, { bold: strong });
+      const tip = () => `<strong>${d.name}</strong><br>Povolenky přímo: ${d.direct == null ? "—" : sgn(d.direct, 1) + " %"}`
+        + `<br>Povolenky v ceně elektřiny: ${pct(d.gross, 1)}<br>z toho kompenzace: ${pct(d.gross - d.indirect, 1)}<br>Ostatní náklady na energie: ${pct(d.rest, 1)}`;
+      // Leftwards from zero: direct, in electricity paid, compensation.
+      let at = 0;
+      [[Math.max(0, d.direct ?? 0), ETS_COST.direct], [d.indirect, ETS_COST.indirect], [d.gross - d.indirect, comp]].forEach(([v, fill]) => {
+        rect(svg, x(-at - v), x(-at), y(i), bw, fill).call(hover, tip);
+        at += v;
+      });
+      txt(svg, x(-at) - 10, cy, pct(at, 1) + (ETS_MARKS[d.nace] || ""), { anchor: "end", size: FS.value, bold: strong, color: ETS_COST.direct });
+      rect(svg, x0, x(d.rest), y(i), bw, ETS_COST.rest).call(hover, tip);
+      txt(svg, x(d.rest) + 10, cy, pct(d.rest, 1), { size: FS.value, bold: strong, color: ETS_COST.rest });
     });
   };
 
@@ -1052,7 +1132,7 @@
     const jy = tops[4] + FUEL_BAR + 26;
     core.forEach((line, j) => txt(svg, x(0), jy + j * lh, line, { size: FS.small }));
     const other = richWrap(svg, notes.ostatni || "", w, FS.small, fuelColor);
-    const oy = jy + (core.length - 1) * lh + OPT.mixGroupGap;
+    const oy = jy + core.length * lh + OPT.mixGroupGap;
     groupHead(svg, oy, "Ostatní obory");
     other.forEach((line, j) => txt(svg, x(0), oy + j * lh, line, { size: FS.small }));
     cardsKey(el, MIX.map((c) => ({ label: c.name, color: c.color, stroke: c.stroke, textColor: c.stroke ? C.grey : undefined })));
@@ -1060,7 +1140,7 @@
 
   const FUEL = { coal: MIX[0].color, oil: MIX[1].color, gas: MIX[2].color, power: MIX[3].color, heat: MIX[4].color };
 
-  const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn EU": FUEL.gas, "Zemní plyn USA": FUEL.gas, "Elektřina CZ": FUEL.power };
+  const PRICE_COLOR = { "Černé uhlí": FUEL.coal, Ropa: FUEL.oil, "Zemní plyn v EU": FUEL.gas, "Zemní plyn v USA": FUEL.gas, "Elektřina v Česku": FUEL.power };
   // A square bracket after faktaoklimatu/dataviz (dataviz.bracket): the spine
   // at `at` from `from` to `to`, its ends turned `depth` back towards what it
   // groups; side "top" (a horizontal run) or "right" (a vertical one).
@@ -1126,7 +1206,7 @@
     const { svg, W, H } = canvas(el);
     const base = H - 116;
     const plotW = Math.round(W * 0.74);
-    const powerFirst = fuels[0] === "Elektřina CZ";
+    const powerFirst = fuels[0] === "Elektřina v Česku";
     const x = d3.scaleBand().domain(powerFirst ? [fuels[0], "", ...fuels.slice(1)] : fuels).range([0, plotW]).paddingInner(0.25);
     const xy = d3.scaleBand().domain(years).range([0, x.bandwidth()]).paddingInner(0.1);
     const y = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.cena_eur_mwh)]).range([base, 50]);
@@ -1160,17 +1240,17 @@
 
     // Gas: a bracket over the EU and US pairs, the note above it.
     const gasColor = d3.color(FUEL.gas).darker(0.6).formatHex();
-    const [g0, g1] = [x("Zemní plyn EU"), x("Zemní plyn USA") + x.bandwidth()];
+    const [g0, g1] = [x("Zemní plyn v EU"), x("Zemní plyn v USA") + x.bandwidth()];
     const gasTop = y(d3.max(raw.filter((d) => d.palivo.startsWith("Zemní plyn")), (d) => +d.cena_eur_mwh)) - 80;
     bracket(svg, g0, g1, gasTop, "top", gasColor);
     const gasLines = notes.plyn ? richWrap(svg, notes.plyn, g1 - g0, size).length : 0;
     note("plyn", g0, gasTop - 26 - gasLines * lh, g1 - g0, gasColor);
 
     // Electricity: the 2026 allowance bracketed on the right, the note below.
-    const el26 = raw.find((d) => d.palivo === "Elektřina CZ" && d.rok === years[1]);
+    const el26 = raw.find((d) => d.palivo === "Elektřina v Česku" && d.rok === years[1]);
     const [v, allow] = [+el26.cena_eur_mwh, num(el26.z_toho_povolenka_eur_mwh)];
     const powerColor = d3.color(FUEL.power).darker(0.4).formatHex();
-    const bx = x("Elektřina CZ") + xy(years[1]) + xy.bandwidth() + 24;
+    const bx = x("Elektřina v Česku") + xy(years[1]) + xy.bandwidth() + 24;
     bracket(svg, y(v), y(v - allow), bx, "right", FUEL.power);
     const nx = bx + 40;
     const pw = powerFirst ? x(fuels[1]) - nx - 12 : W - nx;
@@ -1180,7 +1260,7 @@
     note("elektrina", ex, y(v - allow) + 100, W - ex, powerColor);
   }
   CHARTS["ceny-energie"] = (el) => priceBars(el);
-  CHARTS["ceny-energie-b"] = (el) => priceBars(el, ["Elektřina CZ", "Zemní plyn EU", "Zemní plyn USA", "Ropa", "Černé uhlí"]);
+  CHARTS["ceny-energie-b"] = (el) => priceBars(el, ["Elektřina v Česku", "Zemní plyn v EU", "Zemní plyn v USA", "Ropa", "Černé uhlí"]);
 
   // The same as a dumbbell (storage, after the appendix): 2025 a ring, 2026 a
   // dot in the fuel's colour, an arrow from one to the other.
@@ -1413,13 +1493,19 @@
     };
     // Slide 18B: the sector's square (last five years), its share at the foot,
     // white on the dark part, dark where the dark part is too low for it.
+    // Its area by the sector's emissions 2021–2025, the largest sector's
+    // square the panel's size, all standing on the panel's foot.
     CHARTS[key + "-ctverec"] = async (el) => {
-      const { share } = lastShare(await etsYears(ETS_SECTORS[key]));
+      const all = await Promise.all(Object.values(ETS_SECTORS).map(etsYears));
+      const emissions = all.map((d) => d3.sum(d.slice(-5), (y) => y.e));
+      const { share } = lastShare(all[Object.keys(ETS_SECTORS).indexOf(key)]);
+      const own = emissions[Object.keys(ETS_SECTORS).indexOf(key)];
       const { svg, W, H } = canvas(el);
-      const side = Math.min(W, H);
-      const sq = shareSquare(svg, 0, 0, side, share);
-      const fits = side - sq.top >= FS.etsShare + 24;
-      txt(sq.g, 24, side - 24, pct(share), { size: FS.etsShare, bold: true, color: fits ? "white" : ETS.emissions, dy: 0 });
+      const side = Math.min(W, H) * Math.sqrt(own / d3.max(emissions));
+      const sq = shareSquare(svg, 0, H - side, side, share);
+      // The share inside when the dark part has room for it, else above the square.
+      const fits = H - sq.top >= FS.etsShare + 24 && side >= FS.etsShare * 2.6;
+      txt(sq.g, fits ? 24 : 0, fits ? H - 24 : H - side - 16, pct(share), { size: FS.etsShare, bold: true, color: fits ? "white" : ETS.emissions, dy: 0 });
     };
   });
 
@@ -1533,6 +1619,8 @@
   const draw = (el) => {
     const chart = CHARTS[el.dataset.chart];
     if (!chart) return console.warn("Neznámý graf:", el.dataset.chart);
+    // Hidden (a variant not shown): no size yet; slideshown draws it.
+    if (!el.getClientRects().length) return;
     Promise.resolve(chart(el)).catch((err) => console.error("Graf " + el.dataset.chart, err));
   };
   // A variant not shown has no size, so it is drawn when slides.js shows it.
@@ -1542,7 +1630,7 @@
   // ?dev=1: slides-dev.js changes the chart text sizes and group colours, and redraws.
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
-    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami",
+    options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", stemWidth: "8A, 9A: hrúbka čiar k bodkám", groupGap: "8B, 9B: medzera medzi skupinami",
       mixGap: "13, 15: medzera medzi obormi", mixGroupGap: "13, 15: medzera medzi skupinami oborov" },
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
