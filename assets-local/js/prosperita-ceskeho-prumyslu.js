@@ -673,7 +673,9 @@
   }
 
   // In kWh per euro: TJ per million euro / 3.6.
-  CHARTS.energie = async (el) => {
+  // callouts: slide 12A, the slide's notes (chart-notes "hute", "auta") with
+  // arrows to the two bars instead of the key.
+  async function energyChart(el, callouts) {
     const data = (await energyRows()).map((d) => ({ ...d, kwh: d.tj / 3.6 }));
     const { svg, W, H } = canvas(el);
     const lw = LW;
@@ -685,8 +687,29 @@
       rect(svg, x(0), x(d.kwh), y(i), y.bandwidth(), groupColor(d.nace));
       txt(svg, x(d.kwh) + 10, cy, fmt(d.kwh, d.kwh >= 10 ? 0 : d.kwh < 1 ? 2 : 1) + (i ? "" : " kWh/€"), { size: FS.value });
     });
-    cardsKey(el, GROUPS.map((b, i) => ({ label: b.label, color: b.color, textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color })), { below: true });
-  };
+    if (!callouts) {
+      cardsKey(el, GROUPS.map((b, i) => ({ label: b.label, color: b.color, textColor: GROUP_KEYS[i] === "other" ? C.grey : b.color })), { below: true });
+      return;
+    }
+    const notes = chartNotes(el);
+    const lh = FS.label * 1.3;
+    const bw = y.bandwidth();
+    // Hutě: the text under its bar, right of the short ones, an arrow up to the bar.
+    const hx = x(7);
+    const hTop = y(2);
+    richWrap(svg, notes.hute || "", W - 20 - hx, FS.label)
+      .forEach((line, j) => txt(svg, hx, hTop + j * lh, line, { dy: "0.8em" }));
+    axisArrow(svg, hx + 30, hTop - 10, hx + 30, y(0) + bw + 8);
+    // Automobily: the text to the right, an arrow left to the value.
+    const a = data.findIndex((d) => d.nace === "C29");
+    const ay = y(a) + bw / 2;
+    const ax = x(data[a].kwh) + 80;
+    const aLines = richWrap(svg, notes.auta || "", W - 20 - (ax + 120), FS.label);
+    aLines.forEach((line, j) => txt(svg, ax + 120, ay + (j - (aLines.length - 1) / 2) * lh, line));
+    axisArrow(svg, ax + 104, ay, ax, ay);
+  }
+  CHARTS.energie = (el) => energyChart(el, false);
+  CHARTS["energie-popisky"] = (el) => energyChart(el, true);
 
   // Energy and ETS costs as % of total costs (deck S17), three columns on one
   // scale: direct allowances (net, steel at the best estimate), allowances in
@@ -983,7 +1006,7 @@
   const FUEL_X = 214;
   const FUEL_KEY = MIX.slice(0, 5).map((c) => ({ label: c.name, color: c.color }));
   const groupHead = (svg, y, text) => txt(svg, 0, y, text.toUpperCase(), { size: FS.small }).attr("letter-spacing", 1);
-  function fuelRows(svg) {
+  function fuelRows(svg, bar = FUEL_BAR) {
     let y = 0;
     return FUEL_ROWS.map((label, i) => {
       if (FUEL_GROUPS[i]) {
@@ -991,9 +1014,9 @@
         groupHead(svg, y + 14, FUEL_GROUPS[i]);
         y += 54;
       }
-      lines(svg, 0, y + FUEL_BAR / 2, label.split("|"), { bold: true });
-      y += FUEL_BAR + OPT.mixGap;
-      return y - FUEL_BAR - OPT.mixGap;
+      lines(svg, 0, y + bar / 2, label.split("|"), { bold: true });
+      y += bar + OPT.mixGap;
+      return y - bar - OPT.mixGap;
     });
   }
   const MIX_ROWS = ["C24", "C19-20", "C17", "C23", "jadro"];
@@ -1002,7 +1025,7 @@
     const data = MIX_ROWS.map((radek) => raw.filter((r) => r.radek === radek)
       // In group order, within a group as the file lists them.
       .map((r) => ({ zdroj: r.zdroj, k: mixGroup(r.zdroj), v: +r.podil })).sort((a, b) => a.k - b.k));
-    const { svg, W, H } = canvas(el);
+    const { svg, W } = canvas(el);
     const tops = fuelRows(svg);
     const x = d3.scaleLinear().domain([0, 100]).range([FUEL_X, W - 160]);
     data.forEach((rows, i) => {
@@ -1021,14 +1044,15 @@
       });
     });
     // The slide's notes (chart-notes): "jadro" under the export core, "ostatni"
-    // at the foot under its own heading, level with the note at the side.
+    // below it under its own heading.
     const notes = chartNotes(el);
     const lh = FS.small * 1.3;
     const w = x(100) - x(0);
-    richWrap(svg, notes.jadro || "", w, FS.small, fuelColor)
-      .forEach((line, j) => txt(svg, x(0), tops[4] + FUEL_BAR + 26 + j * lh, line, { size: FS.small }));
+    const core = richWrap(svg, notes.jadro || "", w, FS.small, fuelColor);
+    const jy = tops[4] + FUEL_BAR + 26;
+    core.forEach((line, j) => txt(svg, x(0), jy + j * lh, line, { size: FS.small }));
     const other = richWrap(svg, notes.ostatni || "", w, FS.small, fuelColor);
-    const oy = H - lh / 2 - (other.length - 1) * lh;
+    const oy = jy + (core.length - 1) * lh + OPT.mixGroupGap;
     groupHead(svg, oy, "Ostatní obory");
     other.forEach((line, j) => txt(svg, x(0), oy + j * lh, line, { size: FS.small }));
     cardsKey(el, MIX.map((c) => ({ label: c.name, color: c.color, stroke: c.stroke, textColor: c.stroke ? C.grey : undefined })));
@@ -1227,32 +1251,79 @@
   };
 
   // Deck S15B: each branch's bill of 2024 and an estimate at 2026 prices
-  // (hatched) in the row of fuelRows, nakupy_paliv_odhad (Ondráš); fuels as in BILL.
-  CHARTS["nakupy-odhad"] = async (el) => {
+  // (hatched) in the row of fuelRows, nakupy_paliv_odhad (Ondráš); fuels as in
+  // BILL. aligned (15D): taller bars, each fuel in its own column as wide as its
+  // largest value, so the growth of one fuel reads across the rows.
+  const ODHAD_COLS = ["uhli_koks", "ropne_produkty", "zemni_plyn", "elektrina", "teplo"];
+  async function billEstimate(el, aligned) {
     const raw = await sheet("nakupy_paliv_odhad");
-    const cols = ["uhli_koks", "ropne_produkty", "zemni_plyn", "elektrina", "teplo"];
     const obory = [...new Set(raw.map((d) => d.obor))];
     const { svg, W } = canvas(el);
-    const tops = fuelRows(svg);
+    const bar = aligned ? 100 : FUEL_BAR;
+    const tops = fuelRows(svg, bar);
     const hatched = BILL.map(([, color]) => hatch(svg, "white", color));
     const gap = 6;
-    const bh = (FUEL_BAR - gap) / 2;
-    const x = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.celkem)]).range([FUEL_X, W - 300]);
+    const bh = (bar - gap) / 2;
+    const end = W - 300;
+    // Where each fuel starts: after the bar's previous fuels, or (aligned) after
+    // the widest of each previous fuel's column and a gap.
+    const colGap = 16;
+    const widest = ODHAD_COLS.map((c) => d3.max(raw, (d) => +d[c]));
+    const unit = (end - FUEL_X - (aligned ? colGap * (ODHAD_COLS.length - 1) : 0)) / (aligned ? d3.sum(widest) : d3.max(raw, (d) => +d.celkem));
+    const colX = d3.range(ODHAD_COLS.length).map((k) => FUEL_X + unit * d3.sum(widest.slice(0, k)) + colGap * k);
     raw.forEach((d, i) => {
       const est = d.rok !== "2024";
       const by = tops[obory.indexOf(d.obor)] + (est ? bh + gap : 0), cy = by + bh / 2;
-      let acc = 0;
-      cols.forEach((c, k) => {
+      txt(svg, FUEL_X - 10, cy, est ? "2026" : "2024", { anchor: "end", size: FS.small, color: C.grey });
+      let acc = FUEL_X;
+      ODHAD_COLS.forEach((c, k) => {
         const v = +d[c];
+        const x0 = aligned ? colX[k] : acc;
         const tip = () => `<strong>${d.obor} ${est ? "2026 (odhad)" : "2024"}</strong><br>${MIX[k].name}: ${fmt(v, 1)} mld. Kč`;
-        rect(svg, x(acc), x(acc + v), by, bh, est ? hatched[k] : BILL[k][1]).call(hover, tip);
-        if (!est && v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(BILL[k][1]).l < 60 ? "white" : C.text });
-        acc += v;
+        rect(svg, x0, x0 + v * unit, by, bh, est ? hatched[k] : BILL[k][1]).call(hover, tip);
+        acc = x0 + v * unit;
       });
-      const total = txt(svg, x(acc) + 12, cy, fmt(+d.celkem) + (i ? "" : " mld. Kč"), { size: FS.value + 4, bold: true });
-      if (est) txt(svg, x(acc) + 24 + total.node().getComputedTextLength(), cy, `+${d.zmena_pct} %`, { size: FS.value + 4, color: C.grey });
+      const tx = (aligned ? end : acc) + 12;
+      const total = txt(svg, tx, cy, fmt(+d.celkem) + (i ? "" : " mld. Kč"), { bold: true });
+      if (est) txt(svg, tx + 12 + total.node().getComputedTextLength(), cy, `+${d.zmena_pct} %`, { color: C.grey });
     });
-    cardsKey(el, FUEL_KEY.concat([{ label: "Odhad pro ceny roku 2026", color: hatch(svg, C.grey, "white"), stroke: C.grey, textColor: C.grey }]));
+    cardsKey(el, FUEL_KEY.concat([{ label: "Odhad pro ceny roku 2026", color: hatch(svg, "white", C.grey), textColor: C.grey }]));
+  }
+  CHARTS["nakupy-odhad"] = (el) => billEstimate(el, false);
+  CHARTS["nakupy-odhad-palivo"] = (el) => billEstimate(el, true);
+
+  // Deck S15C: how much the branches' total costs grew 2024–2026 because of
+  // dearer energy and because of higher wages, as a table: the energy share
+  // 2024 → 2026 and the wage share as text, the two increases as bars on one
+  // scale. mzdy_energie_docasne (Ondráš's table of 2026-12); the takeaway
+  // under it from the slide (chart-notes "zaver").
+  CHARTS["mzdy-energie"] = async (el) => {
+    const data = await sheet("mzdy_energie_docasne");
+    const { svg, W } = canvas(el);
+    const head = 70;
+    const rowH = 92;
+    const lw = 470;
+    const cols = [lw, lw + 300, lw + 560, lw + 560 + (W - lw - 560) / 2];
+    const x = d3.scaleLinear().domain([0, d3.max(data, (d) => Math.max(+d.narust_energie, +d.narust_mzdy))]).range([0, (W - cols[2]) / 2 - 140]);
+    [["Podíl energie na nákladech", "2024 → 2026"], ["Podíl mezd", "na nákladech"], ["Náklady vzrostly", "kvůli energii"], ["Náklady vzrostly", "kvůli mzdám"]]
+      .forEach((t, k) => lines(svg, cols[k], 8, t, { size: FS.small, color: C.grey, top: true }));
+    hline(svg, head, 0, W, { color: C.grey, width: 1.5 });
+    data.forEach((d, i) => {
+      const cy = head + rowH * (i + 0.5);
+      svg.append("circle").attr("cx", 9).attr("cy", cy).attr("r", 9).attr("fill", C[d.skupina]);
+      txt(svg, 30, cy, d.obor, { bold: true });
+      txt(svg, cols[0], cy, `${pct(+d.podil_energie_2024, 1)} → ${pct(+d.podil_energie_2026, 1)}`);
+      txt(svg, cols[1], cy, pct(+d.podil_mezd, 1));
+      [["narust_energie", C.text, "energii"], ["narust_mzdy", C.grey, "mzdám"]].forEach(([key, c, why], k) => {
+        const v = +d[key];
+        rect(svg, cols[2 + k], cols[2 + k] + x(v), cy - 22, 44, c)
+          .call(hover, () => `<strong>${d.obor}</strong><br>Náklady vzrostly kvůli ${why} o ${pct(v, 1)}`);
+        txt(svg, cols[2 + k] + x(v) + 12, cy, sgn(v, 1) + " %", { bold: true });
+      });
+      hline(svg, head + rowH * (i + 1), 0, W, { color: C.light, width: 1 });
+    });
+    const zaver = chartNotes(el).zaver;
+    if (zaver) txt(svg, 0, head + rowH * data.length + 50, zaver, { size: FS.sector, bold: true });
   };
 
   // Industrial installations in the EU ETS, 2013–2025, in the look of the ETS

@@ -243,6 +243,18 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
   title="Spotřeba energie na euro přidané hodnoty"
   lead="Hutě, chemie, papírny a výroba cementu, skla a keramiky spotřebují víc než 4 kWh/€"
   class="slide--side"
+  chart="energie-popisky"
+  chart-notes="hute: Hutě a slévárny spotřebují 18 kWh energie na každé euro, které vyrobí. Energeticky náročné obory jsou citlivé na zdražení energie. Zároveň je pro ně dražší a náročnější přechod na čisté zdroje.;
+auta: Automobilky spotřebují 0,44 kWh na euro."
+  note="Graf ukazuje energii, kterou obory spotřebují jako palivo, elektřinu nebo teplo. Nezahrnuje ropu a plyn, které jsou v chemickém průmyslu použité jako suroviny na výrobu plastů a hnojiv – ty jsou surovinou, ne palivem. Plyny z koksoven a vysokých pecí, které hutě znovu využijí, jsou započteny pouze jednou."
+  source="Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
+%}
+
+{% include slide.html
+  variant="B"
+  title="Spotřeba energie na euro přidané hodnoty"
+  lead="Hutě, chemie, papírny a výroba cementu, skla a keramiky spotřebují víc než 4 kWh/€"
+  class="slide--side"
   chart="energie"
   cards="
 Co je energetická náročnost
@@ -301,6 +313,28 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   chart="nakupy-odhad"
   cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
   note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní odhad pro ceny 2026."
+%}
+
+{% include slide.html
+  variant="C"
+  title="Srovnání růstu mezd a růstu cen energií"
+  lead="O kolik vzrostly celkové náklady oborů mezi lety 2024 a 2026 kvůli dražší energii a kvůli vyšším mzdám. Průměrná mzda vzrostla za dva roky zhruba o 14 % (2025 +7,2 %, 2026 kolem +6 %)."
+  chart="mzdy-energie"
+  wide="true"
+  chart-notes="zaver: Exportnímu jádru zvedly náklady víc mzdy, energeticky náročným oborům víc energie."
+  source="Náklady = mezispotřeba + náhrady zaměstnancům (ČSÚ, tabulky dodávek a užití 2024–25). Energie: odhad pro ceny 2026 (zdraží jen komodita, bez kontraktů). Mzdy: růst průměrné mzdy (ČSÚ) × podíl mezd v oboru. Ostatní náklady beze změny. * Hrubý odhad z jednotlivých oborů."
+%}
+
+{% include slide.html
+  variant="D"
+  title="Odhad dopadu zdražení energií"
+  lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
+  class="slide--side pcp-fuel"
+  chart="nakupy-odhad-palivo"
+  cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
+  note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní odhad pro ceny 2026."
 %}
 
 {% include slide-section.html

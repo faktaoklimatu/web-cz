@@ -44,8 +44,8 @@ $red: #f4465b;
 // (left, top, width in % of the collage), each a link to the article.
 .pcp-collage {
     position: relative;
-    width: s.u(1560);
-    aspect-ratio: 2395 / 1140;
+    width: s.u(1760);
+    aspect-ratio: 1760 / 742.5;
     margin: auto 0;
 
     a {
@@ -57,8 +57,8 @@ $red: #f4465b;
 
     img { display: block; width: 100%; }
 
-    @each $i, $l, $t, $w in (1, 0, 5.8, 31.7), (2, 35.3, 0.5, 28.8), (3, 66.8, 0, 33.2),
-        (4, 21.7, 29.5, 38.4), (5, 2.5, 52.1, 28), (6, 62.6, 62.2, 34.4) {
+    @each $i, $l, $t, $w in (1, 0, 5.8, 28.1), (2, 36.9, 0.5, 25.5), (3, 70.6, 0, 29.4),
+        (4, 23.2, 29.5, 34), (5, 2.6, 52.1, 24.8), (6, 66.3, 62.2, 30.5) {
         a:nth-child(#{$i}) { left: $l * 1%; top: $t * 1%; width: $w * 1%; }
     }
 }
@@ -146,6 +146,9 @@ $red: #f4465b;
 
     > .pcp-legend { margin-bottom: s.u(56); }
 }
+
+// Slide 13: the note level with the end of the chart's text, room below both.
+.pcp-fuel:has([data-chart="mix-paliv"]) > .slide__note { margin-bottom: s.u(56); }
 
 // Chart widths set in ?dev=1 (Rozmery grafov).
 .slide .slide__body > .slide-chart {
