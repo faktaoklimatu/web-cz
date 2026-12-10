@@ -40,38 +40,26 @@ $red: #f4465b;
 }
 
 // Headlines quoted as clippings: two rows of three.
-.slide .pcp-clips {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: u(48);
-    margin: u(16) 0 0;
-    padding: 0;
-    list-style: none;
+// Slide 2: the headlines as torn-out clippings, laid out after the mockup
+// (left, top, width in % of the collage), each a link to the article.
+.pcp-collage {
+    position: relative;
+    width: s.u(1560);
+    aspect-ratio: 2395 / 1140;
+    margin: auto 0;
 
-    li {
-        padding: u(28) u(32);
-        background: #f6f7f8;
-        border-left: u(8) solid #c6ccd2;
-        font-size: u(20);
-        color: $muted;
+    a {
+        position: absolute;
+        filter: drop-shadow(0 u(10) u(14) rgba(0, 0, 0, 0.22));
 
-        &:nth-child(odd) { transform: rotate(-0.8deg); }
-        &:nth-child(even) { transform: rotate(0.6deg); }
+        &::after { content: none; }
     }
 
-    strong {
-        display: block;
-        margin-bottom: u(14);
-        font-family: "Inter", system-ui, sans-serif;
-        font-size: u(30);
-        line-height: 1.25;
-        color: #3a3a45;
-    }
+    img { display: block; width: 100%; }
 
-    u {
-        text-decoration-color: $red;
-        text-decoration-thickness: u(4);
-        text-underline-offset: u(6);
+    @each $i, $l, $t, $w in (1, 0, 0.9, 31.7), (2, 35.3, 0.5, 28.8), (3, 66.8, 0, 33.2),
+        (4, 21.7, 29.5, 38.4), (5, 2.5, 52.1, 28), (6, 62.6, 62.2, 34.4) {
+        a:nth-child(#{$i}) { left: $l * 1%; top: $t * 1%; width: $w * 1%; }
     }
 }
 
@@ -209,9 +197,54 @@ $red: #f4465b;
     > .slide__cards dt { font-size: s.u(36); }
 }
 
-// Slide 4: white dividers on the tint; the appendix row numbered P.
+// Slide 4: no dividers on the tint; the appendix row numbered P.
 .pcp-tint .slide__toc li {
-    border-color: white;
+    border: 0;
 
     &:nth-child(5)::before { content: "P"; }
+}
+
+// Slide 21B: the three challenges without charts, each under a grey circle
+// (for an icon), in the middle of the slide's height.
+.pcp-challenges {
+    > .slide__cards { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    > .slide__cards dl { margin: 0; }
+    > .slide__cards dt { font-size: s.u(36); }
+
+    > .slide__cards dt::before {
+        content: "";
+        display: block;
+        width: s.u(160);
+        height: s.u(160);
+        margin-bottom: s.u(32);
+        border-radius: 50%;
+        background: #c9d2d9;
+    }
+}
+
+// Slide 22: the texts on the left half, the map on the right.
+.slide--side.pcp-map-right {
+    > .slide__body { grid-column: 7 / span 6; }
+    > .slide__cards { grid-column: 1 / span 6; align-self: center; margin-top: 0; }
+    > .slide__cards dt { font-size: s.u(28); }
+    > .slide__cards dd { font-size: s.u(26); }
+    > .slide__cards dd:last-of-type { margin-bottom: 0; }
+}
+
+// Appendix: the branches by NACE code, 18 rows on one slide.
+.pcp-nace .slide__body table {
+    font-size: s.u(17);
+
+    th { font-size: s.u(16); }
+    th, td { padding: s.u(5) s.u(14) s.u(5) 0; }
+    td:nth-child(2) { white-space: nowrap; }
+    td:nth-child(4) { font-weight: 700; }
+}
+
+// Slide 19: the footnotes under the side text, in the note's look.
+.slide--side > .slide__cards > .pcp-side-note {
+    margin: 0;
+    font-size: s.u(20);
+    line-height: 1.35;
+    color: s.$c-slide-muted;
 }

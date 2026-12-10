@@ -50,7 +50,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72, mixGap: 18, mixGroupGap: 40, billBottom: 50 };
+  const OPT = { zebra: true, groupGap: 72, mixGap: 18, mixGroupGap: 60, billBottom: 50 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -699,14 +699,16 @@
     })).sort((a, b) => (a.nace === "C") - (b.nace === "C") || b.rest + b.gross - (a.rest + a.gross));
     const { svg, W, H } = canvas(el);
     const lw = LW;
-    const head = 126;
-    const y = rows(data.length, head + 6, H, 0.22);
-    const bw = y.bandwidth();
+    const head = 84, totalGap = 36;
+    // Průmysl celkem (sorted last) set apart by a gap instead of a line.
+    const band = rows(data.length, head + 6, H - totalGap, 0.22);
+    const y = (i) => band(i) + (i === data.length - 1 ? totalGap : 0);
+    const bw = band.bandwidth();
     const marks = { C24: "²", C20: "¹" };
-    const comp = hatch(svg, C.grey, "white");
+    const comp = hatch(svg, "white", C.grey);
     const cols = [
-      { key: "direct", title: ["Povolenky přímo", "(spalování", "a procesy", "v podniku)"], color: ETS.emissions, domain: [-0.5, 2] },
-      { key: "indirect", title: ["Povolenky v ceně", "elektřiny", "šrafy: kompenzace"], color: C.grey, domain: [0, 2] },
+      { key: "direct", title: ["Povolenky", "přímo"], color: ETS.emissions, domain: [-0.5, 2] },
+      { key: "indirect", title: ["Povolenky", "v ceně elektřiny"], color: C.grey, domain: [0, 2] },
       { key: "rest", title: ["Ostatní náklady", "na energie"], color: "#dfe2e5", domain: [0, 15] },
     ];
     // One scale for all three: a percentage point is equally long everywhere.
@@ -723,20 +725,19 @@
         const cy = y(i) + bw / 2;
         if (v == null) return txt(svg, x(0) + 10, cy, "—", { size: FS.value, color: C.light });
         const tip = c.key === "indirect"
-          ? () => `<strong>${d.name}</strong><br>Povolenky v ceně elektřiny: ${pct(d.gross, 1)} nákladů<br>po kompenzaci: ${pct(v, 1)}`
+          ? () => `<strong>${d.name}</strong><br>Povolenky v ceně elektřiny: ${pct(d.gross, 1)} nákladů<br>z toho kompenzace: ${pct(d.gross - v, 1)}`
           : () => `<strong>${d.name}</strong><br>${c.title.join(" ")}: ${pct(v, 1)} nákladů`;
         rect(svg, x(0), x(v), y(i), bw, c.color).call(hover, tip);
         let end = Math.max(0, v);
         if (c.key === "indirect" && d.gross > v) {
-          rect(svg, x(v), x(d.gross), y(i), bw, comp).attr("stroke", C.grey).attr("stroke-width", 1.5).call(hover, tip);
+          rect(svg, x(v), x(d.gross), y(i), bw, comp).call(hover, tip);
           end = d.gross;
         }
-        const s = (c.key === "direct" ? sgn(v, 1) : fmt(v, 1)) + " %" + (c.key === "direct" ? marks[d.nace] || "" : "");
+        const s = (c.key === "direct" ? sgn(v, 1) : fmt(c.key === "indirect" ? d.gross : v, 1)) + " %" + (c.key === "direct" ? marks[d.nace] || "" : "");
         txt(svg, x(end) + 10, cy, s, { size: FS.value, bold: d.nace === "C" });
       });
     });
     data.forEach((d, i) => {
-      if (d.nace === "C") hline(svg, y(i) - 8, 0, W - 20, { color: C.light, width: 1.5 });
       txt(svg, 0, y(i) + bw / 2, d.name, { bold: d.nace === "C" });
     });
   };
@@ -1401,6 +1402,14 @@
     t.remove();
     return out.map((s, i) => (i < out.length - 1 ? s + sep.trim() : s));
   }
+  // Font Awesome Free 6.5.1 "industry" (CC BY 4.0), as in dataviz.icon:
+  // [width, height, path], drawn centred on (x, y), size px high.
+  const INDUSTRY = [576, 512, "M64 32C46.3 32 32 46.3 32 64V304v48 80c0 26.5 21.5 48 48 48H496c26.5 0 48-21.5 48-48V304 152.2c0-18.2-19.4-29.7-35.4-21.1L352 215.4V152.2c0-18.2-19.4-29.7-35.4-21.1L160 215.4V64c0-17.7-14.3-32-32-32H64z"];
+  function icon(g, [w, h, d], x, y, size, color) {
+    const k = size / h;
+    return g.append("path").attr("d", d).attr("fill", color)
+      .attr("transform", `translate(${x - (w * k) / 2},${y - (h * k) / 2}) scale(${k})`);
+  }
   CHARTS["ocel-typy"] = async (el) => {
     const data = await sheet("ocel_typy");
     const { svg, W, H } = canvas(el);
@@ -1415,22 +1424,26 @@
       const pad = big ? 24 : 16;
       const tw = w - 2 * pad;
       const g = svg.append("g").attr("transform", `translate(${x0},${y0})`);
-      g.append("rect").attr("width", w).attr("height", h).attr("fill", STEEL.color)
+      // Types not made in Czechia at half the saturation.
+      const fill = d3.hsl(STEEL.color);
+      if (!d.cesky_vyrobce) fill.s /= 2;
+      g.append("rect").attr("width", w).attr("height", h).attr("fill", fill.formatHex())
         .attr("stroke", "white").attr("stroke-width", 2);
       const list = FS.steelList;
       // [text, size, bold, opacity, space above]
       const name = { size: big ? FS.steelTitleBig : FS.steelTitle, bold: true };
       const out = pack(g, d.typ.split(" "), " ", tw, name).map((s) => [s, name.size, true, 1, 0]);
-      if (d.cesky_vyrobce) out.push([d.cesky_vyrobce, FS.steelMaker, true, 1, 4]);
+      if (d.cesky_vyrobce) out.push([d.cesky_vyrobce, FS.steelMaker, true, 1, 4, true]);
       const makers = d.vyrobci.split(" · ");
       (big ? makers : pack(g, makers, ", ", tw, { size: list }))
         .forEach((s, k) => out.push([s, list, false, 0.8, k ? 0 : 6]));
       if (d.mimo_eu) pack(g, ("mimo EU: " + d.mimo_eu).split(", "), ", ", tw, { size: list })
         .forEach((s, k) => out.push([s, list, false, 0.8, k ? 0 : 10]));
       let y = pad;
-      out.forEach(([s, size, bold, opacity, above]) => {
+      out.forEach(([s, size, bold, opacity, above, factory]) => {
         y += above;
-        txt(g, pad, y, s, { size, bold, color: "white", dy: "0.8em" }).attr("fill-opacity", opacity);
+        if (factory) icon(g, INDUSTRY, pad + size * 0.55, y + size * 0.45, size * 0.9, "white");
+        txt(g, factory ? pad + size * 1.4 : pad, y, s, { size, bold, color: "white", dy: "0.8em" }).attr("fill-opacity", opacity);
         y += size * 1.25;
       });
     });

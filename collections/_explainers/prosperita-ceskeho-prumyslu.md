@@ -41,19 +41,14 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
   title="Takhle o tom mluví politici, svazy i média"
   lead="Výběr titulků z posledních let – pořád **průmysl** v jednotném čísle"
   body="
-- **„Český <u>průmysl</u> prodělal už 159 miliard…“**
-  Andrej Babiš o povolenkách · energozrouti.cz, 9. 10. 2026
-- **Havlíček: ČR bude hledat podporu k zásadní úpravě povolenek, chce cenový strop**
-  Systém povolenek „ničí evropský <u>průmysl</u>“ · oEnergetice, 10. 2. 2026
-- **Šest států včetně Česka tlačí na EU: Chraňte <u>průmysl</u> před emisními náklady**
-  oEnergetice / ČTK, 27. 5. 2026
-- **Drahé energie a zelené cíle ohrožují konkurenceschopnost, varují lídři českého <u>průmyslu</u>**
-  E15 · DOPLNIT datum
-- **SP ČR: Drahá energie ohrožuje budoucnost českého <u>průmyslu</u>**
-  BusinessInfo · DOPLNIT datum
-- **Vysoké ceny plynu pohřbívají český <u>průmysl</u>, firmy omezují výrobu**
-  TN Nova · DOPLNIT datum
-{: .pcp-clips}
+<div class='pcp-collage'>
+<a href='https://www.novinky.cz/clanek/ekonomika-cesko-bude-hledat-podporu-k-zasadni-uprave-povolenek-chce-cenovy-strop-40561889' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/novinky.png' alt='Novinky: Česko bude hledat podporu k zásadní úpravě povolenek, chce cenový strop'></a>
+<a href='https://ekonomickydenik.cz/drahe-energie-drti-cesky-prumysl/' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/ekonomicky-dennik.png' alt='Ekonomický deník: Drahé energie drtí český průmysl'></a>
+<a href='https://energozrouti.cz/clanek/andrej-babis-cesky-prumysl-prodelal-uz-159-miliard-potrebujeme-zacit-tezit-ropu-a-zemni-plyn' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/energozrouti.png' alt='Energozrouti: Andrej Babiš: Český průmysl prodělal už 159 miliard'></a>
+<a href='https://oenergetice.cz/emise-co2/sest-statu-vcetne-ceska-tlaci-na-eu-chrante-prumysl-pred-emisnimi-naklady' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/oenergetice.png' alt='oEnergetice: Šest států včetně Česka tlačí na EU: Chraňte průmysl před emisními náklady'></a>
+<a href='https://www.e15.cz/byznys/e15-a-byznys/drahe-energie-a-zelene-cile-ohrozuji-konkurenceschopnost-varuji-lidri-ceskeho-prumyslu-1427867' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/e15.png' alt='E15: Drahé energie a zelené cíle ohrožují konkurenceschopnost, varují lídři českého průmyslu'></a>
+<a href='https://tn.nova.cz/zpravodajstvi/clanek/661354-vysoke-ceny-plynu-pohrbivaji-cesky-prumysl-firmy-omezuji-vyrobu' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/tn-nova.png' alt='TN Nova: Vysoké ceny plynu pohřbívají český průmysl. Firmy omezují výrobu'></a>
+</div>
 "
   source="Výběr je ilustrační, ne reprezentativní. Odkazy v příloze."
 %}
@@ -283,8 +278,10 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   variant="B"
   title="Odhad dopadu zdražení energií"
   lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
+  class="slide--side"
   chart="nakupy-odhad"
-  source="Zjednodušený odhad. Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
+  cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
+  note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
 %}
 
 {% include slide-section.html
@@ -349,7 +346,6 @@ zdarma-chemie-ctverec: Chemikálie včetně rafinerií
   title="Hlavní náklad je energie, ne povolenky"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
-  chart-title="Podíl na celkových nákladech oboru v roce 2024"
   chart="naklady-ets"
   cards="
 Povolenky přímo
@@ -360,8 +356,11 @@ Povolenky v ceně elektřiny
 
 Kompenzace nákladů (šrafy)
 : Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
+
+Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+{: .pcp-side-note}
 "
-  source="Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad. Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
 %}
 
 {% include slide-section.html
@@ -393,24 +392,41 @@ Mzdy předbíhají produktivitu
 %}
 
 {% include slide.html
+  eyebrow="Strojírenské exportní jádro"
+  variant="B"
+  class="pcp-eyebrow-core pcp-challenges"
+  title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
+  cards="
+Čína vyrábí to, co vyvážíme my
+: Dovoz čínských aut do EU vzrostl za deset let ze 0,1 na 13,9 mld. €. Česko má exportní koš nejpodobnější Číně v EU (ECB).
+
+Hlavní zákazník slábne
+: Do Německa míří asi 30 % českého vývozu. Výroba aut je tam o 20 % pod rokem 2015, u strojů o 12 %. Český vývoz aut a dílů do Německa je přesto reálně o 36 % výš než v roce 2015 a podíl Česka na německém dovozu aut vzrostl z 10,3 na 11,1 %. Zatím bereme podíl jiným dodavatelům.
+
+Mzdy předbíhají produktivitu
+: V autech vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů +93 % proti +64 %. **Páky:** hlavně EU – obchodní politika a pravidla pro dovoz; doma inovace, automatizace a produktivita.
+"
+  source="Zdroj: Eurostat sts_inpr_a, nama_10_a64, nama_10_a64_e, Comext DS-059341, DS-045409 (vývoz do Německa = dovoz Německa z Česka, deflováno dovozními cenami Německa sts_inpi_a); ECB Economic Bulletin 6/2026; MZV"
+%}
+
+{% include slide.html
   eyebrow="Energeticky náročné obory"
-  class="pcp-eyebrow-energy"
+  class="slide--side pcp-eyebrow-energy pcp-map-right"
   title="Cement a cihly soutěží regionálně"
   lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než ~300 km."
   chart="cement-mapa"
-  cols="1fr 1fr 1fr 1fr"
   cards="
-Povolenky dnes dostávají z 80–90 % zdarma.
-: Se zaváděním CBAM bude bezplatná alokace ubývat, ale dovozu do ČR ze zemí mimo EU brání především vzdálenost – konkurence mimo EU nehrozí.
+Povolenky dnes z velké části zdarma
+: Cementárny dostávají ~90 % povolenek zdarma, keramika a cihly ~80 %. U cementu jich bude od roku 2026 ubývat. Dovozu zpoza EU brání vzdálenost; cement, který lze dovézt po moři, navíc zatíží CBAM.
 
-Energie a povolenky zasahují srovnatelně všechny výrobce v regionu, takže jim konkurenceschopnost neberou.
-: Konkurenční výhodu lze získat lepší technologií.
+Vyšší náklady promítnou do cen
+: Energie a povolenky zasahují srovnatelně všechny výrobce v regionu, takže jim konkurenceschopnost neberou. Výhodu má ten, kdo emituje méně.
 
-O prosperitě rozhoduje poptávka po stavbách.
-: Určují ji úrokové sazby, stav ekonomiky a veřejné investice. Stavební hmoty tvoří jen zlomek ceny stavby: i kdyby nebyly povolenky zdarma, rodinný dům by zdražil o méně než 1 %.
+O prosperitě rozhoduje poptávka po stavbách
+: Tu určují úrokové sazby, stav ekonomiky a veřejné investice. Stavební hmoty tvoří jen zlomek ceny stavby: i kdyby se povolenky platily celé, rodinný dům by zdražil o méně než 1 %.
 
-Velká výzva přijde s dekarbonizací.
-: Snižovat emise lze elektrifikací (cihelny), změnou výrobních postupů nebo CCS, což bude vyžadovat velké investice.
+Velká výzva přijde s dekarbonizací
+: U cementu vzniká většina emisí z vápence, ne z paliva – pomůže jen méně slínku (nová linka v Čížkovicích snižuje emise cementu asi o 30 %) nebo zachytávání CO₂. Cihelny čeká elektrifikace pecí. Bude to stát velké investice.
 "
   source="Zdroj: Svaz výrobců cementu ČR, GEM, IEA/GCCA, Sustainability by Numbers; ČSÚ, Eurostat, EK Union Registry"
 %}
@@ -520,6 +536,33 @@ Kde leží páky
   chart="priloha-energie"
   wide="true"
   source="Hrubé užití energie bez nafty jako suroviny, vč. vstupů do koksoven a vysokých pecí; rafinerie vynechány. Náročnost jen pro energetické účely (env_ac_pefa04). Zdroj: Eurostat env_ac_pefasu (2023)"
+%}
+
+{% include slide.html
+  title="Příloha: přehled oborů podle NACE kódů"
+  class="pcp-nace"
+  body="
+| Segment | CZ-NACE | Oficiální název (CZ-NACE 2025) | Název ve studii | Příklady firem |
+|---|---|---|---|---|
+| Strojírenské exportní jádro | 22 | Výroba pryžových a plastových výrobků | Pryž a plasty | Continental Barum (Otrokovice), Mitas, Fatra (Napajedla) |
+|  | 25 | Výroba kovových výrobků, kromě strojů a zařízení | Kovovýroba | Česká zbrojovka (Uherský Brod), Kovárna VIVA (Zlín), Vítkovice Cylinders |
+|  | 26 | Výroba počítačů a elektronických a optických přístrojů a zařízení | Elektronika | Foxconn (Pardubice, Kutná Hora), Thermo Fisher Scientific (Brno), Meopta (Přerov) |
+|  | 27 | Výroba elektrických zařízení | Elektrická zařízení | Siemens (Mohelnice), ABB (Brno), Hitachi Energy (Brno) |
+|  | 28 | Výroba strojů a zařízení j. n. | Stroje | Doosan Bobcat (Dobříš), Zetor (Brno), TOS Varnsdorf |
+|  | 29 | Výroba motorových vozidel, přívěsů a návěsů | Auta | Škoda Auto, Hyundai (Nošovice), Toyota (Kolín), Bosch (díly) |
+|  | 30 | Výroba ostatních dopravních prostředků a zařízení | Ostatní doprava | Škoda Group (Plzeň), Aero Vodochody, GE Aerospace (Praha) |
+| Energeticky náročné obory | 17 | Výroba papíru a výrobků z papíru | Papír | Mondi Štětí, Model Obaly (Opava), Papírna Moudrý (Pacov) |
+|  | 20 (+ 19) | Výroba chemických látek a chemických výrobků (19: Výroba koksu a rafinovaných ropných produktů) | Chemie a rafinerie | Orlen Unipetrol (Litvínov, Kralupy), Lovochemie, Spolchemie, Precheza, DEZA, BorsodChem MCHZ, Synthos Kralupy, Draslovka, Explosia |
+|  | 23 | Výroba ostatních nekovových minerálních výrobků | Cement, sklo, keramika | Českomoravský cement (Heidelberg Materials), Holcim, Wienerberger, AGC Flat Glass Czech (Teplice), Lasselsberger (Rako) |
+|  | 24 | Výroba základních kovů (vč. 24.5 Odlévání kovů) | Hutě a slévárny | Třinecké železárny, Nová Huť (Ostrava), Vítkovice Steel, Hydro Extrusion (Chomutov), Kovolis Hedvikov |
+| Ostatní obory | 10–12 | Výroba potravinářských výrobků · nápojů · tabákových výrobků | Potraviny a nápoje | Plzeňský Prazdroj, Kofola, Madeta, Kostelecké uzeniny, Philip Morris ČR (Kutná Hora) |
+|  | 13–15 | Výroba textilií · oděvů · usní a souvisejících výrobků z jakýchkoli materiálů | Textil a oděvy | Juta (Dvůr Králové), Pleas (Havlíčkův Brod), Toray Textiles Central Europe (Prostějov) |
+|  | 16 | Zpracování dřeva, výroba dřevěných, korkových, proutěných a slaměných výrobků, kromě nábytku | Dřevo | Kronospan (Jihlava), Stora Enso Wood Products (Ždírec nad Doubravou) |
+|  | 18 | Tisk a rozmnožování nahraných nosičů | Tisk | Tiskárny Havlíčkův Brod, Graspo (Zlín) |
+|  | 21 | Výroba základních farmaceutických výrobků a farmaceutických přípravků | Farmacie | Zentiva (Praha), Teva (Opava), Bioveta (Ivanovice na Hané) |
+|  | 31–32 | Výroba nábytku · Ostatní zpracovatelský průmysl | Nábytek a ostatní | TON (Bystřice pod Hostýnem), Koh-i-noor Hardtmuth, Petrof (Hradec Králové) |
+|  | 33 | Opravy, údržba a instalace strojů a zařízení | Opravy a instalace | LOM Praha (opravy letadel), Pars nova (Šumperk, kolejová vozidla) |
+"
 %}
 
 {% include slide-section.html
