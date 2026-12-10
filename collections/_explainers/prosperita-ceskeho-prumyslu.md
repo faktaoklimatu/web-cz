@@ -39,7 +39,6 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 
 {% include slide.html
   title="Takhle o tom mluví politici, svazy i média"
-  lead="Výběr titulků z posledních let – pořád **průmysl** v jednotném čísle"
   body="
 <div class='pcp-collage'>
 <a href='https://www.novinky.cz/clanek/ekonomika-cesko-bude-hledat-podporu-k-zasadni-uprave-povolenek-chce-cenovy-strop-40561889' target='_blank' rel='noopener'><img src='/assets-local/img/prosperita-ceskeho-prumyslu/novinky.png' alt='Novinky: Česko bude hledat podporu k zásadní úpravě povolenek, chce cenový strop'></a>
@@ -110,6 +109,25 @@ Jak číst rozdělení na obory?
   cards="
 Strojírenské exportní jádro
 : Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří ~70 % hodnoty vývozu zboží z ČR a zaměstnává ~60 % pracovníků v průmyslu.
+
+Energeticky náročné obory
+: Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za ~90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen ~10 % vývozu a zaměstnávají ~10 % pracovníků v průmyslu.
+
+Ostatní obory
+: Pestrá směs od potravin po farmacii, každá s vlastní logikou trhu. Dávají práci zhruba třetině lidí v průmyslu.
+"
+  source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
+%}
+
+{% include slide.html
+  variant="B"
+  title="Tři velké segmenty"
+  lead="Prakticky všechny emise CO₂ z průmyslu vznikají v **energeticky náročných oborech**{: .pcp-energy}"
+  class="slide--side pcp-groups"
+  chart="treemap-barevny"
+  cards="
+Strojírenské exportní jádro
+: Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří ~70 % hodnoty vývozu zboží z ČR a zaměstnává ~60 % pracovníků v průmyslu.<span class='pcp-pict pcp-pict--gears'></span><span class='pcp-pict-label'>**~70 %** vývozu zboží z ČR</span><span class='pcp-pict pcp-pict--people'></span><span class='pcp-pict-label'>**~60 %** pracovníků v průmyslu</span>
 
 Energeticky náročné obory
 : Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za ~90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen ~10 % vývozu a zaměstnávají ~10 % pracovníků v průmyslu.

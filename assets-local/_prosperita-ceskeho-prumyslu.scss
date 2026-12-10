@@ -248,3 +248,33 @@ $red: #f4465b;
     line-height: 1.35;
     color: s.$c-slide-muted;
 }
+
+// Slide 7B: ten Font Awesome icons (the site loads the font), the first
+// --share of them in the export core's colour: the glyphs are clipped from a
+// two-colour gradient, so the split falls between two icons.
+.pcp-pict {
+    --share: 70%;
+    display: block;
+    width: max-content;
+    margin-top: s.u(24);
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: s.u(28);
+    line-height: 1.2;
+    letter-spacing: s.u(4);
+    background: linear-gradient(90deg, #8546af var(--share), #d5dadf 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    &--gears::before { content: "\f085\f085\f085\f085\f085\f085\f085\f085\f085\f085"; }
+    &--people { --share: 60%; font-size: s.u(40); }
+    &--people::before { content: "\f183\f183\f183\f183\f183\f183\f183\f183\f183\f183"; }
+}
+
+.pcp-pict-label {
+    display: block;
+    margin-top: s.u(6);
+    font-size: s.u(20);
+    color: #8546af;
+}
