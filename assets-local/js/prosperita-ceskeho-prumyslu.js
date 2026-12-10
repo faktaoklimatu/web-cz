@@ -1185,8 +1185,10 @@
     C23: [["Polovinu účtu tvoří "], fuelWord("plyn", 2), ["."]],
   };
   CHARTS["nakupy-paliv"] = async (el) => {
-    const raw = await sheet("nakupy_paliv");
-    const data = d3.groups(raw, (d) => d.obor).map(([name, v]) => ({
+    // The branches of slides 13 and 15B, under their names there.
+    const names = { C24: "Hutě a slévárny", C20: "Chemie a rafinerie", C17: "Papír", C23: "Cement, sklo, keramika", "C-export": "Strojírenské exportní jádro" };
+    const raw = (await sheet("nakupy_paliv")).filter((d) => names[d.nace]);
+    const data = d3.groups(raw, (d) => names[d.nace]).map(([name, v]) => ({
       name, note: BILL_NOTE[v[0].nace], values: BILL.map(([fuel]) => +(v.find((d) => d.palivo === fuel)?.mld_kc ?? 0)),
     }));
     const { svg, W, H } = canvas(el);
@@ -1201,7 +1203,7 @@
       const note = d.note && txt(svg, 0, cy + lh / 2, d.note, { size: FS.small });
       return Math.max(name.node().getComputedTextLength(), note ? note.node().getComputedTextLength() : 0);
     });
-    const x = d3.scaleLinear().domain([0, 35]).range([d3.max(labels) + 40, W - 150]);
+    const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d3.sum(d.values))]).range([d3.max(labels) + 40, W - 150]);
     data.forEach((d, i) => {
       const cy = y(i) + bw / 2;
       let acc = 0;

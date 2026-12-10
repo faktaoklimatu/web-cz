@@ -287,7 +287,7 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 
 {% include slide.html
   title="Kolik platí odvětví za energie – podle paliva"
-  lead="Nákupy paliv a energie (2024). Šest energeticky nejnáročnějších oborů a exportní jádro."
+  lead="Nákupy paliv a energie (2024). Energeticky nejnáročnější obory a strojírenské exportní jádro."
   chart="nakupy-paliv"
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní výpočet. Nezahrnuje biomasu ani odpady jako palivo."
 %}
