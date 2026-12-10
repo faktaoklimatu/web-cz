@@ -50,7 +50,7 @@
     zebra: "#f5f6f8",                           // každý druhý řádek (snímky 8 a 9)
   };
   // Switches in the ?dev=1 panel (window.slideCharts.options).
-  const OPT = { zebra: true, groupGap: 72, mixGap: 18, mixGroupGap: 60, billBottom: 50 };
+  const OPT = { zebra: true, groupGap: 72, mixGap: 20, mixGroupGap: 60 };
   // Emissions vs. free allocation keep the look of the ETS overview
   // (/studie/2026-interaktivni-prehled-ets, assets-local/js/ets-dashboard.js),
   // with its line and hatch scaled up for the slide canvas.
@@ -607,7 +607,8 @@
   // Slide 11's key above the side text (.slide__cards), in design px like the
   // charts: the groups as dots named in their colours, then what the bubble size means.
   function sideKey(el, r) {
-    const box = el.closest(".slide").querySelector(".slide__cards");
+    const slide = el.closest(".slide");
+    const box = slide.querySelector(".slide__cards") ?? slide.appendChild(Object.assign(document.createElement("div"), { className: "slide__cards" }));
     box.querySelector(".pcp-legend")?.remove();
     const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
     const sizes = [100, 500];
@@ -631,7 +632,8 @@
   // A key of squares in the side column (.slide__cards), labels in their
   // colours (textColor to override): above the text, or below it.
   function cardsKey(el, items, o = {}) {
-    const box = el.closest(".slide").querySelector(".slide__cards");
+    const slide = el.closest(".slide");
+    const box = slide.querySelector(".slide__cards") ?? slide.appendChild(Object.assign(document.createElement("div"), { className: "slide__cards" }));
     box.querySelector(".pcp-legend")?.remove();
     const k = 1920 / el.closest(".slide").getBoundingClientRect().width;
     const lh = FS.legend * 1.55;
@@ -950,10 +952,10 @@
     changeRows(el, data, { de: true });
   };
 
-  // Energy mix of the four energy-intensive branches, the export core as one
-  // row and the other branches as an empty one (they differ too much to
-  // average), energie_mix_docasne (Ondráš, 2023). Carriers in eight colour
-  // groups, each carrier its own segment; key at the side (cardsKey).
+  // Energy mix of the four energy-intensive branches and the export core,
+  // energie_mix_docasne (Ondráš, 2023); the other branches only a note (they
+  // differ too much to average). Carriers in eight colour groups, each carrier
+  // its own segment; key at the side (cardsKey).
   // Colours: the fuels of faktaoklimatu/dataviz (tokens/roles.yml).
   const MIX = [
     { name: "Uhlí, koks a koksárenské plyny", color: "#923255",
@@ -967,47 +969,68 @@
     { name: "Ostatní", color: "#eceef0", stroke: "#c4cad0" },
   ];
   const mixGroup = (zdroj) => MIX.findIndex((c) => (c.parts || [c.name]).includes(zdroj));
-  const MIX_ROWS = ["C24", "C19-20", "C17", "C23", "jadro", "ostatni"];
+  // A bold run of a note that names a fuel (or part of its name) in its colour.
+  const fuelColor = (run) => {
+    const r = run.toLowerCase();
+    return MIX.slice(0, 5).find((c) => { const n = c.name.toLowerCase(); return r.includes(n) || n.includes(r); })?.color;
+  };
+  // Slides 13, 15A and 15B: the same five branches in two groups, each under
+  // its heading, at the same heights on all three, so flipping between them
+  // changes only the bars. Draws the headings and names, returns each row's top.
+  const FUEL_ROWS = ["Hutě|a slévárny", "Chemie|a rafinerie", "Papír", "Cement, sklo|a keramika", "Automobily,|kovovýroba…"];
+  const FUEL_GROUPS = { 0: "Energeticky náročné obory", 4: "Strojírenské exportní jádro" };
+  const FUEL_BAR = 58;
+  const FUEL_X = 214;
+  const FUEL_KEY = MIX.slice(0, 5).map((c) => ({ label: c.name, color: c.color }));
+  const groupHead = (svg, y, text) => txt(svg, 0, y, text.toUpperCase(), { size: FS.small }).attr("letter-spacing", 1);
+  function fuelRows(svg) {
+    let y = 0;
+    return FUEL_ROWS.map((label, i) => {
+      if (FUEL_GROUPS[i]) {
+        if (i) y += OPT.mixGroupGap - OPT.mixGap;
+        groupHead(svg, y + 14, FUEL_GROUPS[i]);
+        y += 54;
+      }
+      lines(svg, 0, y + FUEL_BAR / 2, label.split("|"), { bold: true });
+      y += FUEL_BAR + OPT.mixGap;
+      return y - FUEL_BAR - OPT.mixGap;
+    });
+  }
+  const MIX_ROWS = ["C24", "C19-20", "C17", "C23", "jadro"];
   CHARTS["mix-paliv"] = async (el) => {
     const raw = await sheet("energie_mix_docasne");
-    const data = MIX_ROWS.map((radek) => {
-      const rows = raw.filter((r) => r.radek === radek);
-      return {
-        name: rows[0]?.obor ?? "Ostatní obory",
-        // In group order, within a group as the file lists them.
-        parts: rows.map((r) => ({ zdroj: r.zdroj, k: mixGroup(r.zdroj), v: +r.podil })).sort((a, b) => a.k - b.k),
-      };
-    });
+    const data = MIX_ROWS.map((radek) => raw.filter((r) => r.radek === radek)
+      // In group order, within a group as the file lists them.
+      .map((r) => ({ zdroj: r.zdroj, k: mixGroup(r.zdroj), v: +r.podil })).sort((a, b) => a.k - b.k));
     const { svg, W, H } = canvas(el);
-    // The four energy-intensive rows OPT.mixGap apart, the export core and the
-    // other branches OPT.mixGroupGap; the bars take the rest of the height.
-    const bw = (H - 3 * OPT.mixGap - 2 * OPT.mixGroupGap) / 6;
-    const top = (i) => i * bw + Math.min(i, 3) * OPT.mixGap + Math.max(0, i - 3) * OPT.mixGroupGap;
-    const x = d3.scaleLinear().domain([0, 100]).range([LW, W - 10]);
-    const notes = chartNotes(el);
-    data.forEach((d, i) => {
-      const y = top(i), cy = y + bw / 2;
-      txt(svg, 0, cy, d.name, { size: FS.sector, bold: true });
-      // The other branches: a grey bar with the slide's note (chart-notes "ostatni") in it.
-      if (!d.parts.length) {
-        rect(svg, x(0), x(100), y, bw, "#dfe2e5");
-        const lines = richWrap(svg, notes.ostatni || "", x(100) - x(0) - 48, FS.small);
-        const lh = FS.small * 1.3;
-        lines.forEach((line, j) => txt(svg, x(0) + 24, cy + (j - (lines.length - 1) / 2) * lh, line, { size: FS.small }));
-        return;
-      }
+    const tops = fuelRows(svg);
+    const x = d3.scaleLinear().domain([0, 100]).range([FUEL_X, W - 160]);
+    data.forEach((rows, i) => {
+      const y = tops[i], cy = y + FUEL_BAR / 2;
+      const name = FUEL_ROWS[i].replace("|", " ");
       // Coal, coke and coke-oven gases as one segment; the other carriers each their own.
-      const parts = d3.groups(d.parts, (p) => (p.k === 0 ? "coal" : p.zdroj))
+      const parts = d3.groups(rows, (p) => (p.k === 0 ? "coal" : p.zdroj))
         .map(([, ps]) => ({ zdroj: ps.length > 1 ? MIX[0].name : ps[0].zdroj, k: ps[0].k, v: d3.sum(ps, (p) => p.v) }));
       let acc = 0;
       parts.forEach((p) => {
         const c = MIX[p.k];
-        rect(svg, x(acc), x(acc + p.v), y, bw, c.color).attr("stroke", "white").attr("stroke-width", 2)
-          .call(hover, () => `<strong>${d.name}</strong><br>${p.zdroj}: ${pct(p.v)}`);
+        rect(svg, x(acc), x(acc + p.v), y, FUEL_BAR, c.color).attr("stroke", "white").attr("stroke-width", 2)
+          .call(hover, () => `<strong>${name}</strong><br>${p.zdroj}: ${pct(p.v)}`);
         if (p.v >= 7) txt(svg, x(acc + p.v / 2), cy, pct(p.v), { anchor: "middle", size: FS.small, color: d3.lab(c.color).l < 60 ? "white" : C.text });
         acc += p.v;
       });
     });
+    // The slide's notes (chart-notes): "jadro" under the export core, "ostatni"
+    // at the foot under its own heading, level with the note at the side.
+    const notes = chartNotes(el);
+    const lh = FS.small * 1.3;
+    const w = x(100) - x(0);
+    richWrap(svg, notes.jadro || "", w, FS.small, fuelColor)
+      .forEach((line, j) => txt(svg, x(0), tops[4] + FUEL_BAR + 26 + j * lh, line, { size: FS.small }));
+    const other = richWrap(svg, notes.ostatni || "", w, FS.small, fuelColor);
+    const oy = H - lh / 2 - (other.length - 1) * lh;
+    groupHead(svg, oy, "Ostatní obory");
+    other.forEach((line, j) => txt(svg, x(0), oy + j * lh, line, { size: FS.small }));
     cardsKey(el, MIX.map((c) => ({ label: c.name, color: c.color, stroke: c.stroke, textColor: c.stroke ? C.grey : undefined })));
   };
 
@@ -1030,7 +1053,8 @@
     .map((item) => item.match(/^\s*([^:]+?)\s*:\s*(.*?)\s*$/s)).filter(Boolean).map(([, key, text]) => [key, text]));
   // A note's text wrapped to width w: lines of [string, { bold }] runs for txt().
   // Each line knows its whole text (src), so ?dev=1 edits the note, not the line.
-  function richWrap(g, text, w, size) {
+  // colorOf(run): a colour for a bold run, if any.
+  function richWrap(g, text, w, size, colorOf) {
     const src = text;
     text = edited(g, text) ?? text;
     const t = g.append("text").attr("font-size", size);
@@ -1045,8 +1069,9 @@
       const words = [];
       let gap = false; // the run before ended in a space
       para.split("**").forEach((run, k) => {
+        const color = k % 2 === 1 && colorOf ? colorOf(run.trim()) : undefined;
         for (const [, space, word] of run.matchAll(/(\s*)(\S+)/g)) {
-          words.push([word, { bold: k % 2 === 1 }, !!space || gap || !words.length]);
+          words.push([word, { bold: k % 2 === 1, color }, !!space || gap || !words.length]);
           gap = false;
         }
         gap = gap || /\s$/.test(run);
@@ -1174,73 +1199,52 @@
   };
 
   // Purchases of fuels and energy in bn CZK (intermediate consumption 2024),
-  // the six most energy-intensive branches, stacked by fuel with the total.
+  // the branches of slide 13 (fuelRows), stacked by fuel with the total.
+  // BILL: the fuels as nakupy_paliv names them; the key and tips use MIX's names.
   const BILL = [["Uhlí a koks", FUEL.coal], ["Ropné produkty", FUEL.oil], ["Zemní plyn", FUEL.gas], ["Elektřina", FUEL.power], ["Teplo", FUEL.heat]];
-  // Under a branch's name, what its bill is mostly; the fuels named in bold
-  // and in their colours.
-  const fuelWord = (s, k) => [s, { bold: true, color: BILL[k][1] }];
-  const BILL_NOTE = {
-    C24: [["Zhruba polovinu účtu tvoří "], fuelWord("uhlí a koks", 0), ["."]],
-    C20: [["Hlavně "], fuelWord("elektřina", 3), [" a "], fuelWord("ropné produkty", 1), [", bez ropy jako suroviny."]],
-    C23: [["Polovinu účtu tvoří "], fuelWord("plyn", 2), ["."]],
-  };
   CHARTS["nakupy-paliv"] = async (el) => {
-    // The branches of slides 13 and 15B, under their names there.
-    const names = { C24: "Hutě a slévárny", C20: "Chemie a rafinerie", C17: "Papír", C23: "Cement, sklo, keramika", "C-export": "Strojírenské exportní jádro" };
-    const raw = (await sheet("nakupy_paliv")).filter((d) => names[d.nace]);
-    const data = d3.groups(raw, (d) => names[d.nace]).map(([name, v]) => ({
-      name, note: BILL_NOTE[v[0].nace], values: BILL.map(([fuel]) => +(v.find((d) => d.palivo === fuel)?.mld_kc ?? 0)),
-    }));
-    const { svg, W, H } = canvas(el);
-    legend(svg, BILL.map(([label, color]) => ({ label, color })), 0, 14, { size: FS.small });
-    const y = d3.scaleBand().domain(d3.range(data.length)).range([90, H - OPT.billBottom]).paddingInner(0.35);
-    const bw = y.bandwidth();
-    // The label column as wide as its longest line.
-    const labels = data.map((d, i) => {
-      const cy = y(i) + bw / 2;
-      const lh = FS.small * 1.4;
-      const name = txt(svg, 0, d.note ? cy - lh / 2 : cy, d.name, { bold: true, size: FS.sector });
-      const note = d.note && txt(svg, 0, cy + lh / 2, d.note, { size: FS.small });
-      return Math.max(name.node().getComputedTextLength(), note ? note.node().getComputedTextLength() : 0);
-    });
-    const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d3.sum(d.values))]).range([d3.max(labels) + 40, W - 150]);
-    data.forEach((d, i) => {
-      const cy = y(i) + bw / 2;
+    const raw = await sheet("nakupy_paliv");
+    const data = ["C24", "C20", "C17", "C23", "C-export"]
+      .map((nace) => BILL.map(([fuel]) => +(raw.find((d) => d.nace === nace && d.palivo === fuel)?.mld_kc ?? 0)));
+    const { svg, W } = canvas(el);
+    const tops = fuelRows(svg);
+    const x = d3.scaleLinear().domain([0, d3.max(data, (v) => d3.sum(v))]).range([FUEL_X, W - 230]);
+    data.forEach((values, i) => {
+      const cy = tops[i] + FUEL_BAR / 2;
+      const name = FUEL_ROWS[i].replace("|", " ");
       let acc = 0;
-      d.values.forEach((v, k) => {
-        const [fuel, color] = BILL[k];
-        rect(svg, x(acc), x(acc + v), y(i), bw, color)
-          .call(hover, () => `<strong>${d.name}</strong><br>${fuel}: ${fmt(v, 1)} mld. Kč`);
+      values.forEach((v, k) => {
+        const color = BILL[k][1];
+        rect(svg, x(acc), x(acc + v), tops[i], FUEL_BAR, color)
+          .call(hover, () => `<strong>${name}</strong><br>${MIX[k].name}: ${fmt(v, 1)} mld. Kč`);
         if (v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(color).l < 60 ? "white" : C.text });
         acc += v;
       });
       // The unit once, at the first total.
       txt(svg, x(acc) + 12, cy, fmt(acc) + (i ? "" : " mld. Kč"), { size: FS.value + 4, bold: true });
     });
+    cardsKey(el, FUEL_KEY);
   };
 
   // Deck S15B: each branch's bill of 2024 and an estimate at 2026 prices
-  // (hatched), nakupy_paliv_odhad (Ondráš); fuels as in BILL.
+  // (hatched) in the row of fuelRows, nakupy_paliv_odhad (Ondráš); fuels as in BILL.
   CHARTS["nakupy-odhad"] = async (el) => {
     const raw = await sheet("nakupy_paliv_odhad");
     const cols = ["uhli_koks", "ropne_produkty", "zemni_plyn", "elektrina", "teplo"];
     const obory = [...new Set(raw.map((d) => d.obor))];
-    const { svg, W, H } = canvas(el);
+    const { svg, W } = canvas(el);
+    const tops = fuelRows(svg);
     const hatched = BILL.map(([, color]) => hatch(svg, "white", color));
-    legend(svg, BILL.map(([label, color]) => ({ label, color }))
-      .concat([{ label: "odhad pro ceny roku 2026", color: hatch(svg, C.grey, "white"), stroke: C.grey }]), 0, 14, { size: FS.small });
-    const y = d3.scaleBand().domain(obory).range([90, H - OPT.billBottom]).paddingInner(0.3);
-    const bh = (y.bandwidth() - 8) / 2;
-    const names = obory.map((o) => txt(svg, 0, y(o) + y.bandwidth() / 2, o, { bold: true, size: FS.sector }).node().getComputedTextLength());
-    const x = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.celkem)]).range([d3.max(names) + 170, W - 190]);
+    const gap = 6;
+    const bh = (FUEL_BAR - gap) / 2;
+    const x = d3.scaleLinear().domain([0, d3.max(raw, (d) => +d.celkem)]).range([FUEL_X, W - 300]);
     raw.forEach((d, i) => {
       const est = d.rok !== "2024";
-      const by = y(d.obor) + (est ? bh + 8 : 0), cy = by + bh / 2;
-      txt(svg, x(0) - 14, cy, est ? "2026 odhad" : "2024", { anchor: "end", size: FS.small, color: C.grey });
+      const by = tops[obory.indexOf(d.obor)] + (est ? bh + gap : 0), cy = by + bh / 2;
       let acc = 0;
       cols.forEach((c, k) => {
         const v = +d[c];
-        const tip = () => `<strong>${d.obor} ${est ? "2026 (odhad)" : "2024"}</strong><br>${BILL[k][0]}: ${fmt(v, 1)} mld. Kč`;
+        const tip = () => `<strong>${d.obor} ${est ? "2026 (odhad)" : "2024"}</strong><br>${MIX[k].name}: ${fmt(v, 1)} mld. Kč`;
         rect(svg, x(acc), x(acc + v), by, bh, est ? hatched[k] : BILL[k][1]).call(hover, tip);
         if (!est && v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(BILL[k][1]).l < 60 ? "white" : C.text });
         acc += v;
@@ -1248,6 +1252,7 @@
       const total = txt(svg, x(acc) + 12, cy, fmt(+d.celkem) + (i ? "" : " mld. Kč"), { size: FS.value + 4, bold: true });
       if (est) txt(svg, x(acc) + 24 + total.node().getComputedTextLength(), cy, `+${d.zmena_pct} %`, { size: FS.value + 4, color: C.grey });
     });
+    cardsKey(el, FUEL_KEY.concat([{ label: "Odhad pro ceny roku 2026", color: hatch(svg, C.grey, "white"), stroke: C.grey, textColor: C.grey }]));
   };
 
   // Industrial installations in the EU ETS, 2013–2025, in the look of the ETS
@@ -1467,7 +1472,7 @@
   window.slideCharts = {
     fontSize: FS, colors: C, redraw: drawAll,
     options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", groupGap: "8B, 9B: medzera medzi skupinami",
-      mixGap: "13: medzera medzi náročnými obormi", mixGroupGap: "13: medzera medzi skupinami oborov", billBottom: "15: odsadenie grafu od spodu" },
+      mixGap: "13, 15: medzera medzi obormi", mixGroupGap: "13, 15: medzera medzi skupinami oborov" },
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",

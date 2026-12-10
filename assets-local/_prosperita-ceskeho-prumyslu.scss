@@ -138,7 +138,14 @@ $red: #f4465b;
 
 // Slide 14: the chart 750 px tall, the rest of the slide room below it.
 .slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="ceny-energie-b"]) { flex: none; height: s.u(750); }
-.slide__body > .slide-chart[data-chart="mix-paliv"] { flex: none; height: s.u(700); }
+
+// Slides 13, 15A and 15B (fuelRows): the key level with the first bar, the
+// text below it apart from the key.
+.pcp-fuel > .slide__cards {
+    margin-top: s.u(83);
+
+    > .pcp-legend { margin-bottom: s.u(56); }
+}
 
 // Chart widths set in ?dev=1 (Rozmery grafov).
 .slide .slide__body > .slide-chart {

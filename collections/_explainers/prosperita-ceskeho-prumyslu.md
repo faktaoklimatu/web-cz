@@ -254,12 +254,12 @@ Co je energetická náročnost
 {% include slide.html
   title="Každý obor potřebuje jiný mix energií"
   lead="Skladba spotřebované energie podle paliva"
-  class="slide--side"
+  class="slide--side pcp-fuel"
   chart="mix-paliv"
-  chart-notes="ostatni: Energetický mix ostatních oborů se navzájem liší – dřevozpracující podniky topí hlavně dřevem, tiskárny a textilky plynem."
-  cards="Obory strojírenského exportního jádra mají podobný energetický mix: zhruba polovinu tvoří elektřina, necelou třetinu zemní plyn. Zbytek jsou hlavně pohonné hmoty do firemních vozidel a strojů a teplo."
-  note="Data jsou za rok 2023 a zahrnují tedy i Liberty Ostrava, která v prosinci 2023 zastavila výrobu."
-  source="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Zdroj: Eurostat env_ac_pefasu (2023)"
+  chart-notes="jadro: Obory strojírenského exportního jádra mají podobný energetický mix:|zhruba **polovinu tvoří elektřina**, necelou **třetinu zemní plyn**.|Zbytek jsou hlavně **pohonné hmoty** do firemních vozidel a strojů a **teplo**.;
+ostatni: Energetický mix ostatních oborů se **navzájem liší**.|Dřevozpracující podniky topí hlavně dřevem, tiskárny a textilky plynem."
+  note="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Data jsou za rok 2023 a zahrnují tedy i Liberty Ostrava, která v prosinci 2023 zastavila výrobu."
+  source="Zdroj: Eurostat env_ac_pefasu (2023)"
 %}
 
 {% include slide.html
@@ -288,6 +288,7 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 {% include slide.html
   title="Kolik platí odvětví za energie – podle paliva"
   lead="Nákupy paliv a energie (2024). Energeticky nejnáročnější obory a strojírenské exportní jádro."
+  class="slide--side pcp-fuel"
   chart="nakupy-paliv"
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní výpočet. Nezahrnuje biomasu ani odpady jako palivo."
 %}
@@ -296,7 +297,7 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   variant="B"
   title="Odhad dopadu zdražení energií"
   lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
-  class="slide--side"
+  class="slide--side pcp-fuel"
   chart="nakupy-odhad"
   cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
   note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
