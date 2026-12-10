@@ -321,6 +321,57 @@
         }, true);
     }
 
+    // ── Pictures (window.slideCharts.place, e.g. slide 2's collage): with the
+    // box on, a picture moves by dragging and its lower right corner resizes
+    // it; "SCSS" lists left, top and width of each in % of its box, in order.
+    const PLACE_KEY = KEY + "-place:" + location.pathname;
+    let placeText = () => "";
+    if (charts && charts.place) {
+        const items = [...deck.querySelectorAll(charts.place)];
+        let places = {};
+        try { places = JSON.parse(localStorage.getItem(PLACE_KEY)) || {}; } catch (e) { /* private window */ }
+        const pct = (v) => +v.toFixed(1);
+        const geom = (el) => {
+            const p = el.offsetParent;
+            return { l: pct((100 * el.offsetLeft) / p.clientWidth), t: pct((100 * el.offsetTop) / p.clientHeight), w: pct((100 * el.offsetWidth) / p.clientWidth) };
+        };
+        const put = (i) => { const g = places[i]; if (g) Object.assign(items[i].style, { left: g.l + "%", top: g.t + "%", width: g.w + "%" }); };
+        items.forEach((_, i) => put(i));
+        placeText = () => (Object.keys(places).length
+            ? `// Obrázky (${charts.place}), (poradie, left, top, width v %):\n    ` + items.map((el, i) => { const g = geom(el); return `(${i + 1}, ${g.l}, ${g.t}, ${g.w})`; }).join(", ")
+            : "");
+        panel.insertAdjacentHTML("beforeend", `<h2>Obrázky</h2>
+            <label class="grid-toggle"><input type="checkbox" data-place> Posúvať ťahaním, modrý roh mení veľkosť</label>`);
+        const box = panel.querySelector("[data-place]");
+        const look = document.head.appendChild(document.createElement("style"));
+        box.addEventListener("change", () => {
+            look.textContent = box.checked ? `#slide-deck ${charts.place} { outline: 2px dashed #1a88ff; cursor: move; }
+                #slide-deck ${charts.place}::after { content: "" !important; position: absolute; inset: auto 0 0 auto !important; width: 18px; height: 18px; margin: 0; transform: none; background: #1a88ff; cursor: nwse-resize; }` : "";
+        });
+        document.addEventListener("pointerdown", (ev) => {
+            const el = box.checked && ev.target.closest(charts.place);
+            if (!el) return;
+            ev.preventDefault();
+            const i = items.indexOf(el), r = el.getBoundingClientRect(), pr = el.offsetParent.getBoundingClientRect();
+            const resize = ev.clientX > r.right - 24 && ev.clientY > r.bottom - 24;
+            const g0 = geom(el), x0 = ev.clientX, y0 = ev.clientY;
+            const move = (e) => {
+                const dx = (100 * (e.clientX - x0)) / pr.width, dy = (100 * (e.clientY - y0)) / pr.height;
+                places[i] = resize ? { ...g0, w: pct(g0.w + dx) } : { ...g0, l: pct(g0.l + dx), t: pct(g0.t + dy) };
+                put(i);
+            };
+            const up = () => {
+                document.removeEventListener("pointermove", move);
+                document.removeEventListener("pointerup", up);
+                try { localStorage.setItem(PLACE_KEY, JSON.stringify(places)); } catch (e) { /* private window */ }
+            };
+            document.addEventListener("pointermove", move);
+            document.addEventListener("pointerup", up);
+        }, true);
+        // A dragged link does not open.
+        deck.addEventListener("click", (ev) => { if (box.checked && ev.target.closest(charts.place)) ev.preventDefault(); }, true);
+    }
+
     // ── Texts: with the box on, a slide's text is typed into (Enter ends,
     // Shift+Enter a <br>, Cmd+B bold); a chart's text asks in a dialog. "Texty"
     // lists old → new, for the .md and the deck JS. Keyed by slide and old text.
@@ -469,7 +520,7 @@
                 js.push("// JS prezentácie, NOTES:\n" + Object.keys(noteEdits)
                     .map((id) => `    "${id}": ${JSON.stringify(charts.notes[id]).replace(/"(\w+)":/g, "$1: ").replace(/,/g, ", ")},`).join("\n"));
             }
-            out.value = [text(scss), ...js, chText(false)].filter(Boolean).join("\n") || "(žiadne zmeny)";
+            out.value = [text(scss), ...js, chText(false), placeText()].filter(Boolean).join("\n") || "(žiadne zmeny)";
             out.select();
             if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
         } else if (action === "texts") {
@@ -483,7 +534,7 @@
         } else if (action === "reset") {
             edits = {};
             apply();
-            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); localStorage.removeItem(NOTE_KEY); localStorage.removeItem(TEXT_KEY); } catch (e) { /* private window */ }
+            try { JS.forEach((j) => localStorage.removeItem(j.store)); localStorage.removeItem(CH_KEY); localStorage.removeItem(NOTE_KEY); localStorage.removeItem(PLACE_KEY); localStorage.removeItem(TEXT_KEY); } catch (e) { /* private window */ }
             location.reload();
         }
     });

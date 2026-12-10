@@ -1668,6 +1668,7 @@
     options: OPT, optionNames: { zebra: "8A, 9A: podfarbiť každý druhý riadok", stemWidth: "8A, 9A: hrúbka čiar k bodkám", etsGap: "19: medzera medzi stĺpcami", groupGap: "8B, 9B: medzera medzi skupinami",
       mixGap: "13, 15: medzera medzi obormi", mixGroupGap: "13, 15: medzera medzi skupinami oborov" },
     notes: NOTES, texts: TEXTS, draw,
+    place: ".pcp-collage > a",
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
     fontSizeNames: { steelTitle: "ocel: názov druhu",
       steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)", coverNote: "1: otázky pri šípkach", sector: "13, 15: názvy oborov" },
