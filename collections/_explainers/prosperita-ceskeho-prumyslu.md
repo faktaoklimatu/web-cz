@@ -445,7 +445,6 @@ Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotele
 %}
 
 {% include slide.html
-  eyebrow="Strojírenské exportní jádro"
   class="pcp-eyebrow-core pcp-cards-first"
   title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
   panels="
@@ -467,7 +466,6 @@ Mzdy předbíhají produktivitu
 %}
 
 {% include slide.html
-  eyebrow="Strojírenské exportní jádro"
   variant="B"
   class="pcp-eyebrow-core pcp-challenges"
   title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
@@ -485,10 +483,9 @@ Mzdy předbíhají produktivitu
 %}
 
 {% include slide.html
-  eyebrow="Energeticky náročné obory"
   class="slide--side pcp-eyebrow-energy pcp-map-right"
   title="Cement a cihly soutěží regionálně"
-  lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než ~300 km."
+  lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než 300 km."
   chart="cement-mapa"
   cards="
 Povolenky dnes z velké části zdarma
@@ -507,7 +504,6 @@ Velká výzva přijde s dekarbonizací
 %}
 
 {% include slide.html
-  eyebrow="Energeticky náročné obory"
   title="Ocel není jedna"
   lead="Typy oceli podle odhadované spotřeby v EU"
   class="slide--side pcp-eyebrow-energy"
@@ -522,7 +518,6 @@ Výzvy pro české ocelářství
 %}
 
 {% include slide.html
-  eyebrow="Energeticky náročné obory"
   class="pcp-eyebrow-energy"
   title="Chemie není jedna: komoditní výroby zavírají, speciality rostou"
   body="

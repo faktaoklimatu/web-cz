@@ -203,8 +203,10 @@ $red: #f4465b;
 .pcp-cards-first {
     > .slide__body { order: 1; }
     > .slide__source { order: 2; }
-    > .slide__cards dl { margin: s.u(36) 0 0; }
+    > .slide__cards dl { margin: s.u(72) 0 0; }
     > .slide__cards dt { font-size: s.u(36); }
+    // Chart titles in the size of the side notes.
+    .slide-chart__subtitle { font-size: s.u(20); }
 }
 
 // Slide 4: no dividers on the tint; the appendix row numbered P.
@@ -232,10 +234,11 @@ $red: #f4465b;
     }
 }
 
-// Slide 22: the texts on the left half, the map on the right.
+// Slide 22: the texts on eight columns, the map a square on the last two.
 .slide--side.pcp-map-right {
-    > .slide__body { grid-column: 7 / span 6; }
-    > .slide__cards { grid-column: 1 / span 6; align-self: center; margin-top: 0; }
+    > .slide__body { grid-column: 11 / span 2; align-self: center; }
+    > .slide__body > .slide-chart { flex: none; aspect-ratio: 1; }
+    > .slide__cards { grid-column: 1 / span 8; align-self: center; margin-top: 0; }
     > .slide__cards dt { font-size: s.u(28); }
     > .slide__cards dd { font-size: s.u(26); }
     > .slide__cards dd:last-of-type { margin-bottom: 0; }

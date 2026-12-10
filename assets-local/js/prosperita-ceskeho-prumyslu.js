@@ -24,7 +24,7 @@
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
   const FS = { tick: 22, label: 23, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24, sector: 26,
-    steelTitleBig: 34, steelTitle: 24, steelMaker: 22, steelList: 20 };
+    steelTitle: 28, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
   const BAR = 28;
@@ -859,7 +859,7 @@
     indexChart(el, [
       { name: "Výroba Německo", values: de, color: C.grey, dots: false, label: label("Výroba Německo", de) },
       { name: "Vývoz do Německa", values: vyvoz, color: C.text, dots: false, label: ["Vývoz Česka do", label("Německa", vyvoz)] },
-    ], { domain: [65, 155], ticks: d3.range(70, 151, 10), right: 250 });
+    ], { domain: [65, 155], ticks: [80, 100, 120, 140], right: 250 });
   };
 
   // Both in current prices from nama_10_a64 (mzdy_produktivita, deck S19).
@@ -871,7 +871,7 @@
     indexChart(el, [
       { name: "Náklady práce na zaměstnance", values: cost, color: C.text, dots: false, label: ["Náklady práce na", label("zaměstnance", cost)] },
       { name: "Přidaná hodnota na pracujícího", values: out, color: C.grey, dots: false, label: ["Přidaná hodnota", label("na pracujícího", out)] },
-    ], { domain: [95, top], ticks: d3.range(100, top + 1, 20), right: 230 });
+    ], { domain: [95, top], ticks: d3.range(100, top + 1, 40), right: 230 });
   };
   CHARTS["auta-cina"] = async (el) => {
     const data = (await sheet("dovoz_aut_cina")).map((d) => ({ year: +d.rok, v: +d.dovoz_mld_eur }));
@@ -1511,42 +1511,58 @@
 
   // Cement plants and the area within 300 km of them: cement travels short.
   const CEMENT_PLANTS = [
-    { name: "Čížkovice", lon: 14.03, lat: 50.48 },
-    { name: "Radotín", lon: 14.33, lat: 49.99 },
-    { name: "Prachovice", lon: 15.62, lat: 49.90 },
-    { name: "Mokrá", lon: 16.75, lat: 49.22 },
-    { name: "Hranice", lon: 17.73, lat: 49.54 },
+    // label: [dx, dy, anchor] from the icon, so the names on the small map keep apart.
+    { name: "Čížkovice", lon: 14.03, lat: 50.48, label: [-4, -14, "end"] },
+    { name: "Radotín", lon: 14.33, lat: 49.99, label: [-12, 6, "end"] },
+    { name: "Prachovice", lon: 15.62, lat: 49.90, label: [6, -14, "start"] },
+    { name: "Mokrá", lon: 16.75, lat: 49.22, label: [0, 18, "middle"] },
+    { name: "Hranice", lon: 17.73, lat: 49.54, label: [12, 0, "start"] },
   ];
   const NEIGHBOURS = [
     { name: "Německo", lon: 12.0, lat: 50.9 }, { name: "Polsko", lon: 17.3, lat: 51.0 },
     { name: "Rakousko", lon: 15.0, lat: 48.2 }, { name: "Slovensko", lon: 19.0, lat: 48.9 },
   ];
+  // A square cut of central Europe with the countries' borders (evropa.json,
+  // from platforma-testing's uhelny-phaseout-eu), the area within 300 km of
+  // the plants as one shape with a dashed edge, each plant a factory icon.
   CHARTS["cement-mapa"] = async (el) => {
-    const geo = await d3.json(DIR + "kraje.json");
+    const geo = await d3.json(DIR + "evropa.json");
     const { svg, W, H } = canvas(el);
     const circles = CEMENT_PLANTS.map((p) => d3.geoCircle().center([p.lon, p.lat]).radius(300 / 111.2)());
-    const projection = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 50]], { type: "FeatureCollection", features: circles.map((c) => ({ type: "Feature", geometry: c })) });
+    const projection = d3.geoMercator().fitExtent([[4, 4], [W - 4, H - 4]], { type: "FeatureCollection", features: circles.map((c) => ({ type: "Feature", geometry: c })) });
     const path = d3.geoPath(projection);
-    circles.forEach((c) => svg.append("path").attr("d", path(c)).attr("fill", C.energyLight).attr("fill-opacity", 0.22).attr("stroke", "none"));
-    svg.append("g").selectAll("path").data(geo.features).join("path")
-      .attr("d", path).attr("fill", "#dfe2e5").attr("fill-opacity", 0.8).attr("stroke", "white").attr("stroke-width", 1.5);
-    NEIGHBOURS.forEach((n) => {
-      const [nx, ny] = projection([n.lon, n.lat]);
-      txt(svg, nx, ny, n.name, { anchor: "middle", size: FS.small, color: C.grey });
+    const clip = uid("mapa");
+    const defs = svg.append("defs");
+    defs.append("clipPath").attr("id", clip).append("rect").attr("width", W).attr("height", H);
+    const map = svg.append("g").attr("clip-path", `url(#${clip})`);
+    map.append("g").selectAll("path").data(geo.features).join("path")
+      .attr("d", path).attr("fill", (d) => (d.properties.iso2 === "CZ" ? "#cfd5da" : "#e6e9ec")).attr("stroke", "white").attr("stroke-width", 1.5);
+    // One shape: the circles filled in a group with the opacity, so overlaps do
+    // not darken; each circle's edge masked where another circle covers it.
+    const area = map.append("g").attr("opacity", 0.25);
+    circles.forEach((c) => area.append("path").attr("d", path(c)).attr("fill", C.energyLight));
+    circles.forEach((c, i) => {
+      const id = uid("kruh");
+      const mask = defs.append("mask").attr("id", id).attr("maskUnits", "userSpaceOnUse").attr("width", W).attr("height", H);
+      mask.append("rect").attr("width", W).attr("height", H).attr("fill", "white");
+      circles.forEach((o, j) => j !== i && mask.append("path").attr("d", path(o)).attr("fill", "black"));
+      map.append("path").attr("d", path(c)).attr("fill", "none").attr("stroke", C.energy).attr("stroke-width", 2)
+        .attr("stroke-dasharray", "6 5").attr("mask", `url(#${id})`);
     });
     CEMENT_PLANTS.forEach((p) => {
       const [px, py] = projection([p.lon, p.lat]);
-      svg.append("circle").attr("cx", px).attr("cy", py).attr("r", 10).attr("fill", C.energy).attr("stroke", "white").attr("stroke-width", 3);
-      txt(svg, px, py - 24, p.name, { anchor: "middle", size: FS.small, bold: true });
+      icon(svg, INDUSTRY, px, py, 14, C.energy);
+      const [dx, dy, anchor] = p.label;
+      txt(svg, px + dx, py + dy, p.name, { anchor, size: FS.small - 5 });
     });
-    legend(svg, [{ label: "do 300 km od cementárny", color: C.energyLight }, { label: "cementárna", color: C.energy, kind: "dot" }], 10, H - 20, { size: FS.small });
   };
 
   // S21: steel types by estimated EU consumption, a treemap in slide 7's style:
   // one colour, white borders, white text from the top left; the Czech maker
   // in bold, the others lighter. Text sizes are FS.steel* (the ?dev=1 panel).
   const STEEL = {
-    color: "#0175ab",
+    color: "#0175ab", // made in Czechia
+    other: "#7d929c",
     // The tiles as in the deck's draft: sheets on the left, rebar over two columns
     // of three; slice-and-dice keeps every area to its value.
     layout: ["Plechy a pásy", ["Betonářská ocel, drát, tyče", [
@@ -1574,6 +1590,15 @@
     return g.append("path").attr("d", d).attr("fill", color)
       .attr("transform", `translate(${x - (w * k) / 2},${y - (h * k) / 2}) scale(${k})`);
   }
+  // The Czech flag in a circle of radius r centred on (x, y).
+  function czFlag(g, x, y, r) {
+    const id = uid("vlajka");
+    g.append("clipPath").attr("id", id).append("circle").attr("cx", x).attr("cy", y).attr("r", r);
+    const f = g.append("g").attr("clip-path", `url(#${id})`);
+    rect(f, x - r, x + r, y - r, r, "white");
+    rect(f, x - r, x + r, y, r, "#d7141a");
+    f.append("path").attr("d", `M${x - r},${y - r}L${x},${y}L${x - r},${y + r}Z`).attr("fill", "#11457e");
+  }
   CHARTS["ocel-typy"] = async (el) => {
     const data = await sheet("ocel_typy");
     const { svg, W, H } = canvas(el);
@@ -1581,33 +1606,29 @@
     const tree = (x) => (Array.isArray(x) ? { children: x.map(tree) } : byType.get(x));
     const root = d3.treemap().size([W, H]).round(true).tile(d3.treemapSliceDice)(
       d3.hierarchy(tree(STEEL.layout)).sum((d) => +d.hodnota_mil_t || 0));
-    const bigOnes = data.map((d) => d.typ).slice(0, 2);
     root.leaves().forEach(({ data: d, x0, y0, x1, y1 }) => {
       const w = x1 - x0, h = y1 - y0;
-      const big = bigOnes.includes(d.typ);
-      const pad = big ? 24 : 16;
+      const pad = 20;
       const tw = w - 2 * pad;
       const g = svg.append("g").attr("transform", `translate(${x0},${y0})`);
-      // Types not made in Czechia at half the saturation.
-      const fill = d3.hsl(STEEL.color);
-      if (!d.cesky_vyrobce) fill.s /= 2;
-      g.append("rect").attr("width", w).attr("height", h).attr("fill", fill.formatHex())
+      g.append("rect").attr("width", w).attr("height", h).attr("fill", d.cesky_vyrobce ? STEEL.color : STEEL.other)
         .attr("stroke", "white").attr("stroke-width", 2);
       const list = FS.steelList;
-      // [text, size, bold, opacity, space above]
-      const name = { size: big ? FS.steelTitleBig : FS.steelTitle, bold: true };
-      const out = pack(g, d.typ.split(" "), " ", tw, name).map((s) => [s, name.size, true, 1, 0]);
-      if (d.cesky_vyrobce) out.push([d.cesky_vyrobce, FS.steelMaker, true, 1, 4, true]);
+      // [text, size, bold, opacity, space above, flag]
+      const out = pack(g, d.typ.split(" "), " ", tw, { size: FS.steelTitle, bold: true }).map((s) => [s, FS.steelTitle, true, 1, 0]);
+      if (d.cesky_vyrobce) out.push([d.cesky_vyrobce, FS.steelMaker, true, 1, 6, true]);
+      // A maker and its countries never break apart.
       const makers = d.vyrobci.split(" · ");
-      (big ? makers : pack(g, makers, ", ", tw, { size: list }))
-        .forEach((s, k) => out.push([s, list, false, 0.8, k ? 0 : 6]));
-      if (d.mimo_eu) pack(g, ("mimo EU: " + d.mimo_eu).split(", "), ", ", tw, { size: list })
+      makers[0] = "Výrobci v EU: " + makers[0];
+      pack(g, makers, ", ", tw, { size: list })
         .forEach((s, k) => out.push([s, list, false, 0.8, k ? 0 : 10]));
+      if (d.dovoz_z) pack(g, ("Dovoz z " + d.dovoz_z).split(", "), ", ", tw, { size: list })
+        .forEach((s, k) => out.push([s, list, false, 0.8, k ? 0 : 12]));
       let y = pad;
-      out.forEach(([s, size, bold, opacity, above, factory]) => {
+      out.forEach(([s, size, bold, opacity, above, flag]) => {
         y += above;
-        if (factory) icon(g, INDUSTRY, pad + size * 0.55, y + size * 0.45, size * 0.9, "white");
-        txt(g, factory ? pad + size * 1.4 : pad, y, s, { size, bold, color: "white", dy: "0.8em" }).attr("fill-opacity", opacity);
+        if (flag) czFlag(g, pad + size * 0.55, y + size * 0.5, size * 0.55);
+        txt(g, flag ? pad + size * 1.5 : pad, y, s, { size, bold, color: "white", dy: "0.8em" }).attr("fill-opacity", opacity);
         y += size * 1.25;
       });
     });
@@ -1634,7 +1655,7 @@
       mixGap: "13, 15: medzera medzi obormi", mixGroupGap: "13, 15: medzera medzi skupinami oborov" },
     notes: NOTES, texts: TEXTS, draw,
     styles: [["8B, 9B: graf nad zdrojom", ".pcp-multiples > .slide__body", ["margin-bottom"]]],
-    fontSizeNames: { steelTitleBig: "ocel: názov veľkej dlaždice", steelTitle: "ocel: názov malej dlaždice",
+    fontSizeNames: { steelTitle: "ocel: názov druhu",
       steelMaker: "ocel: český výrobca", steelList: "ocel: ostatní výrobcovia", etsShare: "18B: číslo v štvorci", etsBig: "18A: veľké číslo", etsBigLabel: "18A: povolenek zdarma (ako názov sektoru)", coverNote: "1: otázky pri šípkach", sector: "13, 15: názvy oborov" },
     colorNames: { ...Object.fromEntries(GROUP_KEYS.map((key, k) => [key, GROUPS[k].label])), zebra: "8A, 9A: podfarbenie riadkov" },
   };
