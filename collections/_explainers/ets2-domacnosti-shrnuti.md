@@ -174,7 +174,7 @@ Peníze by byly. Kontroly kotlů ukazují, kdo topí v kotli na tuhá paliva. S�
 
 ## Poznámky a zdroje
 
-[^tuha]: Výpočet IDEA při CERGE-EI z EU-SILC 2024 a Fakt o klimatu z ČSÚ ENERGO 2021: třetina domácností s kotlem na tuhá paliva pálí uhlí i biomasu. Ve spodních 30 % podle příjmu je 35 % domácností v rodinných domech na dřevo, 32 % na uhlí, 26 % na plyn a 19 % s tepelným čerpadlem. Průměrné zdražení u zranitelných domů na uhlí by bylo asi 870 Kč měsíčně. Plná platba by ho v roce 2028 vyrovnala z 54 %; za všechny zranitelné domy na uhlí, včetně těch se sníženou platbou nebo zakázaným kotlem, z 44 %.
+[^tuha]: Výpočet IDEA při CERGE-EI z EU-SILC 2024. Třetina domácností s kotlem na tuhá paliva pálí uhlí i biomasu. Ve spodních 30 % podle příjmu je 35 % domácností v rodinných domech na dřevo, 32 % na uhlí, 26 % na plyn a 19 % s tepelným čerpadlem. Průměrné zdražení u zranitelných domů na uhlí by bylo asi 870 Kč měsíčně. Plná platba by ho v roce 2028 vyrovnala z 54 %; za všechny zranitelné domy na uhlí, včetně těch se sníženou platbou nebo zakázaným kotlem, z 44 %.
 
 [^zakaz-kotlu]: Zákon č. 201/2012 Sb., o ochraně ovzduší. Odhady počtu: asi 150 tisíc těsně před zákazem ([MŽP, květen 2024](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), v roce 2026 podle výrobců a asociací 100–150 tisíc ([oEnergetice](https://oenergetice.cz/teplarenstvi/k-vymene-stale-zbyva-az-150-tisic-kotlu-firmy-cekaji-napor-po-lete)).
 
