@@ -1,7 +1,7 @@
 archetyp,popisek,zranitelne_tis,interval_tis,ets2_kc_mesic,ets2_pct_prijmu
-RD plyn,RD na plyn,85,71–98,600,1.9
-RD uhlí,RD na uhlí,65,55–77,1080,2.6
-byt plyn,Byt na plyn,25,19–36,400,1.6
-byt teplo (zdroj v ETS1),byt teplo (zdroj v ETS1),5,3–12,370,1.7
-byt teplo (zdroj v ETS2),Byt na teple (ETS2),30,25–35,440,1.7
-ostatní,Ostatní,25,17–35,690,2.1
+RD plyn,RD na plyn,70,59–84,600,1.7
+RD uhlí,RD na uhlí,65,54–75,1090,2.4
+byt plyn,Byt na plyn,20,15–29,420,1.5
+byt teplo (zdroj v ETS1),byt teplo (zdroj v ETS1),5,3–11,400,1.6
+byt teplo (zdroj v ETS2),Byt na teple (ETS2),25,19–28,480,1.7
+ostatní,Ostatní,25,16–33,710,2

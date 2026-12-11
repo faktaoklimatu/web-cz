@@ -24,14 +24,14 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok už tolik nezatíží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 240 tisícům domácností by bez pomoci ještě přitížila. Kdo to je a kde bydlí?
+  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok už tolik nezatíží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 210 tisícům domácností by bez pomoci ještě přitížila. Kdo to je a kde bydlí?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
 - **Statisíce domácností dávají za energie neúměrně moc.** Asi 230 tisíc domácností ze spodních dvou pětin podle příjmu, které topí uhlím, plynem nebo teplem z menší výtopny, už dnes dává za energie neúměrně velkou část příjmu. Skoro polovina z nich nemá rezervu ani na nečekaný výdaj, takže každé zdražení je zasáhne naplno.
 - **Dnes je ochrání pomoc s účty, odolnost jim dá až změna topení a zateplení.** Domácnost se zatepleným domem a tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští cenový šok s uhlím a plynem nezasáhne. Výměna kotle a zateplení ale stojí desítky až stovky tisíc korun a bez pomoci s penězi i se zařizováním na ni tyto domácnosti nedosáhnou.
 - **Od roku 2028 by k tomu mohla přibýt evropská povolenka ETS2, která by uhlí, plyn, benzín i naftu zdražila.** U rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
-- **Zhruba 240 tisíc domácností ze spodních tří desetin podle příjmu by ETS2 bez pomoci vzalo aspoň 1 % příjmu.** Většina z nich (asi 63 %, 152 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než typový dům. U poloviny z nich by topení v rodinných domech na uhlí podražilo o 600 až 1 100 Kč měsíčně, v domech na plyn o 340 až 600 Kč.
+- **Zhruba 210 tisíc domácností ze spodních tří desetin podle příjmu by ETS2 bez pomoci vzalo aspoň 1 % příjmu.** Většina z nich (asi 66 %, 138 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než typový dům. U poloviny z nich by topení v rodinných domech na uhlí podražilo o 620 až 1 100 Kč měsíčně, v domech na plyn o 350 až 610 Kč.
 - **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny platí povolenky v ceně tepla už dnes ve stávajícím systému, ETS2 by jim topení nezdražilo.
 - **Peníze na pomoc by byly.** Jak pomoc nastavit, doručit a zaplatit, popisujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), celý příběh stručně shrnuje [manažerské shrnutí](/explainery/ets2-domacnosti-shrnuti).
 " %}
@@ -95,7 +95,7 @@ Kolik by zdražení stálo právě vaši domácnost a jak by si vedlo tepelné �
 
 {% capture ex_doprava %}
 
-**Pro rozpočty domácností by doprava byla menší problém než vytápění.** Proto se v tomto textu soustředíme na vytápění. Tankování by zdražilo zhruba o 10 %, typicky asi o 190 Kč měsíčně, vytápění rodinného domu uhlím o třetinu až dvě pětiny, u zranitelných domácností kolem 900 Kč měsíčně (roční náklad rozpočítaný na 12 měsíců). Ceny benzínu a nafty navíc kolísají víc, než by s nimi pohnulo ETS2.
+**Pro rozpočty domácností by doprava byla menší problém než vytápění.** Proto se v tomto textu soustředíme na vytápění. Tankování by zdražilo zhruba o 11–13 %, typicky asi o 190 Kč měsíčně, vytápění rodinného domu uhlím o třetinu až dvě pětiny, u zranitelných domácností kolem 900 Kč měsíčně (roční náklad rozpočítaný na 12 měsíců). Ceny benzínu a nafty navíc kolísají víc, než by s nimi pohnulo ETS2.
 
 Doprava je oblast, kde fosilních paliv v Česku neubývá. Konečná spotřeba ropy, z velké části v dopravě osobní i nákladní, je o 13 % vyšší než v roce 2005 a její podíl na konečné spotřebě energie stoupl z 26 na 33 % (2005–2024; Eurostat, [energetická bilance](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table)).
 
@@ -110,7 +110,7 @@ Elektroauto by ETS2 nezatížilo, protože elektřina spadá pod stávající sy
 
 ## Kdo by potřeboval pomoc s vytápěním?
 
-Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 240 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 85 tisíc), rodinné domy na uhlí (asi 65 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (56 %) jsou domácnosti s důchodcem.**
+Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 210 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 70 tisíc), rodinné domy na uhlí (asi 65 tisíc), byty na teple z menší výtopny (asi 25 tisíc) a byty s plynovým kotlem (asi 20 tisíc). **Víc než polovina z nich (56 %) jsou domácnosti s důchodcem.**
 
 **Zranitelnost posuzujeme podle vytápění, ne podle dopravy.** Topit se musí a domácnost je v krátké době odkázaná na kotel, který má. Výměna stojí desítky až stovky tisíc korun. Doprava zatěžuje rozpočty méně a nerovnoměrně: auto má jen asi 56 % zranitelných domácností, ale dvě třetiny všech domácností, a zdražení tankování se dá zčásti omezit tím, že člověk jezdí méně. Dopravní chudoba je skutečná, hlavně na venkově, potřebuje ale jiné nástroje (veřejnou dopravu, sdílení, příspěvky na dojíždění). Proto ji rozebíráme zvlášť v rámečku o dopravě výše.
 
@@ -119,9 +119,9 @@ Za zranitelné považujeme domácnosti, které splňují dvě podmínky současn
 - patří do **spodních tří desetin podle příjmu přepočteného na velikost domácnosti**;
 - zdražení vytápění kvůli ETS2 by jim **vzalo aspoň 1 % čistého příjmu**.[^podminka-1]
 
-Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platbě, kterou navrhujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), i programu Nová zelená úsporám Light, který také míří do 3. decilu. Ukazatel 2M, který jsme popsali [na začátku](#kdo-si-dnes-nemůže-dovolit-levnější-topení), do vymezení nezahrnujeme: vyřazoval by domy na uhlí. Uhlí je levné, takže tyto domácnosti dávají za energie menší část příjmu, zavedení ETS2 by jim ale vytápění zdražilo nejvíc. S podmínkou 2M by zranitelných rodinných domů na uhlí bylo jen asi 37 tisíc, bez ní asi 66 tisíc.
+Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platbě, kterou navrhujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), i programu Nová zelená úsporám Light, který také míří do 3. decilu. Ukazatel 2M, který jsme popsali [na začátku](#kdo-si-dnes-nemůže-dovolit-levnější-topení), do vymezení nezahrnujeme: vyřazoval by domy na uhlí. Uhlí je levné, takže tyto domácnosti dávají za energie menší část příjmu, zavedení ETS2 by jim ale vytápění zdražilo nejvíc. S podmínkou 2M by zranitelných rodinných domů na uhlí bylo jen asi 30 tisíc, bez ní asi 64 tisíc.
 
-Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 220–262 tisíc, asi 5,3 % všech. Většina z nich (asi 63 %, 152 tisíc) má už dnes zároveň vysoké výdaje na energie (nad dvojnásobkem mediánu, ukazatel 2M), u dalších asi 21 tisíc by je nad tuto hranici posunulo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 580 Kč měsíčně, 1,8 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z těchto 240 tisíc (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
+Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 190–230 tisíc, asi 4,6 % všech. Většina z nich (asi 66 %, 138 tisíc) má už dnes zároveň vysoké výdaje na energie (nad dvojnásobkem mediánu, ukazatel 2M), u dalších asi 20 tisíc by je nad tuto hranici posunulo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 610 Kč měsíčně, 1,7 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z těchto 210 tisíc (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 15 600 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
 
 Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam skoro každá třetí domácnost a zdražení vytápění by jí vzalo 2,6 % příjmu. Energetická chudoba v uhelných domech by stoupla z 16 na 21 %.
 
