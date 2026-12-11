@@ -1520,7 +1520,7 @@
         .attr("font-family", "Inter, system-ui, sans-serif");
       const labelY = FS.etsBig * 0.92 + FS.etsBigLabel * 0.5;
       txt(svg, 0, labelY, "povolenek zdarma", { size: FS.etsBigLabel, color: ETS.emissions });
-      const text = `V roce ${end.year} to bylo **${pct((100 * end.a) / end.e)}**, tzn. čisté platby za povolenky byly v roce ${end.year} **${fmt(net, 1)} mld. Kč**.`;
+      const text = `V roce ${end.year} to bylo **${pct((100 * end.a) / end.e)}**, tzn. čisté platby za povolenky byly **${fmt(net, 1)} mld. Kč**.`;
       richWrap(svg, text, W, FS.small + 2)
         .forEach((line, i) => txt(svg, 0, labelY + FS.etsBigLabel + 16 + i * (FS.small + 2) * 1.3, line, { size: FS.small + 2, color: C.text }));
     };
