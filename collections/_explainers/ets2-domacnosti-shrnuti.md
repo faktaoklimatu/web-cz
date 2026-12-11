@@ -32,7 +32,7 @@ perex: |
 - **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu, takže příští zdražení paliv domácnost tolik nezasáhne. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj.
 - **Peníze by zůstaly doma.** Za plyn a ropu dnes každý rok platíme do zahraničí. Zateplení a nové topení se zaplatí jednou a izolace i tepelná čerpadla vyrábí řada českých firem.
 - **Státní pomoc se zateplením a novým topením patří těm, kdo na ně nemají.** Čím menší příjem, tím menší schopnost investovat. Kdo na to má, zvládne přechod sám. Chudší domácnosti zůstanou bez státní pomoci u uhlí a plynu, a když paliva zdraží, budou muset volit mezi teplem doma a jinými nezbytnými výdaji. Peníze na to by byly: povolenky ETS2 by Česku do roku 2032 přinesly zhruba **155 miliard korun**, které by se musely vrátit hlavně do úspor energie a pomoci domácnostem.
-- **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok, proto by na přechod pomohla dočasná platba pro zranitelné.** Zmírnila by zdražení, které by s ETS2 přišlo hned od roku 2028. Měsíčně 310–610 Kč podle toho, čím domácnost topí. Celou by dostal třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně. Od roku 2030 by postupně klesala a po roce 2032 skončila. Zranitelné domácnosti by tak měly čas požádat o pomoc s renovací nebo najít vlastní řešení.
+- **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok, proto by na přechod pomohla dočasná platba pro zranitelné.** Zmírnila by zdražení, které by s ETS2 přišlo hned od roku 2028. Měsíčně 300–590 Kč podle toho, čím domácnost topí. Celou by dostal třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně. Od roku 2030 by postupně klesala a po roce 2032 skončila. Zranitelné domácnosti by tak měly čas požádat o pomoc s renovací nebo najít vlastní řešení.
 - **Peníze z povolenek je potřeba použít cíleně, jinak se rozmělní.** Platí to pro investice do zateplení a topení i pro dočasnou platbu. Když dostanou všichni stejně, dostane každý málo a nejohroženějším domácnostem to nestačí. Cílená platba by za roky 2028–2032 stála asi 11 miliard korun a typické zranitelné domácnosti by pokryla asi 59 % zdražení topení.
 " %}
 
@@ -107,7 +107,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Proč k tomu dočasná platba?
 
-**Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 500 Kč pro rodinný dům s kotlem na uhlí nebo dřevo, 500 Kč na plyn, 370 Kč pro byt s plynovým kotlem a 310 Kč pro byt na teple z menší výtopny, z uhelné výtopny 610 Kč.
+**Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 500 Kč pro rodinný dům s kotlem na uhlí nebo dřevo, 490 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 300 Kč pro byt na teple z menší výtopny, z uhelné výtopny 590 Kč.
 
 **Nárok by měla spodní polovina domácností podle příjmu.** Celou částku by dostalo nejchudších 30 %, třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně nebo pár do 50 tisíc, s vyšším příjmem by plynule klesala: rodinný dům s kotlem na hranici nejchudších 40 % by dostal asi polovinu, zhruba 250 Kč, a u střední domácnosti by platba skončila. **Nikde tak nevznikne ostrá hranice, za kterou by se nevyplatilo vydělat víc.**
 
