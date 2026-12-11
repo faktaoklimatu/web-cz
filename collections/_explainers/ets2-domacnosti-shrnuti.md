@@ -145,7 +145,7 @@ veřejný ochránce práv[^ochrance]
     id="graf-prubeh"
     title="Platba by po dvou letech každý rok klesla o čtvrtinu"
     caption="Náklad cílené platby, mld. Kč ročně; pod rokem výše platby proti plné, základní scénář"
-    alt="Náklad cílené platby v letech 2028–2032: 4,9, 3,0, 2,0, 1,2 a 0,5 mld. Kč"
+    alt="Náklad cílené platby v letech 2028–2032: 4,8, 2,9, 2,0, 1,1 a 0,5 mld. Kč"
     source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2024</a>; náklad počítá s tím, že o platbu požádají všichni oprávnění; od roku 2029 u domácností s důchodcem bere v úvahu valorizaci důchodu vyvolanou ETS2, aby se stejné zdražení nehradilo dvakrát.'
 %}
 
