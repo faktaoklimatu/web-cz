@@ -591,16 +591,17 @@
     const x = d3.scaleLinear().domain([8, 31]).range([m.left, m.right]);
     const y = d3.scaleLinear().domain([0, 17]).range([H - m.bottom, m.top]);
     const r = d3.scaleSqrt().domain([0, d3.max(data, (d) => d.hph)]).range([0, 58]);
-    // The red, 15 % strong at the top, nothing at 5 %; under everything.
+    // The red, 15 % strong at the axis arrow's tip, nothing at 5 %; under everything.
+    const top = m.top - 30;
     const grad = uid("energie");
     svg.append("defs").append("linearGradient").attr("id", grad).attr("gradientUnits", "userSpaceOnUse")
-      .attr("x1", 0).attr("x2", 0).attr("y1", y(5)).attr("y2", y(17))
+      .attr("x1", 0).attr("x2", 0).attr("y1", y(5)).attr("y2", top)
       .selectAll("stop").data([[0, 0], [1, 0.15]]).join("stop")
       .attr("offset", (d) => d[0]).attr("stop-color", C.energy).attr("stop-opacity", (d) => d[1]);
-    svg.append("rect").attr("x", m.left).attr("y", y(17)).attr("width", m.right - m.left).attr("height", y(5) - y(17)).attr("fill", `url(#${grad})`);
+    svg.append("rect").attr("x", m.left).attr("y", top).attr("width", m.right - m.left).attr("height", y(5) - top).attr("fill", `url(#${grad})`);
     // Both axes as dark lines with an open arrowhead, titled at their ends; ticks outside.
     axisArrow(svg, m.left, y(0), m.right + 10, y(0));
-    axisArrow(svg, m.left, y(0), m.left, m.top - 30);
+    axisArrow(svg, m.left, y(0), m.left, top);
     [0, 5, 10, 15].forEach((v) => {
       svg.append("line").attr("x1", m.left - 10).attr("x2", m.left).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", C.text).attr("stroke-width", 2);
       txt(svg, m.left - 18, y(v), pct(v), { anchor: "end", size: FS.tick, color: C.grey });

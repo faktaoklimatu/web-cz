@@ -304,3 +304,78 @@ $red: #f4465b;
     color: #164b69;
     font-weight: 600;
 }
+
+// Slide 24: the four kinds of chemistry as cards in shades of the deck's teal,
+// the big ones left and right, two small ones stacked between them.
+.pcp-chem {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: s.u(24);
+    margin-top: s.u(16);
+
+    &__card {
+        padding: s.u(28) s.u(30);
+        border-radius: s.u(18);
+        font-size: s.u(25);
+        line-height: 1.3;
+
+        &--big { grid-row: span 2; }
+        &:nth-child(1) { background: color-mix(in srgb, #19ab9c 10%, white); }
+        &:nth-child(2) { background: color-mix(in srgb, #19ab9c 16%, white); }
+        &:nth-child(3) { grid-column: 2; grid-row: 2; background: color-mix(in srgb, #19ab9c 22%, white); }
+        &:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; background: color-mix(in srgb, #19ab9c 28%, white); }
+
+        h3 {
+            position: relative;
+            margin: 0;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: s.u(33);
+            font-weight: 700;
+            line-height: 1.15;
+            color: s.$c-slide-accent;
+        }
+
+        p { margin: s.u(14) 0 0; }
+
+        h4 {
+            margin: s.u(22) 0 0;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: s.u(21);
+            font-weight: 700;
+            color: s.$c-slide-muted;
+        }
+    }
+
+    // A card with an arrow: the heading and firms indented past it.
+    &__card--big h3,
+    &__card--big .pcp-chem__firms { padding-left: s.u(44); }
+
+    &__arrow {
+        position: absolute;
+        left: 0;
+        color: #0e6b61;
+    }
+
+    &__firms {
+        font-size: s.u(20);
+        color: s.$c-slide-muted;
+
+        h3 + & { margin-top: s.u(6); }
+    }
+}
+
+// Slide 25: the measures, each line after the flag of its level (EU, ČR).
+.pcp-synteza .slide__body table {
+    th { padding-top: s.u(14); background: #f1f2f2; }
+    th:first-child, td:first-child { padding-left: s.u(14); }
+    td { font-size: s.u(24); }
+}
+
+.pcp-flag {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.35em;
+    vertical-align: -0.12em;
+}

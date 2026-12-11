@@ -541,43 +541,54 @@ Výzvy pro české ocelářství
 %}
 
 {% include slide.html
-  class="pcp-eyebrow-energy"
-  title="Chemie není jedna: komoditní výroby zavírají, speciality rostou"
+  class="pcp-chemie"
+  title="Chemie není jedna"
+  lead="Komoditní petrochemické výroby mají problémy, specializovaná chemie roste."
   body="
-| Segment | Trend | Co ho tlačí |
-|---|---|---|
-| Komoditní petrochemie a plasty | ↓ | drahý plyn, levný dovoz z USA a Blízkého východu; uzavírky |
-| Dusíkatá hnojiva | ↘ | plyn jako surovina i palivo, povolenky, levný dovoz; pod CBAM |
-| Chlor, louhy, pigmenty | → | hodně elektřiny; konkurence z Asie |
-| Organické meziprodukty a uhlochemie | ↘ | navázané na auta (polyuretany) a na koksovny (dehet) |
-| Speciality a obranná chemie | ↑ | rostou; energie rozhoduje méně |
+<div class='pcp-chem'>
+<section class='pcp-chem__card pcp-chem__card--big'>
+<h3><span class='pcp-chem__arrow'>↓</span>Petrochemie a polymery</h3>
+<p class='pcp-chem__firms'>Orlen Unipetrol (Litvínov, Kralupy), Synthos Kralupy, Spolana Neratovice – zhruba polovina přidané hodnoty chemie</p>
+<p>Z ropy a plynu etylen vyrábí granulovaný polyetylen, polypropylen a další suroviny pro výrobce plastových výrobků.</p>
+<h4>Výzvy</h4>
+<p>Ropa a plyn jsou tu surovinou, ne jen palivem – a v Evropě jsou drahé. Granulát je globální komodita, levněji ho nabízejí výrobci z USA a Blízkého východu. České provozy nepotřebují lokální výrobu granulátu. Dlouhodobě přibude tlak povolenek a světového odklonu od ropných paliv.</p>
+</section>
+<section class='pcp-chem__card'>
+<h3>Dusíkatá hnojiva</h3>
+<p class='pcp-chem__firms'>Lovochemie (AGF Nitrogen)</p>
+<p>Ze zemního plynu nebo čpavku vyrábí ledek a další hnojiva pro zemědělce. Náklady na povolenky srovnává CBAM, skutečný problém je vysoká cena plynu.</p>
+</section>
+<section class='pcp-chem__card'>
+<h3>Základní chemikálie</h3>
+<p class='pcp-chem__firms'>Spolchemie, Precheza, BorsodChem MCHZ, DEZA</p>
+<p>Chlor a louhy, titanová běloba, anilin, dehet – suroviny pro barvy, plasty, auta i hliníkárny. Tlačí je levný dovoz z Asie a osud odběratelů.</p>
+</section>
+<section class='pcp-chem__card pcp-chem__card--big'>
+<h3><span class='pcp-chem__arrow'>↑</span>Speciality a spotřební chemie</h3>
+<p class='pcp-chem__firms'>Draslovka, Explosia, Synthesia, výrobci barev, lepidel a kosmetiky – zhruba čtvrtina přidané hodnoty chemie</p>
+<p>Menší objemy s vyšší přidanou hodnotou: kyanidy pro těžbu zlata, nitrocelulózu a výbušniny, barvy, lepidla, kosmetiku a čisticí prostředky.</p>
+<h4>Výzvy</h4>
+<p>Energie tvoří menší část nákladů. Rozhodují inovace, kvalifikovaní lidé a přístup na zahraniční trhy. Obranná chemie roste s poptávkou po munici.</p>
+</section>
+</div>
 "
-  cards="
-Co rozhoduje
-: U komodit cena plynu a levný dovoz mimo EU, u specialit poptávka, inovace a lidé.
-
-Energie a povolenky
-: Kde se zavíralo, firmy uváděly drahý plyn a levný dovoz, ne povolenky. Výjimkou jsou hnojiva.
-
-Kde leží páky
-: Komodity: ceny energie a obchodní ochrana EU. Hnojiva: CBAM. Speciality: inovace, investice, lidé.
-"
-  source="\* horní odhad. Zdroj: rešerše Fakt o klimatu (výroční zprávy, média), GTAI; data ČSÚ, Eurostat, EK Union Registry"
+  source="Podíl na přidané hodnotě chemie: Eurostat (sbs_ovw_act 2023, třídy CZ-NACE). Zdroj: rešerše Fakt o klimatu."
 %}
 
 {% include slide.html
-  title="Každý segment čelí jiné výzvě – a potřebuje jinou páku"
+  class="pcp-synteza"
+  title="Každý segment čelí jiné výzvě a potřebuje jiná opatření"
   body="
-| Segment | Hlavní výzva | Energie | Povolenky dnes → zítra | Kde leží páka | Úroveň |
-|---|---|---|---|---|---|
-| Strojírenské exportní jádro | Čína ve stejném zboží, slabší Německo, mzdy vs. produktivita | 1–3 % | 0 → 0 | obchodní politika, inovace, produktivita | EU + ČR |
-| Cement a cihly | domácí poptávka po stavbách | 11,7 % | málo → víc, promítnou do cen | méně slínku, zachytávání CO₂, normy | ČR + EU |
-| Ocel | poptávka staveb a aut, proměna technologie | 15,5 % | málo → víc | financování dekarbonizace, CBAM | EU |
-| Chemie: komodity a hnojiva | cena plynu, levný dovoz mimo EU | vysoká | hnojiva ano → víc | ceny energie, obchodní ochrana, CBAM | EU |
-| Chemie: speciality | poptávka, inovace, lidé | nižší | ~0 | inovace, investice, lidé | ČR |
-| Ostatní obory | poptávka, cena práce a produktivita | 2–5 % | ~0 | produktivita, lidé | ČR |
+| Odvětví | Současná výzva | Dlouhodobá výzva | Opatření |
+|---|---|---|---|
+| Strojírenské exportní jádro | Slabá německá poptávka, Čína ve stejném zboží, rostoucí mzdy | Proměna autoprůmyslu, Čína v dalších oborech | <img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-eu.svg' alt='EU'>obchodní politika vůči Číně<br><img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-cz.svg' alt='ČR'>produktivita: automatizace, inovace, vzdělávání |
+| Cement a cihly | Slabá poptávka po stavbách | Dekarbonizace výroby cementu vyžaduje CCS, Elektrifikace výroby cihel investice do připojení. | <img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-cz.svg' alt='ČR'>povolování a stabilní veřejné investice<br><img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-eu.svg' alt='EU'>CBAM, infrastruktura pro CO₂ |
+| Hutě a slévárny | Nízké marže na přeplněném evropském trhu | Bez levné elektřiny nedává elektrifikace smysl | <img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-eu.svg' alt='EU'>strategickou ocel řešit společně: ochrana trhu, pravidla podpory místo dotačních závodů<br><img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-cz.svg' alt='ČR'>dostupná elektřina a připojení |
+| Petrochemie a polymery | Drahý plyn a ropa jako surovina, levný dovoz z USA a Blízkého východu | Odklon od ropných paliv, povolenky | <img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-eu.svg' alt='EU'>určit, které výroby jsou strategické; recyklace a nízkoemisní suroviny |
+| Specializovaná chemie | | Inovace a kvalifikovaní lidé | <img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-cz.svg' alt='ČR'>výzkum, vzdělávání, investice<br><img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-eu.svg' alt='EU'>společné obranné zakázky |
+| Ostatní obory | Růst mezd, u části oborů cena plynu | | <img class='pcp-flag' src='/assets-local/img/prosperita-ceskeho-prumyslu/vlajka-cz.svg' alt='ČR'>produktivita: automatizace, lidé |
 "
-  source="Shrnutí bloků 1–4. Energie = podíl na nákladech oboru. Páky a úrovně jsou pracovní návrh k diskusi."
+  source="Výzvy shrnují bloky 1–4; opatření jsou typ nebo princip, ne konkrétní návrhy."
 %}
 
 {% include slide-cover.html
