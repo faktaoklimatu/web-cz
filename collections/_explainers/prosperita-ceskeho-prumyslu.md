@@ -398,7 +398,6 @@ zdarma-chemie-ctverec: Chemikálie včetně rafinerií
 
 {% include slide.html
   title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
-  skip="true"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets"
@@ -421,7 +420,6 @@ Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotele
 {% include slide.html
   variant="B"
   title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
-  skip="true"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets-b"
@@ -444,7 +442,6 @@ Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotele
 {% include slide.html
   variant="C"
   title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
-  skip="true"
   lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
   class="slide--side"
   chart="naklady-ets-c"
