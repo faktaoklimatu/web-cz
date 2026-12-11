@@ -37,7 +37,7 @@ $red: #f4465b;
     > .slide__body { justify-content: center; }
     .slide__panels { flex: none; }
     .slide-chart__subtitle { margin-bottom: u(36); }
-    .slide-chart { flex: none; height: u(200); }
+    .slide-chart { flex: none; height: u(330); }
 }
 
 // Slides 18A–C: the second line of a sector's name, regular.
@@ -253,9 +253,9 @@ $red: #f4465b;
 
 // Slide 22: the texts on eight columns, the map a square on columns 9–11, both from the top.
 .slide--side.pcp-map-right {
-    > .slide__body { grid-column: 9 / span 3; align-self: start; }
+    > .slide__body { grid-column: 8 / span 5; align-self: start; }
     > .slide__body > .slide-chart { flex: none; aspect-ratio: 1; }
-    > .slide__cards { grid-column: 1 / span 8; align-self: start; margin-top: s.u(36); }
+    > .slide__cards { grid-column: 1 / span 7; align-self: start; margin-top: s.u(36); }
     > .slide__cards dt { font-size: s.u(28); }
     > .slide__cards dd { font-size: s.u(26); }
     > .slide__cards dd:last-of-type { margin-bottom: 0; }

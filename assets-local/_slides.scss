@@ -585,6 +585,28 @@ $c-slide-section: #1f5264;
         p + p {
             margin-top: u(24);
         }
+
+        // Points of the answer, each after an arrow.
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.4em;
+
+            &::before {
+                content: "→";
+                position: absolute;
+                left: 0;
+            }
+        }
+
+        li + li {
+            margin-top: u(24);
+        }
     }
 }
 

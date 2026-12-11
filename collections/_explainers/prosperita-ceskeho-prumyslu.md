@@ -34,7 +34,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
   title="Ohrožují český průmysl<br>ceny povolenek<br>a energií?"
   byline="**Ondráš Přibyla, Jakub Komárek, Kateřina Kolouch Grabovská**<br>prosinec 2026"
   chart="titulka"
-  chart-notes="obory: **Který průmysl?**|Oborů jsou desítky|a každý je na tom jinak; povolenky: **Kolik za povolenky průmysl**|**opravdu platí?** Většinu emisí kryjí|povolenky zdarma; energie: **Kterých energií?**|Ocelárny jedou na koksu, papírny|na biomase, automobilky na elektřině"
+  chart-notes="obory: **Který průmysl?**|Oborů jsou desítky|a každý je na tom jinak; povolenky: **Kolik za povolenky průmysl**|**opravdu platí?** Většinu emisí kryjí|povolenky zdarma; energie: **Kterých energií?**|Ocelárny spalují koks, papírny|na biomase, automobilky na elektřině"
 %}
 
 {% include slide.html
@@ -70,7 +70,8 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
-  class="pcp-tint"
+  eyebrow="Obsah"
+  class="pcp-tint pcp-eyebrow-dark"
   body="
 1. Jak se českému průmyslu daří?
 2. Kolik obory platí za energii?
@@ -84,7 +85,10 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 {% include slide-section.html
   letter="1"
   title="Jak se českému průmyslu daří?"
-  subtitle="Průmysl je ve skutečnosti mozaika oborů a každý z nich řeší odlišnou situaci. Většina oborů v českém průmyslu roste rychleji než v německém."
+  subtitle="
+- Průmysl je ve skutečnosti mozaika oborů a každý z nich řeší odlišnou situaci.
+- Mnoho oborů v českém průmyslu roste rychleji než v německém.
+"
 %}
 
 {% include slide.html
@@ -109,13 +113,13 @@ Jak číst rozdělení na obory?
   chart="treemap-barevny"
   cards="
 Strojírenské exportní jádro
-: Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří ~70 % hodnoty vývozu zboží z ČR a zaměstnává ~60 % pracovníků v průmyslu.
+: Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří 65 % hrubé přidané hodnoty průmyslu, 70 % hodnoty vývozu zboží z ČR a zaměstnává 60 % pracovníků v průmyslu.
 
 Energeticky náročné obory
-: Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za ~90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen ~10 % vývozu a zaměstnávají ~10 % pracovníků v průmyslu.
+: Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za 90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen 12 % hrubé přidané hodnoty a zaměstnávají ~10 % pracovníků v průmyslu.
 
 Ostatní obory
-: Pestrá směs od potravin po farmacii, každá s vlastní logikou trhu. Dávají práci zhruba třetině lidí v průmyslu.
+: Pestrá směs od potravin po farmacii, každá s vlastní logikou trhu. Dávají práci zhruba třetině lidí v průmyslu a tvoří 23 % hrubé přidané hodnoty.
 "
   source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
@@ -128,19 +132,19 @@ Ostatní obory
   chart="treemap-barevny"
   cards="
 Strojírenské exportní jádro
-: Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří ~70 % hodnoty vývozu zboží z ČR a zaměstnává ~60 % pracovníků v průmyslu.<span class='pcp-pict pcp-pict--gears'></span><span class='pcp-pict-label'>**~70 %** vývozu zboží z ČR</span><span class='pcp-pict pcp-pict--people'></span><span class='pcp-pict-label'>**~60 %** pracovníků v průmyslu</span>
+: Auta, vlaky, stroje, elektrická zařízení, elektronika a jejich přímí dodavatelé. Tvoří 65 % hrubé přidané hodnoty průmyslu, 70 % hodnoty vývozu zboží z ČR a zaměstnává 60 % pracovníků v průmyslu.<span class='pcp-pict pcp-pict--gears'></span><span class='pcp-pict-label'>**~70 %** vývozu zboží z ČR</span><span class='pcp-pict pcp-pict--people'></span><span class='pcp-pict-label'>**~60 %** pracovníků v průmyslu</span>
 
 Energeticky náročné obory
-: Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za ~90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen ~10 % vývozu a zaměstnávají ~10 % pracovníků v průmyslu.
+: Hutě, chemie, výroba cementu, cihel a skla a výroba papíru. Odpovídají za 90 % emisí z českého průmyslu a na jedno euro přidané hodnoty spotřebují víc než 4 kWh energie. Tvoří jen 12 % hrubé přidané hodnoty a zaměstnávají ~10 % pracovníků v průmyslu.
 
 Ostatní obory
-: Pestrá směs od potravin po farmacii, každá s vlastní logikou trhu. Dávají práci zhruba třetině lidí v průmyslu.
+: Pestrá směs od potravin po farmacii, každá s vlastní logikou trhu. Dávají práci zhruba třetině lidí v průmyslu a tvoří 23 % hrubé přidané hodnoty.
 "
   source="Zdroj: Eurostat nama_10_a64, nama_10_a64_e (2025, předběžně). Bez rafinerií."
 %}
 
 {% include slide.html
-  title="Většina oborů českého průmyslu roste"
+  title="Většina oborů českého průmyslu roste nebo stagnuje"
   lead="Změna hrubé přidané hodnoty ve stálých cenách, 2015 → 2024"
   class="slide--side pcp-as-cards pcp-lead-2"
   chart="vyvoj"
@@ -154,7 +158,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   variant="B"
-  title="Většina oborů českého průmyslu roste"
+  title="Většina oborů českého průmyslu roste nebo stagnuje"
   lead="Změna hrubé přidané hodnoty ve stálých cenách oproti roku 2015"
   chart="vyvoj-rocne"
   wide="true"
@@ -164,7 +168,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   variant="C"
-  title="Většina oborů českého průmyslu roste"
+  title="Většina oborů českého průmyslu roste nebo stagnuje"
   lead="Změna indexu průmyslové výroby, 2015 → 2025"
   class="slide--side pcp-as-cards pcp-lead-2"
   chart="vyvoj-vyroba"
@@ -178,7 +182,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   variant="D"
-  title="Většina oborů českého průmyslu roste"
+  title="Většina oborů českého průmyslu roste nebo stagnuje"
   lead="Změna indexu průmyslové výroby oproti roku 2015"
   chart="vyvoj-vyroba-rocne"
   wide="true"
@@ -187,7 +191,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 %}
 
 {% include slide.html
-  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  title="V mnoha oborech roste <span class='pcp-cz'>Česko</span> rychleji než <span class='pcp-de'>Německo</span>"
   lead="Změna HPH ve stálých cenách, 2015 → 2024. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de"
   class="slide--side pcp-as-cards pcp-lead-2"
@@ -197,7 +201,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   variant="B"
-  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  title="V mnoha oborech roste <span class='pcp-cz'>Česko</span> rychleji než <span class='pcp-de'>Německo</span>"
   lead="Změna hrubé přidané hodnoty ve stálých cenách oproti roku 2015: Česko do 2025."
   chart="cz-de-rocne"
   wide="true"
@@ -207,7 +211,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   variant="C"
-  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  title="V mnoha oborech roste <span class='pcp-cz'>Česko</span> rychleji než <span class='pcp-de'>Německo</span>"
   lead="Změna indexu průmyslové výroby, 2015 → 2025. Německo odebírá zhruba třetinu českého vývozu, má podobný průmysl a stejná pravidla emisních povolenek."
   chart="cz-de-vyroba"
   class="slide--side pcp-as-cards pcp-lead-2"
@@ -217,7 +221,7 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 
 {% include slide.html
   variant="D"
-  title="<span class='pcp-cz'>Česko</span> roste rychleji než <span class='pcp-de'>Německo</span> skoro ve všech oborech"
+  title="V mnoha oborech roste <span class='pcp-cz'>Česko</span> rychleji než <span class='pcp-de'>Německo</span>"
   lead="Změna indexu průmyslové výroby oproti roku 2015."
   chart="cz-de-vyroba-rocne"
   wide="true"
@@ -228,7 +232,10 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
 {% include slide-section.html
   letter="2"
   title="Kolik obory platí za energii?"
-  subtitle="Většina oborů platí za energie do 5 % nákladů a řádově významnější náklad jsou další suroviny nebo mzdy. Výrazně více nákladů stojí energie jen pro hutě, chemický průmysl a výrobu cementu, skla a keramiky."
+  subtitle="
+- Většina oborů platí za energie do 5 % nákladů a řádově významnější náklad jsou další suroviny nebo mzdy.
+- Výrazně více nákladů stojí energie jen pro hutě, chemický průmysl a výrobu cementu, skla a keramiky.
+"
 %}
 
 {% include slide.html
@@ -341,7 +348,10 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 {% include slide-section.html
   letter="3"
   title="Jakou roli hrají emisní povolenky?"
-  subtitle="Dnes malou: většinu emisí průmyslu kryjí povolenky zdarma."
+  subtitle="
+- Průmysl dnes většinu povolenek dostává zdarma.
+- S nástupem CBAM a ubýváním bezplatných alokací budou hutě a chemie tlačeny k drahým rozhodnutím.
+"
 %}
 
 {% include slide-statement.html
@@ -371,7 +381,7 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 %}
 
 {% include slide.html
-  title="Podíl povolenek zdarma v jednotlivých oborech"
+  title="Podíl povolenek zdarma ve vybraných oborech"
   lead="Kolik emisí pokryly povolenky zdarma, souhrnně za roky 2021–2025"
   class="pcp-ets-panels pcp-ets-big"
   panels="
@@ -385,7 +395,7 @@ zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
 
 {% include slide.html
   variant="B"
-  title="Podíl povolenek zdarma v jednotlivých oborech"
+  title="Podíl povolenek zdarma ve vybraných oborech"
   lead="Kolik emisí pokryly povolenky zdarma, souhrnně za roky 2021–2025"
   class="pcp-ets-panels"
   panels="
@@ -399,7 +409,7 @@ zdarma-chemie-ctverec: Chemikálie<br><span class='pcp-sub'>včetně rafinerií<
 
 {% include slide.html
   variant="C"
-  title="Podíl povolenek zdarma v jednotlivých oborech"
+  title="Podíl povolenek zdarma ve vybraných oborech"
   lead="Kolik emisí pokryly povolenky zdarma, souhrnně za roky 2021–2025"
   class="pcp-ets-panels pcp-ets-big pcp-ets-boxed"
   panels="
@@ -411,75 +421,14 @@ zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
   source="Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
 
-{% include slide.html
-  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
-  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
-  class="slide--side"
-  chart="naklady-ets"
-  cards="
-Povolenky přímo
-: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
-
-Povolenky v ceně elektřiny
-: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
-
-Kompenzace nákladů (šrafy)
-: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
-
-Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
-{: .pcp-side-note}
-"
-  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
-%}
-
-{% include slide.html
-  variant="B"
-  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
-  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
-  class="slide--side"
-  chart="naklady-ets-b"
-  cards="
-Povolenky přímo
-: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
-
-Povolenky v ceně elektřiny
-: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
-
-Kompenzace nákladů (šrafy)
-: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
-
-Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
-{: .pcp-side-note}
-"
-  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
-%}
-
-{% include slide.html
-  variant="C"
-  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
-  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
-  class="slide--side"
-  chart="naklady-ets-c"
-  cards="
-Povolenky přímo
-: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
-
-Povolenky v ceně elektřiny
-: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
-
-Kompenzace nákladů (šrafy)
-: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
-
-Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
-{: .pcp-side-note}
-"
-  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
-%}
-
 {% include slide-section.html
   letter="4"
-  title="Co tedy rozhoduje o prosperitě jednotlivých odvětví?"
-  subtitle="V každém segmentu něco jiného – a málokde povolenky."
+  title="Co jsou hlavní výzvy v jednotlivých odvětvích?"
+  subtitle="
+- V každém odvětví jsou jiné výzvy
+- Problémem řady oborů je komoditní výroba na klesajícím, přesyceném trhu a tlak dovozu z Číny a dalších zemí.
+- Zlevnění nebo zrušení emisní povolenky neřeší hlavní problém
+"
 %}
 
 {% include slide.html
@@ -699,4 +648,69 @@ Elektřinu zdražuje hlavně plyn
 : Povolenka tvoří asi čtvrtinu ceny a meziročně se skoro nezměnila. Zdražení elektřiny o ~40 % jde na vrub plynu v elektrárně, která cenu určuje.
 "
   source="Zdroj: OTE, ICE, INSEE, Argus a IEA (uhlí API2), Evropská komise (TTF), EIA, ESMA, ECB. 2026 = průměr leden–listopad, zčásti odhad."
+%}
+
+{% include slide.html
+  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
+  class="slide--side"
+  chart="naklady-ets"
+  cards="
+Povolenky přímo
+: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
+
+Povolenky v ceně elektřiny
+: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
+
+Kompenzace nákladů (šrafy)
+: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
+
+Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+{: .pcp-side-note}
+"
+  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+%}
+
+{% include slide.html
+  variant="B"
+  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
+  class="slide--side"
+  chart="naklady-ets-b"
+  cards="
+Povolenky přímo
+: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
+
+Povolenky v ceně elektřiny
+: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
+
+Kompenzace nákladů (šrafy)
+: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
+
+Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+{: .pcp-side-note}
+"
+  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
+%}
+
+{% include slide.html
+  variant="C"
+  title="Hlavní náklad je <span class='pcp-c-energie'>energie</span>, ne <span class='pcp-c-povolenky'>povolenky</span>"
+  lead="Přímé náklady za povolenky jsou nízké (díky povolenkám zdarma), o něco větší jsou náklady za povolenky v ceně elektřiny"
+  class="slide--side"
+  chart="naklady-ets-c"
+  cards="
+Povolenky přímo
+: Náklady za emise CO₂ ze spalování a procesů vyprodukované v podniku po odečtení povolenek, které obor obdržel bezplatně. Uvažujeme cenu povolenky 65 €/t CO₂. Data za rok 2024.
+
+Povolenky v ceně elektřiny
+: Nepřímé náklady za povolenky v ceně nakupované elektřiny. Předpokládáme emisní faktor 0,85 t CO₂/MWh a cenu povolenky 65 €/t CO₂. Data o spotřebě elektřiny jsou za rok 2023.
+
+Kompenzace nákladů (šrafy)
+: Podniky ohrožené únikem uhlíku mohou každý rok žádat MPO o kompenzaci nákladů na povolenky v ceně elektřiny. Vyplácí se z části aukčních výnosů Česka z prodeje povolenek.
+
+Pomlčka = obor bez zařízení v ETS. ¹ Horní odhad vč. elektráren a kotelen podniků. ² Nejlepší odhad.
+{: .pcp-side-note}
+"
+  source="Zdroj: ČSÚ, Eurostat, EK Union Registry, DEHSt"
 %}
