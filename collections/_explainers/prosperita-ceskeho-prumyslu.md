@@ -306,15 +306,6 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 %}
 
 {% include slide.html
-  title="Kolik platí odvětví za energie – podle paliva"
-  lead="Nákupy paliv a energie (2024). Energeticky nejnáročnější obory a strojírenské exportní jádro."
-  class="slide--side pcp-fuel"
-  chart="nakupy-paliv"
-  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní výpočet. Nezahrnuje biomasu ani odpady jako palivo."
-%}
-
-{% include slide.html
-  variant="B"
   title="Odhad dopadu zdražení energií"
   lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
   class="slide--side pcp-fuel"
@@ -325,17 +316,16 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 %}
 
 {% include slide.html
-  variant="C"
-  title="Srovnání růstu mezd a růstu cen energií"
-  lead="O kolik vzrostly celkové náklady oborů mezi lety 2024 a 2026 kvůli dražší energii a kvůli vyšším mzdám. Průměrná mzda vzrostla za dva roky zhruba o 14 % (2025 +7,2 %, 2026 kolem +6 %)."
-  chart="mzdy-energie"
-  wide="true"
-  chart-notes="zaver: Exportnímu jádru zvedly náklady víc mzdy, energeticky náročným oborům víc energie."
-  source="Náklady = mezispotřeba + náhrady zaměstnancům (ČSÚ, tabulky dodávek a užití 2024–25). Energie: odhad pro ceny 2026 (zdraží jen komodita, bez kontraktů). Mzdy: růst průměrné mzdy (ČSÚ) × podíl mezd v oboru. Ostatní náklady beze změny. * Hrubý odhad z jednotlivých oborů."
+  variant="B"
+  title="Kolik platí odvětví za energie – podle paliva"
+  lead="Nákupy paliv a energie (2024). Energeticky nejnáročnější obory a strojírenské exportní jádro."
+  class="slide--side pcp-fuel"
+  chart="nakupy-paliv"
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní výpočet. Nezahrnuje biomasu ani odpady jako palivo."
 %}
 
 {% include slide.html
-  variant="D"
+  variant="C"
   title="Odhad dopadu zdražení energií"
   lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
   class="slide--side pcp-fuel"
@@ -343,6 +333,15 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
   note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
   source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní odhad pro ceny 2026."
+%}
+
+{% include slide.html
+  title="Srovnání růstu mezd a růstu cen energií"
+  lead="O kolik vzrostly celkové náklady oborů mezi lety 2024 a 2026 kvůli dražší energii a kvůli vyšším mzdám. Průměrná mzda vzrostla za dva roky zhruba o 14 % (2025 +7,2 %, 2026 kolem +6 %)."
+  chart="mzdy-energie"
+  wide="true"
+  chart-notes="zaver: Exportnímu jádru zvedly náklady víc mzdy, energeticky náročným oborům víc energie."
+  source="Náklady = mezispotřeba + náhrady zaměstnancům (ČSÚ, tabulky dodávek a užití 2024–25). Energie: odhad pro ceny 2026 (zdraží jen komodita, bez kontraktů). Mzdy: růst průměrné mzdy (ČSÚ) × podíl mezd v oboru. Ostatní náklady beze změny. * Hrubý odhad z jednotlivých oborů."
 %}
 
 {% include slide-section.html
