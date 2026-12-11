@@ -36,7 +36,18 @@ $red: #f4465b;
 .pcp-ets-big {
     > .slide__body { justify-content: center; }
     .slide__panels { flex: none; }
-    .slide-chart { flex: none; height: u(150); }
+    .slide-chart__subtitle { margin-bottom: u(36); }
+    .slide-chart { flex: none; height: u(200); }
+}
+
+// Slides 18A–C: the second line of a sector's name, regular.
+.pcp-ets-panels .pcp-sub { font-weight: 400; }
+
+// Slide 18C: each sector in a soft box.
+.pcp-ets-boxed .slide__panel {
+    padding: u(36) u(36) u(24);
+    border-radius: u(24);
+    background: #f2f5f7;
 }
 
 // Headlines quoted as clippings: two rows of three.
@@ -130,6 +141,9 @@ $red: #f4465b;
 .slide__cards > * + .pcp-legend { margin: s.u(40) 0 0; }
 
 // Slide 17B: the figure and its key words in the colour of emissions (ETS.emissions).
+// Slide 17A: the statement from the second column.
+.pcp-ets-statement:not(:has(> .slide-chart)) > .slide__statement-body { margin-left: calc(#{s.cols(1)} + #{s.u(s.$gutter)}); }
+
 .pcp-ets-statement .slide__number,
 .pcp-ets-statement .slide__statement strong { color: #1b4c6f; }
 
@@ -237,14 +251,16 @@ $red: #f4465b;
     }
 }
 
-// Slide 22: the texts on eight columns, the map a square on columns 9–11, at the top.
+// Slide 22: the texts on eight columns, the map a square on columns 9–11, both from the top.
 .slide--side.pcp-map-right {
     > .slide__body { grid-column: 9 / span 3; align-self: start; }
     > .slide__body > .slide-chart { flex: none; aspect-ratio: 1; }
-    > .slide__cards { grid-column: 1 / span 8; align-self: center; margin-top: 0; }
+    > .slide__cards { grid-column: 1 / span 8; align-self: start; margin-top: s.u(36); }
     > .slide__cards dt { font-size: s.u(28); }
     > .slide__cards dd { font-size: s.u(26); }
     > .slide__cards dd:last-of-type { margin-bottom: 0; }
+    > .slide__cards > p { font-size: s.u(28); line-height: 1.35; }
+    > .slide__cards > p:last-child { margin-bottom: 0; }
 }
 
 // Appendix: the branches by NACE code, 18 rows on one slide.
@@ -317,7 +333,7 @@ $red: #f4465b;
 
     &__card {
         padding: s.u(28) s.u(30);
-        border-radius: s.u(18);
+        border-radius: s.u(40);
         font-size: s.u(25);
         line-height: 1.3;
 
@@ -368,9 +384,10 @@ $red: #f4465b;
 
 // Slide 25: the measures, each line after the flag of its level (EU, ČR).
 .pcp-synteza .slide__body table {
-    th { padding-top: s.u(14); background: #f1f2f2; }
+    th { padding-top: s.u(16); background: #f1f2f2; font-size: s.u(22); }
+    th, td { padding-top: s.u(14); padding-bottom: s.u(14); }
     th:first-child, td:first-child { padding-left: s.u(14); }
-    td { font-size: s.u(24); }
+    td { font-size: s.u(26); }
 }
 
 .pcp-flag {

@@ -355,7 +355,7 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   variant="B"
   class="pcp-ets-statement"
   chart="zdarma-ctverec"
-  chart-notes="popisek: **74 % emisí** pokryto|povolenkami zdarma"
+  chart-notes="popisek: **65 Mt emisí** (74 %) průmyslu|bylo pokryto povolenkami zdarma"
   kicker="V letech 2021–2025 bylo"
   number="74 %"
   text="**emisí průmyslu** pokryto povolenkami,<br>které průmyslové podniky dostávají **bezplatně**."
@@ -372,28 +372,43 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 
 {% include slide.html
   title="Podíl povolenek zdarma v jednotlivých oborech"
+  lead="Kolik emisí pokryly povolenky zdarma, souhrnně za roky 2021–2025"
   class="pcp-ets-panels pcp-ets-big"
   panels="
 zdarma-ocel: Hutě a slévárny |
 zdarma-cement: Cement |
 zdarma-sklo: Sklo a keramika |
-zdarma-chemie: Chemikálie včetně rafinerií
+zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
 "
-  source="Zdroj: Evropská komise, registr Unie EU ETS (2013–2025)"
+  source="Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
 
 {% include slide.html
   variant="B"
   title="Podíl povolenek zdarma v jednotlivých oborech"
-  lead="Kolik emisí pokryly v letech 2021–2025 povolenky zdarma"
+  lead="Kolik emisí pokryly povolenky zdarma, souhrnně za roky 2021–2025"
   class="pcp-ets-panels"
   panels="
 zdarma-ocel-ctverec: Hutě a slévárny |
 zdarma-cement-ctverec: Cement |
 zdarma-sklo-ctverec: Sklo a keramika |
-zdarma-chemie-ctverec: Chemikálie včetně rafinerií
+zdarma-chemie-ctverec: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
 "
   source="Podíl = povolenky zdarma / ověřené emise za celé období; tmavá část čtverce. Plocha čtverce odpovídá emisím oboru. Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
+%}
+
+{% include slide.html
+  variant="C"
+  title="Podíl povolenek zdarma v jednotlivých oborech"
+  lead="Kolik emisí pokryly povolenky zdarma, souhrnně za roky 2021–2025"
+  class="pcp-ets-panels pcp-ets-big pcp-ets-boxed"
+  panels="
+zdarma-ocel: Hutě a slévárny |
+zdarma-cement: Cement |
+zdarma-sklo: Sklo a keramika |
+zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
+"
+  source="Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
 
 {% include slide.html
@@ -511,17 +526,13 @@ Mzdy předbíhají produktivitu
   lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než 300 km."
   chart="cement-mapa"
   cards="
-Povolenky dnes z velké části zdarma
-: Cementárny dostávají ~90 % povolenek zdarma, keramika a cihly ~80 %. U cementu jich bude od roku 2026 ubývat. Dovozu zpoza EU brání vzdálenost; cement, který lze dovézt po moři, navíc zatíží CBAM.
+**Povolenky dnes dostávají z 80–90 % zdarma.** Se zaváděním CBAM bude bezplatná alokace ubývat, ale dovozu do ČR ze zemí mimo EU brání především vzdálenost – konkurence mimo EU nehrozí.
 
-Vyšší náklady promítnou do cen
-: Energie a povolenky zasahují srovnatelně všechny výrobce v regionu, takže jim konkurenceschopnost neberou. Výhodu má ten, kdo emituje méně.
+Energie a povolenky zasahují srovnatelně všechny výrobce v regionu, takže jim konkurenceschopnost neberou. Konkurenční výhodu lze získat lepší technologií.
 
-O prosperitě rozhoduje poptávka po stavbách
-: Tu určují úrokové sazby, stav ekonomiky a veřejné investice. Stavební hmoty tvoří jen zlomek ceny stavby: i kdyby se povolenky platily celé, rodinný dům by zdražil o méně než 1 %.
+**O prosperitě rozhoduje poptávka po stavbách.** Určují ji úrokové sazby, stav ekonomiky a veřejné investice. Stavební hmoty tvoří jen zlomek ceny stavby: i kdyby nebyly povolenky zdarma, rodinný dům by zdražil o méně než 1 %.
 
-Velká výzva přijde s dekarbonizací
-: U cementu vzniká většina emisí z vápence, ne z paliva – pomůže jen méně slínku (nová linka v Čížkovicích snižuje emise cementu asi o 30 %) nebo zachytávání CO₂. Cihelny čeká elektrifikace pecí. Bude to stát velké investice.
+**Velká výzva přijde s dekarbonizací.** Snižovat emise lze elektrifikací (cihelny), změnou výrobních postupů nebo CCS, což bude vyžadovat velké investice.
 "
   source="Zdroj: Svaz výrobců cementu ČR, GEM, IEA/GCCA, Sustainability by Numbers; ČSÚ, Eurostat, EK Union Registry"
 %}

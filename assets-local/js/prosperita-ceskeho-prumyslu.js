@@ -23,7 +23,7 @@
   // FoK chart style (assets-local/charts/fok-theme.js) at slide scale: the
   // canvas is shown at roughly 0.6× on a laptop, so 22 design px reads like
   // the theme's 12–13 px.
-  const FS = { tick: 22, label: 26, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 96, etsBigLabel: 34, coverNote: 24, sector: 26,
+  const FS = { tick: 22, label: 26, value: 22, legend: 22, small: 20, etsShare: 80, etsBig: 128, etsBigLabel: 34, coverNote: 24, sector: 26,
     steelTitle: 28, steelMaker: 22, steelList: 20 };
   // Every bar chart: bar thickness at most, and the label column of charts
   // listing the branches, so bars line up from slide to slide.
@@ -377,7 +377,7 @@
     "naklady:C16": { dx: 12, dy: 79 }, "naklady:C10-12": { dx: 5, dy: 16 }, "naklady:C17": { dx: 20, dy: -4 },
     "naklady:C26": { dx: 11, dy: 2 }, "naklady:C29": { dx: -30, dy: -5 }, "naklady:C24": { dx: -9, dy: 30 },
     "naklady:C20": { dx: 13, dy: 27 }, "naklady:C23": { dx: -14, dy: -35 },
-    "energie-popisky:hute": { dx: 132, dy: 114, sx: -12, sy: 0, curve: [[0.466, -0.306], [0.764, -0.296]], gap: 25 },
+    "energie-popisky:hute": { dx: -40, dy: 110, sx: 60, sy: -26, gap: 6 },
     "energie-popisky:auta": { dx: 183, dy: 54, sx: -12, sy: 14, curve: [[0.354, -0.063], [0.441, 0.164]], gap: 50 },
   };
   function changeRows(el, data, o = {}) {
@@ -387,7 +387,9 @@
     const gap = 32;
     const r = 10;
     const notes = chartNotes(el);
-    const blocks = byGroup(data.filter((d) => !FOOTNOTED.includes(d.nace)));
+    // The export core above the energy-intensive branches, the rest last.
+    const [energy, core, other] = byGroup(data.filter((d) => !FOOTNOTED.includes(d.nace)));
+    const blocks = [core, energy, other];
     // A fixed row height, not one from the canvas: slide 9's two-line source
     // leaves it a shorter canvas, and its Czech circles must sit where slide 8's do.
     const step = 36;
@@ -735,10 +737,10 @@
     const notes = chartNotes(el);
     const bw = y.bandwidth();
     const groupOf = (run) => GROUPS.find((g) => g.label.toLowerCase() === run.toLowerCase())?.color;
-    const o = { size: FS.label, textColor: C.text, colorOf: groupOf };
-    rowNote(svg, "energie-popisky:hute", x(7) + 30, y(0) + bw, 4, notes.hute || "", W, C.text, o);
+    const o = { size: FS.small + 2, textColor: C.text, colorOf: groupOf };
+    rowNote(svg, "energie-popisky:hute", x(13), y(0) + bw, 4, notes.hute || "", W, C.text, o);
     const a = data.findIndex((d) => d.nace === "C29");
-    rowNote(svg, "energie-popisky:auta", x(data[a].kwh) + 70, y(a) + bw / 2, 4, notes.auta || "", W, C.core, { size: FS.label });
+    rowNote(svg, "energie-popisky:auta", x(data[a].kwh) + 70, y(a) + bw / 2, 4, notes.auta || "", W, C.core, { size: FS.small + 2 });
   }
   CHARTS.energie = (el) => energyChart(el, false);
   CHARTS["energie-popisky"] = (el) => energyChart(el, true);
@@ -1198,7 +1200,12 @@
       let line = [];
       words.forEach(([word, o, space]) => {
         const next = line.concat([[(line.length && space ? " " : "") + word, o]]);
-        if (line.length && space && width(next) > w) { out.push(line); line = [[word, o]]; } else line = next;
+        if (line.length && space && width(next) > w) {
+          // A one-letter preposition or conjunction (v, o, a …) goes down with the next word.
+          const lone = line.length > 1 && /^\s?[aikosuvzAIKOSUVZ]$/.test(line[line.length - 1][0]) ? line.pop() : null;
+          out.push(line);
+          line = lone ? [[lone[0].trim(), lone[1]], [" " + word, o]] : [[word, o]];
+        } else line = next;
       });
       out.push(line);
     });
@@ -1504,7 +1511,7 @@
       const { svg } = canvas(el);
       txt(svg, 0, FS.etsBig * 0.36, pct(share), { size: FS.etsBig, bold: true, color: ETS.emissions })
         .attr("font-family", "Inter, system-ui, sans-serif");
-      txt(svg, 0, FS.etsBig * 0.86 + FS.etsBigLabel * 0.5, "povolenek zdarma", { size: FS.etsBigLabel, color: ETS.emissions });
+      txt(svg, 0, FS.etsBig * 0.92 + FS.etsBigLabel * 0.5, "povolenek zdarma", { size: FS.etsBigLabel, color: ETS.emissions });
     };
     // Slide 18B: the sector's square (last five years), its share at the foot,
     // white on the dark part, dark where the dark part is too low for it.
@@ -1551,24 +1558,24 @@
     defs.append("clipPath").attr("id", clip).append("rect").attr("width", W).attr("height", H);
     const map = svg.append("g").attr("clip-path", `url(#${clip})`);
     map.append("g").selectAll("path").data(geo.features).join("path")
-      .attr("d", path).attr("fill", (d) => (d.properties.iso2 === "CZ" ? "#e9dfcc" : "#f4efe5")).attr("stroke", "white").attr("stroke-width", 1.5);
+      .attr("d", path).attr("fill", "none").attr("stroke", "#d6d9dc").attr("stroke-width", 1);
     // One shape: the circles filled in a group with the opacity, so overlaps do
     // not darken; each circle's edge masked where another circle covers it.
-    const area = map.append("g").attr("opacity", 0.25);
+    const area = map.append("g").attr("opacity", 0.14);
     circles.forEach((c) => area.append("path").attr("d", path(c)).attr("fill", C.energyLight));
     circles.forEach((c, i) => {
       const id = uid("kruh");
       const mask = defs.append("mask").attr("id", id).attr("maskUnits", "userSpaceOnUse").attr("width", W).attr("height", H);
       mask.append("rect").attr("width", W).attr("height", H).attr("fill", "white");
       circles.forEach((o, j) => j !== i && mask.append("path").attr("d", path(o)).attr("fill", "black"));
-      map.append("path").attr("d", path(c)).attr("fill", "none").attr("stroke", C.energy).attr("stroke-width", 2)
-        .attr("stroke-dasharray", "6 5").attr("mask", `url(#${id})`);
+      map.append("path").attr("d", path(c)).attr("fill", "none").attr("stroke", C.energy).attr("stroke-width", 1.25)
+        .attr("stroke-opacity", 0.6).attr("stroke-dasharray", "5 5").attr("mask", `url(#${id})`);
     });
     CEMENT_PLANTS.forEach((p) => {
       const [px, py] = projection([p.lon, p.lat]);
-      icon(svg, INDUSTRY, px, py, 18, C.energy);
+      icon(svg, INDUSTRY, px, py, 15, C.energy);
       const [dx, dy, anchor] = p.label;
-      txt(svg, px + dx * 1.3, py + dy * 1.3, p.name, { anchor, size: FS.small - 2 });
+      txt(svg, px + dx * 1.2, py + dy * 1.2, p.name, { anchor, size: FS.small - 3, color: C.grey });
     });
   };
 
