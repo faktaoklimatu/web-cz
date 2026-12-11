@@ -92,7 +92,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
-  title="Český průmysl je pestrá mozaika"
+  title="Mením texty priamo v slajdoch"
   lead="Hrubá přidaná hodnota podle průmyslových odvětví (2025)"
   class="slide--side"
   chart="treemap-sedy"
@@ -471,7 +471,7 @@ Mzdy předbíhají produktivitu
 
 {% include slide.html
   class="slide--side pcp-eyebrow-energy pcp-map-right"
-  title="Cement a cihly soutěží regionálně"
+  title="Cementárny a cihelny soutěží regionálně"
   lead="Stavební materiály se nevyplatí dovážet na vzdálenosti větší než 300 km."
   chart="cement-mapa"
   cards="
