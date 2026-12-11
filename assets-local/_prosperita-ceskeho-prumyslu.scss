@@ -1,0 +1,398 @@
+@use "sass:math";
+@use "slides" as s;
+
+// Layouts of the deck prosperita-ceskeho-prumyslu that only it uses. Sizes in
+// design px of the 1920 × 1080 slide, as in _slides.scss.
+@function u($px) {
+    @return math.div($px, 19.2) * 1cqw;
+}
+
+$accent: #212529;
+$muted: #6c757d;
+$red: #f4465b;
+
+// A group named in text, in its colour.
+.pcp-energy { color: $red; }
+// Eyebrows naming a group (slide.html eyebrow), in its colour.
+.pcp-eyebrow-core .slide__eyebrow { color: #8546af; }
+.pcp-eyebrow-energy .slide__eyebrow { color: $red; }
+// Slide 9: the countries in the colours of their circles (CZ_DE in the script).
+.pcp-cz { color: #0a3385; }
+.pcp-de { color: #f89851; }
+
+// Slides 8 and 9: no cards; the chart spans the full width (slide 8's notes
+// sit right of the chart), so the two overlay.
+.slide.pcp-as-cards > .slide__body { grid-column: 1 / -1; }
+
+// Slide 16: sector names as headings of the panels, in the big number's colour.
+.pcp-ets-panels .slide-chart__subtitle {
+    font-size: u(34);
+    font-weight: 700;
+    color: #3a3a45;
+}
+
+// Slide 18A: name, number and label of each sector, the four in the middle
+// of the slide's height.
+.pcp-ets-big {
+    > .slide__body { justify-content: center; }
+    .slide__panels { flex: none; }
+    .slide-chart__subtitle { margin-bottom: u(36); }
+    .slide-chart { flex: none; height: u(330); }
+}
+
+// Slides 18A–C: the second line of a sector's name, regular.
+.pcp-ets-panels .pcp-sub { font-weight: 400; }
+
+// Slide 18C: each sector in a soft box.
+.pcp-ets-boxed .slide__panel {
+    padding: u(36) u(36) u(24);
+    border-radius: u(24);
+    background: #f2f5f7;
+}
+
+// Headlines quoted as clippings: two rows of three.
+// Slide 2: the headlines as torn-out clippings, laid out after the mockup
+// (left, top, width in % of the collage), each a link to the article.
+.pcp-collage {
+    position: relative;
+    width: s.u(1760);
+    aspect-ratio: 1760 / 742.5;
+    margin: auto 0;
+
+    a {
+        position: absolute;
+        filter: drop-shadow(0 u(10) u(14) rgba(0, 0, 0, 0.22));
+
+        &::after { content: none; }
+    }
+
+    img { display: block; width: 100%; }
+
+    @each $i, $l, $t, $w in (1, -1.1, 2.3, 34.5), (2, 37.8, 2.6, 25.2), (3, 67.5, 1.4, 34.1),
+        (4, 22.1, 26.8, 44), (5, 4, 44.5, 31.9), (6, 59.1, 67.6, 37.7) {
+        a:nth-child(#{$i}) { left: $l * 1%; top: $t * 1%; width: $w * 1%; }
+    }
+}
+
+// Slides 3 and 4 on the tint of the section slides.
+.slide.pcp-tint { background: s.$c-slide-tint; }
+
+// Slide 3 without a heading: the claims, 3/4 of the slide wide, in the middle
+// of its height, each after a grey circle three lines tall (for an icon).
+.slide__body:has(> .pcp-claims) {
+    flex: 1;
+    justify-content: center;
+}
+
+.slide .pcp-claims {
+    display: grid;
+    gap: u(40);
+    max-width: s.cols(9);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: u(34);
+    line-height: 1.35;
+    color: #164b69;
+
+    li {
+        position: relative;
+        min-height: 3lh;
+        padding-left: calc(3lh + #{u(40)});
+    }
+
+    li::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3lh;
+        height: 3lh;
+        background: center / contain no-repeat;
+    }
+
+    @each $i, $icon in (1: mozaika, 2: cena-energie, 3: povolenky, 4: vyzvy, 5: eu) {
+        li:nth-child(#{$i})::before { background-image: url("/assets-local/img/prosperita-ceskeho-prumyslu/#{$icon}.svg"); }
+    }
+}
+
+// Cards that name the deck's three groups get the group's colour as a square:
+// exportní jádro (transport violet), energeticky nejnáročnější, ostatní.
+.pcp-groups .slide__cards {
+    dt:nth-of-type(1) { color: #8546af; }
+    dt:nth-of-type(2) { color: #f4465b; }
+    dt:nth-of-type(3), dd:nth-of-type(3) { color: #6c757d; }
+}
+
+// Slide 7: the cards run the chart's height.
+.slide--side.pcp-groups > .slide__cards {
+    align-self: stretch;
+    display: flex;
+
+    dl { display: flex; flex-direction: column; }
+    dd:last-of-type { margin-bottom: 0; }
+}
+
+// Slides 8 and 9: a two-line lead box on both, so their charts start at the same height.
+.slide.pcp-lead-2 .slide__lead { min-height: 2lh; }
+
+// Slides 11–13: the key (drawn by the page script) above the side text, or below it.
+.slide__cards > .pcp-legend { display: block; margin-bottom: s.u(40); }
+.slide__cards > * + .pcp-legend { margin: s.u(40) 0 0; }
+
+// Slide 17B: the figure and its key words in the colour of emissions (ETS.emissions).
+// Slide 17A: the statement from the second column.
+.pcp-ets-statement:not(:has(> .slide-chart)) > .slide__statement-body { margin-left: calc(#{s.cols(1)} + #{s.u(s.$gutter)}); }
+
+.pcp-ets-statement .slide__number,
+.pcp-ets-statement .slide__statement strong { color: #1b4c6f; }
+
+// Slides 8B and 9B: more room between the small multiples and the source line.
+.pcp-multiples > .slide__body { margin-bottom: s.u(40); }
+
+// Slide 14: the chart 750 px tall, the rest of the slide room below it.
+.slide__body > .slide-chart:is([data-chart="ceny-energie"], [data-chart="ceny-energie-b"]) { flex: none; height: s.u(750); }
+
+// Slide 13: the chart 670 px tall (?dev=1).
+.slide--side > .slide__body > .slide-chart[data-chart="mix-paliv"] { flex: none; height: s.u(670); }
+
+// Slides 13, 15A and 15B (fuelRows): the key level with the first bar, the
+// text below it apart from the key.
+.pcp-fuel > .slide__cards {
+    margin-top: s.u(83);
+
+    > .pcp-legend { margin-bottom: s.u(56); }
+}
+
+// Slide 13: the note level with the end of the chart's text, room below both.
+.pcp-fuel:has([data-chart="mix-paliv"]) > .slide__note { margin-bottom: s.u(56); }
+
+// Chart widths set in ?dev=1 (Rozmery grafov).
+.slide .slide__body > .slide-chart {
+    &[data-chart="ceny-energie"], &[data-chart="ceny-energie-b"] { width: s.cols(11); }
+    &[data-chart="vyvoj-rocne"], &[data-chart="cz-de-rocne"] { width: s.cols(10); }
+    &[data-chart="vyvoj"] { width: s.cols(12); }
+}
+
+// S1 after the cover design: dark blue, the title and its subtitle in forced
+// lines, the questions with arrows drawn over the slide (CHARTS.titulka).
+.slide--title.pcp-cover {
+    justify-content: flex-start;
+    padding: u(371) u(108) 0;
+    background: #164b69;
+
+    .slide__logo {
+        top: u(91);
+        left: u(108);
+        height: u(82);
+    }
+
+    h2, .slide__subtitle {
+        max-width: none;
+        letter-spacing: 0;
+        color: white;
+    }
+
+    h2 {
+        font-size: u(110);
+        line-height: 1.09;
+    }
+
+    .slide__subtitle {
+        margin-top: u(50);
+        font-size: u(36);
+        line-height: 1.21;
+    }
+
+    .slide__byline {
+        left: u(108);
+        bottom: u(69);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(24);
+        line-height: 1.2;
+        color: white;
+
+        p { margin: 0; }
+    }
+}
+
+// Slide 21: the challenges first, the illustrative charts under them.
+.pcp-cards-first {
+    > .slide__body { order: 1; }
+    > .slide__source { order: 2; }
+    > .slide__cards dl { margin: s.u(72) 0 0; }
+    > .slide__cards dt { font-size: s.u(36); }
+    // Chart titles in the size of the side notes.
+    .slide-chart__subtitle { font-size: s.u(20); }
+}
+
+// Slide 4: no dividers on the tint; the appendix row numbered P.
+.pcp-tint .slide__toc li {
+    border: 0;
+
+    &:nth-child(5)::before { content: "P"; }
+}
+
+// Slide 21B: the three challenges without charts, each under a grey circle
+// (for an icon), in the middle of the slide's height.
+.pcp-challenges {
+    > .slide__cards { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    > .slide__cards dl { margin: 0; }
+    > .slide__cards dt { font-size: s.u(36); }
+
+    > .slide__cards dt::before {
+        content: "";
+        display: block;
+        width: s.u(160);
+        height: s.u(160);
+        margin-bottom: s.u(32);
+        border-radius: 50%;
+        background: #c9d2d9;
+    }
+}
+
+// Slide 22: the texts on eight columns, the map a square on columns 9–11, both from the top.
+.slide--side.pcp-map-right {
+    > .slide__body { grid-column: 8 / span 5; align-self: start; }
+    > .slide__body > .slide-chart { flex: none; aspect-ratio: 1; }
+    > .slide__cards { grid-column: 1 / span 7; align-self: start; margin-top: s.u(36); }
+    > .slide__cards dt { font-size: s.u(28); }
+    > .slide__cards dd { font-size: s.u(26); }
+    > .slide__cards dd:last-of-type { margin-bottom: 0; }
+    > .slide__cards > p { font-size: s.u(28); line-height: 1.35; }
+    > .slide__cards > p:last-child { margin-bottom: 0; }
+}
+
+// Appendix: the branches by NACE code, 18 rows on one slide.
+.pcp-nace .slide__body table {
+    font-size: s.u(17);
+
+    th { font-size: s.u(16); }
+    th, td { padding: s.u(5) s.u(14) s.u(5) 0; }
+    td:nth-child(2) { white-space: nowrap; }
+    td:nth-child(4) { font-weight: 700; }
+}
+
+// Slide 19: the footnotes under the side text, in the note's look.
+.slide--side > .slide__cards > .pcp-side-note {
+    margin: 0;
+    font-size: s.u(20);
+    line-height: 1.35;
+    color: s.$c-slide-muted;
+}
+
+// Slide 7B: ten Font Awesome icons (the site loads the font), the first
+// --share of them in the export core's colour: the glyphs are clipped from a
+// two-colour gradient, so the split falls between two icons.
+.pcp-pict {
+    --share: 70%;
+    display: block;
+    width: max-content;
+    margin-top: s.u(24);
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: s.u(28);
+    line-height: 1.2;
+    letter-spacing: s.u(4);
+    background: linear-gradient(90deg, #8546af var(--share), #d5dadf 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    &--gears::before { content: "\f085\f085\f085\f085\f085\f085\f085\f085\f085\f085"; }
+    &--people { --share: 60%; font-size: s.u(40); }
+    &--people::before { content: "\f183\f183\f183\f183\f183\f183\f183\f183\f183\f183"; }
+}
+
+.pcp-pict-label {
+    display: block;
+    margin-top: s.u(6);
+    font-size: s.u(20);
+    color: #8546af;
+}
+
+// Slide 19: words of the title in the colours of their columns (ETS_COST).
+.pcp-c-energie { color: #eda04d; }
+.pcp-c-povolenky { color: #244b6d; }
+
+// Slide 3: the eyebrow without a heading, in the claims' dark blue.
+.pcp-eyebrow-dark .slide__eyebrow {
+    color: #164b69;
+    font-weight: 600;
+}
+
+// Slide 24: the four kinds of chemistry as cards in shades of the deck's teal,
+// the big ones left and right, two small ones stacked between them.
+.pcp-chem {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: s.u(24);
+    margin-top: s.u(16);
+
+    &__card {
+        padding: s.u(28) s.u(30);
+        border-radius: s.u(40);
+        font-size: s.u(25);
+        line-height: 1.3;
+
+        &--big { grid-row: span 2; }
+        &:nth-child(1) { background: color-mix(in srgb, #19ab9c 10%, white); }
+        &:nth-child(2) { background: color-mix(in srgb, #19ab9c 16%, white); }
+        &:nth-child(3) { grid-column: 2; grid-row: 2; background: color-mix(in srgb, #19ab9c 22%, white); }
+        &:nth-child(4) { grid-column: 3; grid-row: 1 / span 2; background: color-mix(in srgb, #19ab9c 28%, white); }
+
+        h3 {
+            position: relative;
+            margin: 0;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: s.u(33);
+            font-weight: 700;
+            line-height: 1.15;
+            color: s.$c-slide-accent;
+        }
+
+        p { margin: s.u(14) 0 0; }
+
+        h4 {
+            margin: s.u(22) 0 0;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: s.u(21);
+            font-weight: 700;
+            color: s.$c-slide-muted;
+        }
+    }
+
+    // A card with an arrow: the heading and firms indented past it.
+    &__card--big h3,
+    &__card--big .pcp-chem__firms { padding-left: s.u(44); }
+
+    &__arrow {
+        position: absolute;
+        left: 0;
+        color: #0e6b61;
+    }
+
+    &__firms {
+        font-size: s.u(20);
+        color: s.$c-slide-muted;
+
+        h3 + & { margin-top: s.u(6); }
+    }
+}
+
+// Slide 25: the measures, each line after the flag of its level (EU, ČR).
+.pcp-synteza .slide__body table {
+    th { padding-top: s.u(16); background: #f1f2f2; font-size: s.u(22); }
+    th, td { padding-top: s.u(14); padding-bottom: s.u(14); }
+    th:first-child, td:first-child { padding-left: s.u(14); }
+    td { font-size: s.u(26); }
+}
+
+.pcp-flag {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.35em;
+    vertical-align: -0.12em;
+}

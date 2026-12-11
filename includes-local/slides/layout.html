@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  {% include header.html %}
+</head>
+
+{%- capture slide_buttons %}
+        <div class="slides-buttons">
+          <button type="button" class="btn btn-outline-secondary" data-slides-present>
+            <i class="fas fa-play"></i> {{ site.data.lang.text.slides.present | default: "Present" }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" data-slides-pdf>
+            <i class="fas fa-file-pdf"></i> {{ site.data.lang.text.slides.pdf | default: "Download PDF" }}
+          </button>
+        </div>
+{%- endcapture %}
+<body class="slides-page{% if page.body-class %} {{ page.body-class }}{% endif %}">
+  {% include navigation.html %}
+  <main>
+    <div class="section pb-3 slides-intro">
+      <div class="container between-navbars">
+        <h1>{{ page.title }}</h1>
+        <div class="page-type">{{ page.type | default: site.data.lang.text.slides.slides }}</div>
+        <div class="slides-metadata">
+          <span class="date">
+            {{ page.published | date: "%-d. %-m. %Y" }}
+            {%- if page.updated %}
+              ({{ site.data.lang.text.explainer.updated }} {{ page.updated | date: "%-d. %-m. %Y" }})
+            {%- endif %}
+          </span>
+          {% include authors.html authors=page.authors %}
+        </div>
+        {% include tags.html tags=page.tags slug=page.slug link="true" %}
+        {%- if page.perex %}
+        <div class="perex narrow-text">{{ page.perex | markdownify }}</div>
+        {%- endif %}
+        {{ slide_buttons }}
+      </div>
+    </div>
+    <div class="section pt-0 slides-main">
+      <div class="container slide-deck" id="slide-deck"
+           data-label-close="{{ site.data.lang.text.slides.close | default: 'Close' }}"
+           data-label-prev="{{ site.data.lang.text.slides.previous | default: 'Previous slide' }}"
+           data-label-next="{{ site.data.lang.text.slides.next | default: 'Next slide' }}"
+           data-label-download="{{ site.data.lang.text.slides.download | default: 'Download' }}"
+           data-label-present-here="{{ site.data.lang.text.slides.present-here | default: 'Present from here' }}"
+           data-label-variant="{{ site.data.lang.text.slides.variant | default: 'Variant' }}">
+        {{ content }}
+      </div>
+      <div class="container slides-outro">
+        {{ slide_buttons }}
+      </div>
+      <div class="container">
+        {% include includes-local/pre-footer.html %}
+      </div>
+    </div>
+    {% include related.html %}
+  </main>
+  {% include footer.html %}
+  {% include scripts.html %}
+  <script src="/assets-local/js/slides.js"></script>
+</body>
+</html>

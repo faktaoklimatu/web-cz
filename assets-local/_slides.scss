@@ -1,0 +1,806 @@
+@use "sass:math";
+@use "colors";
+
+/* Slides template
+ *
+ * A slide is a 16:9 picture drawn on a 1920 × 1080 design canvas. Everything
+ * inside it is sized in design pixels through u(), which converts them to
+ * container-query units of the deck, so a slide scales as one image: the page
+ * column, a phone and the fullscreen presentation all show the same layout.
+ * The deck is the query container and the slides take its full width, so
+ * 1cqw is 1 % of the slide width everywhere.
+ */
+
+@function u($px) {
+    @return math.div($px, 19.2) * 1cqw;
+}
+
+// Layout grid of every slide: 80 px margins, 12 columns, 48 px gutters.
+// cols(n) is the width of n columns with the gutters between them.
+$margin: 80;
+$gutter: 48;
+$col: math.div(1920 - 2 * $margin - 11 * $gutter, 12);
+
+@function cols($n) {
+    @return u($n * $col + ($n - 1) * $gutter);
+}
+
+$c-slide-text: #3a3a45;
+$c-slide-muted: #6c757d;
+$c-slide-dark: #004c6b;
+$c-slide-accent: #212529;
+$c-slide-tint: #ecfffe;
+$c-slide-section: #1f5264;
+
+.slides-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.slides-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.slides-outro {
+    margin-top: 2rem;
+}
+
+// The deck is a Bootstrap .container, so the slides share the left edge of
+// the page title above them.
+.slide-deck {
+    container-type: inline-size;
+}
+
+.slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-top: 1.5rem;
+    padding: u(64) u($margin) u(28);
+    background: white;
+    border: 1px solid colors.$c-extralight-blue;
+    color: $c-slide-text;
+    font-family: "Roboto", system-ui, sans-serif;
+    font-size: u(32);
+    line-height: 1.3;
+
+    &::after {
+        // Numbered by slides.js: a CSS counter skips the slides hidden while presenting.
+        content: attr(data-number);
+        position: absolute;
+        right: u(40);
+        bottom: u(24);
+        font-size: u(20);
+        color: colors.$c-lighter-grey;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.slide__title {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: u(60);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: none;
+    letter-spacing: 0;
+    color: $c-slide-text;
+}
+
+// Above the title, inside it (slide.html eyebrow): no extra row in the grids.
+.slide__eyebrow {
+    display: block;
+    margin-bottom: u(12);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: u(24);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $c-slide-muted;
+}
+
+.slide__lead {
+    margin-top: u(16);
+    font-size: u(34);
+}
+
+// The chart area: whatever height the title, lead and source line leave.
+.slide__body {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: u(36);
+    display: flex;
+    flex-direction: column;
+}
+
+// Side-by-side charts, each a subtitle over a chart. The subtitles share one
+// grid row, so the charts start level even when a subtitle wraps.
+.slide__panels {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: var(--cols, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: u($gutter);
+}
+
+.slide__panel {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    min-height: 0;
+    min-width: 0;
+}
+
+.slide-chart {
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+    position: relative;
+
+    > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+}
+
+// A slide's only chart takes ten of the twelve columns, so it does not
+// stretch into a long, thin picture.
+.slide__body > .slide-chart {
+    width: cols(10);
+
+    &--wide {
+        width: auto;
+    }
+}
+
+.slide-chart__title {
+    margin: 0 0 u(12);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: u(30);
+    font-weight: 700;
+    line-height: 1.2;
+    color: $c-slide-text;
+
+    small {
+        font-size: inherit;
+        font-weight: 400;
+        color: colors.$c-lighter-grey;
+    }
+}
+
+.slide-chart__subtitle {
+    margin: 0 0 u(8);
+    font-size: u(26);
+    line-height: 1.2;
+    color: $c-slide-muted;
+}
+
+.slide__source {
+    margin-top: u(24);
+    padding-right: u(48);
+    font-size: u(20);
+    line-height: 1.35;
+    color: $c-slide-muted;
+}
+
+// Key figures under the lead: label over a large value, side by side.
+.slide__stats dl {
+    display: flex;
+    gap: u(64);
+    margin: u(28) 0 0;
+
+    div, dt, dd {
+        margin: 0;
+    }
+
+    dt {
+        font-size: u(22);
+        font-weight: 400;
+        color: $c-slide-muted;
+    }
+
+    dd {
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(40);
+        font-weight: 700;
+        line-height: 1.15;
+        color: $c-slide-accent;
+    }
+}
+
+// Boxes under the charts, written as a Markdown definition list: each term
+// and its description make one box, the boxes side by side.
+.slide__cards dl {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto 1fr;
+    // The charts' columns, so each text sits under its chart.
+    grid-template-columns: var(--cols, repeat(3, 1fr));
+    column-gap: u($gutter);
+    margin: u(20) 0 0;
+    font-size: u(23);
+    line-height: 1.3;
+
+    dt, dd {
+        margin: 0;
+    }
+
+    dt {
+        padding-bottom: u(6);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(26);
+        font-weight: 700;
+        color: $c-slide-accent;
+    }
+
+}
+
+// .slide--side: the chart on nine columns, the cards on the last three, both
+// starting at the same height (the title, lead and source keep the full width).
+.slide--side {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    column-gap: u($gutter);
+    // A definite height (16:9 of the width), so the 1fr row takes the rest;
+    // with the aspect ratio alone the grid sizes it to its content.
+    height: 56.25cqw;
+
+    // Fixed rows, so a slide without a lead keeps the chart in the tall row.
+    > .slide__title, > .slide__lead, > .slide__source {
+        grid-column: 1 / -1;
+    }
+
+    > .slide__title { grid-row: 1; }
+    > .slide__lead { grid-row: 2; }
+    > .slide__source { grid-row: 4; }
+
+    > .slide__body {
+        grid-row: 3;
+        grid-column: 1 / span 9;
+
+        > .slide-chart {
+            flex: 1 1 0;
+            width: 100%;
+        }
+    }
+
+    > .slide__cards {
+        grid-row: 3;
+        grid-column: 10 / span 3;
+        align-self: start;
+        margin-top: u(36);
+
+        dl {
+            display: block;
+            margin: 0;
+        }
+
+        dd {
+            margin-bottom: u(32);
+        }
+
+        // Text without a heading, in the cards' size.
+        > p {
+            margin-bottom: u(32);
+            font-size: u(23);
+            line-height: 1.3;
+        }
+    }
+
+    // In the card column too, level with the foot of the chart.
+    > .slide__note {
+        grid-row: 3;
+        grid-column: 10 / span 3;
+        align-self: end;
+        font-size: u(20);
+        line-height: 1.35;
+        color: $c-slide-muted;
+    }
+}
+
+// Contents: the deck's questions, each with its number in the section slides'
+// circle and the slide it starts on (slides.js), in the middle of the slide.
+.slide__toc {
+    max-width: cols(9);
+    margin: auto 0;
+    padding: 0;
+    counter-reset: toc;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: u(32);
+        padding: u(28) 0;
+        border-bottom: 1px solid #dfe2e5;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(44);
+        font-weight: 700;
+        line-height: 1.2;
+        color: $c-slide-section;
+        counter-increment: toc;
+
+        &:first-child { border-top: 1px solid #dfe2e5; }
+
+        &::before {
+            content: counter(toc);
+            flex: none;
+            width: u(72);
+            height: u(72);
+            border-radius: 50%;
+            background: $c-slide-section;
+            color: white;
+            font-size: u(36);
+            line-height: u(72);
+            text-align: center;
+        }
+
+        &::after {
+            content: attr(data-slide);
+            margin-left: auto;
+            font-size: u(28);
+            font-weight: 400;
+            color: $c-slide-muted;
+        }
+    }
+}
+
+.slide__points {
+    flex: 1 1 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: u($gutter);
+    margin-top: u(24);
+    counter-reset: point;
+    list-style: none;
+
+    li {
+        position: relative;
+        padding-left: u(104);
+        font-size: u(30);
+        counter-increment: point;
+
+        &::before {
+            content: counter(point);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: u(72);
+            height: u(72);
+            border-radius: 50%;
+            background: $c-slide-accent;
+            color: white;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: u(36);
+            font-weight: 700;
+            line-height: u(72);
+            text-align: center;
+        }
+    }
+
+    h3 {
+        margin: 0 0 u(10);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(36);
+        font-weight: 700;
+        text-transform: none;
+        color: $c-slide-accent;
+    }
+}
+
+// A Markdown table in a slide's body: rows of text, ruled, no boxes.
+.slide__body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: u(24);
+    line-height: 1.25;
+
+    th, td {
+        padding: u(12) u(16) u(12) 0;
+        border-bottom: 1px solid colors.$c-extralight-blue;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(20);
+        font-weight: 700;
+        color: $c-slide-muted;
+    }
+
+    td:first-child {
+        font-weight: 700;
+        color: $c-slide-accent;
+    }
+}
+
+// Opening slide (after the FoK presentation template, on white): logo top left, the
+// title in large type – bold, then its continuation in regular weight – and
+// the byline at the foot, everything on one left edge.
+.slide--title {
+    justify-content: center;
+    padding: u(108) u($margin);
+    background: white;
+    color: $c-slide-text;
+
+    &::after { content: none; }
+
+    .slide__logo {
+        position: absolute;
+        top: u(108);
+        left: u($margin);
+        height: u(92);
+    }
+
+    h2, .slide__subtitle {
+        margin: 0;
+        max-width: cols(11);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(104);
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        color: $c-slide-text;
+    }
+
+    h2 {
+        font-weight: 700;
+    }
+
+    // A short continuation reads as part of the title; a whole sentence
+    // would run to five lines at that size, so it steps down.
+    .slide__subtitle {
+        margin-top: u(20);
+        font-size: u(68);
+        font-weight: 400;
+    }
+
+    .slide__byline {
+        position: absolute;
+        left: u($margin);
+        bottom: u(108);
+        font-size: u(28);
+    }
+
+    // A chart over the whole slide (arrows to the title) lets clicks through.
+    > .slide-chart {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+
+        text, .dev-handles { pointer-events: auto; }
+    }
+}
+
+// The title keeps the left part; remarks (questions, or a closing slide's
+// answers) run in a column on the right, each joined to the title by a rule.
+.slide--title.slide--aside {
+    h2, .slide__subtitle {
+        max-width: cols(8);
+    }
+
+    .slide__subtitle {
+        font-size: u(44);
+    }
+
+    .slide__aside {
+        position: absolute;
+        top: u(250);
+        right: u($margin);
+        width: cols(4);
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: u(48);
+            padding-left: u(28);
+            border-left: u(6) solid #ff9c66;
+            font-size: u(32);
+            line-height: 1.3;
+        }
+    }
+
+    &.slide--answers .slide__aside li {
+        border-left-color: #7fd1c7;
+    }
+}
+
+// Section divider: the section's question centred in the height, the letter
+// in a circle right above it, the answer under it.
+.slide--section {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: start;
+    padding-left: u($margin);
+    padding-right: u($margin);
+    text-align: left;
+    background: $c-slide-tint;
+    color: $c-slide-section;
+
+    // The circle grows with the font size.
+    .slide__letter {
+        grid-row: 1;
+        align-self: end;
+        margin-bottom: u(32);
+        width: 1.75em;
+        height: 1.75em;
+        border-radius: 50%;
+        background: $c-slide-section;
+        color: white;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(56);
+        font-weight: 700;
+        line-height: 1.75em;
+        text-align: center;
+    }
+
+    h2 {
+        grid-row: 2;
+        max-width: cols(10);
+        margin: 0;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(88);
+        font-weight: 700;
+        text-transform: none;
+        color: $c-slide-section;
+    }
+
+    .slide__subtitle {
+        grid-row: 3;
+        align-self: start;
+        max-width: cols(10);
+        margin-top: u(40);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: u(44);
+        font-weight: 400;
+        line-height: 1.35;
+
+        p + p {
+            margin-top: u(24);
+        }
+
+        // Points of the answer, each after an arrow.
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.4em;
+
+            &::before {
+                content: "→";
+                position: absolute;
+                left: 0;
+            }
+        }
+
+        li + li {
+            margin-top: u(24);
+        }
+    }
+}
+
+// One figure on an empty slide (slide-statement.html), flush left, centred in
+// the height; a chart left of it is a square as tall as the text (the page
+// script sizes it).
+.slide--statement {
+    flex-direction: row;
+    align-items: center;
+    gap: u(64);
+    font-family: "Inter", system-ui, sans-serif;
+    color: $c-slide-text;
+
+    > .slide-chart {
+        flex: none;
+    }
+
+    .slide__kicker,
+    .slide__statement {
+        font-size: u(52);
+        line-height: 1.25;
+    }
+
+    .slide__number {
+        margin: u(28) 0 u(44);
+        font-size: u(220);
+        font-weight: 700;
+        line-height: 1;
+    }
+}
+
+// Speaker notes and text between slides: ordinary explainer text, not part of
+// the picture.
+.slide-deck > :not(.slide):not(.slide-foot) {
+    max-width: 50rem;
+}
+
+.slide-deck > p {
+    margin: 1.5rem 0 0;
+}
+
+.slide-notes {
+    margin-top: 0.5rem;
+}
+
+// A variant not shown (slides.js) takes its line and notes with it.
+.slide[hidden],
+.slide[hidden] + .slide-foot,
+.slide[hidden] + .slide-foot + .slide-notes {
+    display: none;
+}
+
+// A skipped slide (slide.html skip): greyed in the deck, left out of the
+// presentation (slides.js) and the PDF.
+.slide[data-skip] {
+    opacity: 0.4;
+
+    &::after { content: attr(data-number) " skrytý"; }
+}
+
+// Under each slide (slides.js): "Download: PNG, SVG" and "Present from here",
+// in the look of the site's chart footer (includes-local/chart-foot.html in web-cz).
+.slide-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 24px;
+    padding-top: 0.4rem;
+    font-size: 0.8rem;
+    color: #a0aec0;
+
+    > span {
+        white-space: nowrap;
+    }
+
+    button {
+        padding: 0;
+        border: none;
+        background: none;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &[aria-pressed="true"] {
+            font-weight: 700;
+            color: #4a5568;
+        }
+    }
+}
+
+// Presentation mode: the deck becomes one fullscreen 16:9 stage showing the
+// current slide. Sizing the deck itself keeps 1cqw equal to 1 % of the slide.
+html.slides-presenting {
+    overflow: hidden;
+}
+
+.slide-deck.is-presenting {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    // A black backdrop around the stage on screens of another aspect ratio.
+    box-shadow: 0 0 0 100vmax black;
+
+    > :not(.slide):not(.slide-deck__controls),
+    .slide:not(.is-current) {
+        display: none;
+    }
+
+    .slide {
+        margin: 0;
+        border: none;
+    }
+}
+
+.slide-deck__controls {
+    display: none;
+
+    .is-presenting > & {
+        display: flex;
+        position: absolute;
+        top: 1cqw;
+        right: 1cqw;
+        z-index: 1;
+        gap: 0.4cqw;
+        align-items: center;
+        opacity: 0.35;
+        transition: opacity 0.2s;
+
+        &:hover, &:focus-within {
+            opacity: 1;
+        }
+    }
+
+    button {
+        width: 2.6cqw;
+        height: 2.6cqw;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: rgba(black, 0.6);
+        color: white;
+        font-size: 1.1cqw;
+        line-height: 1;
+        cursor: pointer;
+    }
+}
+
+// "Download PDF" prints the deck through the browser: only the slides, one
+// per 16:9 page, in their colours.
+@media print {
+    @page {
+        size: 297mm 167.0625mm;
+        margin: 0;
+    }
+
+    body.slides-page {
+        padding: 0;
+        background: white;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+
+        > :not(main),
+        main > :not(.slides-main),
+        .slides-main > :not(.slide-deck),
+        .slide-deck > :not(.slide) {
+            display: none !important;
+        }
+
+        .slides-main {
+            padding: 0;
+        }
+    }
+
+    .slide-deck {
+        max-width: none;
+        padding: 0;
+    }
+
+    .slide {
+        margin: 0;
+        border: none;
+        break-after: page;
+    }
+
+    .slide[data-skip] {
+        display: none;
+    }
+}

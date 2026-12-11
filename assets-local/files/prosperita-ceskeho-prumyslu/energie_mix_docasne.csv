@@ -1,0 +1,35 @@
+radek,obor,zdroj,podil
+C24,Hutě a slévárny,Černé uhlí (pro koksovny),45
+C24,Hutě a slévárny,Koks,31
+C24,Hutě a slévárny,Koksárenský a vysokopecní plyn,9
+C24,Hutě a slévárny,Elektřina,6
+C24,Hutě a slévárny,Zemní plyn,6
+C24,Hutě a slévárny,Teplo,2
+C24,Hutě a slévárny,Ostatní,1
+C19-20,Chemie a rafinerie,Ropné suroviny,41
+C19-20,Chemie a rafinerie,Hnědé uhlí,16
+C19-20,Chemie a rafinerie,Teplo,12
+C19-20,Chemie a rafinerie,Elektřina,8
+C19-20,Chemie a rafinerie,Koks,8
+C19-20,Chemie a rafinerie,Zemní plyn,7
+C19-20,Chemie a rafinerie,LPG a rafinérský plyn,6
+C19-20,Chemie a rafinerie,Ostatní,2
+C17,Papír,Biomasa,44
+C17,Papír,Teplo,28
+C17,Papír,Elektřina,13
+C17,Papír,Zemní plyn,9
+C17,Papír,Hnědé uhlí,5
+C17,Papír,Ostatní,1
+C23,"Cement, sklo, keramika",Zemní plyn,35
+C23,"Cement, sklo, keramika",Teplo,18
+C23,"Cement, sklo, keramika",Odpady,17
+C23,"Cement, sklo, keramika",Elektřina,15
+C23,"Cement, sklo, keramika",Koks,5
+C23,"Cement, sklo, keramika",Pohonné hmoty,4
+C23,"Cement, sklo, keramika",Černé uhlí,4
+C23,"Cement, sklo, keramika",Ostatní,2
+jadro,Strojírenské exportní jádro,Elektřina,45
+jadro,Strojírenské exportní jádro,Zemní plyn,30
+jadro,Strojírenské exportní jádro,Pohonné hmoty,13
+jadro,Strojírenské exportní jádro,Teplo,9
+jadro,Strojírenské exportní jádro,Ostatní,3
