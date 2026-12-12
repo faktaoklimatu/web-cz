@@ -759,47 +759,52 @@
         var BARVY = {
             'Vytápění domácností': COL.sok, 'Osobní auta': T.grey, 'Nákladní doprava': T.grey, 'Vytápění služeb a úřadů': T.grey,
             'Povolenky ETS2': C.title, 'Sociální klimatický fond': C.title, 'Státní rozpočet (jen klima a sociální)': C.title,
-            'Investice z plánu': svetle, 'Přímé platby': COL.ets2, 'Další klimatická a sociální opatření': COL.ostatni, 'Rozdíl proti stropu': T.grey, 'Povolenky ETS1 (2026)': T.grey, 'Dřívější prodej povolenek ETS2 (2027)': T.grey, 'Fondy ostatních států EU': T.grey };
+            'Investice z plánu': svetle, 'Přímé platby': COL.ets2, 'Další klimatická a sociální opatření': COL.ostatni, 'Rozdíl proti stropu': T.grey, 'Povolenky ETS1 (2026)': T.grey, 'Dřívější prodej povolenek ETS2 (2027)': T.grey, 'Ostatní státy EU': T.grey, 'DPH (běžný státní rozpočet)': T.grey };
         var SLOUPCE = ['Kdo by platil', 'Povolenky', 'Kam jde výnos', 'Na co by šel'];
         // web-core po vykreslení mění mezeru za jednopísmennými slovy na nezlomitelnou, i ve vložených datech
         var rows = data.filter(function (d) { return d.zdroj !== 'citlivost' && +d.mld > 0; }).map(function (d) {
-            return { zdroj: d.zdroj.replace(/ /g, ' '), cil: d.cil.replace(/ /g, ' '), mld: +d.mld };
+            return { zdroj: d.zdroj.replace(/ /g, ' '), cil: d.cil.replace(/ /g, ' '), mld: +d.mld, min: isNA(d.mld_min) ? null : +d.mld_min };
         });
         var jm = [];
         rows.forEach(function (d) { [d.zdroj, d.cil].forEach(function (n) { if (jm.indexOf(n) < 0) jm.push(n); }); });
         var top = caption(svg, svg.node().dataset.caption, w) + 24, H = top + 440;
-        var graf = d3.sankey().nodeId(function (d) { return d.name; }).nodeAlign(function (n) { return /^(Povolenky ETS1|Dřívější prodej)/.test(n.name) ? 1 : n.depth; }).nodeWidth(12).nodePadding(22).nodeSort(null)
+        var graf = d3.sankey().nodeId(function (d) { return d.name; }).nodeAlign(function (n) { return /^(Povolenky ETS1|Dřívější prodej)/.test(n.name) ? 1 : /^DPH \(/.test(n.name) ? 2 : n.depth; }).nodeWidth(12).nodePadding(22).nodeSort(null)
             .extent([[0, top], [w, H - 4]])({
                 nodes: jm.map(function (n) { return { name: n }; }),
-                links: rows.map(function (d) { return { source: d.zdroj, target: d.cil, value: d.mld }; })
+                links: rows.map(function (d) { return { source: d.zdroj, target: d.cil, value: d.mld, min: d.min }; })
             });
-        var xs = d3.groups(graf.nodes, function (d) { return d.depth; }).map(function (g) { return g[1][0]; });
+        var xs = d3.groups(graf.nodes, function (d) { return d.layer; }).map(function (g) { return g[1][0]; });
         svg.append('g').selectAll('text').data(xs).join('text')
-            .attr('x', function (d) { return d.depth === 0 ? d.x0 : d.depth === 3 ? d.x1 : (d.x0 + d.x1) / 2; })
-            .attr('y', top - 10).attr('text-anchor', function (d) { return d.depth === 0 ? 'start' : d.depth === 3 ? 'end' : 'middle'; })
+            .attr('x', function (d) { return d.layer === 0 ? d.x0 : d.layer === 3 ? d.x1 : (d.x0 + d.x1) / 2; })
+            .attr('y', top - 10).attr('text-anchor', function (d) { return d.layer === 0 ? 'start' : d.layer === 3 ? 'end' : 'middle'; })
             .attr('font-size', 11).attr('font-weight', 700).attr('fill', C.axis)
-            .text(function (d) { return SLOUPCE[d.depth].toUpperCase(); });
+            .text(function (d) { return SLOUPCE[d.layer].toUpperCase(); });
         var barva = function (d) { return BARVY[d.name] || COL.ostatni; };
+        // přímé platby jako rozpětí podle čerpání (mld_min = dolní mez)
+        var castka = function (l) { return (l.min != null ? cz(l.min) + '–' : '') + cz(l.value); };
         svg.append('g').attr('fill', 'none').selectAll('path').data(graf.links).join('path')
             .attr('d', d3.sankeyLinkHorizontal())
             .attr('stroke', function (d) { return barva(d.source.depth === 0 ? d.source : d.target); })
             .attr('stroke-opacity', function (d) { return d.target.name === 'Přímé platby' ? 0.8 : 0.3; })
             .attr('stroke-width', function (d) { return Math.max(1, d.width); })
-            .on('mousemove', function (ev, d) { showTip(ev, '<b>' + d.source.name + ' → ' + d.target.name + '</b><br>' + cz(d.value) + ' mld. Kč'); })
+            .on('mousemove', function (ev, d) { showTip(ev, '<b>' + d.source.name + ' → ' + d.target.name + '</b><br>' + castka(d) + ' mld. Kč'); })
             .on('mouseleave', hideTip);
         svg.append('g').selectAll('rect').data(graf.nodes).join('rect')
             .attr('x', function (d) { return d.x0; }).attr('y', function (d) { return d.y0; }).attr('rx', 2)
             .attr('width', function (d) { return d.x1 - d.x0; }).attr('height', function (d) { return Math.max(2, d.y1 - d.y0); })
             .attr('fill', barva);
         // popisky: název tučně, částka pod ním; bílý obrys kvůli čitelnosti nad toky
-        var lx = function (d) { return d.depth >= 2 ? d.x0 - 8 : d.x1 + 8; };
+        var lx = function (d) { return d.layer >= 2 ? d.x0 - 8 : d.x1 + 8; };
         var lab = svg.append('g').selectAll('text').data(graf.nodes).join('text')
             .attr('x', lx).attr('y', function (d) { return (d.y0 + d.y1) / 2 - 7; })
-            .attr('text-anchor', function (d) { return d.depth >= 2 ? 'end' : 'start'; }).attr('font-size', 12)
+            .attr('text-anchor', function (d) { return d.layer >= 2 ? 'end' : 'start'; }).attr('font-size', 12)
             .attr('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', 4).attr('stroke-linejoin', 'round');
         lab.append('tspan').attr('font-weight', 700).attr('fill', function (d) { return d.name === 'Přímé platby' ? COL.ets2 : T.text; })
             .text(function (d) { return d.name; });
-        lab.append('tspan').attr('x', lx).attr('dy', '1.3em').attr('fill', C.axis).text(function (d) { return cz(d.value) + ' mld. Kč'; });
+        lab.append('tspan').attr('x', lx).attr('dy', '1.3em').attr('fill', C.axis).text(function (d) {
+            var vstup = d.targetLinks.filter(function (l) { return l.min != null; });
+            return (vstup.length ? cz(d3.sum(vstup, function (l) { return l.min; })) + '–' : '') + cz(d.value) + ' mld. Kč';
+        });
         return H;
     });
 
