@@ -306,7 +306,7 @@ Všechny tyto odhady předpokládají, že ETS2 začne platit v roce 2028. Pokud
 [PAQ Research a Centrum pro veřejné finance (2026)](https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf) navrhují kompenzovat ETS2 třemi opatřeními:
 
 - **zvýšení slevy na poplatníka** o 1 200 Kč ročně pro všechny pracující, s náklady 5,9 mld. Kč ročně,
-- **automatická valorizace důchodů** o inflaci vyvolanou ETS2, kterou započítávají jako součást kompenzace (podle nich 5,5 mld. Kč ročně); nejde o nový výdaj a přišla by až od roku 2029,
+- **automatická valorizace důchodů** o inflaci vyvolanou ETS2, kterou započítávají jako součást kompenzace (podle nich 5,5 mld. Kč ročně); nejde o nový výdaj a přišla by až od roku 2029,[^paq-naklady]
 - **zvýšení energetického paušálu o 20 %** pro příjemce dávek na bydlení.
 
 Výhodou návrhu je jednoduchost: využívá existující systémy, nevyžaduje nová data a nikoho nevynechá jen proto, že stát neví, čím topí. Sleduje přitom víc cílů než jen kompenzaci ETS2. Vyšší sleva na poplatníka snižuje zdanění práce s nízkými příjmy, což je legitimní cíl sám o sobě.
@@ -389,6 +389,7 @@ Zdroj: [EU-SILC 2024](https://ec.europa.eu/eurostat/web/microdata/european-union
 [^pl-podvody]: [Demagog.org.pl](https://demagog.org.pl/analizy_i_raporty/spor-o-program-czyste-powietrze-jest-lepiej-czy-gorzej/) o programu Czyste Powietrze.
 
 [^kominik]: [Vyhláška č. 34/2016 Sb.](https://www.zakonyprolidi.cz/cs/2016-34), o čištění, kontrole a revizi spalinové cesty, příloha 3 (vzor zprávy: „druh paliva a druh, typ, provedení a výkon připojeného spotřebiče paliv“). U spotřebičů na pevná paliva se kontrola provádí jednou ročně (příloha 2). Jako u kontroly kotle ale nemusí odlišit uhlí od dřeva.
+[^paq-naklady]: PAQ a CVF (2026, tab. 3.1) uvádějí náklad celkem 13,0 mld. Kč ročně: sleva na poplatníka 5,93 mld., energetický paušál pro všechna paliva 1,51 mld. a valorizace důchodů 5,54 mld. Jejich nové výdaje (sleva a paušál, 7,4 mld. ročně) se s naším výpočtem (7,6 mld.) shodují. Valorizaci do nákladu nepočítáme, protože by proběhla i bez návrhu; započítáváme ji jen do toho, kolik zdražení se domácnostem pokryje. Náš odhad valorizace (asi 8,5 mld. ročně od roku 2029) je vyšší, protože počítáme s cenou povolenky 61 € místo 55 € a se všemi důchody, kterých se valorizace týká (starobní, invalidní i pozůstalostní, včetně pracujících důchodců), kdežto PAQ a CVF jen se starobními důchody.
 [^paq-sleva]: PAQ Research, [Oprava nespravedlnosti ve zdanění práce může nízkopříjmovým domácnostem ušetřit 1 400 Kč ročně](https://www.paqresearch.cz/post/oprava-nespravedlnosti-ve-zdaneni-prace-muze-nizkoprijmovym-domacnostem-usetrit-1-400-kc-rocne/).
 [^cnb-infl]: Česká národní banka, [Dopady zavedení systému emisních povolenek EU ETS 2](https://www.cnb.cz/cs/menova-politika/zpravy-o-menove-politice/boxy-a-clanky/Dopady-zavedeni-systemu-emisnich-povolenek-EU-ETS-2), Zpráva o měnové politice, léto 2025: 0,9 procentního bodu při ceně povolenky 57 € za tunu; přepočteno na 61 € asi 1 %.
 [^ochrance]: Veřejný ochránce práv, [připomínky k první verzi Sociálního klimatického plánu](https://www.ochrance.cz/uploads-import/ESO/57597-2025_soci%C3%A1ln%C3%AD_klimatick%C3%BD_pl%C3%A1n.pdf).
