@@ -1088,7 +1088,7 @@
     { name: "Odpady", color: "#f3a65a" },
     { name: "Ostatní", color: "#eceef0", stroke: "#c4cad0" },
   ];
-  const mixGroup = (zdroj) => MIX.findIndex((c) => (c.parts || [c.name]).includes(zdroj));
+  const mixGroup = (zdroj) => MIX.findIndex((c) => (c.parts || []).concat(c.name).includes(zdroj));
   // A bold run of a note that names a fuel (or part of its name) in its colour.
   const fuelColor = (run) => {
     const r = run.toLowerCase();
@@ -1097,7 +1097,7 @@
   // Slides 13, 15A and 15B: the same five branches in two groups, each under
   // its heading, at the same heights on all three, so flipping between them
   // changes only the bars. Draws the headings and names, returns each row's top.
-  const FUEL_ROWS = ["Hutě|a slévárny", "Chemie|a rafinerie", "Papír", "Cement, sklo|a keramika", "Automobily,|kovovýroba…"];
+  const FUEL_ROWS = ["Hutě|a slévárny", "Chemie a|petrochemie", "Papír", "Cement, sklo|a keramika", "Automobily,|kovovýroba…"];
   const FUEL_GROUPS = { 0: "Energeticky náročné obory", 4: "Strojírenské exportní jádro" };
   const FUEL_BAR = 58;
   const FUEL_X = 214;
@@ -1360,6 +1360,7 @@
   async function billEstimate(el, aligned) {
     const raw = await sheet("nakupy_paliv_odhad");
     const obory = [...new Set(raw.map((d) => d.obor))];
+    const notes = chartNotes(el);
     const { svg, W } = canvas(el);
     const bar = aligned ? 100 : FUEL_BAR;
     const tops = fuelRows(svg, bar);
@@ -1385,47 +1386,62 @@
         rect(svg, x0, x0 + v * unit, by, bh, est ? hatched[k] : BILL[k][1]).call(hover, tip);
         acc = x0 + v * unit;
       });
+      // 2024 in mld. Kč on every row, the estimate for 2026 only as its change;
+      // the slide's note "papir" after paper's 2024 total.
       const tx = (aligned ? end : acc) + 12;
-      const total = txt(svg, tx, cy, fmt(+d.celkem) + (i ? "" : " mld. Kč"), { bold: true });
-      if (est) txt(svg, tx + 12 + total.node().getComputedTextLength(), cy, `+${d.zmena_pct} %`, { color: C.grey });
+      if (est) return txt(svg, tx, cy, `+${d.zmena_pct} %`, { bold: true, color: C.grey });
+      const total = txt(svg, tx, cy, fmt(+d.celkem) + " mld. Kč", { bold: true });
+      if (obory.indexOf(d.obor) === 2 && notes.papir) txt(svg, tx + 10 + total.node().getComputedTextLength(), cy, notes.papir, { color: C.grey });
     });
     cardsKey(el, FUEL_KEY.concat([{ label: "Odhad pro ceny roku 2026", color: hatch(svg, "white", C.grey), textColor: C.grey }]));
   }
   CHARTS["nakupy-odhad"] = (el) => billEstimate(el, false);
   CHARTS["nakupy-odhad-palivo"] = (el) => billEstimate(el, true);
 
-  // Deck S15C: how much the branches' total costs grew 2024–2026 because of
-  // dearer energy and because of higher wages, as a table: the energy share
-  // 2024 → 2026 and the wage share as text, the two increases as bars on one
-  // scale. mzdy_energie_docasne (Ondráš's table of 2026-12); the takeaway
-  // under it from the slide (chart-notes "zaver").
+  // Slide 16: how much the branches' total costs grew 2024–2026 because of
+  // dearer energy and because of higher wages, and what they paid for
+  // allowances in 2025, as a table in three groups: the inputs in grey, each
+  // group's result large. mzdy_energie_docasne (Ondráš's table of 2026-12).
   CHARTS["mzdy-energie"] = async (el) => {
     const data = await sheet("mzdy_energie_docasne");
     const { svg, W } = canvas(el);
-    const head = 70;
-    const rowH = 92;
-    const lw = 470;
-    const cols = [lw, lw + 300, lw + 560, lw + 560 + (W - lw - 560) / 2];
-    const x = d3.scaleLinear().domain([0, d3.max(data, (d) => Math.max(+d.narust_energie, +d.narust_mzdy))]).range([0, (W - cols[2]) / 2 - 140]);
-    [["Podíl energie na nákladech", "2024 → 2026"], ["Podíl mezd", "na nákladech"], ["Náklady vzrostly", "kvůli energii"], ["Náklady vzrostly", "kvůli mzdám"]]
-      .forEach((t, k) => lines(svg, cols[k], 8, t, { size: FS.small, color: C.grey, top: true }));
+    const energy = d3.color("#eda04d").darker(0.8).formatHex(); // .pcp-c-energie, dark enough for text
+    const groups = [
+      { at: 0.2, end: 0.525, title: "Kvůli dražší energii", color: energy },
+      { at: 0.55, end: 0.835, title: "Kvůli vyšším mzdám", color: C.text },
+      { at: 0.86, end: 1, title: "Povolenky", color: "#244b6d" },
+    ];
+    const cols = [
+      { x: 0.2, head: ["Podíl energie", "na nákladech"], v: (d) => pct(+d.podil_energie, 1) },
+      { x: 0.3, head: ["Zdražení", "energie"], v: (d) => `+${fmt(+d.zdrazeni_energie)} %` },
+      { x: 0.39, head: ["Celkové náklady", "vzrostly o"], v: (d) => `+${pct(+d.narust_energie, 1)}`, g: 0, sub: (d) => `po zrušení POZE +${pct(+d.narust_energie_poze, 1)}` },
+      { x: 0.55, head: ["Podíl mezd", "na nákladech"], v: (d) => pct(+d.podil_mezd, 1) },
+      { x: 0.64, head: ["Růst", "mezd"], v: (d) => `+${pct(+d.rust_mezd, 1)}` },
+      { x: 0.72, head: ["Celkové náklady", "vzrostly o"], v: (d) => `+${pct(+d.narust_mzdy, 1)}`, g: 1 },
+      { x: 0.86, head: ["Přímé náklady", "na povolenky 2025"], v: (d) => pct(+d.povolenky_2025, 1), g: 2 },
+    ];
+    const head = 120;
+    const rowH = 104;
+    const big = 50;
+    groups.forEach((g, k) => {
+      txt(svg, W * g.at, 8, g.title.toUpperCase(), { size: FS.small + 2, bold: true, color: g.color, dy: "0.8em" }).attr("letter-spacing", 1.5);
+      if (k) svg.append("line").attr("x1", W * g.at - 20).attr("x2", W * g.at - 20).attr("y1", 0).attr("y2", head + rowH * data.length)
+        .attr("stroke", C.light).attr("stroke-width", 1.5);
+    });
+    cols.forEach((c) => lines(svg, W * c.x, 52, c.head, { size: FS.small, top: true, dy: "0.8em", bold: c.g != null, color: c.g != null ? C.text : C.grey }));
     hline(svg, head, 0, W, { color: C.grey, width: 1.5 });
     data.forEach((d, i) => {
       const cy = head + rowH * (i + 0.5);
       svg.append("circle").attr("cx", 9).attr("cy", cy).attr("r", 9).attr("fill", C[d.skupina]);
-      txt(svg, 30, cy, d.obor, { bold: true });
-      txt(svg, cols[0], cy, `${pct(+d.podil_energie_2024, 1)} → ${pct(+d.podil_energie_2026, 1)}`);
-      txt(svg, cols[1], cy, pct(+d.podil_mezd, 1));
-      [["narust_energie", C.text, "energii"], ["narust_mzdy", C.grey, "mzdám"]].forEach(([key, c, why], k) => {
-        const v = +d[key];
-        rect(svg, cols[2 + k], cols[2 + k] + x(v), cy - 22, 44, c)
-          .call(hover, () => `<strong>${d.obor}</strong><br>Náklady vzrostly kvůli ${why} o ${pct(v, 1)}`);
-        txt(svg, cols[2 + k] + x(v) + 12, cy, sgn(v, 1) + " %", { bold: true });
+      lines(svg, 30, cy, richWrap(svg, d.obor, W * 0.2 - 50, FS.label + 2), { size: FS.label + 2, bold: true });
+      cols.forEach((c) => {
+        if (c.g == null) return txt(svg, W * c.x, cy, c.v(d), { size: FS.label, color: C.grey });
+        const color = c.g === 2 ? C.grey : groups[c.g].color;
+        txt(svg, W * c.x, cy - (c.sub ? 10 : 0), c.v(d), { size: big, bold: true, color });
+        if (c.sub) txt(svg, W * c.x, cy + big * 0.5, c.sub(d), { size: FS.small - 2, color: C.grey });
       });
       hline(svg, head + rowH * (i + 1), 0, W, { color: C.light, width: 1 });
     });
-    const zaver = chartNotes(el).zaver;
-    if (zaver) txt(svg, 0, head + rowH * data.length + 50, zaver, { size: FS.sector, bold: true });
   };
 
   // Industrial installations in the EU ETS, 2013–2025, in the look of the ETS
@@ -1570,6 +1586,9 @@
     const map = svg.append("g").attr("clip-path", `url(#${clip})`);
     map.append("g").selectAll("path").data(geo.features).join("path")
       .attr("d", path).attr("fill", "none").attr("stroke", "#d6d9dc").attr("stroke-width", 1);
+    // Czechia's border on top, darker.
+    map.append("path").datum(geo.features.find((f) => f.properties.iso2 === "CZ"))
+      .attr("d", path).attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 2);
     // One shape: the circles filled in a group with the opacity, so overlaps do
     // not darken; each circle's edge masked where another circle covers it.
     const area = map.append("g").attr("opacity", 0.14);

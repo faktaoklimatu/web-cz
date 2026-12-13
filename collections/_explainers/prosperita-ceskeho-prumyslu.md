@@ -252,10 +252,10 @@ C24: Liberty Ostrava zastavila většinu výroby v roce 2023.
   lead="Hutě, chemie, papírny a výroba cementu, skla a keramiky spotřebují víc než 4 kWh/€"
   class="slide--side"
   chart="energie-popisky"
-  chart-notes="hute: Hutě a slévárny spotřebují 18 kWh energie na každé euro, které vyrobí.||**Energeticky náročné obory** jsou citlivé na zdražení energie. Zároveň je pro ně dražší a náročnější přechod na čisté zdroje.;
+  chart-notes="hute: Hutě a slévárny spotřebují 18 kWh energie na každé euro přidané hodnoty.||**Energeticky náročné obory** jsou citlivé na zdražení energie. Zároveň je pro ně dražší a náročnější přechod na čisté zdroje.;
 auta: **Strojírenské**|**exportní jádro**"
-  note="Graf ukazuje energii, kterou obory spotřebují jako palivo, elektřinu nebo teplo. Nezahrnuje ropu a plyn, které jsou v chemickém průmyslu použité jako suroviny na výrobu plastů a hnojiv – ty jsou surovinou, ne palivem. Plyny z koksoven a vysokých pecí, které hutě znovu využijí, jsou započteny pouze jednou."
-  source="Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
+  note="Graf ukazuje energii, kterou obory nakupují a spotřebují jako palivo, elektřinu nebo teplo. Nezahrnuje ropu a plyn, které chemický průmysl používá jako surovinu pro plasty a hnojiva, ani energii, kterou si obory samy vyrobí a znovu spotřebují – plyny z koksoven a vysokých pecí v hutích nebo výluhy v papírnách. Chemie a petrochemie zahrnuje i rafinerie (CZ-NACE 19)."
+  source="Zdroj: Eurostat env_ac_pefa04 (čisté domácí užití pro energetické účely, 2023), nama_10_a64 (přidaná hodnota 2023)."
 %}
 
 {% include slide.html
@@ -267,19 +267,21 @@ auta: **Strojírenské**|**exportní jádro**"
   cards="
 Co je energetická náročnost
 : Kolik energie obor spotřebuje na každé euro, které vytvoří. Čím je vyšší, tím víc obor zasáhne zdražení energie – a tím náročnější a dražší pro něj bude přechod na čisté zdroje."
-  note="Graf ukazuje energii, kterou obory spotřebují jako palivo, elektřinu nebo teplo. Nezahrnuje ropu a plyn, které jsou v chemickém průmyslu použité jako suroviny na výrobu plastů a hnojiv – ty jsou surovinou, ne palivem. Plyny z koksoven a vysokých pecí, které hutě znovu využijí, jsou započteny pouze jednou."
-  source="Zdroj: Eurostat env_ac_pefa04 (2023), nama_10_a64"
+  note="Graf ukazuje energii, kterou obory nakupují a spotřebují jako palivo, elektřinu nebo teplo. Nezahrnuje ropu a plyn, které chemický průmysl používá jako surovinu pro plasty a hnojiva, ani energii, kterou si obory samy vyrobí a znovu spotřebují – plyny z koksoven a vysokých pecí v hutích nebo výluhy v papírnách. Chemie a petrochemie zahrnuje i rafinerie (CZ-NACE 19)."
+  source="Zdroj: Eurostat env_ac_pefa04 (čisté domácí užití pro energetické účely, 2023), nama_10_a64 (přidaná hodnota 2023)."
 %}
 
 {% include slide.html
   title="Každý obor potřebuje jiný mix energií"
-  lead="Skladba spotřebované energie podle paliva, 2023"
+  lead="Skladba nakupované energie podle paliva, 2023"
   class="slide--side pcp-fuel"
   chart="mix-paliv"
   chart-notes="jadro: Obory strojírenského exportního jádra mají podobný energetický mix:|zhruba **polovinu tvoří elektřina**, necelou **třetinu zemní plyn**.|Zbytek jsou hlavně **pohonné hmoty** do firemních vozidel a strojů a **teplo**.;
 ostatni: Energetický mix ostatních oborů se **navzájem liší**.|Dřevozpracující podniky topí hlavně dřevem, tiskárny a textilky plynem."
-  note="Užití energie bez surovin pro chemii, vč. vstupů do koksoven a vysokých pecí; ostatní obory jako průměr vážený spotřebou. Data jsou za rok 2023 a zahrnují tedy i Liberty Ostrava, která v prosinci 2023 zastavila výrobu."
-  source="Zdroj: Eurostat env_ac_pefasu (2023)"
+  note="**Papírny** navíc pokrývají velkou část potřeby energie vlastní biomasou (výluhy, kůra), kterou samy vyrobí – v grafu není, protože ji nenakupují.
+
+Nakupovaná energie pro energetické účely: bez surovin pro chemii a bez energie, kterou si obory samy vyrobí a spotřebují (koks a plyny v hutích, výluhy v papírnách, teplo v cementárnách) – stejný základ jako graf náročnosti. U chemie bez rafinerií, jejichž spotřebu nelze rozdělit podle paliv. Data za rok 2023 zahrnují i Liberty Ostrava, která v prosinci 2023 zastavila výrobu."
+  source="Zdroj: Eurostat env_ac_pefasu (2023), užití minus vlastní výroba energetických produktů."
 %}
 
 {% include slide.html
@@ -310,9 +312,10 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
   class="slide--side pcp-fuel"
   chart="nakupy-odhad"
-  cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
+  cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se výrazně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
   note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
-  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní odhad pro ceny 2026."
+  chart-notes="papir: + cena biomasy"
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní); vlastní odhad pro ceny 2026. Exportní jádro = CZ-NACE 22, 25–30. U chemie bez ropy a surovin pro petrochemii. Nákupy nezahrnují biomasu a odpady spalované jako palivo – papírny využívají hlavně vlastní odpad z výroby a za odpadní paliva cementárny často neplatí."
 %}
 
 {% include slide.html
@@ -330,18 +333,18 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
   lead="Nákupy paliv a energie, mld. Kč: skutečnost 2024 a odhad pro ceny roku 2026"
   class="slide--side pcp-fuel"
   chart="nakupy-odhad-palivo"
-  cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se význaně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
+  cards="**Zdražení energií v roce 2026 způsobilo zdražení plynu**, které se propsalo do cen elektřiny. Zatímco ceny plynu jsou pro všechny evropské země stejné, ceny elektřiny se výrazně liší. Průměrné ceny uhlí a ropy se mezi roky 2024-2026 významně nezměnily."
   note="**Zjednodušený odhad.** Předpokládá, že firmy nakupují za ceny roku 2026 bez dlouhodobých kontraktů a spotřebují stejně jako v roce 2024. Zdraží jen komodita – zhruba 70 % ceny elektřiny, 85 % ceny plynu a 65 % ceny ropných produktů; distribuce, poplatky a daně zůstávají."
-  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní), vlastní odhad pro ceny 2026."
+  chart-notes="papir: + cena biomasy"
+  source="Zdroj: ČSÚ, tabulky dodávek a užití 2024 (semidefinitivní); vlastní odhad pro ceny 2026. Exportní jádro = CZ-NACE 22, 25–30. U chemie bez ropy a surovin pro petrochemii. Nákupy nezahrnují biomasu a odpady spalované jako palivo – papírny využívají hlavně vlastní odpad z výroby a za odpadní paliva cementárny často neplatí."
 %}
 
 {% include slide.html
-  title="Srovnání růstu mezd a růstu cen energií"
-  lead="O kolik vzrostly celkové náklady oborů mezi lety 2024 a 2026 kvůli dražší energii a kvůli vyšším mzdám. Průměrná mzda vzrostla za dva roky zhruba o 14 % (2025 +7,2 %, 2026 kolem +6 %)."
+  title="Odhad: srovnání růstu mezd a růstu cen energií"
+  lead="Exportnímu jádru zvýšily náklady mezi lety 2024 a 2026 víc mzdy, energeticky náročným oborům dražší energie."
   chart="mzdy-energie"
   wide="true"
-  chart-notes="zaver: Exportnímu jádru zvedly náklady víc mzdy, energeticky náročným oborům víc energie."
-  source="Náklady = mezispotřeba + náhrady zaměstnancům (ČSÚ, tabulky dodávek a užití 2024–25). Energie: odhad pro ceny 2026 (zdraží jen komodita, bez kontraktů). Mzdy: růst průměrné mzdy (ČSÚ) × podíl mezd v oboru. Ostatní náklady beze změny. * Hrubý odhad z jednotlivých oborů."
+  source="Náklady = mezispotřeba + mzdy (ČSÚ, tabulky dodávek a užití 2024); chemie bez ropy a surovin. Energie: ceny 2026, zdraží jen komodita, bez dlouhodobých kontraktů. POZE: poplatek 495 Kč/MWh, který od 2026 platí stát (horní odhad). Bez kompenzací nepřímých nákladů povolenek. Mzdy: náklady práce na zaměstnance po oborech 2025 (národní účty) a 2026 +6 % (průměr ekonomiky, ČSÚ). Povolenky: (ověřené emise − povolenky zdarma) × 74 €/t (průměr 2025), podíl na nákladech; u chemie horní odhad."
 %}
 
 {% include slide-section.html
@@ -440,13 +443,13 @@ auta-prace: Česká produktivita: auta (2015 = 100)
 "
   cards="
 Čína vyrábí to, co vyvážíme my
-: Dovoz čínských aut do EU vzrostl za deset let ze 0,1 na 13,9 mld. €. Česko má exportní koš nejpodobnější Číně v EU (ECB).
+: Dovoz čínských aut do EU vzrostl za deset let z 0,1 na 13,9 mld. €. Evropa ale ztrácí podíly také ve strojírenství. Česko má exportní koš nejpodobnější Číně v celé EU.
 
 Hlavní zákazník slábne
-: Do Německa míří asi 30 % českého vývozu. Výroba aut je tam o 20 % pod rokem 2015, u strojů o 12 %. Český vývoz aut a dílů do Německa je přesto reálně o 36 % výš než v roce 2015 a podíl Česka na německém dovozu aut vzrostl z 10,3 na 11,1 %. Zatím bereme podíl jiným dodavatelům.
+: Do Německa míří asi 30 % českého vývozu. Německý průmysl klesá čtvrtý rok po sobě, výroba aut je v Německu o 20 % pod rokem 2015. Český vývoz aut a dílů tam přesto roste – zatím bereme podíl jiným dodavatelům.
 
 Mzdy předbíhají produktivitu
-: V autech vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů +93 % proti +64 %. **Páky:** hlavně EU – obchodní politika a pravidla pro dovoz; doma inovace, automatizace a produktivita.
+: V automotive vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů vzrostly náklady práce o 93 %, produktivita jen o 64 % (nominálně).
 "
   source="Zdroj: Eurostat sts_inpr_a, nama_10_a64, nama_10_a64_e, Comext DS-059341, DS-045409 (vývoz do Německa = dovoz Německa z Česka, deflováno dovozními cenami Německa sts_inpi_a); ECB Economic Bulletin 6/2026; MZV"
 %}
@@ -457,13 +460,13 @@ Mzdy předbíhají produktivitu
   title="Exportnímu jádru nehrozí povolenky – jeho výzvy jsou jinde"
   cards="
 Čína vyrábí to, co vyvážíme my
-: Dovoz čínských aut do EU vzrostl za deset let ze 0,1 na 13,9 mld. €. Česko má exportní koš nejpodobnější Číně v EU (ECB).
+: Dovoz čínských aut do EU vzrostl za deset let z 0,1 na 13,9 mld. €. Evropa ale ztrácí podíly také ve strojírenství. Česko má exportní koš nejpodobnější Číně v celé EU.
 
 Hlavní zákazník slábne
-: Do Německa míří asi 30 % českého vývozu. Výroba aut je tam o 20 % pod rokem 2015, u strojů o 12 %. Český vývoz aut a dílů do Německa je přesto reálně o 36 % výš než v roce 2015 a podíl Česka na německém dovozu aut vzrostl z 10,3 na 11,1 %. Zatím bereme podíl jiným dodavatelům.
+: Do Německa míří asi 30 % českého vývozu. Německý průmysl klesá čtvrtý rok po sobě, výroba aut je v Německu o 20 % pod rokem 2015. Český vývoz aut a dílů tam přesto roste – zatím bereme podíl jiným dodavatelům.
 
 Mzdy předbíhají produktivitu
-: V autech vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů +93 % proti +64 %. **Páky:** hlavně EU – obchodní politika a pravidla pro dovoz; doma inovace, automatizace a produktivita.
+: V automotive vzrostly od 2015 náklady práce na zaměstnance o 116 %, přidaná hodnota na pracujícího o 71 %. U strojů vzrostly náklady práce o 93 %, produktivita jen o 64 % (nominálně).
 "
   source="Zdroj: Eurostat sts_inpr_a, nama_10_a64, nama_10_a64_e, Comext DS-059341, DS-045409 (vývoz do Německa = dovoz Německa z Česka, deflováno dovozními cenami Německa sts_inpi_a); ECB Economic Bulletin 6/2026; MZV"
 %}
