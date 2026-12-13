@@ -1361,8 +1361,10 @@
     const raw = await sheet("nakupy_paliv_odhad");
     const obory = [...new Set(raw.map((d) => d.obor))];
     const notes = chartNotes(el);
-    const { svg, W } = canvas(el);
-    const bar = aligned ? 100 : FUEL_BAR;
+    const { svg, W, H } = canvas(el);
+    // 15A: the bars as thick as the height allows (two group heads, the gap
+    // between the groups and four gaps between the five rows).
+    const bar = aligned ? 100 : (H - 2 * 54 - (OPT.mixGroupGap - OPT.mixGap) - 4 * OPT.mixGap) / 5;
     const tops = fuelRows(svg, bar);
     const hatched = BILL.map(([, color]) => hatch(svg, "white", color));
     const gap = 6;

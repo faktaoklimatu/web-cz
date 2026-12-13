@@ -384,6 +384,11 @@ $red: #f4465b;
 
 // Slide 25: the measures, each line after the flag of its level (EU, ČR).
 .pcp-synteza .slide__body table {
+    table-layout: fixed;
+    width: 100%;
+
+    th { width: 25%; }
+
     th { padding-top: s.u(16); background: #f1f2f2; font-size: s.u(22); }
     th, td { padding-top: s.u(14); padding-bottom: s.u(14); }
     th:first-child, td:first-child { padding-left: s.u(14); }
