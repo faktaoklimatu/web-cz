@@ -1103,6 +1103,9 @@
   const FUEL_X = 214;
   const FUEL_KEY = MIX.slice(0, 5).map((c) => ({ label: c.name, color: c.color }));
   const groupHead = (svg, y, text) => txt(svg, 0, y, text.toUpperCase(), { size: FS.small }).attr("letter-spacing", 1);
+  // 15A and 15B: the bars as thick as the height allows (two group heads, the
+  // gap between the groups and four gaps between the five rows).
+  const fullBar = (H) => (H - 2 * 54 - (OPT.mixGroupGap - OPT.mixGap) - 4 * OPT.mixGap) / 5;
   function fuelRows(svg, bar = FUEL_BAR) {
     let y = 0;
     return FUEL_ROWS.map((label, i) => {
@@ -1332,16 +1335,17 @@
     const raw = await sheet("nakupy_paliv");
     const data = ["C24", "C20", "C17", "C23", "C-export"]
       .map((nace) => BILL.map(([fuel]) => +(raw.find((d) => d.nace === nace && d.palivo === fuel)?.mld_kc ?? 0)));
-    const { svg, W } = canvas(el);
-    const tops = fuelRows(svg);
+    const { svg, W, H } = canvas(el);
+    const bar = fullBar(H);
+    const tops = fuelRows(svg, bar);
     const x = d3.scaleLinear().domain([0, d3.max(data, (v) => d3.sum(v))]).range([FUEL_X, W - 230]);
     data.forEach((values, i) => {
-      const cy = tops[i] + FUEL_BAR / 2;
+      const cy = tops[i] + bar / 2;
       const name = FUEL_ROWS[i].replace("|", " ");
       let acc = 0;
       values.forEach((v, k) => {
         const color = BILL[k][1];
-        rect(svg, x(acc), x(acc + v), tops[i], FUEL_BAR, color)
+        rect(svg, x(acc), x(acc + v), tops[i], bar, color)
           .call(hover, () => `<strong>${name}</strong><br>${MIX[k].name}: ${fmt(v, 1)} mld. Kč`);
         if (v >= 2.5) txt(svg, x(acc + v / 2), cy, fmt(v), { anchor: "middle", size: FS.small, color: d3.lab(color).l < 60 ? "white" : C.text });
         acc += v;
@@ -1362,9 +1366,7 @@
     const obory = [...new Set(raw.map((d) => d.obor))];
     const notes = chartNotes(el);
     const { svg, W, H } = canvas(el);
-    // 15A: the bars as thick as the height allows (two group heads, the gap
-    // between the groups and four gaps between the five rows).
-    const bar = aligned ? 100 : (H - 2 * 54 - (OPT.mixGroupGap - OPT.mixGap) - 4 * OPT.mixGap) / 5;
+    const bar = aligned ? 100 : fullBar(H);
     const tops = fuelRows(svg, bar);
     const hatched = BILL.map(([, color]) => hatch(svg, "white", color));
     const gap = 6;
