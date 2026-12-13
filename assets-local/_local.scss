@@ -107,6 +107,43 @@ $c-callout-text: #373633;
     color: $c-callout-text;
 }
 
+// Two lists side by side with a line between them, at every width (ceny-elektriny-oze: costs vs. sources):
+// {% include columns.html class="columns-divided" col1="**Heading**\n\n- item…" col2=… %}.
+// The heading in capitals; each list centred in the height left under it, so a shorter one sits against the longer.
+// Class doubled: web-core loads after this file and its ul:last-child would win a tie.
+.columns.columns-divided {
+    flex-wrap: nowrap;
+    max-width: 34rem;
+    margin-block: 2rem;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    @media (max-width: 575px) { font-size: 0.85rem; }
+
+    .column {
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+    }
+    // The first column starts at the text's left edge.
+    .column:first-child { padding-left: 0; }
+    .column + .column { border-left: 2px solid rgba(0, 0, 0, 0.12); }
+
+    p:first-child {
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+    }
+    ul {
+        margin-block: auto;
+        padding: 0;
+        list-style: none;
+    }
+    li {
+        margin-block: 0.9rem;
+        line-height: 1.25;
+    }
+}
+
 // Commentary in explainers ("Komentář Fakt o klimatu:", "Komentář Centra pro…"):
 // <div class="callout-commentary" markdown="1">…</div> around the heading and its paragraphs,
 // so the line runs unbroken along all of them. Grey as .contrast-figure (web-core).
