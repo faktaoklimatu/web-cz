@@ -75,7 +75,7 @@
 
   // ── Loading ──────────────────────────────────────────────────────────────
   // Branch names on the slides where they differ from Kuba's files.
-  const RENAME = { Auta: "Automobily", "Ostatní doprava": "Ostatní dopr.", Chemie: "Chemikálie" };
+  const RENAME = { Auta: "Automobily", "Ostatní doprava": "Ostatní dopr.", Chemie: "Chemie a petrochemie" };
   const files = new Map();
   function sheet(name) {
     if (!files.has(name)) {

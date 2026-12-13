@@ -390,7 +390,7 @@ elektrina: **Ceny elektřiny se odvíjí od ceny plynu**,  jeho zdražení se pr
 zdarma-ocel: Hutě a slévárny |
 zdarma-cement: Cement |
 zdarma-sklo: Sklo a keramika |
-zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
+zdarma-chemie: Chemie a petrochemie<br><span class='pcp-sub'>včetně rafinerií</span>
 "
   source="Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
@@ -404,7 +404,7 @@ zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
 zdarma-ocel-ctverec: Hutě a slévárny |
 zdarma-cement-ctverec: Cement |
 zdarma-sklo-ctverec: Sklo a keramika |
-zdarma-chemie-ctverec: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
+zdarma-chemie-ctverec: Chemie a petrochemie<br><span class='pcp-sub'>včetně rafinerií</span>
 "
   source="Podíl = povolenky zdarma / ověřené emise za celé období; tmavá část čtverce. Plocha čtverce odpovídá emisím oboru. Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
@@ -418,7 +418,7 @@ zdarma-chemie-ctverec: Chemikálie<br><span class='pcp-sub'>včetně rafinerií<
 zdarma-ocel: Hutě a slévárny |
 zdarma-cement: Cement |
 zdarma-sklo: Sklo a keramika |
-zdarma-chemie: Chemikálie<br><span class='pcp-sub'>včetně rafinerií</span>
+zdarma-chemie: Chemie a petrochemie<br><span class='pcp-sub'>včetně rafinerií</span>
 "
   source="Zdroj: Evropská komise, registr Unie EU ETS (2021–2025)"
 %}
@@ -618,7 +618,7 @@ Výzvy pro české ocelářství
 |  | 29 | Výroba motorových vozidel, přívěsů a návěsů | Auta | Škoda Auto, Hyundai (Nošovice), Toyota (Kolín), Bosch (díly) |
 |  | 30 | Výroba ostatních dopravních prostředků a zařízení | Ostatní doprava | Škoda Group (Plzeň), Aero Vodochody, GE Aerospace (Praha) |
 | Energeticky náročné obory | 17 | Výroba papíru a výrobků z papíru | Papír | Mondi Štětí, Model Obaly (Opava), Papírna Moudrý (Pacov) |
-|  | 20 (+ 19) | Výroba chemických látek a chemických výrobků (19: Výroba koksu a rafinovaných ropných produktů) | Chemie a rafinerie | Orlen Unipetrol (Litvínov, Kralupy), Lovochemie, Spolchemie, Precheza, DEZA, BorsodChem MCHZ, Synthos Kralupy, Draslovka, Explosia |
+|  | 20 (+ 19) | Výroba chemických látek a chemických výrobků (19: Výroba koksu a rafinovaných ropných produktů) | Chemie a petrochemie | Orlen Unipetrol (Litvínov, Kralupy), Lovochemie, Spolchemie, Precheza, DEZA, BorsodChem MCHZ, Synthos Kralupy, Draslovka, Explosia |
 |  | 23 | Výroba ostatních nekovových minerálních výrobků | Cement, sklo, keramika | Českomoravský cement (Heidelberg Materials), Holcim, Wienerberger, AGC Flat Glass Czech (Teplice), Lasselsberger (Rako) |
 |  | 24 | Výroba základních kovů (vč. 24.5 Odlévání kovů) | Hutě a slévárny | Třinecké železárny, Nová Huť (Ostrava), Vítkovice Steel, Hydro Extrusion (Chomutov), Kovolis Hedvikov |
 | Ostatní obory | 10–12 | Výroba potravinářských výrobků · nápojů · tabákových výrobků | Potraviny a nápoje | Plzeňský Prazdroj, Kofola, Madeta, Kostelecké uzeniny, Philip Morris ČR (Kutná Hora) |
