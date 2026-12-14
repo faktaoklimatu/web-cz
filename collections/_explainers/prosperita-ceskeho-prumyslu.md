@@ -92,7 +92,7 @@ vlastní rozvržení (pcp-…) jsou v assets-local/_prosperita-ceskeho-prumyslu.
 %}
 
 {% include slide.html
-  title="Mením texty priamo v slajdoch"
+  title="Český průmysl je pestrá mozaika"
   lead="Hrubá přidaná hodnota podle průmyslových odvětví (2025)"
   class="slide--side"
   chart="treemap-sedy"
