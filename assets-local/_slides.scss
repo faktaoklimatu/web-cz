@@ -772,7 +772,8 @@ html.slides-presenting {
     }
 
     body.slides-page {
-        padding: 0;
+        // !important: navbar.js sets the navbar's height as an inline padding-top.
+        padding: 0 !important;
         background: white;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
