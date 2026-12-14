@@ -138,7 +138,7 @@ U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW u�
 
 {% include includes-local/ets2-blog/typove-domacnosti.html %}
 
-Kartičky výše ukazují tři typické zranitelné domácnosti; byty na teple z menší výtopny rozebíráme v odstavci o dálkovém teple výše. Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 220 tisíc, zranitelný je ale skoro každý třetí. Domů na plyn je čtyřikrát víc a zranitelný je zhruba každý desátý, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen asi 7 tisíc, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
+Kartičky výše ukazují tři typické zranitelné domácnosti; byty na teple z menší výtopny rozebíráme v odstavci o dálkovém teple výše. Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 220 tisíc, zranitelný je ale skoro každý třetí. Domů na plyn je čtyřikrát víc a zranitelný je zhruba každý desátý, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen velmi málo, ve vzorku méně než 30 domácností, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
 
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
 {% include includes-local/chart-panel.html

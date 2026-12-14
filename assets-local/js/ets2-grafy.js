@@ -559,6 +559,8 @@
         data.forEach(function (d) {
             // skupina bez posuzované zranitelnosti (byty na teple ze zdroje v ETS1): zranitelne_tis je NA
             var bez = isNA(d.zranitelne_tis);
+            // méně než 30 zranitelných domácností ve vzorku: počet se nezveřejňuje
+            var maly = d.maly_vzorek === 'TRUE' || d.maly_vzorek === true;
             var n = pocet(d), z = bez ? 0 : Math.min(n, Math.round(+d.zranitelne_tis / JED));
             // výška ve čtverečcích: bloky po 22 v řadě; pruhy 4 vysoké, sloučená skupina tak vysoká, aby se vešla do šířky
             var vys = o.radek ? 1 : !pruhy ? Math.ceil(n / SL) : d.slouceno ? Math.ceil(n / sloupcu) : VYS;
@@ -566,7 +568,7 @@
             var py = function (i) { return o.radek ? 0 : pruhy ? i % vys : Math.floor(i / SL); };
             var g = svg.append('g').attr('transform', 'translate(0,' + y + ')')
                 .on('mousemove', function (ev) {
-                    showTip(ev, '<b>' + d.popisek + '</b><br>' + cz(d.domacnosti_tis) + ' tis. domácností' + (bez ? '' : '<br>z toho ' + cz(d.zranitelne_tis) + ' tis. ' + o.zSlovo));
+                    showTip(ev, '<b>' + d.popisek + '</b><br>' + cz(d.domacnosti_tis) + ' tis. domácností' + (maly ? '<br>zranitelné: méně než 30 domácností ve vzorku' : bez ? '' : '<br>z toho ' + cz(d.zranitelne_tis) + ' tis. ' + o.zSlovo));
                 })
                 .on('mouseleave', hideTip);
             var t = g.append('text').attr('y', 11).attr('font-size', 13).attr('font-weight', 700).attr('fill', C.title);
@@ -575,7 +577,7 @@
             if (d.pozn) dy += wrap(g.append('text').attr('y', 26 + dy).attr('font-size', 12).attr('fill', T.grey), d.pozn, PAD, textW, 14) * 14;
             g.append('text').attr('x', PAD).attr('y', 28 + dy).attr('font-size', 12).attr('fill', T.grey).text(cz(d.domacnosti_tis) + ' tis. domácností');
             g.append('text').attr('x', PAD).attr('y', 44 + dy).attr('font-size', 12).attr('font-weight', bez ? 400 : 700).attr('fill', bez ? T.grey : COL.zranitelne)
-                .text(bez ? 'topení ETS2 nezdraží, neposuzováno' : cz(d.zranitelne_tis) + ' tis. ' + o.zSlovo + ' (' + cz(d.podil_zranitelnych_pct) + ' %)');
+                .text(maly ? 'zranitelné: méně než 30 domácností ve vzorku' : bez ? 'topení ETS2 nezdraží, neposuzováno' : cz(d.zranitelne_tis) + ' tis. ' + o.zSlovo + ' (' + cz(d.podil_zranitelnych_pct) + ' %)');
             var textH = 44 + dy, gridH = vys * pitch;
             var h = wide ? Math.max(gridH, textH) : textH + 6 + gridH;
             g.selectAll('rect.ctv').data(d3.range(n)).join('rect').attr('class', 'ctv')
