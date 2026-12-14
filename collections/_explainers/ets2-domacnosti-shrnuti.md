@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 130 tisíc chudých domácností v rodinných domech topí uhlím nebo plynem a na změnu nemá. Ve víc než polovině z nich žije důchodce. Spolu s byty na plyn nebo na teple z menší výtopny jde o 210 tisíc domácností. Peníze z ETS2, tedy z povolenek, které by od roku 2028 kupovali dodavatelé uhlí, plynu a pohonných hmot, by stačily na to, aby za topení platily trvale méně. A než se k nim pomoc dostane, chránila by je dočasná měsíční platba.
+  Asi 430 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 15 600 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by ale za pět let přineslo zhruba 155 miliard, které by mohly jít přednostně na zateplení a výměnu kotlů u zranitelných domácností. Chybí dočasná měsíční platba, která by skokové zdražení překlenula, než pomoc dorazí. Bez ní by statisíce domácností volily mezi teplem a jinými nezbytnými výdaji.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
@@ -40,7 +40,7 @@ perex: |
 
 ## Koho ohrožuje konec uhlí a drahý plyn?
 
-**Asi 210 tisícům domácností by ETS2 citelně zdražilo topení a na změnu nemají.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny[^vytopny] a kterým by ETS2 vzalo aspoň 1 % příjmu. Ve víc než polovině z celých 210 tisíc žije důchodce. Celkem v nich žije asi 430 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 210 tisíc si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
+**Asi 210 tisícům domácností by ETS2 citelně zdražilo topení a na změnu nemají.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí)[^vytopny] a kterým by ETS2 vzalo aspoň 1 % příjmu. Ve víc než polovině z celých 210 tisíc žije důchodce. Celkem v nich žije asi 430 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 210 tisíc si nemůže dovolit ani neočekávaný výdaj 15 600 Kč.[^silc]
 
 **Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají, a každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je zasáhne naplno. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.[^plyn] Uhlí na vytápění domácností ubývá: těžba v posledním hnědouhelném dole Bílina má skončit nejpozději v roce 2033.[^konec-uhli]
 
@@ -102,7 +102,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 **Těmto domácnostem ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Čím menší příjem, tím menší doplatek: někomu postačí dotace 60 nebo 80 %, nejchudším by stát zaplatil všechno. Spoluúčast lze navíc rozložit: ve Francii si majitelé mohou na renovaci půjčit a půjčku splatí až při prodeji domu nebo z dědictví.[^par] Vždy ale platí, že domácnost nemusí nic předfinancovat a celou změnou ji provede poradce, například z místní akční skupiny nebo energetické poradny, jako už dnes u Nové zelené úsporám Light. Ve Slovinsku navíc stát stanovuje maximální ceny, aby se zakázky nenafukovaly.[^at-si] Posílit poradenství a kapacity obcí doporučuje i CDE.
 
-**Peníze by stačily.** Výměna zdroje ve všech 64 tisících domech na uhlí by do roku 2032 stála 3,9–5,1 miliardy korun ročně, síť poradců asi čtvrt miliardy. Plán má asi 7 miliard ročně, takže by zbyly peníze i na zateplení, přednostně zranitelných domů na plyn. Podmínkou je, aby peníze dostali nejdřív ti, kdo by sami neinvestovali. Kdo na to má, zvládne přechod sám.
+**Peníze by stačily.** Výměna zdroje ve všech 64 tisících domech na uhlí by do roku 2032 stála 3,9–5,1 miliardy korun ročně, síť poradců asi čtvrt miliardy. Plán sám má asi 7 miliard ročně, s výnosem povolenek, který jde do státního rozpočtu, by peníze stačily i na zateplení, přednostně zranitelných domů na plyn. Podmínkou je, aby peníze dostali nejdřív ti, kdo by sami neinvestovali. Kdo na to má, zvládne přechod sám.
 
 
 ## Proč k tomu dočasná platba?
