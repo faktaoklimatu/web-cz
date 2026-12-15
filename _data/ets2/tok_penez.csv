@@ -1,7 +1,7 @@
 zdroj,cil,mld,mld_min
 Vytápění domácností,DPH,6.1,NA
-Osobní auta,DPH,6.1,NA
-DPH,"Rozpočty státu, krajů a obcí",12.2,NA
+Osobní auta,DPH,6.5,NA
+DPH,"Rozpočty státu, krajů a obcí",12.5,NA
 Vytápění domácností,Povolenky ETS2,28.9,NA
 Osobní auta,Povolenky ETS2,71.7,NA
 Nákladní doprava,Povolenky ETS2,47.9,NA
@@ -12,5 +12,5 @@ Povolenky ETS2,Státní rozpočet (jen klima a sociální),118.5,NA
 Povolenky ETS2,Ostatní státy EU,5.6,NA
 Sociální klimatický fond,Investice z plánu,37.8,NA
 Státní rozpočet (jen klima a sociální),Investice z plánu,12.6,NA
-Státní rozpočet (jen klima a sociální),Přímé platby,11.3,8.1
-Státní rozpočet (jen klima a sociální),Další klimatická a sociální opatření,94.5,NA
+Státní rozpočet (jen klima a sociální),Přímé platby,11.2,8
+Státní rozpočet (jen klima a sociální),Další klimatická a sociální opatření,94.7,NA

@@ -1,7 +1,7 @@
 archetyp,n_vzorek,popisek,zranitelne_tis,interval_tis,ets2_kc_mesic,ets2_pct_prijmu,maly_vzorek
-RD plyn,167,RD na plyn,65,55–79,590,1.7,FALSE
-RD uhlí,142,RD na uhlí,65,52–76,1090,2.4,FALSE
-byt plyn,46,Byt na plyn,20,12–28,410,1.5,FALSE
-byt teplo (zdroj v ETS1),16,byt teplo (zdroj v ETS1),NA,NA,NA,NA,TRUE
-byt teplo (zdroj v ETS2),209,Byt na teple (ETS2),25,21–30,470,1.6,FALSE
-ostatní,50,Ostatní,25,16–34,700,2,FALSE
+RD plyn,163,RD na plyn,60,48–71,620,2,FALSE
+RD uhlí,147,RD na uhlí,65,51–73,1150,2.5,FALSE
+byt plyn,62,Byt na plyn,25,16–33,430,1.7,FALSE
+byt teplo (zdroj v ETS1),11,byt teplo (zdroj v ETS1),NA,NA,NA,NA,TRUE
+byt teplo (zdroj v ETS2),269,Byt na teple (ETS2),30,27–36,440,1.6,FALSE
+ostatní,31,Ostatní,10,4–14,500,2,FALSE
