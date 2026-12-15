@@ -108,7 +108,7 @@ Elektroauto by ETS2 nezatížilo, protože elektřina spadá pod stávající sy
 
 ## Kdo by potřeboval pomoc s vytápěním?
 
-Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 190 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 60 tisíc), rodinné domy na uhlí (asi 65 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (56 %) jsou domácnosti s důchodcem.**
+Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 190 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 60 tisíc), rodinné domy na uhlí (asi 65 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (57 %) jsou domácnosti s důchodcem.**
 
 **Zranitelnost posuzujeme podle vytápění, ne podle dopravy.** Topit se musí a domácnost je v krátké době odkázaná na kotel, který má. Výměna stojí desítky až stovky tisíc korun. Doprava zatěžuje rozpočty méně a nerovnoměrně: auto má jen asi 56 % zranitelných domácností, ale tři pětiny všech domácností, a zdražení tankování se dá zčásti omezit tím, že člověk jezdí méně. Dopravní chudoba je skutečná, hlavně na venkově, potřebuje ale jiné nástroje (veřejnou dopravu, sdílení, příspěvky na dojíždění). Proto ji rozebíráme zvlášť v rámečku o dopravě výše.
 
