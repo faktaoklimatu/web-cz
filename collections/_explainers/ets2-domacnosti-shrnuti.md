@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 400 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by ale za pět let přineslo zhruba 155 miliard, které by mohly jít přednostně na zateplení a výměnu kotlů u zranitelných domácností. Chybí dočasná měsíční platba, která by skokové zdražení překlenula, než pomoc dorazí. Bez ní by statisíce domácností volily mezi teplem a jinými nezbytnými výdaji.
+  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by ale za pět let přineslo zhruba 155 miliard, které by mohly jít přednostně na zateplení a výměnu kotlů u zranitelných domácností. Chybí dočasná měsíční platba, která by skokové zdražení překlenula, než pomoc dorazí. Bez ní by statisíce domácností volily mezi teplem a jinými nezbytnými výdaji.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
@@ -40,7 +40,7 @@ perex: |
 
 ## Koho ohrožuje konec uhlí a drahý plyn?
 
-**Asi 190 tisícům domácností by ETS2 citelně zdražilo topení a na změnu nemají.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí)[^vytopny] a kterým by ETS2 vzalo aspoň 1 % příjmu. Ve víc než polovině z celých 190 tisíc žije důchodce. Celkem v nich žije asi 400 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 190 tisíc si nemůže dovolit ani neočekávaný výdaj 16 800 Kč.[^silc]
+**Asi 190 tisícům domácností by ETS2 citelně zdražilo topení a na změnu nemají.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí)[^vytopny] a kterým by ETS2 vzalo aspoň 1 % příjmu. Ve víc než polovině z celých 190 tisíc žije důchodce. Celkem v nich žije asi 380 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 190 tisíc si nemůže dovolit ani neočekávaný výdaj 16 800 Kč.[^silc]
 
 **Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají, a každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je zasáhne naplno. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.[^plyn] Uhlí na vytápění domácností ubývá: těžba v posledním hnědouhelném dole Bílina má skončit nejpozději v roce 2033.[^konec-uhli]
 
