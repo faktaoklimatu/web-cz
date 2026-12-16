@@ -79,7 +79,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 {% include includes-local/chart-panel.html
     id="graf-tok"
     title="Kam by šly peníze z povolenek ETS2"
-    caption="Česko, mld. Kč: kdo by povolenky v cenách paliv zaplatil a kam by šel výnos (souhrn za roky 2028–2032), Sociální klimatický fond za roky 2026–2032 a na co by se peníze použily podle našeho návrhu"
+    caption="Česko, mld. Kč: kdo by zaplatil povolenky v cenách paliv a DPH z nich, kam by peníze šly (souhrn za roky 2028–2032; Sociální klimatický fond za roky 2026–2032) a na co by se použily podle našeho návrhu. Bílá část státního rozpočtu je DPH bez účelové vazby."
     alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
     source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
 %}

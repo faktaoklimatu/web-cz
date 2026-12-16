@@ -760,18 +760,18 @@
         var svetle = d3.interpolateRgb('#fff', COL.ets2)(0.4);
         var BARVY = {
             'Vytápění domácností': COL.sok, 'Osobní auta': T.grey, 'Nákladní doprava': T.grey, 'Vytápění služeb a úřadů': T.grey,
-            'Povolenky ETS2': C.title, 'Sociální klimatický fond': C.title, 'Státní rozpočet (jen klima a sociální)': C.title,
-            'Investice z plánu': svetle, 'Přímé platby': COL.ets2, 'Další klimatická a sociální opatření': COL.ostatni, 'Rozdíl proti stropu': T.grey, 'Povolenky ETS1 (2026)': T.grey, 'Ostatní státy EU': T.grey, 'DPH': T.grey, 'Rozpočty státu, krajů a obcí': T.grey };
-        var SLOUPCE = ['Kdo by platil', 'Povolenky', 'Kam jde výnos', 'Na co by šel'];
+            'Povolenky ETS2': C.title, 'DPH': T.grey, 'Sociální klimatický fond': C.title, 'Státní rozpočet': C.title,
+            'Investice do dekarbonizace': svetle, 'Přímé platby': COL.ets2, 'Další klimatická a sociální opatření': COL.ostatni, 'Povolenky ETS1 (2026)': T.grey, 'Ostatní státy EU': T.grey, 'Kraje': T.grey, 'Obce': T.grey };
+        var SLOUPCE = ['Kdo by platil', 'Povolenky a DPH', 'Kam by šly peníze', 'Na co by šly'];
         // web-core po vykreslení mění mezeru za jednopísmennými slovy na nezlomitelnou, i ve vložených datech
         var rows = data.filter(function (d) { return d.zdroj !== 'citlivost' && +d.mld > 0; }).map(function (d) {
             return { zdroj: d.zdroj.replace(/ /g, ' '), cil: d.cil.replace(/ /g, ' '), mld: +d.mld, min: isNA(d.mld_min) ? null : +d.mld_min };
         });
         var jm = [];
         rows.forEach(function (d) { [d.zdroj, d.cil].forEach(function (n) { if (jm.indexOf(n) < 0) jm.push(n); }); });
-        var top = caption(svg, svg.node().dataset.caption, w) + 24, H = top + 440;
-        var graf = d3.sankey().nodeId(function (d) { return d.name; }).nodeAlign(function (n) { return /^Povolenky ETS1/.test(n.name) ? 1 : n.name === 'DPH' ? 2 : n.name === 'Rozpočty státu, krajů a obcí' ? 3 : n.depth; }).nodeWidth(12).nodePadding(22).nodeSort(null)
-            .extent([[0, top], [w, H - 4]])({
+        var top = caption(svg, svg.node().dataset.caption, w) + 24, H = top + 500;
+        var graf = d3.sankey().nodeId(function (d) { return d.name; }).nodeAlign(function (n) { return n.depth; }).nodeWidth(12).nodePadding(32).nodeSort(null)
+            .extent([[0, top + 26], [w, H - 4]])({
                 nodes: jm.map(function (n) { return { name: n }; }),
                 links: rows.map(function (d) { return { source: d.zdroj, target: d.cil, value: d.mld, min: d.min }; })
             });
@@ -795,6 +795,14 @@
             .attr('x', function (d) { return d.x0; }).attr('y', function (d) { return d.y0; }).attr('rx', 2)
             .attr('width', function (d) { return d.x1 - d.x0; }).attr('height', function (d) { return Math.max(2, d.y1 - d.y0); })
             .attr('fill', barva);
+        // státní rozpočet: spodní část uzlu (DPH bez účelové vazby, dál netéká) šedě, horní vázaná část v barvě uzlu
+        svg.append('g').selectAll('rect').data(graf.nodes.filter(function (d) { return d.name === 'Státní rozpočet'; })).join('rect')
+            .attr('x', function (d) { return d.x0; }).attr('width', function (d) { return d.x1 - d.x0; })
+            .attr('y', function (d) { return d.y0 + (d.y1 - d.y0) * d3.sum(d.sourceLinks, function (l) { return l.value; }) / d.value; })
+            .attr('height', function (d) { return (d.y1 - d.y0) * (1 - d3.sum(d.sourceLinks, function (l) { return l.value; }) / d.value); })
+            .attr('fill', '#fff').attr('stroke', C.title).attr('stroke-width', 1.5)
+            .on('mousemove', function (ev, d) { showTip(ev, '<b>Bez účelové vazby (DPH)</b><br>' + cz(d.value - d3.sum(d.sourceLinks, function (l) { return l.value; })) + ' mld. Kč'); })
+            .on('mouseleave', hideTip);
         // popisky: název tučně, částka pod ním; bílý obrys kvůli čitelnosti nad toky
         var lx = function (d) { return d.layer >= 2 ? d.x0 - 8 : d.x1 + 8; };
         var lab = svg.append('g').selectAll('text').data(graf.nodes).join('text')
@@ -807,6 +815,7 @@
             var vstup = d.targetLinks.filter(function (l) { return l.min != null; });
             return (vstup.length ? cz(d3.sum(vstup, function (l) { return l.min; })) + '–' : '') + cz(d.value) + ' mld. Kč';
         });
+
         return H;
     });
 
