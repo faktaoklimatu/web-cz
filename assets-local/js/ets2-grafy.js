@@ -770,11 +770,15 @@
         var jm = [];
         rows.forEach(function (d) { [d.zdroj, d.cil].forEach(function (n) { if (jm.indexOf(n) < 0) jm.push(n); }); });
         var top = caption(svg, svg.node().dataset.caption, w) + 24, H = top + 500;
-        var graf = d3.sankey().nodeId(function (d) { return d.name; }).nodeAlign(function (n) { return n.depth; }).nodeWidth(12).nodePadding(32).nodeSort(null)
-            .extent([[0, top + 26], [w, H - 4]])({
+        var gen = d3.sankey().nodeId(function (d) { return d.name; }).nodeAlign(function (n) { return n.depth; }).nodeWidth(12).nodePadding(32).nodeSort(null)
+            .extent([[0, top + 26], [w, H - 34]]);
+        var graf = gen({
                 nodes: jm.map(function (n) { return { name: n }; }),
                 links: rows.map(function (d) { return { source: d.zdroj, target: d.cil, value: d.mld, min: d.min }; })
             });
+        // 2. sloupec (povolenky ETS2, DPH) posunout níž, aby nahoře prošel tok z povolenek ETS1 do fondu
+        graf.nodes.forEach(function (n) { if (n.layer === 1) { n.y0 += 30; n.y1 += 30; } });
+        gen.update(graf);
         var xs = d3.groups(graf.nodes, function (d) { return d.layer; }).map(function (g) { return g[1][0]; });
         svg.append('g').selectAll('text').data(xs).join('text')
             .attr('x', function (d) { return d.layer === 0 ? d.x0 : d.layer === 3 ? d.x1 : (d.x0 + d.x1) / 2; })
@@ -795,27 +799,27 @@
             .attr('x', function (d) { return d.x0; }).attr('y', function (d) { return d.y0; }).attr('rx', 2)
             .attr('width', function (d) { return d.x1 - d.x0; }).attr('height', function (d) { return Math.max(2, d.y1 - d.y0); })
             .attr('fill', barva);
-        // státní rozpočet: pod vázanou částí, která teče dál, zbytek výnosu z povolenek (bíle s rámečkem)
-        // a úplně dole státní podíl DPH (světle šedě); obojí dál neteče. Bublina vpravo jen u zbytku povolenek.
+        // státní rozpočet: sloupec barevně podle zdroje (povolenky v barvě uzlu, dole státní podíl DPH šedě);
+        // bublina vpravo označuje vše, co dál neteče (zbytek výnosu i DPH), se závorkou přes tu část sloupce
         graf.nodes.filter(function (d) { return d.name === 'Státní rozpočet'; }).forEach(function (d) {
             var k = (d.y1 - d.y0) / d.value;
             var ven = d3.sum(d.sourceLinks, function (l) { return l.value; });
             var dph = d3.sum(d.targetLinks.filter(function (l) { return l.source.name === 'DPH'; }), function (l) { return l.value; });
-            var zbytek = d.value - ven - dph;
-            var yz = d.y0 + ven * k, yd = yz + zbytek * k;
-            var g0 = svg.append('g');
-            g0.append('rect').attr('x', d.x0).attr('width', d.x1 - d.x0).attr('y', yz).attr('height', zbytek * k)
-                .attr('fill', '#fff').attr('stroke', C.title).attr('stroke-width', 1.5)
-                .on('mousemove', function (ev) { showTip(ev, '<b>Zbytek výnosu z povolenek</b><br>' + cz(zbytek) + ' mld. Kč'); })
-                .on('mouseleave', hideTip);
-            g0.append('rect').attr('x', d.x0).attr('width', d.x1 - d.x0).attr('y', yd).attr('height', Math.max(1, dph * k))
-                .attr('fill', T.grey).attr('opacity', 0.5)
+            svg.append('rect').attr('x', d.x0).attr('width', d.x1 - d.x0).attr('y', d.y1 - dph * k).attr('height', Math.max(1, dph * k))
+                .attr('fill', T.grey)
                 .on('mousemove', function (ev) { showTip(ev, '<b>DPH (státní podíl)</b><br>' + cz(dph) + ' mld. Kč'); })
                 .on('mouseleave', hideTip);
-            var g = svg.append('g').attr('transform', 'translate(' + (d.x1 + 6) + ',' + (yz + zbytek * k / 2) + ')');
+            var zb = d.value - ven, ya = d.y0 + ven * k, yb = d.y1;
+            var xz = d.x1 + 4;
+            svg.append('path').attr('d', 'M' + xz + ',' + ya + ' h4 V' + yb + ' h-4').attr('fill', 'none').attr('stroke', C.axis).attr('stroke-width', 1);
+            var g = svg.append('g').attr('transform', 'translate(' + (xz + 4) + ',' + ((ya + yb) / 2 - 32) + ')');
             var tx = g.append('text').attr('font-size', 12).attr('fill', T.text);
-            tx.append('tspan').attr('x', 16).attr('dy', '-0.2em').attr('font-weight', 700).text(cz(Math.round(zbytek)) + ' mld. bez určení');
-            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('může snížit deficit');
+            tx.append('tspan').attr('x', 16).attr('dy', '-0.2em').attr('font-weight', 700).text(cz(Math.round(zb)) + ' mld. bez určení');
+            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('formálně by šly na klima');
+            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('a sociální, stát ale smí');
+            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('započítat i dnešní výdaje');
+            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('a ušetřené peníze použít');
+            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('na snížení deficitu');
             var bb = tx.node().getBBox();
             g.insert('rect', 'text').attr('x', bb.x - 6).attr('y', bb.y - 4).attr('width', bb.width + 12).attr('height', bb.height + 8)
                 .attr('rx', 4).attr('fill', '#fff').attr('stroke', C.axis).attr('stroke-width', 1);
