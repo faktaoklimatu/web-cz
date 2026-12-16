@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by za pět let přineslo zhruba 155 miliard, které by mohly jít přednostně na zateplení a výměnu kotlů u zranitelných domácností. Státní plán ale nepočítá s dočasnou měsíční platbou, která by zdražení překlenula, než pomoc dorazí. Upozorňuje na to i veřejný ochránce práv.
+  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by za pět let přineslo asi 155 miliard, z nichž by šlo zranitelným domácnostem zateplit domy a vyměnit kotle. Státní plán ale nepočítá s dočasnou přímou podporou, která by jim zdražení překlenula, než pomoc dorazí. Upozorňuje na to i veřejný ochránce práv.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
