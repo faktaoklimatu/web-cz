@@ -819,21 +819,33 @@
                 .attr('fill', T.grey)
                 .on('mousemove', function (ev) { showTip(ev, '<b>DPH (státní podíl)</b><br>' + cz(dph) + ' mld. Kč'); })
                 .on('mouseleave', hideTip);
-            var zb = d.value - ven, ya = d.y0 + ven * k, yb = d.y1;
-            var xz = d.x1 + 4;
-            svg.append('path').attr('d', 'M' + xz + ',' + ya + ' h4 V' + yb + ' h-4').attr('fill', 'none').attr('stroke', C.axis).attr('stroke-width', 1);
-            var g = svg.append('g').attr('transform', 'translate(' + (xz + 4) + ',' + ((ya + yb) / 2 - 32) + ')');
-            var tx = g.append('text').attr('font-size', 12).attr('fill', T.text);
-            tx.append('tspan').attr('x', 16).attr('dy', '-0.2em').attr('font-weight', 700).text(cz(Math.round(zb)) + ' mld. bez určení');
-            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('formálně by šly na klima');
-            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('a sociální, stát ale smí');
-            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('započítat i dnešní výdaje');
-            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('a ušetřené peníze použít');
-            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('na snížení deficitu');
-            var bb = tx.node().getBBox();
-            g.insert('rect', 'text').attr('x', bb.x - 6).attr('y', bb.y - 4).attr('width', bb.width + 12).attr('height', bb.height + 8)
-                .attr('rx', 4).attr('fill', '#fff').attr('stroke', C.axis).attr('stroke-width', 1);
-            g.insert('path', 'text').attr('d', 'M0,0 L' + (bb.x - 6) + ',-5 L' + (bb.x - 6) + ',5 Z').attr('fill', C.axis);
+            // zbytek: ven je horní mez přímých plateb, u dolní meze (mld_min) zůstane víc -> rozpětí
+            var rozdil = d3.sum(d.sourceLinks, function (l) { return l.min != null ? l.value - l.min : 0; });
+            var zbP = d.value - dph - ven, ya = d.y0 + ven * k, yp = d.y1 - dph * k, yb = d.y1;
+            var rozp = function (v) { return cz(Math.round(v)) + '–' + cz(Math.round(v + rozdil)) + ' mld.'; };
+            var zavorka = function (xz, y0, y1) {
+                svg.append('path').attr('d', 'M' + xz + ',' + y0 + ' h4 V' + y1 + ' h-4').attr('fill', 'none').attr('stroke', C.axis).attr('stroke-width', 1);
+            };
+            var bublina = function (xz, yc, ytext, radky) {
+                var g = svg.append('g').attr('transform', 'translate(' + (xz + 4) + ',' + ytext + ')');
+                var tx = g.append('text').attr('font-size', 12).attr('fill', T.text);
+                radky.forEach(function (r, i) {
+                    tx.append('tspan').attr('x', 16).attr('dy', i ? '1.3em' : '-0.2em').attr('font-weight', i ? null : 700)
+                        .attr('fill', i ? C.axis : null).text(r);
+                });
+                var bb = tx.node().getBBox(), yy = yc - ytext;
+                g.insert('rect', 'text').attr('x', bb.x - 6).attr('y', bb.y - 4).attr('width', bb.width + 12).attr('height', bb.height + 8)
+                    .attr('rx', 4).attr('fill', '#fff').attr('stroke', C.axis).attr('stroke-width', 1);
+                var yk = Math.max(bb.y + 4, Math.min(bb.y + bb.height - 4, yy));
+                g.insert('path', 'text').attr('d', 'M0,' + yy + ' L' + (bb.x - 6) + ',' + (yk - 5) + ' L' + (bb.x - 6) + ',' + (yk + 5) + ' Z').attr('fill', C.axis);
+                return ytext + bb.y + bb.height + 8;
+            };
+            var x1 = d.x1 + 4, x2 = d.x1 + 12;
+            zavorka(x1, ya, yp); zavorka(x2, ya, yb);
+            var dole = bublina(x2, (ya + yp) / 2, (ya + yp) / 2 - 40, [rozp(zbP) + ' z povolenek',
+                'podle pravidel EU by šly', 'na klima a sociální opatření,', 'stát ale smí započítat', 'i dnešní výdaje']);
+            bublina(x2, (yp + yb) / 2 + 20, dole + 18, [rozp(zbP + dph) + ' i s DPH',
+                'DPH je běžný příjem rozpočtu;', 'ušetřené peníze mohou jít', 'i na snížení deficitu']);
         });
         // popisky: název tučně, částka pod ním; bílý obrys kvůli čitelnosti nad toky
         var lx = function (d) { return d.layer >= 2 ? d.x0 - 8 : d.x1 + 8; };

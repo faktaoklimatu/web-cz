@@ -94,7 +94,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 <script type="application/json" id="graf-tok-data">{{ site.data.ets2.tok_penez | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-tok"
-    title="Po Sociálním klimatickém plánu a přímých platbách by státu zůstalo 103 mld. Kč"
+    title="Po Sociálním klimatickém plánu a přímých platbách by státu zůstalo 103–106 mld. Kč"
     caption="Celkem za roky 2028–2032: kdo by zaplatil povolenky a DPH z nich, kam by peníze šly a na co podle našeho návrhu. U Sociálního klimatického fondu celá alokace, šedě je DPH."
     alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
     source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
