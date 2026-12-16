@@ -761,7 +761,7 @@
         var BARVY = {
             'Vytápění domácností': COL.sok, 'Osobní auta': T.grey, 'Nákladní doprava': T.grey, 'Vytápění služeb a úřadů': T.grey,
             'Povolenky ETS2': C.title, 'DPH': T.grey, 'Sociální klimatický fond': C.title, 'Státní rozpočet': C.title,
-            'Investice do dekarbonizace': svetle, 'Přímé platby': COL.ets2, 'Další klimatická a sociální opatření': COL.ostatni, 'Povolenky ETS1 (2026)': T.grey, 'Ostatní státy EU': T.grey, 'Kraje': T.grey, 'Obce': T.grey };
+            'Investice do dekarbonizace': svetle, 'Přímé platby': COL.ets2, 'Rozhodne vláda': COL.ostatni, 'Povolenky ETS1 (2026)': T.grey, 'Ostatní státy EU': T.grey, 'Kraje': T.grey, 'Obce': T.grey };
         var SLOUPCE = ['Kdo by platil', 'Povolenky a DPH', 'Kam by šly peníze', 'Na co by šly'];
         // web-core po vykreslení mění mezeru za jednopísmennými slovy na nezlomitelnou, i ve vložených datech
         var rows = data.filter(function (d) { return d.zdroj !== 'citlivost' && +d.mld > 0; }).map(function (d) {
