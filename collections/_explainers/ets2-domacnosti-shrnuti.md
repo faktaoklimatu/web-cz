@@ -50,7 +50,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 {% include includes-local/chart-panel.html
     id="graf-skupiny"
     title="Kolik domácností topí uhlím a plynem a kolik z nich na změnu nemá"
-    caption="Jeden čtvereček = 10 tisíc domácností, červeně domácnosti, které na změnu nemají (základní scénář)"
+    caption="Jeden čtvereček = 10 tisíc domácností. Červeně ty, které na změnu nemají: patří mezi 30 % domácností s nejnižšími příjmy a ETS2 by jim zdražením topení vzalo aspoň 1 % příjmu (základní scénář)."
     alt="Velikost skupin domácností podle typu bydlení a vytápění a počet zranitelných domácností v nich"
     source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; byty na teple rozdělené na asi 380 tis. domácností napojených na zdroj v ETS2 a zbytek na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
 %}

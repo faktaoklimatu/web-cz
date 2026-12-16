@@ -142,7 +142,7 @@ Kartičky výše ukazují tři typické zranitelné domácnosti; byty na teple z
 {% include includes-local/chart-panel.html
     id="graf-skupiny"
     title="Kolik domácností topí uhlím a plynem a kolik z nich je zranitelných"
-    caption="Jeden čtvereček = 10 tisíc domácností, červeně zranitelné domácnosti (základní scénář)"
+    caption="Jeden čtvereček = 10 tisíc domácností. Červeně zranitelné: patří mezi 30 % domácností s nejnižšími příjmy a ETS2 by jim zdražením topení vzalo aspoň 1 % příjmu (základní scénář)."
     alt="Velikost skupin domácností podle typu bydlení a vytápění a počet zranitelných domácností v nich"
     source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; byty na teple rozdělené na asi 380 tis. domácností napojených na zdroj v ETS2 a zbytek na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
 %}
