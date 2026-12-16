@@ -28,7 +28,7 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Konec uhlí a drahý plyn ohrožují především chudé domácnosti, které žijí v rodinných domech ve špatném stavu.** Asi 120 tisíc domácností s nízkými příjmy topí v rodinném domě uhlím nebo plynem a ETS2 by jim citelně zdražilo topení. Ve víc než polovině všech zranitelných domácností žije důchodce a skoro polovina z nich nemá rezervu ani na nečekaný výdaj. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.
+- **Konec uhlí a drahý plyn ohrožují především chudé domácnosti, které žijí v rodinných domech ve špatném stavu.** Asi 120 tisíc domácností s nízkými příjmy topí v rodinném domě uhlím nebo plynem a ETS2 by jim citelně zdražilo topení. Ve víc než polovině všech zranitelných domácností žije důchodce a skoro polovina z nich nemá rezervu ani na nečekaný výdaj 16 800 Kč. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.
 - **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu, takže příští zdražení paliv domácnost tolik nezasáhne. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj.
 - **Zateplení a nové topení drží peníze doma.** Za plyn a ropu platíme každý rok do zahraničí, investice do domu se zaplatí jednou a izolace i tepelná čerpadla vyrábí řada českých firem.
 - **Státní pomoc se zateplením a novým topením patří těm, kdo na ně nemají.** Čím menší příjem, tím menší schopnost investovat. Kdo na to má, zvládne přechod sám. Chudší domácnosti zůstanou bez státní pomoci u uhlí a plynu, a když paliva zdraží, budou muset volit mezi teplem doma a jinými nezbytnými výdaji. Peníze na to by byly: povolenky ETS2 by Česku do roku 2032 přinesly zhruba **155 miliard korun**, které by se musely vrátit hlavně do úspor energie a pomoci domácnostem.
@@ -79,7 +79,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 {% include includes-local/chart-panel.html
     id="graf-tok"
     title="Kam by šly peníze z povolenek ETS2"
-    caption="Česko, mld. Kč: kdo by zaplatil povolenky v cenách paliv a DPH z nich, kam by peníze šly (souhrn za roky 2028–2032; Sociální klimatický fond za roky 2026–2032) a na co by se použily podle našeho návrhu. Bílá část státního rozpočtu je DPH bez účelové vazby."
+    caption="Česko, mld. Kč: kdo by zaplatil povolenky v cenách paliv a DPH z nich, kam by peníze šly (souhrn za roky 2028–2032; Sociální klimatický fond za roky 2026–2032) a na co by se použily podle našeho návrhu. Po odečtení plánu a přímých plateb by státu z povolenek zůstalo asi 95 miliard korun za pět let (bílá část). Formálně by je musel použít na klima a sociální opatření, smí do nich ale započítat i dnešní výdaje, a mohl by jimi tak zčásti snižovat deficit. Šedá část je státní podíl DPH."
     alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
     source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
 %}

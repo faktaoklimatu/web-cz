@@ -761,7 +761,7 @@
         var BARVY = {
             'Vytápění domácností': COL.sok, 'Osobní auta': T.grey, 'Nákladní doprava': T.grey, 'Vytápění služeb a úřadů': T.grey,
             'Povolenky ETS2': C.title, 'DPH': T.grey, 'Sociální klimatický fond': C.title, 'Státní rozpočet': C.title,
-            'Investice do dekarbonizace': svetle, 'Přímé platby': COL.ets2, 'Rozhodne vláda': COL.ostatni, 'Povolenky ETS1 (2026)': T.grey, 'Ostatní státy EU': T.grey, 'Kraje': T.grey, 'Obce': T.grey };
+            'Investice do dekarbonizace (SKP)': svetle, 'Přímé platby': COL.ets2, 'Povolenky ETS1 (2026)': T.grey, 'Ostatní státy EU': T.grey, 'Kraje': T.grey, 'Obce': T.grey };
         var SLOUPCE = ['Kdo by platil', 'Povolenky a DPH', 'Kam by šly peníze', 'Na co by šly'];
         // web-core po vykreslení mění mezeru za jednopísmennými slovy na nezlomitelnou, i ve vložených datech
         var rows = data.filter(function (d) { return d.zdroj !== 'citlivost' && +d.mld > 0; }).map(function (d) {
@@ -795,14 +795,32 @@
             .attr('x', function (d) { return d.x0; }).attr('y', function (d) { return d.y0; }).attr('rx', 2)
             .attr('width', function (d) { return d.x1 - d.x0; }).attr('height', function (d) { return Math.max(2, d.y1 - d.y0); })
             .attr('fill', barva);
-        // státní rozpočet: spodní část uzlu (DPH bez účelové vazby, dál netéká) šedě, horní vázaná část v barvě uzlu
-        svg.append('g').selectAll('rect').data(graf.nodes.filter(function (d) { return d.name === 'Státní rozpočet'; })).join('rect')
-            .attr('x', function (d) { return d.x0; }).attr('width', function (d) { return d.x1 - d.x0; })
-            .attr('y', function (d) { return d.y0 + (d.y1 - d.y0) * d3.sum(d.sourceLinks, function (l) { return l.value; }) / d.value; })
-            .attr('height', function (d) { return (d.y1 - d.y0) * (1 - d3.sum(d.sourceLinks, function (l) { return l.value; }) / d.value); })
-            .attr('fill', '#fff').attr('stroke', C.title).attr('stroke-width', 1.5)
-            .on('mousemove', function (ev, d) { showTip(ev, '<b>Bez účelové vazby (DPH)</b><br>' + cz(d.value - d3.sum(d.sourceLinks, function (l) { return l.value; })) + ' mld. Kč'); })
-            .on('mouseleave', hideTip);
+        // státní rozpočet: pod vázanou částí, která teče dál, zbytek výnosu z povolenek (bíle s rámečkem)
+        // a úplně dole státní podíl DPH (světle šedě); obojí dál neteče. Bublina vpravo jen u zbytku povolenek.
+        graf.nodes.filter(function (d) { return d.name === 'Státní rozpočet'; }).forEach(function (d) {
+            var k = (d.y1 - d.y0) / d.value;
+            var ven = d3.sum(d.sourceLinks, function (l) { return l.value; });
+            var dph = d3.sum(d.targetLinks.filter(function (l) { return l.source.name === 'DPH'; }), function (l) { return l.value; });
+            var zbytek = d.value - ven - dph;
+            var yz = d.y0 + ven * k, yd = yz + zbytek * k;
+            var g0 = svg.append('g');
+            g0.append('rect').attr('x', d.x0).attr('width', d.x1 - d.x0).attr('y', yz).attr('height', zbytek * k)
+                .attr('fill', '#fff').attr('stroke', C.title).attr('stroke-width', 1.5)
+                .on('mousemove', function (ev) { showTip(ev, '<b>Zbytek výnosu z povolenek</b><br>' + cz(zbytek) + ' mld. Kč'); })
+                .on('mouseleave', hideTip);
+            g0.append('rect').attr('x', d.x0).attr('width', d.x1 - d.x0).attr('y', yd).attr('height', Math.max(1, dph * k))
+                .attr('fill', T.grey).attr('opacity', 0.5)
+                .on('mousemove', function (ev) { showTip(ev, '<b>DPH (státní podíl)</b><br>' + cz(dph) + ' mld. Kč'); })
+                .on('mouseleave', hideTip);
+            var g = svg.append('g').attr('transform', 'translate(' + (d.x1 + 6) + ',' + (yz + zbytek * k / 2) + ')');
+            var tx = g.append('text').attr('font-size', 12).attr('fill', T.text);
+            tx.append('tspan').attr('x', 16).attr('dy', '-0.2em').attr('font-weight', 700).text(cz(Math.round(zbytek)) + ' mld. bez určení');
+            tx.append('tspan').attr('x', 16).attr('dy', '1.3em').attr('fill', C.axis).text('může snížit deficit');
+            var bb = tx.node().getBBox();
+            g.insert('rect', 'text').attr('x', bb.x - 6).attr('y', bb.y - 4).attr('width', bb.width + 12).attr('height', bb.height + 8)
+                .attr('rx', 4).attr('fill', '#fff').attr('stroke', C.axis).attr('stroke-width', 1);
+            g.insert('path', 'text').attr('d', 'M0,0 L' + (bb.x - 6) + ',-5 L' + (bb.x - 6) + ',5 Z').attr('fill', C.axis);
+        });
         // popisky: název tučně, částka pod ním; bílý obrys kvůli čitelnosti nad toky
         var lx = function (d) { return d.layer >= 2 ? d.x0 - 8 : d.x1 + 8; };
         var lab = svg.append('g').selectAll('text').data(graf.nodes).join('text')
