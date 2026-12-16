@@ -1,6 +1,6 @@
 ---
 layout:      explainer
-title:       "Statisíce domácností jsou v pasti drahého topení. Dostat je z ní umíme"
+title:       "Statisíce domácností jsou v pasti drahého topení. Státnímu plánu chybí jedna část"
 slug:        "ets2-domacnosti-shrnuti"
 series-id:   "serie-dekarbonizace-domacnosti"
 published:   2026-12-01
@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by ale za pět let přineslo zhruba 155 miliard, které by mohly jít přednostně na zateplení a výměnu kotlů u zranitelných domácností. Chybí dočasná měsíční platba, která by skokové zdražení překlenula, než pomoc dorazí. Bez ní by statisíce domácností volily mezi teplem a jinými nezbytnými výdaji.
+  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím. Cena dováženého plynu kolísá, hnědé uhlí brzy dojde a na zateplení či nový kotel často nemají. Skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Česku by za pět let přineslo zhruba 155 miliard, které by mohly jít přednostně na zateplení a výměnu kotlů u zranitelných domácností. Státní plán ale nepočítá s dočasnou měsíční platbou, která by zdražení překlenula, než pomoc dorazí. Upozorňuje na to i veřejný ochránce práv.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
