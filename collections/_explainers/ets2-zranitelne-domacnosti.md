@@ -79,10 +79,10 @@ ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak
 {% include includes-local/chart-panel.html
     id="graf-cena-tepla"
     class="narrow-figure"
-    title="Topit tepelným čerpadlem vyjde levněji než plynem, s ETS2 i levněji než uhlím"
-    caption="Roční náklad na vytápění rodinného domu, který spotřebuje 15 MWh tepla ročně, Kč (provoz, bez ceny pořízení)"
-    alt="Roční náklad na teplo pro rodinný dům: tepelné čerpadlo 24–38 tisíc Kč dnes i s ETS2, plynový kotel 43 tisíc dnes a 49 tisíc s ETS2, kotel na uhlí 32–38 tisíc dnes a 47–55 tisíc s ETS2."
-    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, starší plynový kotel s účinností 85 %, starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂.'
+    title="Nezateplený dům na uhlí by s ETS2 platil za topení o 24–29 tisíc ročně víc, zateplený o polovinu méně"
+    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²) před zateplením a po něm, Kč (provoz, bez ceny pořízení)"
+    alt="Roční náklad na teplo pro rodinný dům, nezateplený (25 MWh tepla) a po zateplení (12,6 MWh): tepelné čerpadlo 40–63 tisíc Kč, po zateplení 20–32 tisíc, dnes i s ETS2; plynový kotel 72 tisíc dnes a 81 tisíc s ETS2, po zateplení 36 a 41 tisíc; kotel na uhlí 54–63 tisíc dnes a 78–92 tisíc s ETS2, po zateplení 27–32 a 39–46 tisíc."
+    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, starší plynový kotel s účinností 85 %, starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením a po něm podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>.'
 %}
 
 **Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti, které na čerpadlo nebo zateplení mají, by dostaly další důvod přejít. Ty, kterým na výměnu chybějí peníze, jak jsme popsali [výše](#kdo-si-dnes-nemůže-dovolit-levnější-topení), by jen platily víc.

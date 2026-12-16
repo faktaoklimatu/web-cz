@@ -32,7 +32,8 @@ perex: |
 - **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu, takže příští zdražení paliv domácnost tolik nezasáhne. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj. **Peníze pak zůstanou doma**, místo aby odcházely za dovážený plyn.
 - **Státní pomoc se zateplením a novým topením patří těm, kdo na ně nemají.** Čím menší příjem, tím menší schopnost investovat. Kdo na to má, zvládne přechod sám. Chudší domácnosti zůstanou bez státní pomoci u uhlí a plynu, a když paliva zdraží, budou muset volit mezi teplem doma a jinými nezbytnými výdaji. Peníze na to by byly: povolenky ETS2 by Česku do roku 2032 přinesly zhruba **155 miliard korun**, které by mohly jít na úspory energie a pomoc domácnostem.
 - **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok, proto by na přechod pomohla dočasná platba pro zranitelné.** Zmírnila by zdražení, které by s ETS2 přišlo hned od roku 2028. Měsíčně 290–570 Kč podle toho, čím domácnost topí. Celou by dostal třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně. Od roku 2030 by postupně klesala a po roce 2032 skončila. Zranitelné domácnosti by tak měly čas požádat o pomoc s renovací nebo najít vlastní řešení.
-- **Peníze z povolenek je potřeba použít cíleně, jinak se rozmělní.** Platí to pro investice do zateplení a topení i pro dočasnou platbu. Když dostanou všichni stejně, dostane každý málo a nejohroženějším domácnostem to nestačí. Cílená platba by za roky 2028–2032 stála **8–11 miliard korun, 5–7 % příjmů z povolenek a DPH**. Typické zranitelné domácnosti by pokryla asi 63 % zdražení topení.
+- **Peníze z povolenek je potřeba použít cíleně, jinak se rozmělní.** Platí to pro investice do zateplení a topení i pro dočasnou platbu. Když dostanou všichni stejně, dostane každý málo a nejohroženějším domácnostem to nestačí.
+- **Cílená platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH.** Typické zranitelné domácnosti by pokryla asi 63 % zdražení topení.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
@@ -68,10 +69,10 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 {% include includes-local/chart-panel.html
     id="graf-cena-tepla"
     class="narrow-figure"
-    title="Topit tepelným čerpadlem vyjde levněji než plynem, s ETS2 i levněji než uhlím"
-    caption="Roční náklad na vytápění rodinného domu, který spotřebuje 15 MWh tepla ročně, Kč (provoz, bez ceny pořízení)"
-    alt="Roční náklad na teplo pro rodinný dům: tepelné čerpadlo 24–38 tisíc Kč dnes i s ETS2, plynový kotel 43 tisíc dnes a 49 tisíc s ETS2, kotel na uhlí 32–38 tisíc dnes a 47–55 tisíc s ETS2."
-    source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">textu o tom, kdo pomoc potřebuje</a>.'
+    title="Nezateplený dům na uhlí by s ETS2 platil za topení o 24–29 tisíc ročně víc, zateplený o polovinu méně"
+    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²) před zateplením a po něm, Kč (provoz, bez ceny pořízení)"
+    alt="Roční náklad na teplo pro rodinný dům, nezateplený (25 MWh tepla) a po zateplení (12,6 MWh): tepelné čerpadlo 40–63 tisíc Kč, po zateplení 20–32 tisíc, dnes i s ETS2; plynový kotel 72 tisíc dnes a 81 tisíc s ETS2, po zateplení 36 a 41 tisíc; kotel na uhlí 54–63 tisíc dnes a 78–92 tisíc s ETS2, po zateplení 27–32 a 39–46 tisíc."
+    source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením a po něm podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">textu o tom, kdo pomoc potřebuje</a>.'
 %}
 
 ## Komu by měla jít státní pomoc?
