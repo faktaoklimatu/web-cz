@@ -79,7 +79,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 {% include includes-local/chart-panel.html
     id="graf-tok"
     title="Po Sociálním klimatickém plánu a přímých platbách by státu zůstalo 103 mld. Kč"
-    caption="Česko, mld. Kč: kdo by zaplatil povolenky v cenách paliv a DPH z nich, kam by peníze šly (souhrn za roky 2028–2032; u Sociálního klimatického fondu celá alokace pro Česko) a na co by se použily podle našeho návrhu. Po odečtení plánu a přímých plateb by státu zůstalo asi 103 miliard korun za pět let, z toho 95 z povolenek a 8 z DPH (šedá část sloupce). Výnos z povolenek by formálně musel použít na klima a sociální opatření, smí do nich ale započítat i dnešní výdaje, a mohl by tak zčásti snižovat deficit."
+    caption="Celkem za roky 2028–2032: kdo by zaplatil povolenky a DPH z nich, kam by peníze šly a na co podle našeho návrhu. U Sociálního klimatického fondu celá alokace, šedě je DPH."
     alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
     source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
 %}
@@ -107,13 +107,13 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Proč k tomu dočasná platba?
 
-**Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 500 Kč pro rodinný dům s kotlem na uhlí nebo dřevo, 470 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 290 Kč pro byt na teple z menší výtopny, z uhelné výtopny 570 Kč.
+**Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 500 Kč pro rodinný dům s kotlem na tuhá paliva, 470 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 290 Kč pro byt na teple z menší výtopny, z uhelné výtopny 570 Kč.
 
 **Nárok by měla spodní polovina domácností podle příjmu.** Celou částku by dostalo nejchudších 30 %, třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně nebo pár do 50 tisíc, s vyšším příjmem by plynule klesala: rodinný dům s kotlem na hranici nejchudších 40 % by dostal asi polovinu, zhruba 250 Kč, a u střední domácnosti by platba skončila. **Nikde tak nevznikne ostrá hranice, za kterou by se nevyplatilo vydělat víc.**
 
 | Měsíčně | 2028 | 2029 | 2030 | 2031 | 2032 |
 |---|---|---|---|---|---|
-| Rodinný dům s kotlem na uhlí nebo dřevo | 500 Kč | 500 Kč | 380 Kč | 250 Kč | 130 Kč |
+| Rodinný dům s kotlem na tuhá paliva | 500 Kč | 500 Kč | 380 Kč | 250 Kč | 130 Kč |
 | Rodinný dům na plyn | 470 Kč | 470 Kč | 350 Kč | 240 Kč | 120 Kč |
 | Byt s plynovým kotlem | 360 Kč | 360 Kč | 270 Kč | 180 Kč | 90 Kč |
 | Byt na teple z menší výtopny | 290 Kč | 290 Kč | 220 Kč | 150 Kč | 70 Kč |
