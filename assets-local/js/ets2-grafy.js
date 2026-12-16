@@ -590,7 +590,7 @@
         return y - 6;
     }; };
     // legenda nese vymezení zranitelných (30 % s nejnižšími příjmy a zdražení topení aspoň 1 % příjmu)
-    var kresliSkupiny = kresliCtverecky({ zLabel: 'Zranitelné: 30 % s nejnižšími příjmy, ETS2 by jim vzalo aspoň 1 % příjmu' });
+    var kresliSkupiny = kresliCtverecky({ zLabel: 'Zranitelné: 30 % s nejnižšími příjmy, ETS2 by jim zdražilo topení aspoň o 1 % příjmu' });
     var skupiny = mount('skupiny', kresliSkupiny);
     // díl I: zranitelné domácnosti podle toho, zda mají důchodce nebo pracujícího, a kolik z nich nemá rezervu
     // díl I: zranitelné domácnosti podle pracovní aktivity, každá skupina v jednom řádku čtverečků, červeně bez rezervy
