@@ -29,20 +29,25 @@ perex: |
 
 {% include tldr.html title="Hlavní zjištění" content="
 - **Konec uhlí a drahý plyn ohrožují především chudé domácnosti, které žijí v rodinných domech ve špatném stavu.** Ze zhruba 190 tisíc zranitelných domácností (asi 380 tisíc lidí) jich asi 120 tisíc topí v rodinném domě uhlím nebo plynem a ETS2 by jim citelně zdražilo topení. Ve víc než polovině z těch 190 tisíc žije důchodce a skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.
-- **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu, takže příští zdražení paliv domácnost tolik nezasáhne. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj.
-- **Zateplení a nové topení drží peníze doma.** Za plyn a ropu platíme každý rok do zahraničí, investice do domu se zaplatí jednou a izolace i tepelná čerpadla vyrábí řada českých firem.
-- **Státní pomoc se zateplením a novým topením patří těm, kdo na ně nemají.** Čím menší příjem, tím menší schopnost investovat. Kdo na to má, zvládne přechod sám. Chudší domácnosti zůstanou bez státní pomoci u uhlí a plynu, a když paliva zdraží, budou muset volit mezi teplem doma a jinými nezbytnými výdaji. Peníze na to by byly: povolenky ETS2 by Česku do roku 2032 přinesly zhruba **155 miliard korun**, které by se musely vrátit hlavně do úspor energie a pomoci domácnostem.
-- **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok, proto by na přechod pomohla dočasná platba pro zranitelné.** Zmírnila by zdražení, které by s ETS2 přišlo hned od roku 2028. Měsíčně 310–610 Kč podle toho, čím domácnost topí. Celou by dostal třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně. Od roku 2030 by postupně klesala a po roce 2032 skončila. Zranitelné domácnosti by tak měly čas požádat o pomoc s renovací nebo najít vlastní řešení.
-- **Peníze z povolenek je potřeba použít cíleně, jinak se rozmělní.** Platí to pro investice do zateplení a topení i pro dočasnou platbu. Když dostanou všichni stejně, dostane každý málo a nejohroženějším domácnostem to nestačí. Cílená platba by za roky 2028–2032 stála asi 11 miliard korun a typické zranitelné domácnosti by pokryla asi 63 % zdražení topení.
+- **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu, takže příští zdražení paliv domácnost tolik nezasáhne. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj. **Peníze pak zůstanou doma**, místo aby odcházely za dovážený plyn.
+- **Státní pomoc se zateplením a novým topením patří těm, kdo na ně nemají.** Čím menší příjem, tím menší schopnost investovat. Kdo na to má, zvládne přechod sám. Chudší domácnosti zůstanou bez státní pomoci u uhlí a plynu, a když paliva zdraží, budou muset volit mezi teplem doma a jinými nezbytnými výdaji. Peníze na to by byly: povolenky ETS2 by Česku do roku 2032 přinesly zhruba **155 miliard korun**, které by mohly jít na úspory energie a pomoc domácnostem.
+- **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok, proto by na přechod pomohla dočasná platba pro zranitelné.** Zmírnila by zdražení, které by s ETS2 přišlo hned od roku 2028. Měsíčně 290–570 Kč podle toho, čím domácnost topí. Celou by dostal třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně. Od roku 2030 by postupně klesala a po roce 2032 skončila. Zranitelné domácnosti by tak měly čas požádat o pomoc s renovací nebo najít vlastní řešení.
+- **Peníze z povolenek je potřeba použít cíleně, jinak se rozmělní.** Platí to pro investice do zateplení a topení i pro dočasnou platbu. Když dostanou všichni stejně, dostane každý málo a nejohroženějším domácnostem to nestačí. Cílená platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a DPH. Typické zranitelné domácnosti by pokryla asi 63 % zdražení topení.
 " %}
 
 {% include includes-local/ets2-blog/partner-idea.html %}
 
 ## Koho ohrožuje konec uhlí a drahý plyn?
 
-**Asi 190 tisícům domácností by ETS2 citelně zdražilo topení a na změnu nemají.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí)[^vytopny] a kterým by ETS2 zdražilo topení aspoň o 1 % příjmu. Ve víc než polovině z celých 190 tisíc žije důchodce. Celkem v nich žije asi 380 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 190 tisíc si nemůže dovolit ani neočekávaný výdaj 16 800 Kč.[^silc]
+**Asi 190 tisícům domácností by ETS2 citelně zdražilo topení a na změnu nemají.** Jsou to domácnosti s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí)[^vytopny] a kterým by ETS2 zdražilo topení aspoň o 1 % příjmu. Topení by jim zdražilo v průměru asi o 590 Kč měsíčně. Ve víc než polovině z celých 190 tisíc žije důchodce. Celkem v nich žije asi 380 tisíc lidí. Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku nebo Frýdlantsku. Skoro polovina z celých 190 tisíc si nemůže dovolit ani neočekávaný výdaj 16 800 Kč.[^silc]
 
-**Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají, a každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je zasáhne naplno. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.[^plyn] Uhlí na vytápění domácností ubývá: těžba v posledním hnědouhelném dole Bílina má skončit nejpozději v roce 2033.[^konec-uhli]
+**Past je v tom, že na levnější topení nemají.** Zateplení nebo tepelné čerpadlo stojí stovky tisíc korun. Bohatší si novou technologii zvládnou pořídit sami. Chudší zůstanou u toho, co mají, a každý cenový šok, jako v letech 2022–2023 nebo v roce 2026, je zasáhne naplno. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem.[^plyn]
+
+**Zranitelných rodinných domů na uhlí je asi 63 tisíc a ETS2 by jim zdražilo topení v průměru asi o 960 Kč měsíčně, víc než komukoli jinému.** Zranitelná je tam zhruba každá třetí domácnost.
+
+**U uhlí to navíc spěchá.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Uhlím dnes topí asi 200 tisíc rodinných domů. Zda a za kolik pak pro ně bude tříděné uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
+
+**Nejhůř jsou na tom domácnosti se zakázaným kotlem.** Mezi zranitelnými je odhadem 8–12 tisíc domácností, které topí kotlem 1. nebo 2. emisní třídy, zakázaným od září 2024. Bez pomoci by jim zůstala jen volba mezi pokutou a zimou.
 
 Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
@@ -57,7 +62,7 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
 
 ## Jak z pasti ven?
 
-**Trvale pomůže hlavně snížit spotřebu.** Základem je zateplení: zateplený dům spotřebuje méně, ať topí čímkoli, a příští fosilní krize ho tolik nezasáhne. Pomůže i výměna starého kotle za úspornější. Kdo navíc vymění kotel za tepelné čerpadlo nebo kotel na dřevo či pelety, toho by ETS2 u topení vůbec nezasáhlo. Teplo z tepelného čerpadla je už dnes levnější než z plynu a s povolenkou by bylo levnější i než z uhlí.
+**Trvale pomůže hlavně snížit spotřebu.** Základem je zateplení: zateplený dům spotřebuje méně, ať topí čímkoli, a příští fosilní krize ho tolik nezasáhne. Kdo vymění kotel za tepelné čerpadlo nebo kotel na dřevo či pelety, toho by ETS2 u topení vůbec nezasáhlo. Teplo z tepelného čerpadla je už dnes levnější než z plynu a s povolenkou by bylo levnější i než z uhlí. **Peníze pak zůstanou doma**: skoro všechen plyn i ropu Česko dováží, kdežto izolace i tepelná čerpadla vyrábí řada českých firem.
 
 <script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -68,6 +73,16 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
     alt="Roční náklad na teplo pro rodinný dům: tepelné čerpadlo 24–38 tisíc Kč dnes i s ETS2, plynový kotel 43 tisíc dnes a 49 tisíc s ETS2, kotel na uhlí 32–38 tisíc dnes a 47–55 tisíc s ETS2."
     source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">textu o tom, kdo pomoc potřebuje</a>.'
 %}
+
+## Komu by měla jít státní pomoc?
+
+**Na zateplení a výměnu zdrojů má stát Sociální klimatický plán, asi 50 miliard korun.**[^skf] Návrh ale zatím cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje, přestože by je ETS2 podle Centra pro dopravu a energetiku (CDE) zasáhlo nejvíc.[^cde]
+
+**Peníze z plánu by měly jít nejdřív na zakázané kotle a domy na uhlí.** Výměna kotle je i nejsnáz ověřitelná podpora: starý kotel se odveze, takže je jasné, že peníze šly tam, kam měly. Domům na plyn může jako první krok stačit zateplení, třeba jen půdy nebo oken.
+
+**Nejchudším ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Čím menší příjem, tím vyšší by měla být podpora, u nejchudších až plná, bez předfinancování a s poradcem, jako už dnes u Nové zelené úsporám Light. Jak to dělají jinde, popisujeme v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika#jak-to-dělají-jinde).
+
+**Peníze by stačily, potrvá to ale roky.** Výměna zdroje ve všech 63 tisících domech na uhlí by do roku 2032 stála 3,8–5,0 miliardy korun ročně, síť poradců asi čtvrt miliardy. Najít poradce, připravit programy a vyměnit kotle ve statisících domů ale nejde za jednu sezonu: kotlíkové dotace vyměnily od roku 2015 asi 115 tisíc kotlů, zhruba 12 tisíc ročně.[^kotliky]
 
 ## Kde na to vzít?
 
@@ -84,30 +99,17 @@ Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebír
     source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
 %}
 
-## Proč s tím neotálet?
-
-**Všechno to potrvá roky.** Najít poradce, připravit programy a zateplit nebo vyměnit kotle ve statisících domů nejde za jednu sezonu. Čím dřív se začne, tím víc času zbude na to, vše nastavit v klidu a dobře.
-
-**Čím dřív domácnosti přejdou, tím dřív přestanou posílat peníze za plyn a ropu do zahraničí.** Skoro všechen zemní plyn i ropu Česko dováží. Domácnost, která zateplí a přejde na tepelné čerpadlo nebo kotel na dřevo či pelety, platí místo toho za technologie, které se často vyrábějí v Česku. Čekání přechod nezlevní: domácnosti jen déle zůstanou u paliv, jejichž cenu určují světové trhy.
-
-## Komu by peníze měly jít?
-
-**Peníze z plánu by měly jít nejdřív tam, kde by ETS2 zdražilo nejvíc a kde na úspory domácnost sama nemá.** Návrh Sociálního klimatického plánu zatím cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje. Podle Centra pro dopravu a energetiku (CDE) by přitom ETS2 nejvíc zasáhlo chudé domácnosti a ty, které topí uhlím.[^cde]
-
-**Úplně první na řadě by měly být domácnosti se zakázaným kotlem.** Mezi zranitelnými je odhadem 8–12 tisíc domácností, které topí kotlem 1. nebo 2. emisní třídy, zakázaným od září 2024. Dočasnou platbu by nedostaly a bez pomoci by jim zůstala jen volba mezi pokutou a zimou.
-
-**Hned po nich jsou na řadě rodinné domy na uhlí.** Zranitelných je asi 63 tisíc a ETS2 by jim zdražilo topení v průměru asi o 960 Kč měsíčně, víc než komukoli jinému. Pomůže jim hlavně výměna kotle za čistší zdroj. Je to i nejsnáz ověřitelná podpora: starý kotel se při výměně odveze, takže je jasné, že peníze šly tam, kam měly. **Domům na plyn může jako první krok stačit zateplení, třeba jen půdy nebo oken.** Spotřebu plynu sníží hned a později umožní menší a levnější tepelné čerpadlo.
-
-**U uhlí to spěchá i z dalšího důvodu.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Uhlím dnes topí asi 200 tisíc rodinných domů. Zda a za kolik pak pro ně bude tříděné uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
-
-**Těmto domácnostem ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Čím menší příjem, tím menší doplatek: někomu postačí dotace 60 nebo 80 %, nejchudším by stát zaplatil všechno. Spoluúčast lze navíc rozložit: ve Francii si majitelé mohou na renovaci půjčit a půjčku splatí až při prodeji domu nebo z dědictví.[^par] Vždy ale platí, že domácnost nemusí nic předfinancovat a celou změnou ji provede poradce, například z místní akční skupiny nebo energetické poradny, jako už dnes u Nové zelené úsporám Light. Ve Slovinsku navíc stát stanovuje maximální ceny, aby se zakázky nenafukovaly.[^at-si] Posílit poradenství a kapacity obcí doporučuje i CDE.
-
-**Peníze by stačily.** Výměna zdroje ve všech 63 tisících domech na uhlí by do roku 2032 stála 3,8–5,0 miliardy korun ročně, síť poradců asi čtvrt miliardy. Plán sám má asi 7 miliard ročně, s výnosem povolenek, který jde do státního rozpočtu, by peníze stačily i na zateplení, přednostně zranitelných domů na plyn. Podmínkou je, aby peníze dostali nejdřív ti, kdo by sami neinvestovali. Kdo na to má, zvládne přechod sám.
-
-
-## Proč k tomu dočasná platba?
+## Co v plánu chybí?
 
 **Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 500 Kč pro rodinný dům s kotlem na tuhá paliva, 470 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 290 Kč pro byt na teple z menší výtopny, z uhelné výtopny 570 Kč.
+
+Návrh plánu přitom s dočasnou přímou podporou vůbec nepočítá.
+
+„…chybí kompenzace pro toto kritické přechodné období.“
+{: .citace}
+
+veřejný ochránce práv[^ochrance]
+{: .citace-autor}
 
 **Nárok by měla spodní polovina domácností podle příjmu.** Celou částku by dostalo nejchudších 30 %, třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně nebo pár do 50 tisíc, s vyšším příjmem by plynule klesala: rodinný dům s kotlem na hranici nejchudších 40 % by dostal asi polovinu, zhruba 250 Kč, a u střední domácnosti by platba skončila. **Nikde tak nevznikne ostrá hranice, za kterou by se nevyplatilo vydělat víc.**
 
@@ -128,14 +130,6 @@ Důchodcům by část zdražení od roku 2029 vrátila valorizace důchodu, v pr
 
 **Kdo topí zakázaným kotlem, platbu by nedostal.** Kotle 1. a 2. emisní třídy jsou zakázané od září 2024 a stále jich topí asi 100–150 tisíc.[^zakaz-kotlu] Chudým domácnostem s takovým kotlem by měl stát přednostně vyměnit kotel, ne platit za jeho provoz.
 
-Návrh plánu přitom s dočasnou přímou podporou vůbec nepočítá.
-
-„…chybí kompenzace pro toto kritické přechodné období.“
-{: .citace}
-
-veřejný ochránce práv[^ochrance]
-{: .citace-autor}
-
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
 - **Vešla by se do výnosu povolenek.** Za roky 2028–2032 by stála asi 11 miliard korun, zlomek výnosu povolenek. Typické zranitelné domácnosti by v prvních letech pokryla asi čtyři pětiny zdražení topení, za celé období asi 63 %.[^typ]
@@ -155,15 +149,6 @@ Jak platbu nastavit, doručit a zaplatit a jak si stojí proti plošné kompenza
 
 **Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba asi 11. Typické zranitelné domácnosti by za tu dobu pokryl jen 41 % zdražení topení, cílená platba 63 %. U domácností důchodců je rozdíl ještě větší: 49 % proti 73 %, protože plošný návrh jim první rok nedá nic. Důchodci by dostali pomoc až v roce 2029 s valorizací, cílená platba by jim pomohla už od roku 2028.
 
-<script type="application/json" id="graf-kompenzace-data">{{ site.data.ets2.kompenzace | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-kompenzace"
-    title="Cílená platba by za menší peníze pomohla víc zranitelným domácnostem"
-    caption="Pravidla přímé platby v základním scénáři: kolik by stála a kolik procent zdražení topení by pokryla typické zranitelné domácnosti, v letech plné výše"
-    alt="Pravidla přímé platby: náklad proti tomu, kolik procent zdražení topení by pokryla typické zranitelné domácnosti"
-    source='výpočet IDEA při CERGE-EI z <a href="https://ec.europa.eu/eurostat/web/microdata/european-union-statistics-on-income-and-living-conditions">EU-SILC 2025</a>; návrh PAQ a CVF podle <a href="https://www.paqresearch.cz/content/files/2026/03/PAQ-CVF_ETS2.pdf">PAQ Research a CVF (2026)</a>.'
-%}
-
 ## Zvládneme to
 
 Peníze by byly. Kontroly kotlů ukazují, kdo topí v kotli na tuhá paliva. Síť poradců, kteří chudším domácnostem pomáhají s dotací, už v Česku funguje z Nové zelené úsporám Light. A ze zahraničí víme, jak pomoc doručit. Vláda by k tomu potřebovala tři rozhodnutí:
@@ -174,11 +159,11 @@ Peníze by byly. Kontroly kotlů ukazují, kdo topí v kotli na tuhá paliva. S�
 
 ## Poznámky a zdroje
 
-[^tuha]: Výpočet IDEA při CERGE-EI z EU-SILC 2025. Třetina domácností s kotlem na tuhá paliva pálí uhlí i biomasu. Ve spodních 30 % podle příjmu je 35 % domácností v rodinných domech na dřevo, 34 % na uhlí, 25 % na plyn a 18 % s tepelným čerpadlem. Průměrné zdražení u zranitelných domů na uhlí by bylo asi 960 Kč měsíčně. Plná platba by ho v roce 2028 vyrovnala z 51 %; za všechny zranitelné domy na uhlí, včetně těch se sníženou platbou nebo zakázaným kotlem, z 41 %.
+[^kotliky]: Ministerstvo životního prostředí, stav k květnu 2024 ([ČT24](https://ct24.ceskatelevize.cz/clanek/domaci/prehledne-jak-poznat-zda-se-vas-tyka-vymena-stareho-kotle-a-jak-vybrat-nahradu-349402)).
+[^tuha]: Výpočet IDEA při CERGE-EI z EU-SILC 2025. Třetina domácností s kotlem na tuhá paliva pálí uhlí i biomasu. Statistika MPO sleduje jen prodeje kotlů podle typu, ne palivo ani kotle v provozu ([MPO, Kotle na tuhá paliva 2025](https://mpo.gov.cz/assets/cz/energetika/statistika/tuha-paliva/2026/4/Kotle-na-tuha-paliva_publikace_2025.pdf)). Ve spodních 30 % podle příjmu je 35 % domácností v rodinných domech na dřevo, 34 % na uhlí, 25 % na plyn a 18 % s tepelným čerpadlem. Průměrné zdražení u zranitelných domů na uhlí by bylo asi 960 Kč měsíčně. Plná platba by ho v roce 2028 vyrovnala z 51 %; za všechny zranitelné domy na uhlí, včetně těch se sníženou platbou nebo zakázaným kotlem, z 41 %.
 
 [^zakaz-kotlu]: Zákon č. 201/2012 Sb., o ochraně ovzduší. Odhady počtu: asi 150 tisíc těsně před zákazem ([MŽP, květen 2024](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), v roce 2026 podle výrobců a asociací 100–150 tisíc ([oEnergetice](https://oenergetice.cz/teplarenstvi/k-vymene-stale-zbyva-az-150-tisic-kotlu-firmy-cekaji-napor-po-lete)).
 
-[^konec-uhli]: Uhlí pro domácnosti ubývá nezávisle na ETS2: od 1. září 2024 platí zákaz provozu kotlů na tuhá paliva 1. a 2. emisní třídy ([MŽP](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), ostatní hnědouhelné doly mají skončit kolem roku 2030 a Bílina jako poslední nejpozději v roce 2033 ([Ekonomický deník](https://ekonomickydenik.cz/konec-uhli-v-cesku-vetsina-dolu-zavre-do-peti-let/), [oEnergetice](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad)).
 [^silc]: Výpočet IDEA při CERGE-EI z [ČSÚ EU-SILC 2025](https://csu.gov.cz/zivotni-podminky); zranitelné domácnosti jsou ve spodních třech desetinách podle příjmu, 95% interval spolehlivosti 170–210 tisíc; postup a intervaly spolehlivosti v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti#metodika).
 [^vynos]: Český podíl na vydražených povolenkách ETS2 při ceně 61 € za tunu CO₂ a kurzu 24,2 Kč za euro, bez DPH; výpočet v [textu o tom, jak pomoc zaplatit](/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít).
 [^plyn]: Roční spotřeba plynu v rodinném domě 1 554 m³ a v bytě s vlastním plynovým kotlem 916 m³, veškerá spotřeba plynu v domácnosti (ČSÚ, šetření ENERGO 2021, tabulka 2-10).
@@ -187,8 +172,6 @@ Peníze by byly. Kontroly kotlů ukazují, kdo topí v kotli na tuhá paliva. S�
 [^decily]: Výpočet IDEA při CERGE-EI z [ČSÚ EU-SILC 2025](https://csu.gov.cz/zivotni-podminky), základní scénář (61 € za tunu CO₂, rok 2028): průměrné zdražení vytápění a pohonných hmot na domácnost v nejchudší a nejbohatší desetině podle příjmu a podíl domácností v horních pěti desetinách na celkovém zdražení placeném domácnostmi (54 %).
 [^ochrance]: Veřejný ochránce práv, [připomínky k první verzi Sociálního klimatického plánu](https://www.ochrance.cz/uploads-import/ESO/57597-2025_soci%C3%A1ln%C3%AD_klimatick%C3%BD_pl%C3%A1n.pdf).
 [^cde]: Centrum pro dopravu a energetiku, [Sociální klimatický plán. Co obsahuje a co v něm chybí?](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) (duben 2026).
-[^par]: Prêt avance rénovation, [Ministère de l'Économie](https://www.economie.gouv.fr/particuliers/pret-avance-renovation-energetique-financement-travaux) (2026); bez úroků prvních deset let, nejvýš 50 000 €.
 [^bilina]: [Těžba hnědého uhlí v dole Bílina skončí v roce 2033, potvrdil Český báňský úřad](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad), oEnergetice.cz (2025).
 [^typ]: Typická domácnost je medián: polovina zranitelných domácností by dostala víc, polovina méně. Počítají se i ty, které by nedostaly nic. Výpočet IDEA při CERGE-EI z EU-SILC 2025, průměr let 2028–2032.
 [^prijem]: Spodní tři desetiny domácností podle ekvivalizovaného příjmu, tedy příjmu přepočteného na spotřební jednotky. První dospělý má váhu 1, další členové od 14 let 0,5 a děti 0,3 (stupnice OECD, kterou používá ČSÚ). Hranice je 30. percentil.
-[^at-si]: [Sauber Heizen für Alle](https://www.umweltfoerderung.at/fileadmin/user_upload/umweltfoerderung/private/sauber_heizen_fuer_alle/SHFA2026_Infoblatt.pdf) (Rakousko), [ZERO 500](https://zero500.ekosklad.si/uploads/5b300c08-5c34-4700-a3cf-018ce424ed34/Javni-poziv-ZERO-500.pdf) (Slovinsko).

@@ -528,8 +528,10 @@
     var kresliCtverecky = function (o) { o = Object.assign({ JED: 10, zLabel: 'Zranitelné domácnosti', oLabel: 'Ostatní domácnosti', zSlovo: 'zranitelných', poradi: false }, o || {}); return function (svg, w, data) {
         var JED = o.JED, SL = 22, PAD = 8, LW = 220, pruhy = !o.radek && skupPohled.key === 'pruhy', VYS = 4;
         // pořadí podle podílu zranitelných, skupina bez posuzování (NA) na konec
+        // o.podleAbs: podle počtu zranitelných (tis.), ne podle podílu
+        var KLIC = o.podleAbs ? 'zranitelne_tis' : 'podil_zranitelnych_pct';
         if (!o.poradi) data = data.slice().sort(function (a, b) {
-            return (isNA(b.podil_zranitelnych_pct) ? -1 : +b.podil_zranitelnych_pct) - (isNA(a.podil_zranitelnych_pct) ? -1 : +a.podil_zranitelnych_pct);
+            return (isNA(b[KLIC]) ? -1 : +b[KLIC]) - (isNA(a[KLIC]) ? -1 : +a[KLIC]);
         });
         // v pruzích jsou skupiny, kterým ETS2 topení skoro nezdraží, sloučené do jedné na konci (bez pravidla 4 čtverečků)
         var SLOUCIT = ['ostatní: byt elektřina', 'ostatní: RD elektřina', 'ostatní: RD dřevo a biomasa', 'ostatní: RD tepelné čerpadlo', 'byt teplo (zdroj v ETS1)',
@@ -590,7 +592,7 @@
         return y - 6;
     }; };
     // legenda nese vymezení zranitelných (30 % s nejnižšími příjmy a zdražení topení aspoň 1 % příjmu)
-    var kresliSkupiny = kresliCtverecky({ zLabel: 'Zranitelné: 30 % s nejnižšími příjmy, ETS2 by jim zdražilo topení aspoň o 1 % příjmu' });
+    var kresliSkupiny = kresliCtverecky({ podleAbs: true, zLabel: 'Zranitelné: 30 % s nejnižšími příjmy, ETS2 by jim zdražilo topení aspoň o 1 % příjmu' });
     var skupiny = mount('skupiny', kresliSkupiny);
     // díl I: zranitelné domácnosti podle toho, zda mají důchodce nebo pracujícího, a kolik z nich nemá rezervu
     // díl I: zranitelné domácnosti podle pracovní aktivity, každá skupina v jednom řádku čtverečků, červeně bez rezervy
