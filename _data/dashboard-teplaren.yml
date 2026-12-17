@@ -1,4 +1,4 @@
-timestamp: '2026-12-08'
+timestamp: '2026-12-17'
 highlights:
 - status: problematic
   number: 4
@@ -163,7 +163,7 @@ items:
   status_text: Odchod od uhlí do roku 2030
   notes: 'V současné době stále hlavně uhelná elektrárna Třebovice chystá přechod na zemní plyn. Nyní je v procesu přívod vysokotlakého plynového potrubí do hlavního areálu.
 
-    Soustava také získala provozní podporu na plynové kogenerační zdroje o celkovém výkonu 179 MWe. Kromě zemního plynu se zvažují i další zdroje, ale zatím pro to nejsou konkrétní plány. Menší Teplárna Přívoz přešla na zemní plyn v roce 2022. Současně také odebírá koksárenský plyn z nedaleké koksovny Svoboda (společnosti OKK Koksovny).'
+    Soustava také získala provozní podporu na plynové kogenerační zdroje o celkovém výkonu 179 MWe. V prosinci 2026 začala v Třebovicích stavba plynového parního kotle K11 (83,4 MWt, 700 mil. Kč, do provozu v prosinci 2027). Uhlí má do konce roku 2030 nahradit ze 70 % zemní plyn a ze 30 % odpadní teplo, mj. dvě velká tepelná čerpadla na čistírně odpadních vod v Ostravě (až 40 MWt do konce roku 2029). Menší Teplárna Přívoz přešla na zemní plyn v roce 2022. Současně také odebírá koksárenský plyn z nedaleké koksovny Svoboda (společnosti OKK Koksovny).'
   owner: Veolia
   owner_web: https://www.vecr.cz/media/aktuality/jedna-z-dominant-ostravy-meni-svou-podobu-elektrarna-trebovice-boura-chladici-vez/
   num_households: 96225
@@ -182,6 +182,7 @@ items:
   fuels_main_future:
   - natgas
   fuels_secondary_future:
+  - wasteheat
   - cokegas
   fuels_secondary_today:
   - natgas
@@ -1149,7 +1150,7 @@ items:
   lat: 49.23
   status: problematic
   status_text: Nejasný odchod od uhlí
-  notes: Teplárna provozuje dva uhelné kotle, ve kterých se v rostoucím objemu spoluspaluje biomasa (do 20 % paliva) a také kotle na zemní plyn. V roce 2021 získala dotaci z programu HEAT na výstavbu nového plynového kotle, který by nahradil jeden z uhelných kotlů, tuto stavbu ovšem zatím nezrealizovala. Na plynové zdroje získala v roce 2026 také provozní podporu, měly by být hotové do roku 2030. Kromě toho teplárna zvažuje spalování TAP. O datu úplného odchodu od uhlí nejsou věrohodné veřejné informace. V říjnu 2026 oznámila skupina Sev.en prodej teplárny firmě Marius Pedersen, transakci musí ještě schválit ÚOHS.
+  notes: Teplárna provozuje dva uhelné kotle, ve kterých se v rostoucím objemu spoluspaluje biomasa (do 20 % paliva) a také kotle na zemní plyn. V roce 2021 získala dotaci z programu HEAT na výstavbu nového plynového kotle, který by nahradil jeden z uhelných kotlů, tuto stavbu ovšem zatím nezrealizovala. Na plynové zdroje získala v roce 2026 také provozní podporu, měly by být hotové do roku 2030. Kromě toho teplárna zvažuje spalování TAP. O datu úplného odchodu od uhlí nejsou věrohodné veřejné informace. V říjnu 2026 oznámila skupina Sev.en prodej teplárny firmě Marius Pedersen, ÚOHS transakci schválil v listopadu 2026 a převzetí se očekává kolem přelomu roku.
   owner: Sev.en
   owner_web: https://www.7.cz/cz/skupina/teplarna-zlin.html
   num_households: 18473
@@ -1268,7 +1269,7 @@ items:
   lat: 50.26
   status: problematic
   status_text: Připravují se plány odchodu od uhlí
-  notes: Společnost postupně připravuje transformační plány a diskutuje je s dotčenými obcemi. V roce 2026 získala dotaci z ModFondu na výstavbu biomasového zdroje. Dále pro zásobování teplem plánuje využít záložní plynovou kotelnu a elektrokotel a také modernizovat rozvody tepla. Stále ovšem tyto plány nejsou prezentovány jako finální a o přesném směřování této soustavy tak rozhodnou další měsíce.
+  notes: Společnost postupně připravuje transformační plány a diskutuje je s dotčenými obcemi. V roce 2026 získala dotaci z ModFondu (250 mil. Kč) na výstavbu biomasového zdroje o výkonu cca 20 MWt, který má od první poloviny roku 2029 zásobovat hlavně Karlovy Vary a okolní obce. Dále pro zásobování teplem plánuje využít záložní plynovou kotelnu a elektrokotel a také modernizovat rozvody tepla. Stále ovšem tyto plány nejsou prezentovány jako finální a o přesném směřování této soustavy tak rozhodnou další měsíce.
   owner: SUAS
   owner_web: https://suas-teplarenska.cz/
   num_households: 15388
@@ -1529,7 +1530,7 @@ items:
   lat: 50.15
   status: problematic
   status_text: Připravují se plány odchodu od uhlí
-  notes: Společnost zatím pro Tisovou veřejně nepředstavila jasný plán na transformaci. Dle veřejných informací staví novou záložní plynovou kotelnu, dále pak v roce 2026 získala provozní podporu na nový kogenerační plynový zdroj o výkonu 10 MWe. Tyto plynové zdroje by mohl doplnit kotel na biomasu nebo TAP.
+  notes: Společnost zatím pro Tisovou veřejně nepředstavila jasný plán na transformaci včetně data odchodu od uhlí. Dle veřejných informací staví novou záložní plynovou kotelnu, dále pak v roce 2026 získala provozní podporu na nový kogenerační plynový zdroj o výkonu 10 MWe. V prosinci 2026 společnost uvedla, že na přelomu let 2029 a 2030 chce v Tisové zprovoznit biomasovou výtopnu pro zásobování Sokolova teplem, na kterou má přislíbenou dotaci 674 mil. Kč z ModFondu.
   owner: SUAS
   owner_web: https://www.etias.cz/
   num_households: 11712
@@ -1546,7 +1547,7 @@ items:
   - 0.492
   emissions_latest: 0.492
   fuels_main_future:
-  - unknown
+  - biomass
   fuels_secondary_future:
   - natgas
   share_households: 75
@@ -2064,7 +2065,7 @@ items:
   lat: 49.47
   status: done
   status_text: Bez uhlí
-  notes: Teplárna kromě zemníhu plynu spaluje také mazut a různé vedlejší produkty vlastní chemické výroby. Spolčnost DEZA uvádí, že má „dekarbonizační vizi“, konkrétní plán však chybí.
+  notes: Teplárna kromě zemníhu plynu spaluje také mazut a různé vedlejší produkty vlastní chemické výroby. Společnost DEZA uvádí, že má „dekarbonizační vizi“, konkrétní plán však chybí.
   owner: Agrofert
   owner_web: https://www.deza.cz/node/77670
   num_households: 5426
@@ -2169,7 +2170,7 @@ items:
     url: https://ippc.mzp.cz/ippc/ippc.nsf/%24pid/mzpr98ejgjbs
 mf_chp_shown_subsidies_total: 100555
 mf_chp_subsidies_total: 102720
-mf_subsidies_total: 216667
+mf_subsidies_total: 217399
 chp_shown_subsidies_total_accepted: 2595
 chp_subsidies_total_accepted: 2889
 num_households_ets2_total: 384724
