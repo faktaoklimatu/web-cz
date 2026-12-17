@@ -514,8 +514,15 @@ items:
     amount: 1129
     amount_original: 1129
     paid_percent: 0
-  mf_subsidies_total: 10258
-  mf_subsidies_per_household: 170608
+  - call: 1/2025
+    application_id: '7250100043'
+    name: Rekonstrukce rozvodů
+    long_name: I. Úspory energie v EOP Distribuce, a.s. v období 2026-2028
+    amount: 12
+    amount_original: 12
+    paid_percent: 0
+  mf_subsidies_total: 10270
+  mf_subsidies_per_household: 170808
   chp_subsidies:
   - power: 390
     since: '08/2029'
@@ -1530,7 +1537,7 @@ items:
   lat: 50.15
   status: problematic
   status_text: Připravují se plány odchodu od uhlí
-  notes: Společnost zatím pro Tisovou veřejně nepředstavila jasný plán na transformaci včetně data odchodu od uhlí. Dle veřejných informací staví novou záložní plynovou kotelnu, dále pak v roce 2026 získala provozní podporu na nový kogenerační plynový zdroj o výkonu 10 MWe. V prosinci 2026 společnost uvedla, že na přelomu let 2029 a 2030 chce v Tisové zprovoznit biomasovou výtopnu pro zásobování Sokolova teplem, na kterou má přislíbenou dotaci 674 mil. Kč z ModFondu.
+  notes: Společnost zatím pro Tisovou veřejně nepředstavila jasný plán na transformaci včetně data odchodu od uhlí. Dle veřejných informací staví novou záložní plynovou kotelnu, dále pak v roce 2026 získala provozní podporu na nový kogenerační plynový zdroj o výkonu 10 MWe. V prosinci 2026 společnost uvedla, že na přelomu let 2029 a 2030 chce v Tisové zprovoznit biomasovou výtopnu pro zásobování Sokolova teplem, na kterou SFŽP v říjnu 2026 rozhodl o dotaci 674 mil. Kč z ModFondu (výzva HEAT 1/2025).
   owner: SUAS
   owner_web: https://www.etias.cz/
   num_households: 11712
@@ -1552,6 +1559,16 @@ items:
   - natgas
   share_households: 75
   share_households_dhs_in_czechia: 0.007823610711
+  mf_subsidies:
+  - call: 1/2025
+    application_id: '7250100059'
+    name: Biomasa
+    long_name: Biomasový zdroj Tisová
+    amount: 674
+    amount_original: 674
+    paid_percent: 0
+  mf_subsidies_total: 674
+  mf_subsidies_per_household: 57548
   chp_subsidies:
   - power: 10
     since: '12/2030'
@@ -2168,7 +2185,7 @@ items:
   ippc_permits:
   - name: Výroba sulfátové buničiny a papíru ve Štětí a související činnosti
     url: https://ippc.mzp.cz/ippc/ippc.nsf/%24pid/mzpr98ejgjbs
-mf_chp_shown_subsidies_total: 100568
+mf_chp_shown_subsidies_total: 101254
 mf_chp_subsidies_total: 102719
 mf_subsidies_total: 217399
 chp_shown_subsidies_total_accepted: 2595
