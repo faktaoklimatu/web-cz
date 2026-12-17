@@ -66,7 +66,7 @@ items:
     long_name: EGT-přechod k nízkoemisní výrobě tepla a elektrické energie, etapa 1.
     amount: 7259
     amount_original: 7259
-    paid_percent: 0
+    paid_percent: 28
   - call: 2/2021
     application_id: '7210200004'
     name: ZEVO Mělník
@@ -78,28 +78,28 @@ items:
     application_id: '7230100004'
     name: Tepelné napaječe
     long_name: Obnova tepelných napáječů – TN Střed, TN TMA Západ a TN Severní město
-    amount: 78
+    amount: 97
     amount_original: 266
-    paid_percent: 91
+    paid_percent: 74
   - call: 1/2023
     application_id: '7230100005'
     name: Tepelné napaječe
     long_name: Obnova tepelných napáječů – TN TMA Malešice Jih a TN Michle
-    amount: 68
+    amount: 75
     amount_original: 125
-    paid_percent: 100
+    paid_percent: 99
   - call: 1/2023
     application_id: '7230100001'
     name: Potrubní trasy
     long_name: Výměny a obnovy části stávajících potrubních tras horkovodů pro rok 2023
-    amount: 33
+    amount: 36
     amount_original: 41
-    paid_percent: 57
+    paid_percent: 52
   - call: 1/2023
     application_id: '7230100003'
     name: Rozvody
     long_name: VS RABASOVA
-    amount: 24
+    amount: 19
     amount_original: 24
     paid_percent: 0
   - call: 1/2025
@@ -108,7 +108,7 @@ items:
     long_name: Nová CHÚV v Teplárně Malešice
     amount: 92
     amount_original: 92
-    paid_percent: 0
+    paid_percent: 38
   - call: 1/2025
     application_id: '7250100008'
     name: Tepelná čerpadla I. etapa
@@ -130,8 +130,8 @@ items:
     amount: 11
     amount_original: 11
     paid_percent: 0
-  mf_subsidies_total: 22738
-  mf_subsidies_per_household: 90784
+  mf_subsidies_total: 22762
+  mf_subsidies_per_household: 90879
   chp_subsidies:
   - power: 650
     since: '12/2030'
@@ -203,7 +203,7 @@ items:
     long_name: Podpora KVET SZT Ostrava - KGJ „Korýtko"
     amount: 104
     amount_original: 142
-    paid_percent: 68
+    paid_percent: 100
   - call: 1/2022
     application_id: '7220100027'
     name: Plynový zdroj
@@ -319,7 +319,7 @@ items:
     long_name: Modernizace ZEVO společnosti SAKO Brno za účelem zvýšení zpracovatelské kapacity a efektivity provozu
     amount: 2848
     amount_original: 2848
-    paid_percent: 0
+    paid_percent: 25
   - call: 1/2025
     application_id: '7250100016'
     name: 'Rekostrukce rozvodů: Špitálka'
@@ -499,7 +499,7 @@ items:
     long_name: Náhrada uhelného bloku plynovým zdrojem I.
     amount: 1567
     amount_original: 1567
-    paid_percent: 0
+    paid_percent: 31
   - call: 1/2022
     application_id: '7220100003'
     name: Paroplynový zdroj
@@ -580,7 +580,7 @@ items:
     long_name: Modernizace rozvodů SZTE – I. etapa
     amount: 20
     amount_original: 20
-    paid_percent: 0
+    paid_percent: 5
   - call: 1/2025
     application_id: '7250100034'
     name: Rozvody II. etapa
@@ -754,7 +754,7 @@ items:
     long_name: Výstavba paroplynového cyklu PPC1 v UE Komořany
     amount: 1409
     amount_original: 1409
-    paid_percent: 0
+    paid_percent: 23
   mf_subsidies_total: 5456
   mf_subsidies_per_household: 152092
   chp_subsidies:
@@ -1033,7 +1033,7 @@ items:
     application_id: '7220100029'
     name: Biomasa
     long_name: CV_BM 17,5 + 17,5 MW EPR, Prunéřov
-    amount: 723
+    amount: 713
     amount_original: 723
     paid_percent: 0
   - call: 1/2025
@@ -1050,8 +1050,8 @@ items:
     amount: 5
     amount_original: 5
     paid_percent: 0
-  mf_subsidies_total: 2656
-  mf_subsidies_per_household: 97300
+  mf_subsidies_total: 2645
+  mf_subsidies_per_household: 96897
   chp_subsidies:
   - power: 50
     since: '03/2028'
@@ -1342,14 +1342,14 @@ items:
     long_name: Plynový zdroj pro KVET v lokalitě Dětmarovice
     amount: 368
     amount_original: 412
-    paid_percent: 91
+    paid_percent: 100
   - call: 1/2022
     application_id: '7220100018'
     name: Biomasa
     long_name: DE_BM kotel 8 MWt, Dětmarovice
     amount: 111
     amount_original: 111
-    paid_percent: 66
+    paid_percent: 100
   - call: 1/2022
     application_id: '7220100031'
     name: Plynový zdroj
@@ -1409,14 +1409,14 @@ items:
     long_name: Modernizace technologie výroby tepla společnosti ŠKO-ENERGO, s.r.o.
     amount: 2180
     amount_original: 2180
-    paid_percent: 38
+    paid_percent: 53
   - call: 1/2025
     application_id: '7250100030'
     name: Rozvody závod Česana
     long_name: ŠKO-ENERGO - Výstavba rozvodů s napojením na stávající SZTE (Česana)
     amount: 9
     amount_original: 9
-    paid_percent: 0
+    paid_percent: 100
   mf_subsidies_total: 2189
   mf_subsidies_per_household: 157041
   ippc_permits:
@@ -1665,7 +1665,7 @@ items:
     long_name: EVO Planá - Energie z odpadu Táborska
     amount: 1379
     amount_original: 1379
-    paid_percent: 22
+    paid_percent: 70
   mf_subsidies_total: 2075
   mf_subsidies_per_household: 189152
   ippc_permits:
@@ -1907,7 +1907,7 @@ items:
     long_name: Instalace kogeneračního zdroje na zemní plyn v rámci SZT Písek
     amount: 90
     amount_original: 133
-    paid_percent: 90
+    paid_percent: 100
   mf_subsidies_total: 1403
   mf_subsidies_per_household: 187017
   chp_subsidies:
@@ -2162,14 +2162,14 @@ items:
     long_name: Snížení emisí CO2 při výrobě tepla
     amount: 1777
     amount_original: 3054
-    paid_percent: 0
+    paid_percent: 4
   mf_subsidies_total: 1777
   mf_subsidies_per_household: 586275
   ippc_permits:
   - name: Výroba sulfátové buničiny a papíru ve Štětí a související činnosti
     url: https://ippc.mzp.cz/ippc/ippc.nsf/%24pid/mzpr98ejgjbs
-mf_chp_shown_subsidies_total: 100555
-mf_chp_subsidies_total: 102720
+mf_chp_shown_subsidies_total: 100568
+mf_chp_subsidies_total: 102719
 mf_subsidies_total: 217399
 chp_shown_subsidies_total_accepted: 2595
 chp_subsidies_total_accepted: 2889
