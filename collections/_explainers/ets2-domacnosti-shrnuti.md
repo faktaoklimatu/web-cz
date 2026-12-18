@@ -88,6 +88,12 @@ Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explain
 
 **Peníze je potřeba použít cíleně, jinak se rozmělní.** Domácnosti s vyššími příjmy zvládnou přechod samy, chudší bez pomoci zůstanou v nezateplených domech a budou volit mezi teplem a jinými nezbytnými výdaji. Sociální klimatický plán ale zatím cílí podle příjmu a stavu domu, ne podle toho, čím se v něm topí. Výměnu zdroje počítá jen v asi 7 200 domech a domy na uhlí zvlášť nevyčleňuje, přestože by je ETS2 podle Centra pro dopravu a energetiku (CDE) zasáhlo nejvíc.[^cde]
 
+„…ti nejzasaženější, tedy příjmově chudé domácnosti a domácnosti topící uhlím, budou zasaženy významně.“
+{: .citace}
+
+Centrum pro dopravu a energetiku[^cde]
+{: .citace-autor}
+
 **Peníze z plánu by měly jít nejdřív na zakázané kotle a domy na uhlí.** Výměna kotle je i nejsnáz ověřitelná podpora: starý kotel se odveze, takže je jasné, že peníze šly tam, kam měly. Domům na plyn může jako první krok stačit zateplení, třeba jen půdy nebo oken.
 
 **Nejchudším ale nestačí běžná dotace na část ceny.** Nemají na spoluúčast, práce nemohou předfinancovat a často nezvládnou papíry. Čím menší příjem, tím vyšší by měla být podpora, u nejchudších až plná, bez předfinancování a s poradcem, jako už dnes u Nové zelené úsporám Light. Jak to dělají jinde, popisujeme v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika#jak-to-dělají-jinde).
