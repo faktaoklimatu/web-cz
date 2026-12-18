@@ -132,7 +132,7 @@ Domácnostem s důchodcem by od roku 2029 část platby nahradila valorizace dů
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
-- **Vešla by se do výnosu povolenek.** Modelovaná platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH. Typické zranitelné domácnosti by v prvních letech pokryla asi čtyři pětiny zdražení topení, za celé období asi 63 %.[^typ]
+- **Vešla by se do výnosu povolenek.** Modelovaná platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH. Zranitelným domácnostem by v prvních dvou letech vrátila asi dvě třetiny zdražení topení, za celých pět let zhruba polovinu.[^typ]
 
 <script type="application/json" id="graf-prubeh-data">{{ site.data.ets2.prubeh_platby | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -146,7 +146,7 @@ Domácnostem s důchodcem by od roku 2029 část platby nahradila valorizace dů
 
 ## Plošně, nebo cíleně?
 
-**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba 8–11. Typické zranitelné domácnosti by za tu dobu pokryl jen 41 % zdražení topení, cílená platba 63 %. U domácností důchodců je rozdíl ještě větší: 49 % proti 73 %, protože plošný návrh jim první rok nedá nic. Důchodci by dostali pomoc až v roce 2029 s valorizací, cílená platba by jim pomohla už od roku 2028.
+**Plošná kompenzace podle návrhu PAQ Research a CVF je jednoduchá a dosáhne skoro na všechny. Stála by ale víc a nejzranitelnějším by pomohla jen zčásti.** Za roky 2028–2032 by nové výdaje stály asi 38 miliard korun, cílená platba 8–11. Zranitelným domácnostem by v prvních dvou letech vrátila asi čtvrtinu, respektive polovinu zdražení topení, cílená platba asi dvě třetiny. Za celých pět let by se rozdíl zmenšil (46 % proti 51 %), protože plošná kompenzace by běžela dál, kdežto cílená by klesala. U domácností důchodců je rozdíl na začátku ještě větší, protože plošný návrh jim první rok nedá nic. Důchodci by dostali pomoc až v roce 2029 s valorizací, cílená platba by jim pomohla už od roku 2028.
 
 ## Zvládneme to
 
@@ -172,5 +172,5 @@ Peníze by byly. Kontroly kotlů ukazují, kdo topí v kotli na tuhá paliva. S�
 [^ochrance]: Veřejný ochránce práv, [připomínky k první verzi Sociálního klimatického plánu](https://www.ochrance.cz/uploads-import/ESO/57597-2025_soci%C3%A1ln%C3%AD_klimatick%C3%BD_pl%C3%A1n.pdf).
 [^cde]: Centrum pro dopravu a energetiku, [Sociální klimatický plán. Co obsahuje a co v něm chybí?](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) (duben 2026).
 [^bilina]: [Těžba hnědého uhlí v dole Bílina skončí v roce 2033, potvrdil Český báňský úřad](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad), oEnergetice.cz (2025).
-[^typ]: Typická domácnost je medián: polovina zranitelných domácností by dostala víc, polovina méně. Počítají se i ty, které by nedostaly nic. Výpočet IDEA při CERGE-EI z EU-SILC 2025, průměr let 2028–2032.
+[^typ]: Podíl zdražení topení, který by platba vrátila všem zranitelným domácnostem dohromady, včetně těch, které by nedostaly nic. Výpočet IDEA při CERGE-EI z EU-SILC 2025.
 [^prijem]: Spodní tři desetiny domácností podle ekvivalizovaného příjmu, tedy příjmu přepočteného na spotřební jednotky. První dospělý má váhu 1, další členové od 14 let 0,5 a děti 0,3 (stupnice OECD, kterou používá ČSÚ). Hranice je 30. percentil.
