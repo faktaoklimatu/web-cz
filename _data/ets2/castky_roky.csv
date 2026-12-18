@@ -1,0 +1,26 @@
+skupina,rok,bez_duchodce,platba_duchodce,valorizace,s_duchodcem,nazev
+RD tuhá paliva,2028,500,500,0,500,Rodinný dům s kotlem na tuhá paliva
+RD tuhá paliva,2029,500,210,290,500,Rodinný dům s kotlem na tuhá paliva
+RD tuhá paliva,2030,380,110,290,400,Rodinný dům s kotlem na tuhá paliva
+RD tuhá paliva,2031,250,30,290,320,Rodinný dům s kotlem na tuhá paliva
+RD tuhá paliva,2032,130,0,290,290,Rodinný dům s kotlem na tuhá paliva
+RD plyn,2028,470,470,0,470,Rodinný dům na plyn
+RD plyn,2029,470,190,290,480,Rodinný dům na plyn
+RD plyn,2030,350,90,290,380,Rodinný dům na plyn
+RD plyn,2031,240,20,290,310,Rodinný dům na plyn
+RD plyn,2032,120,0,290,290,Rodinný dům na plyn
+byt plyn,2028,360,360,0,360,Byt s plynovým kotlem
+byt plyn,2029,360,120,250,370,Byt s plynovým kotlem
+byt plyn,2030,270,40,250,290,Byt s plynovým kotlem
+byt plyn,2031,180,10,250,260,Byt s plynovým kotlem
+byt plyn,2032,90,0,250,250,Byt s plynovým kotlem
+teplo plyn,2028,290,290,0,290,Byt na teple z menší výtopny
+teplo plyn,2029,290,60,250,310,Byt na teple z menší výtopny
+teplo plyn,2030,220,20,250,270,Byt na teple z menší výtopny
+teplo plyn,2031,150,0,250,250,Byt na teple z menší výtopny
+teplo plyn,2032,70,0,250,250,Byt na teple z menší výtopny
+teplo uhlí,2028,570,570,0,570,Byt na teple z menší uhelné výtopny
+teplo uhlí,2029,570,320,250,570,Byt na teple z menší uhelné výtopny
+teplo uhlí,2030,430,180,250,430,Byt na teple z menší uhelné výtopny
+teplo uhlí,2031,290,60,250,310,Byt na teple z menší uhelné výtopny
+teplo uhlí,2032,140,0,250,250,Byt na teple z menší uhelné výtopny

@@ -1,0 +1,7 @@
+zdroj,dum,mwh,dnes_od,dnes_do,ets2_od,ets2_do
+Tepelné čerpadlo,Nezateplený dům,25,40200,63000,40200,63000
+Tepelné čerpadlo,Po zateplení,12.6,20300,31800,20300,31800
+Plynový kotel,Nezateplený dům,25,71500,71500,81000,81000
+Plynový kotel,Po zateplení,12.6,36000,36000,40800,40800
+Kotel na uhlí,Nezateplený dům,25,53500,63200,78000,92000
+Kotel na uhlí,Po zateplení,12.6,27000,31900,39300,46400
