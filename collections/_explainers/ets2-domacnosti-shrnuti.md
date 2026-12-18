@@ -76,6 +76,12 @@ perex: |
 
 Kdo přesně to je, kde bydlí, o kolik by jim ETS2 topení zdražilo a co by jim pomohlo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
+## Zpoplatnění emisí by přineslo 155 miliard
+
+**Pokud by ETS2 platilo, přineslo by Česku do roku 2032 zhruba 155 miliard korun v cenách roku 2028.**[^vynos] Asi 50 miliard by šlo na plán renovací a čistšího topení,[^skf] zbytek by musel stát podle evropských pravidel použít hlavně na úspory energie, dopravu a pomoc domácnostem.
+
+**Víc by platil ten, kdo víc spálí. Vrátilo by se to těm, kdo to potřebují.** Povolenku by v ceně paliva platil každý podle toho, kolik uhlí, plynu, benzínu a nafty spotřebuje. Domácnosti s vyššími příjmy jich spotřebují víc, hlavně proto, že víc jezdí autem: nejbohatší desetina by platila asi 400 Kč měsíčně, nejchudší asi 300 Kč. K tomu by přispěla i nákladní doprava a firmy. Část výnosu by se mohla vrátit domácnostem s nízkými příjmy.[^decily]
+
 ## Pomoc by měla jít těm, kdo na změnu nemají
 
 Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika).
@@ -88,21 +94,6 @@ Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explain
 
 **Peníze by stačily, potrvá to ale roky.** Výměna zdroje ve všech 63 tisících domech na uhlí by do roku 2032 stála 3,8–5,0 miliardy korun ročně, síť poradců asi čtvrt miliardy. Najít poradce, připravit programy a vyměnit kotle ve statisících domů ale nejde za jednu sezonu: kotlíkové dotace vyměnily od roku 2015 asi 115 tisíc kotlů, zhruba 12 tisíc ročně.[^kotliky]
 
-## Zpoplatnění emisí by přineslo 155 miliard
-
-**Pokud by ETS2 platilo, přineslo by Česku do roku 2032 zhruba 155 miliard korun v cenách roku 2028.**[^vynos] Asi 50 miliard by šlo na plán renovací a čistšího topení,[^skf] zbytek by musel stát podle evropských pravidel použít hlavně na úspory energie, dopravu a pomoc domácnostem.
-
-**Víc by platil ten, kdo víc spálí. Vrátilo by se to těm, kdo to potřebují.** Povolenku by v ceně paliva platil každý podle toho, kolik uhlí, plynu, benzínu a nafty spotřebuje. Domácnosti s vyššími příjmy jich spotřebují víc, hlavně proto, že víc jezdí autem: nejbohatší desetina by platila asi 400 Kč měsíčně, nejchudší asi 300 Kč. K tomu by přispěla i nákladní doprava a firmy. Cílená platba by část výnosu vrátila jen domácnostem s nízkými příjmy.[^decily]
-
-<script type="application/json" id="graf-tok-data">{{ site.data.ets2.tok_penez | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-tok"
-    title="Po Sociálním klimatickém plánu a přímých platbách by státu zůstalo 103–106 mld. Kč"
-    caption="Celkem za roky 2028–2032: kdo by zaplatil povolenky a DPH z nich, kam by peníze šly a na co podle našeho návrhu. U Sociálního klimatického fondu celá alokace, šedě je DPH."
-    alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
-    source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
-%}
-
 ## Státnímu plánu chybí platba na přechod
 
 **Vyměnit kotle a zateplit domy všem, kdo to potřebují, potrvá roky.** ETS2 by ale zdražilo topení hned. Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba podle toho, čím topí: 500 Kč pro rodinný dům s kotlem na tuhá paliva, 470 Kč na plyn, 360 Kč pro byt s plynovým kotlem a 290 Kč pro byt na teple z menší výtopny, z uhelné výtopny 570 Kč.
@@ -114,6 +105,8 @@ Návrh plánu přitom s dočasnou přímou podporou vůbec nepočítá. Za jednu
 
 veřejný ochránce práv[^ochrance]
 {: .citace-autor}
+
+## Cílená a dočasná platba by pomohla hned a stála zlomek výnosu
 
 **Nárok by měla spodní polovina domácností podle příjmu.** Celou částku by dostalo nejchudších 30 %, třeba jednotlivec s čistým příjmem do zhruba 23 tisíc korun měsíčně v dnešních cenách nebo pár do 50 tisíc, s vyšším příjmem by plynule klesala: rodinný dům s kotlem na hranici nejchudších 40 % by dostal asi polovinu, zhruba 250 Kč, a u střední domácnosti by platba skončila. **Nikde tak nevznikne ostrá hranice, za kterou by se nevyplatilo vydělat víc.**
 
@@ -134,6 +127,15 @@ Domácnostem s důchodcem by od roku 2029 část platby nahradila valorizace dů
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
 - **Vešla by se do výnosu povolenek.** Modelovaná platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH. Zranitelným domácnostem by v prvních dvou letech vrátila asi dvě třetiny zdražení topení, za celých pět let zhruba polovinu.[^typ]
+
+<script type="application/json" id="graf-tok-data">{{ site.data.ets2.tok_penez | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-tok"
+    title="Po Sociálním klimatickém plánu a přímých platbách by státu zůstalo 103–106 mld. Kč"
+    caption="Celkem za roky 2028–2032: kdo by zaplatil povolenky a DPH z nich, kam by peníze šly a na co podle našeho návrhu. U Sociálního klimatického fondu celá alokace, šedě je DPH."
+    alt="Tok peněz z povolenek ETS2: kdo platí, kam jde výnos a na co by šel"
+    source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€, bez DPH; podrobně v <a href=\"/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít\">textu o tom, jak pomoc zaplatit</a>.'
+%}
 
 <script type="application/json" id="graf-prubeh-data">{{ site.data.ets2.prubeh_platby | jsonify }}</script>
 {% include includes-local/chart-panel.html
