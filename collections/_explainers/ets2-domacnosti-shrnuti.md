@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím, doma nebo přes výtopnu. Na zateplení či nový kotel většinou nemají. Cena dováženého plynu kolísá a hnědé uhlí brzy nebude. Skoro polovina jejich domácností nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Stát by z něj ale za pět let získal asi 155 miliard, z nichž by šlo zranitelným domácnostem pomoci. Státní plán však nepočítá s dočasnou přímou podporou, která by jim zdražení překlenula, než pomoc dorazí. Na problém upozorňují veřejný ochránce práv i další odborníci.
+  Asi 380 tisíc lidí s nízkými příjmy, často důchodců, topí plynem nebo uhlím, doma nebo přes výtopnu. Na zateplení či nový kotel většinou nemají. Cena dováženého plynu kolísá a hnědé uhlí brzy nebude. Skoro polovina jejich domácností nemá rezervu ani na nečekaný výdaj 16 800 Kč. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Stát by z něj ale za pět let získal asi 155 miliard, z nichž by šlo zranitelným domácnostem pomoci. Státní plán pomoci však nepočítá s dočasnou přímou podporou, která by jim zdražení překlenula, než pomoc dorazí. Na problém upozorňují veřejný ochránce práv i další odborníci.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
@@ -76,7 +76,7 @@ perex: |
 
 Kdo přesně to je, kde bydlí, o kolik by jim ETS2 topení zdražilo a co by jim pomohlo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
-## Zpoplatnění emisí by přineslo 155 miliard
+## Zpoplatnění emisí by přineslo 155 miliard, i na pomoc domácnostem
 
 **Pokud by ETS2 platilo, přineslo by Česku do roku 2032 zhruba 155 miliard korun v cenách roku 2028.**[^vynos] Asi 50 miliard by šlo do Sociálního klimatického plánu na renovace a čistší topení,[^skf] zbytek by musel stát podle evropských pravidel použít hlavně na úspory energie, dopravu a pomoc domácnostem.
 
@@ -98,12 +98,18 @@ Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explain
 
 **ETS2 by ale zdražilo topení hned.** Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba 290–570 Kč podle toho, čím topí.
 
-Návrh plánu přitom s dočasnou přímou podporou vůbec nepočítá. Za jednu z největších slabin plánu to považuje i Centrum pro dopravu a energetiku.[^cde]
+Návrh plánu přitom s dočasnou přímou podporou vůbec nepočítá.
 
 „…chybí kompenzace pro toto kritické přechodné období.“
 {: .citace}
 
 veřejný ochránce práv[^ochrance]
+{: .citace-autor}
+
+„Okamžitý negativní dopad na domácnosti, které nejsou schopny pružně reagovat na výkyvy cen tak český SKP nijak neřeší.“
+{: .citace}
+
+Centrum pro dopravu a energetiku[^cde]
 {: .citace-autor}
 
 ## Cílená a dočasná platba by pomohla hned a stála zlomek výnosu
