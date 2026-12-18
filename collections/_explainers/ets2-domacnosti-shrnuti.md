@@ -48,7 +48,7 @@ perex: |
 
 **U uhlí to navíc spěchá.** Těžba v dole Bílina má podle rozhodnutí Českého báňského úřadu skončit nejpozději v roce 2033.[^bilina] Uhlím dnes topí asi 200 tisíc rodinných domů. Zda a za kolik pak pro ně bude tříděné uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva i bez podpory, protože fond poběží jen do roku 2032.
 
-**Nejhůř jsou na tom domácnosti se zakázaným kotlem.** Mezi zranitelnými je odhadem 8–12 tisíc domácností, které topí kotlem 1. nebo 2. emisní třídy, zakázaným od září 2024. Bez pomoci by jim zůstala jen volba mezi pokutou a zimou.
+**Nejhůř jsou na tom domácnosti se zakázaným kotlem.** Mezi zranitelnými je odhadem 5–16 tisíc domácností, které topí kotlem 1. nebo 2. emisní třídy, zakázaným od září 2024. Bez pomoci by jim zůstala jen volba mezi pokutou a zimou.
 
 Kdo přesně to je, kde bydlí a o kolik by jim ETS2 topení zdražilo, rozebíráme v [textu o tom, kdo pomoc potřebuje](/explainery/ets2-zranitelne-domacnosti).
 
