@@ -114,16 +114,13 @@ veřejný ochránce práv[^ochrance]
 
 **Nárok by měla spodní polovina domácností podle příjmu.** Celou částku by dostalo nejchudších 30 %, třeba jednotlivec s čistým příjmem do zhruba 30 tisíc korun měsíčně nebo pár do 50 tisíc, s vyšším příjmem by plynule klesala: rodinný dům s kotlem na hranici nejchudších 40 % by dostal asi polovinu, zhruba 250 Kč, a u střední domácnosti by platba skončila. **Nikde tak nevznikne ostrá hranice, za kterou by se nevyplatilo vydělat víc.**
 
-| Měsíčně | 2028 | 2029 | 2030 | 2031 | 2032 |
+| Kč měsíčně | 2028 | 2029 | 2030 | 2031 | 2032 |
 |---|---|---|---|---|---|
-| Rodinný dům s kotlem na tuhá paliva | 500 Kč | 500 Kč | 380 Kč | 250 Kč | 130 Kč |
-| Rodinný dům na plyn | 470 Kč | 470 Kč | 350 Kč | 240 Kč | 120 Kč |
-| Byt s plynovým kotlem | 360 Kč | 360 Kč | 270 Kč | 180 Kč | 90 Kč |
-| Byt na teple z menší výtopny | 290 Kč | 290 Kč | 220 Kč | 150 Kč | 70 Kč |
-| Byt na teple z menší uhelné výtopny | 570 Kč | 570 Kč | 430 Kč | 290 Kč | 140 Kč |
-{: .table}
+{% assign skupiny = site.data.ets2.castky_roky | group_by: "nazev" %}{% for g in skupiny %}| **{{ g.name }}** |{% for r in g.items %} {{ r.bez_duchodce }} |{% endfor %}
+| s důchodcem: platba + valorizace |{% for r in g.items %} {% if r.valorizace != "0" %}{{ r.platba_duchodce }}&nbsp;+&nbsp;{{ r.valorizace }}{% else %}{{ r.platba_duchodce }}{% endif %} |{% endfor %}
+{% endfor %}{: .table}
 
-Důchodcům by část zdražení od roku 2029 vrátila valorizace důchodu, v průměru asi 320 Kč měsíčně. Platba by se o ni snížila, dohromady by tak důchodci dostali zhruba stejně jako ostatní.
+Domácnostem s důchodcem by od roku 2029 část platby nahradila valorizace důchodu, u domácností s plným nárokem asi 250–290 Kč měsíčně. Do roku 2029 by tak dostaly stejně jako ostatní, později víc: valorizace jim zůstane i po skončení platby.
 
 **Platbu by dostalo asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce.** Jsou to domácnosti s nízkými příjmy, které topí uhlím, dřevem, plynem nebo teplem z menší výtopny. Patřilo by mezi ně i asi 170 tisíc zranitelných domácností, víc než čtyři pětiny.
 
