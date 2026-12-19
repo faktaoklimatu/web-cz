@@ -1,0 +1,27 @@
+radek,obor,zdroj,podil
+C24,Hutě a slévárny,"Uhlí, koks a koksárenské plyny",77
+C24,Hutě a slévárny,Ropa a pohonné hmoty,1
+C24,Hutě a slévárny,Zemní plyn,10
+C24,Hutě a slévárny,Elektřina,10
+C24,Hutě a slévárny,Teplo,2
+C19-20,Chemie a petrochemie,"Uhlí, koks a koksárenské plyny",63
+C19-20,Chemie a petrochemie,Ropa a pohonné hmoty,1
+C19-20,Chemie a petrochemie,Zemní plyn,20
+C19-20,Chemie a petrochemie,Elektřina,16
+C17,Papír,"Uhlí, koks a koksárenské plyny",11
+C17,Papír,Ropa a pohonné hmoty,3
+C17,Papír,Zemní plyn,21
+C17,Papír,Elektřina,14
+C17,Papír,Teplo,37
+C17,Papír,Biomasa,14
+C23,"Cement, sklo a keramika","Uhlí, koks a koksárenské plyny",12
+C23,"Cement, sklo a keramika",Ropa a pohonné hmoty,7
+C23,"Cement, sklo a keramika",Zemní plyn,42
+C23,"Cement, sklo a keramika",Elektřina,18
+C23,"Cement, sklo a keramika",Teplo,1
+C23,"Cement, sklo a keramika",Odpady,20
+jadro,Exportní jádro,"Uhlí, koks a koksárenské plyny",1
+jadro,Exportní jádro,Ropa a pohonné hmoty,17
+jadro,Exportní jádro,Zemní plyn,29
+jadro,Exportní jádro,Elektřina,46
+jadro,Exportní jádro,Teplo,7

@@ -1,0 +1,379 @@
+nace,obor,zeme,rok,hph_mil_eur_2015
+C10-12,Potraviny a nápoje,CZ,2015,3246.6
+C10-12,Potraviny a nápoje,CZ,2016,3437.7
+C10-12,Potraviny a nápoje,CZ,2017,3618.4
+C10-12,Potraviny a nápoje,CZ,2018,3767.3
+C10-12,Potraviny a nápoje,CZ,2019,3942.2
+C10-12,Potraviny a nápoje,CZ,2020,3796.0
+C10-12,Potraviny a nápoje,CZ,2021,3758.8
+C10-12,Potraviny a nápoje,CZ,2022,3615.7
+C10-12,Potraviny a nápoje,CZ,2023,3205.1
+C10-12,Potraviny a nápoje,CZ,2024,3451.4
+C10-12,Potraviny a nápoje,CZ,2025,3523.6
+C13-15,Textil a oděvy,CZ,2015,927.5
+C13-15,Textil a oděvy,CZ,2016,952.1
+C13-15,Textil a oděvy,CZ,2017,1009.2
+C13-15,Textil a oděvy,CZ,2018,960.6
+C13-15,Textil a oděvy,CZ,2019,906.4
+C13-15,Textil a oděvy,CZ,2020,830.2
+C13-15,Textil a oděvy,CZ,2021,823.9
+C13-15,Textil a oděvy,CZ,2022,890.1
+C13-15,Textil a oděvy,CZ,2023,879.1
+C13-15,Textil a oděvy,CZ,2024,865.5
+C13-15,Textil a oděvy,CZ,2025,827.6
+C16,Dřevo,CZ,2015,899.8
+C16,Dřevo,CZ,2016,905.5
+C16,Dřevo,CZ,2017,977.2
+C16,Dřevo,CZ,2018,967.4
+C16,Dřevo,CZ,2019,956.8
+C16,Dřevo,CZ,2020,966.3
+C16,Dřevo,CZ,2021,634.1
+C16,Dřevo,CZ,2022,787.0
+C16,Dřevo,CZ,2023,996.1
+C16,Dřevo,CZ,2024,995.8
+C16,Dřevo,CZ,2025,903.4
+C17,Papír,CZ,2015,692.6
+C17,Papír,CZ,2016,762.9
+C17,Papír,CZ,2017,821.2
+C17,Papír,CZ,2018,797.7
+C17,Papír,CZ,2019,841.5
+C17,Papír,CZ,2020,926.2
+C17,Papír,CZ,2021,985.1
+C17,Papír,CZ,2022,902.4
+C17,Papír,CZ,2023,976.6
+C17,Papír,CZ,2024,988.1
+C17,Papír,CZ,2025,952.8
+C18,Tisk,CZ,2015,511.4
+C18,Tisk,CZ,2016,536.7
+C18,Tisk,CZ,2017,533.2
+C18,Tisk,CZ,2018,577.0
+C18,Tisk,CZ,2019,539.8
+C18,Tisk,CZ,2020,492.8
+C18,Tisk,CZ,2021,582.7
+C18,Tisk,CZ,2022,484.1
+C18,Tisk,CZ,2023,362.9
+C18,Tisk,CZ,2024,361.8
+C18,Tisk,CZ,2025,349.4
+C20,Chemie,CZ,2015,1484.3
+C20,Chemie,CZ,2016,1522.3
+C20,Chemie,CZ,2017,1796.3
+C20,Chemie,CZ,2018,1792.5
+C20,Chemie,CZ,2019,1874.7
+C20,Chemie,CZ,2020,2092.9
+C20,Chemie,CZ,2021,1265.0
+C20,Chemie,CZ,2022,1622.4
+C20,Chemie,CZ,2023,1469.1
+C20,Chemie,CZ,2024,1117.8
+C20,Chemie,CZ,2025,1789.2
+C21,Farmacie,CZ,2015,658.0
+C21,Farmacie,CZ,2016,653.0
+C21,Farmacie,CZ,2017,707.7
+C21,Farmacie,CZ,2018,671.5
+C21,Farmacie,CZ,2019,777.8
+C21,Farmacie,CZ,2020,878.4
+C21,Farmacie,CZ,2021,834.9
+C21,Farmacie,CZ,2022,927.1
+C21,Farmacie,CZ,2023,1081.1
+C21,Farmacie,CZ,2024,1064.6
+C21,Farmacie,CZ,2025,1187.9
+C22,Pryž a plasty,CZ,2015,3197.9
+C22,Pryž a plasty,CZ,2016,3326.7
+C22,Pryž a plasty,CZ,2017,3453.8
+C22,Pryž a plasty,CZ,2018,3545.4
+C22,Pryž a plasty,CZ,2019,3749.1
+C22,Pryž a plasty,CZ,2020,3230.6
+C22,Pryž a plasty,CZ,2021,3628.7
+C22,Pryž a plasty,CZ,2022,3746.6
+C22,Pryž a plasty,CZ,2023,3407.8
+C22,Pryž a plasty,CZ,2024,3200.4
+C22,Pryž a plasty,CZ,2025,3483.7
+C23,"Cement, sklo, keramika",CZ,2015,1877.7
+C23,"Cement, sklo, keramika",CZ,2016,1745.0
+C23,"Cement, sklo, keramika",CZ,2017,1889.7
+C23,"Cement, sklo, keramika",CZ,2018,2068.6
+C23,"Cement, sklo, keramika",CZ,2019,2053.6
+C23,"Cement, sklo, keramika",CZ,2020,1870.7
+C23,"Cement, sklo, keramika",CZ,2021,2098.2
+C23,"Cement, sklo, keramika",CZ,2022,2038.0
+C23,"Cement, sklo, keramika",CZ,2023,1625.4
+C23,"Cement, sklo, keramika",CZ,2024,1627.8
+C23,"Cement, sklo, keramika",CZ,2025,1799.3
+C24,Hutě a slévárny,CZ,2015,1509.2
+C24,Hutě a slévárny,CZ,2016,1598.6
+C24,Hutě a slévárny,CZ,2017,1405.2
+C24,Hutě a slévárny,CZ,2018,1117.5
+C24,Hutě a slévárny,CZ,2019,1241.0
+C24,Hutě a slévárny,CZ,2020,1141.9
+C24,Hutě a slévárny,CZ,2021,550.4
+C24,Hutě a slévárny,CZ,2022,272.6
+C24,Hutě a slévárny,CZ,2023,384.8
+C24,Hutě a slévárny,CZ,2024,485.0
+C24,Hutě a slévárny,CZ,2025,499.9
+C25,Kovovýroba,CZ,2015,4584.2
+C25,Kovovýroba,CZ,2016,4717.8
+C25,Kovovýroba,CZ,2017,5213.3
+C25,Kovovýroba,CZ,2018,5244.8
+C25,Kovovýroba,CZ,2019,5207.0
+C25,Kovovýroba,CZ,2020,4608.0
+C25,Kovovýroba,CZ,2021,4841.1
+C25,Kovovýroba,CZ,2022,4594.6
+C25,Kovovýroba,CZ,2023,4860.5
+C25,Kovovýroba,CZ,2024,5249.2
+C25,Kovovýroba,CZ,2025,5081.5
+C26,Elektronika,CZ,2015,2305.9
+C26,Elektronika,CZ,2016,2468.5
+C26,Elektronika,CZ,2017,2811.7
+C26,Elektronika,CZ,2018,3058.0
+C26,Elektronika,CZ,2019,2858.9
+C26,Elektronika,CZ,2020,3017.1
+C26,Elektronika,CZ,2021,2302.4
+C26,Elektronika,CZ,2022,3078.2
+C26,Elektronika,CZ,2023,3440.1
+C26,Elektronika,CZ,2024,3007.6
+C26,Elektronika,CZ,2025,3479.5
+C27,Elektrická zařízení,CZ,2015,3145.9
+C27,Elektrická zařízení,CZ,2016,3097.1
+C27,Elektrická zařízení,CZ,2017,3423.7
+C27,Elektrická zařízení,CZ,2018,3565.2
+C27,Elektrická zařízení,CZ,2019,3980.0
+C27,Elektrická zařízení,CZ,2020,3559.2
+C27,Elektrická zařízení,CZ,2021,4082.7
+C27,Elektrická zařízení,CZ,2022,4366.7
+C27,Elektrická zařízení,CZ,2023,4530.8
+C27,Elektrická zařízení,CZ,2024,4441.0
+C27,Elektrická zařízení,CZ,2025,4403.1
+C28,Stroje,CZ,2015,3842.8
+C28,Stroje,CZ,2016,3760.7
+C28,Stroje,CZ,2017,4081.8
+C28,Stroje,CZ,2018,3845.3
+C28,Stroje,CZ,2019,4148.0
+C28,Stroje,CZ,2020,3439.3
+C28,Stroje,CZ,2021,3778.0
+C28,Stroje,CZ,2022,4086.9
+C28,Stroje,CZ,2023,3984.8
+C28,Stroje,CZ,2024,3692.0
+C28,Stroje,CZ,2025,3606.4
+C29,Auta,CZ,2015,7775.7
+C29,Auta,CZ,2016,8675.4
+C29,Auta,CZ,2017,10186.9
+C29,Auta,CZ,2018,10831.1
+C29,Auta,CZ,2019,11598.4
+C29,Auta,CZ,2020,8747.0
+C29,Auta,CZ,2021,9575.2
+C29,Auta,CZ,2022,12171.1
+C29,Auta,CZ,2023,14765.0
+C29,Auta,CZ,2024,14252.3
+C29,Auta,CZ,2025,13307.3
+C30,Ostatní doprava,CZ,2015,898.8
+C30,Ostatní doprava,CZ,2016,960.6
+C30,Ostatní doprava,CZ,2017,875.4
+C30,Ostatní doprava,CZ,2018,894.9
+C30,Ostatní doprava,CZ,2019,960.7
+C30,Ostatní doprava,CZ,2020,921.4
+C30,Ostatní doprava,CZ,2021,952.3
+C30,Ostatní doprava,CZ,2022,929.1
+C30,Ostatní doprava,CZ,2023,926.7
+C30,Ostatní doprava,CZ,2024,1102.6
+C30,Ostatní doprava,CZ,2025,1031.1
+C31_32,Nábytek a ostatní,CZ,2015,1299.9
+C31_32,Nábytek a ostatní,CZ,2016,1444.2
+C31_32,Nábytek a ostatní,CZ,2017,1575.6
+C31_32,Nábytek a ostatní,CZ,2018,1662.4
+C31_32,Nábytek a ostatní,CZ,2019,1715.7
+C31_32,Nábytek a ostatní,CZ,2020,1533.7
+C31_32,Nábytek a ostatní,CZ,2021,1708.3
+C31_32,Nábytek a ostatní,CZ,2022,1952.0
+C31_32,Nábytek a ostatní,CZ,2023,1972.3
+C31_32,Nábytek a ostatní,CZ,2024,1855.3
+C31_32,Nábytek a ostatní,CZ,2025,1933.2
+C33,Opravy a instalace,CZ,2015,1436.9
+C33,Opravy a instalace,CZ,2016,1503.0
+C33,Opravy a instalace,CZ,2017,1444.1
+C33,Opravy a instalace,CZ,2018,1489.3
+C33,Opravy a instalace,CZ,2019,1596.3
+C33,Opravy a instalace,CZ,2020,1434.1
+C33,Opravy a instalace,CZ,2021,1472.4
+C33,Opravy a instalace,CZ,2022,1532.4
+C33,Opravy a instalace,CZ,2023,1453.7
+C33,Opravy a instalace,CZ,2024,1408.6
+C33,Opravy a instalace,CZ,2025,1493.2
+C10-12,Potraviny a nápoje,DE,2015,43981.0
+C10-12,Potraviny a nápoje,DE,2016,45276.4
+C10-12,Potraviny a nápoje,DE,2017,45221.7
+C10-12,Potraviny a nápoje,DE,2018,45253.6
+C10-12,Potraviny a nápoje,DE,2019,45568.4
+C10-12,Potraviny a nápoje,DE,2020,45614.0
+C10-12,Potraviny a nápoje,DE,2021,45705.2
+C10-12,Potraviny a nápoje,DE,2022,44090.5
+C10-12,Potraviny a nápoje,DE,2023,41139.2
+C10-12,Potraviny a nápoje,DE,2024,43698.2
+C13-15,Textil a oděvy,DE,2015,7344.0
+C13-15,Textil a oděvy,DE,2016,7427.0
+C13-15,Textil a oděvy,DE,2017,7786.4
+C13-15,Textil a oděvy,DE,2018,8295.6
+C13-15,Textil a oděvy,DE,2019,7673.1
+C13-15,Textil a oděvy,DE,2020,6744.4
+C13-15,Textil a oděvy,DE,2021,7826.2
+C13-15,Textil a oděvy,DE,2022,8883.1
+C13-15,Textil a oděvy,DE,2023,8324.6
+C13-15,Textil a oděvy,DE,2024,9547.4
+C16,Dřevo,DE,2015,7071.0
+C16,Dřevo,DE,2016,6896.7
+C16,Dřevo,DE,2017,6882.2
+C16,Dřevo,DE,2018,6536.7
+C16,Dřevo,DE,2019,6783.6
+C16,Dřevo,DE,2020,7644.3
+C16,Dřevo,DE,2021,5389.2
+C16,Dřevo,DE,2022,5016.2
+C16,Dřevo,DE,2023,5198.1
+C16,Dřevo,DE,2024,5789.0
+C17,Papír,DE,2015,10978.0
+C17,Papír,DE,2016,10685.5
+C17,Papír,DE,2017,11298.6
+C17,Papír,DE,2018,11637.5
+C17,Papír,DE,2019,11431.3
+C17,Papír,DE,2020,10793.4
+C17,Papír,DE,2021,10427.5
+C17,Papír,DE,2022,9637.5
+C17,Papír,DE,2023,9159.3
+C17,Papír,DE,2024,9703.3
+C18,Tisk,DE,2015,7494.0
+C18,Tisk,DE,2016,7905.1
+C18,Tisk,DE,2017,7802.0
+C18,Tisk,DE,2018,7175.6
+C18,Tisk,DE,2019,7153.9
+C18,Tisk,DE,2020,7474.6
+C18,Tisk,DE,2021,7766.8
+C18,Tisk,DE,2022,6884.8
+C18,Tisk,DE,2023,6331.0
+C18,Tisk,DE,2024,6661.3
+C20,Chemie,DE,2015,46183.0
+C20,Chemie,DE,2016,46993.6
+C20,Chemie,DE,2017,50020.0
+C20,Chemie,DE,2018,45506.7
+C20,Chemie,DE,2019,45430.0
+C20,Chemie,DE,2020,47962.4
+C20,Chemie,DE,2021,48892.9
+C20,Chemie,DE,2022,41199.7
+C20,Chemie,DE,2023,39607.4
+C20,Chemie,DE,2024,41727.3
+C21,Farmacie,DE,2015,21945.0
+C21,Farmacie,DE,2016,24157.8
+C21,Farmacie,DE,2017,20919.8
+C21,Farmacie,DE,2018,23192.9
+C21,Farmacie,DE,2019,25375.6
+C21,Farmacie,DE,2020,23195.2
+C21,Farmacie,DE,2021,28159.0
+C21,Farmacie,DE,2022,29286.3
+C21,Farmacie,DE,2023,26106.2
+C21,Farmacie,DE,2024,25394.1
+C22,Pryž a plasty,DE,2015,28841.0
+C22,Pryž a plasty,DE,2016,29885.6
+C22,Pryž a plasty,DE,2017,31293.1
+C22,Pryž a plasty,DE,2018,32541.3
+C22,Pryž a plasty,DE,2019,31945.2
+C22,Pryž a plasty,DE,2020,29507.9
+C22,Pryž a plasty,DE,2021,34243.9
+C22,Pryž a plasty,DE,2022,36197.3
+C22,Pryž a plasty,DE,2023,31042.3
+C22,Pryž a plasty,DE,2024,29490.2
+C23,"Cement, sklo, keramika",DE,2015,16612.0
+C23,"Cement, sklo, keramika",DE,2016,17404.6
+C23,"Cement, sklo, keramika",DE,2017,17520.9
+C23,"Cement, sklo, keramika",DE,2018,18114.2
+C23,"Cement, sklo, keramika",DE,2019,17446.2
+C23,"Cement, sklo, keramika",DE,2020,16617.0
+C23,"Cement, sklo, keramika",DE,2021,17687.1
+C23,"Cement, sklo, keramika",DE,2022,17619.0
+C23,"Cement, sklo, keramika",DE,2023,12903.1
+C23,"Cement, sklo, keramika",DE,2024,13270.3
+C24,Hutě a slévárny,DE,2015,21311.0
+C24,Hutě a slévárny,DE,2016,21266.3
+C24,Hutě a slévárny,DE,2017,21398.6
+C24,Hutě a slévárny,DE,2018,22380.3
+C24,Hutě a slévárny,DE,2019,21271.9
+C24,Hutě a slévárny,DE,2020,18628.5
+C24,Hutě a slévárny,DE,2021,16290.6
+C24,Hutě a slévárny,DE,2022,18125.5
+C24,Hutě a slévárny,DE,2023,17892.7
+C24,Hutě a slévárny,DE,2024,15489.6
+C25,Kovovýroba,DE,2015,53529.0
+C25,Kovovýroba,DE,2016,55199.4
+C25,Kovovýroba,DE,2017,56839.5
+C25,Kovovýroba,DE,2018,57897.4
+C25,Kovovýroba,DE,2019,55973.9
+C25,Kovovýroba,DE,2020,50618.4
+C25,Kovovýroba,DE,2021,57578.5
+C25,Kovovýroba,DE,2022,56738.2
+C25,Kovovýroba,DE,2023,53827.6
+C25,Kovovýroba,DE,2024,51347.3
+C26,Elektronika,DE,2015,39577.0
+C26,Elektronika,DE,2016,41700.4
+C26,Elektronika,DE,2017,41891.4
+C26,Elektronika,DE,2018,45956.4
+C26,Elektronika,DE,2019,46429.3
+C26,Elektronika,DE,2020,45469.9
+C26,Elektronika,DE,2021,49953.2
+C26,Elektronika,DE,2022,52872.4
+C26,Elektronika,DE,2023,55714.3
+C26,Elektronika,DE,2024,51808.4
+C27,Elektrická zařízení,DE,2015,40784.0
+C27,Elektrická zařízení,DE,2016,41735.6
+C27,Elektrická zařízení,DE,2017,44135.1
+C27,Elektrická zařízení,DE,2018,44743.3
+C27,Elektrická zařízení,DE,2019,42910.5
+C27,Elektrická zařízení,DE,2020,41371.5
+C27,Elektrická zařízení,DE,2021,44838.4
+C27,Elektrická zařízení,DE,2022,45210.8
+C27,Elektrická zařízení,DE,2023,45487.9
+C27,Elektrická zařízení,DE,2024,36998.5
+C28,Stroje,DE,2015,95406.0
+C28,Stroje,DE,2016,98237.4
+C28,Stroje,DE,2017,102595.4
+C28,Stroje,DE,2018,106305.8
+C28,Stroje,DE,2019,104908.7
+C28,Stroje,DE,2020,92528.4
+C28,Stroje,DE,2021,102502.9
+C28,Stroje,DE,2022,101226.0
+C28,Stroje,DE,2023,97339.8
+C28,Stroje,DE,2024,97645.2
+C29,Auta,DE,2015,119114.0
+C29,Auta,DE,2016,130431.5
+C29,Auta,DE,2017,137703.9
+C29,Auta,DE,2018,138802.0
+C29,Auta,DE,2019,133356.1
+C29,Auta,DE,2020,112054.6
+C29,Auta,DE,2021,137177.2
+C29,Auta,DE,2022,145973.5
+C29,Auta,DE,2023,147755.1
+C29,Auta,DE,2024,141177.5
+C30,Ostatní doprava,DE,2015,12996.0
+C30,Ostatní doprava,DE,2016,13407.1
+C30,Ostatní doprava,DE,2017,15704.7
+C30,Ostatní doprava,DE,2018,14814.9
+C30,Ostatní doprava,DE,2019,14793.5
+C30,Ostatní doprava,DE,2020,11262.7
+C30,Ostatní doprava,DE,2021,12044.3
+C30,Ostatní doprava,DE,2022,14304.7
+C30,Ostatní doprava,DE,2023,15171.9
+C30,Ostatní doprava,DE,2024,18122.8
+C31_32,Nábytek a ostatní,DE,2015,23975.0
+C31_32,Nábytek a ostatní,DE,2016,23717.7
+C31_32,Nábytek a ostatní,DE,2017,26013.3
+C31_32,Nábytek a ostatní,DE,2018,24892.2
+C31_32,Nábytek a ostatní,DE,2019,25702.4
+C31_32,Nábytek a ostatní,DE,2020,25478.2
+C31_32,Nábytek a ostatní,DE,2021,27012.0
+C31_32,Nábytek a ostatní,DE,2022,28066.8
+C31_32,Nábytek a ostatní,DE,2023,26612.0
+C31_32,Nábytek a ostatní,DE,2024,28112.7
+C33,Opravy a instalace,DE,2015,16073.0
+C33,Opravy a instalace,DE,2016,15473.2
+C33,Opravy a instalace,DE,2017,13954.0
+C33,Opravy a instalace,DE,2018,13391.8
+C33,Opravy a instalace,DE,2019,15054.7
+C33,Opravy a instalace,DE,2020,13949.8
+C33,Opravy a instalace,DE,2021,14542.7
+C33,Opravy a instalace,DE,2022,17445.7
+C33,Opravy a instalace,DE,2023,17800.0
+C33,Opravy a instalace,DE,2024,16946.3

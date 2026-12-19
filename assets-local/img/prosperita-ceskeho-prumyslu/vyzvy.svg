@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118.634125 117.145076">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #ab4285;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6 {
+        stroke: #fff;
+      }
+
+      .cls-1, .cls-4, .cls-5, .cls-6 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        stroke-linejoin: round;
+      }
+
+      .cls-2, .cls-3 {
+        fill: #0a3385;
+      }
+
+      .cls-3 {
+        stroke-miterlimit: 3.998193;
+      }
+
+      .cls-7 {
+        fill: #fff;
+      }
+
+      .cls-4 {
+        fill: #19ab9c;
+      }
+
+      .cls-5 {
+        fill: #0175ab;
+      }
+
+      .cls-6 {
+        fill: #f89851;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <circle class="cls-2" cx="58.572538" cy="58.572538" r="58.072538"/>
+      <rect class="cls-4" x="33.725529" y="59.646049" width="24.847009" height="24.847009"/>
+      <rect class="cls-1" x="33.725529" y="34.79904" width="24.847009" height="24.847009"/>
+      <rect class="cls-5" x="58.572538" y="59.646049" width="24.847009" height="24.847009"/>
+      <rect class="cls-6" x="58.572538" y="34.79904" width="24.847009" height="24.847009"/>
+      <circle class="cls-2" cx="70.996042" cy="47.599015" r="5.742138"/>
+      <circle class="cls-6" cx="58.134377" cy="99.128323" r="5.742138"/>
+      <polygon class="cls-3" points="46.855888 41.618144 40.384484 52.826945 53.327292 52.826945 46.855888 41.618144"/>
+      <polygon class="cls-1" points="58.134377 14.324082 51.662973 25.532883 64.605781 25.532883 58.134377 14.324082"/>
+      <rect class="cls-3" x="41.228082" y="66.654283" width="10.83054" height="10.83054" transform="translate(-37.299348 54.090514) rotate(-45)"/>
+      <path class="cls-7" d="M117.185158,104.79302c1.930357,0,1.933554-3,0-3C115.254801,101.79302,115.251604,104.79302,117.185158,104.79302H117.185158Z"/>
+      <rect class="cls-4" x="95.629107" y="55.372136" width="10.169449" height="10.169449" transform="translate(-13.251058 88.922838) rotate(-45)"/>
+      <polygon class="cls-3" points="70.996042 64.411205 64.143809 69.389644 66.761129 77.444928 75.230956 77.444928 77.848276 69.389644 70.996042 64.411205"/>
+      <polygon class="cls-5" points="19.890263 52.055676 13.038029 57.034116 15.65535 65.089399 24.125176 65.089399 26.742497 57.034116 19.890263 52.055676"/>
+    </g>
+  </g>
+</svg>
