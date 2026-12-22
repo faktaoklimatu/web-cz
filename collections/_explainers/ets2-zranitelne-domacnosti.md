@@ -48,6 +48,10 @@ Podle šetření EU-SILC 2025 (výdaje za rok 2025, příjmy za rok 2024) je tak
 
 Nejde jen o peníze. Část domácností se nechce vázat na zdroj, který jim může někdo vypnout. Výjimečně chybí i rozvody tepla: asi 2 % rodinných domů na uhlí topí jen kamny, a tam výměna znamená celou otopnou soustavu, kterou kotlíkové dotace nepodporovaly.[^kamna] Pomoc s přechodem proto musí počítat i s tím, nejen s penězi.
 
+**Hnědé uhlí navíc brzy nebude.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Hnědé uhlí se v dole Bílina má těžit nejpozději do roku 2033.[^bilina] Nabídka hnědého uhlí bude po roce 2033 omezená. Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
+
+**Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Kompenzovat jim zdražení uhlí by bylo v rozporu se zákazem. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
+
 ## Co by k tomu přidalo ETS2?
 
 {% include preview-box.html title="Související explainer" slug="emisni-povolenky-ets-2" %}
@@ -73,7 +77,7 @@ ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok pozd�
 
 {% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
 
-ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Pořízení je ale drahé a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné radiátory nebo podlahové topení. Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
+Rodinné domy spotřebují zhruba o dvě třetiny víc energie než byty,[^plyn] zateplení tu proto ušetří nejvíc. ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Pořízení je ale drahé a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné radiátory nebo podlahové topení. Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
 
 <script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -221,4 +225,7 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 [^sldb]: ČSÚ, [Sčítání lidu, domů a bytů 2021](https://vdb.czso.cz).
 [^eru]: [ERÚ, Výsledné ceny tepelné energie 2024](https://eru.gov.cz/vysledne-ceny-tepelne-energie-v-cr-2024), výpočet Fakt o klimatu.
 [^mf-mikroregiony]: Ministerstvo financí, [Mikroregionální ukazatel energetické chudoby](https://mpo.gov.cz/assets/cz/energetika/uspory-energie/aktuality/2026/11/Tematicky-report_Mikroregionalni_ukazatel_energeticke_chudoby_MF.pdf) (2026).
-
+[^bilina]: [Těžba hnědého uhlí v dole Bílina skončí v roce 2033, potvrdil Český báňský úřad](https://oenergetice.cz/uhli/tezba-hnedeho-uhli-v-dole-bilina-skonci-v-roce-2033-potvrdil-cesky-bansky-urad), oEnergetice.cz (2025).
+[^cerne-dovoz]: Náš hrubý odhad: v roce 2021 používalo černé uhlí asi 84 tisíc rodinných domů (ČSÚ, šetření ENERGO 2021, tabulka 2-10) a spotřeba černého uhlí v domácnostech do roku 2025 klesla o tři čtvrtiny; v roce 2025 tvořilo asi desetinu uhlí spáleného v domácnostech (hnědé 10 850 TJ, černé 1 384 TJ; [Eurostat, nrg_bal_c](https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table)). OKD ukončilo těžbu černého uhlí na konci ledna 2026 ([Zdař Bůh](https://www.zdarbuh.cz/reviry/okd/spolecnost-okd-uzavrela-posledni-rok-tezby-cerneho-uhli-ziskem-7-milionu-korun-a-investuje-do-novych-projektu/)); tříděné černé uhlí se dováží hlavně z Polska ([Ekonomický deník](https://ekonomickydenik.cz/cerne-uhli-je-nedostatkove-i-v-polsku-do-ceska-se-musi-dovazet-z-usa-kanady-ci-australie/)).
+[^zakaz-kotlu]: Zákon č. 201/2012 Sb., o ochraně ovzduší. Odhady počtu: asi 150 tisíc těsně před zákazem ([MŽP, květen 2024](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), v roce 2026 podle výrobců a asociací 100–150 tisíc ([oEnergetice](https://oenergetice.cz/teplarenstvi/k-vymene-stale-zbyva-az-150-tisic-kotlu-firmy-cekaji-napor-po-lete)).
+[^plyn]: Roční spotřeba plynu v rodinném domě 1 554 m³ a v bytě s vlastním plynovým kotlem 916 m³, veškerá spotřeba plynu v domácnosti (ČSÚ, šetření ENERGO 2021, tabulka 2-10). Srovnání domácností, které topí plynem; u ostatních paliv lze čekat podobný rozdíl.

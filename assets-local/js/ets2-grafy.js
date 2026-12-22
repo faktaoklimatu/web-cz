@@ -342,6 +342,80 @@
         return bottom + 26;
     });
 
+    // Shrnutí: zateplení jako hlavní sdělení. Stejná data jako cena-tepla (cena_tepla_rd), skupiny podle stavu domu:
+    // nezateplený dům dnes proti zateplenému s povolenkou ETS2; zdroje vytápění až uvnitř skupiny.
+    mount('zatepleni', function (svg, w, data) {
+        var BARVA = { 'Tepelné čerpadlo': fuel('tc').color, 'Plynový kotel': fuel('plyn').color, 'Kotel na uhlí': fuel('uhli').color };
+        var SKUPINY = [{ dum: 'Nezateplený dům', k: 'dnes', label: 'Nezateplený dům, dnes' },
+                       { dum: 'Po zateplení', k: 'ets2', label: 'Zateplený dům, s povolenkou ETS2' }];
+        var rows = data.map(function (d) { return { zdroj: d.zdroj, dum: d.dum, dnes: [+d.dnes_od, +d.dnes_do], ets2: [+d.ets2_od, +d.ets2_do] }; });
+        var zdroje = rows.map(function (d) { return d.zdroj; }).filter(function (z, i, a) { return a.indexOf(z) === i; });
+        var top = caption(svg, svg.node().dataset.caption, w) + 8;
+        var lw = w < 480 ? 110 : 140, r = w < 480 ? 70 : 90, barH = 16, gap = 8, grpH = 24 + zdroje.length * (barH + gap) + 14;
+        var xmax = d3.max(SKUPINY, function (s) { return d3.max(rows.filter(function (d) { return d.dum === s.dum; }), function (d) { return d[s.k][1]; }); });
+        var x = d3.scaleLinear().domain([0, xmax * 1.05]).nice().range([lw, w - r]);
+        var fmt = function (v) { return cz(v / 1000, 0) + ' tis.'; };
+        var rozp = function (a) { return a[0] === a[1] ? fmt(a[0]) : cz(a[0] / 1000, 0) + '–' + fmt(a[1]); };
+        SKUPINY.forEach(function (s, gi) {
+            var g0 = top + gi * grpH;
+            svg.append('text').attr('x', 0).attr('y', g0 + 14).attr('font-size', 14).attr('font-weight', 700).attr('fill', C.title).text(s.label);
+            zdroje.forEach(function (z, i) {
+                var d = rows.filter(function (q) { return q.zdroj === z && q.dum === s.dum; })[0], a = d[s.k], yy = g0 + 24 + i * (barH + gap);
+                svg.append('text').attr('x', 0).attr('y', yy + barH - 3).attr('font-size', 12).attr('fill', C.title).text(z);
+                svg.append('rect').attr('x', lw).attr('y', yy).attr('width', Math.max(4, x(a[1]) - lw)).attr('height', barH).attr('rx', 3)
+                    .attr('fill', BARVA[z]).attr('opacity', a[0] === a[1] ? 1 : 0.45);
+                if (a[0] !== a[1]) svg.append('rect').attr('x', lw).attr('y', yy).attr('width', Math.max(4, x(a[0]) - lw)).attr('height', barH).attr('rx', 3).attr('fill', BARVA[z]);
+                svg.append('text').attr('x', x(a[1]) + 6).attr('y', yy + barH - 3).attr('font-size', 12).attr('fill', C.title).text(rozp(a));
+            });
+        });
+        var bottom = top + SKUPINY.length * grpH;
+        osaX(svg.append('g').attr('transform', 'translate(0,' + (bottom - 8) + ')'), x, x.ticks(w < 480 ? 3 : 5), function (v) { return cz(v / 1000, 0) + ' tis.'; });
+        return bottom + 26;
+    });
+
+    // Shrnutí: kam by šel výnos z povolenek ETS2 (český podíl, bez DPH), jeden pruh; za ním světleji DPH, která
+    // připadne státu. Počítá se z tok_penez.csv (stejná data jako sankey v dílu II): plán z povolenek (fond + spoluúčast
+    // ze státního rozpočtu), přímé platby (rozpětí podle čerpání), zbytek povolenek ve státním rozpočtu.
+    mount('vynos', function (svg, w, data) {
+        var rows = data.filter(function (d) { return d.zdroj !== 'citlivost'; }).map(function (d) {
+            return { zdroj: d.zdroj.replace(/\u00a0/g, ' '), cil: d.cil.replace(/\u00a0/g, ' '), mld: +d.mld, min: isNA(d.mld_min) ? null : +d.mld_min };
+        });
+        var jedna = function (z, c) { var r = rows.filter(function (d) { return d.zdroj === z && d.cil === c; })[0]; return r ? r : { mld: 0, min: null }; };
+        var fond = jedna('Povolenky ETS2', 'Sociální klimatický fond').mld;
+        var povRozpocet = jedna('Povolenky ETS2', 'Státní rozpočet').mld;
+        var spoluucast = jedna('Státní rozpočet', 'Investice do dekarbonizace (SKP)').mld;
+        var pl = jedna('Státní rozpočet', 'Přímé platby');
+        var dphStat = jedna('DPH', 'Státní rozpočet').mld;
+        var skp = fond + spoluucast, zbytek = povRozpocet - spoluucast - pl.mld;
+        var r0 = function (v) { return cz(Math.round(v)); };
+        var SEG = [
+            { label: 'Sociální klimatický plán', v: skp, txt: r0(skp), color: d3.interpolateRgb('#fff', COL.ets2)(0.4) },
+            { label: 'Přímá platba', v: pl.mld, txt: (pl.min != null ? r0(pl.min) + '–' : '') + r0(pl.mld), color: COL.ets2 },
+            { label: 'Zbývá ve státním rozpočtu', v: zbytek, txt: r0(zbytek) + (pl.min != null ? '–' + r0(zbytek + pl.mld - pl.min) : ''), color: T.grey },
+            { label: 'Navíc DPH pro stát', v: dphStat, txt: r0(dphStat), color: d3.interpolateRgb('#fff', T.grey)(0.35), dph: true }];
+        var top = caption(svg, svg.node().dataset.caption, w) + 8, barH = 36;
+        var x = d3.scaleLinear().domain([0, d3.sum(SEG, function (s) { return s.v; })]).range([0, w]);
+        var acc = 0;
+        SEG.forEach(function (s) {
+            var x0 = x(acc), x1 = x(acc + s.v); acc += s.v;
+            var rect = svg.append('rect').attr('x', x0 + (s.dph ? 4 : 0)).attr('y', top).attr('width', Math.max(1, x1 - x0 - (s.dph ? 4 : 2))).attr('height', barH).attr('fill', s.color)
+                .on('mousemove', function (ev) { showTip(ev, '<b>' + s.label + '</b><br>' + s.txt + ' mld. Kč'); }).on('mouseleave', hideTip);
+            if (s.dph) rect.attr('stroke', T.grey).attr('stroke-dasharray', '3 2');
+        });
+        var povolenky = fond + povRozpocet;
+        svg.append('text').attr('x', 0).attr('y', top + barH + 16).attr('font-size', 12).attr('fill', C.axis)
+            .text('Povolenky celkem asi ' + r0(povolenky) + ' mld. Kč');
+        var ly = top + barH + 40;
+        SEG.forEach(function (s, i) {
+            var col = w < 480 ? 0 : i % 2, row = w < 480 ? i : Math.floor(i / 2), xx = col * w / 2, yy = ly + row * 22;
+            var sw0 = svg.append('rect').attr('x', xx).attr('y', yy - 11).attr('width', 12).attr('height', 12).attr('fill', s.color);
+            if (s.dph) sw0.attr('stroke', T.grey).attr('stroke-dasharray', '2 1');
+            svg.append('text').attr('x', xx + 18).attr('y', yy).attr('font-size', 13).attr('fill', C.title)
+                .html('<tspan font-weight="700">' + s.txt + ' mld.</tspan> ' + s.label);
+        });
+        return ly + (w < 480 ? 4 : 2) * 22;
+    });
+
     var pohled = POHLEDY[0];
     var spotreba = mount('spotreba', kresliSpotrebu(function () { return pohled; }, 1.2));
     if (spotreba && DEV) prepinac('spotreba', POHLEDY, function (d) { pohled = d; spotreba(); });
