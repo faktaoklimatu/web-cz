@@ -28,11 +28,11 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy. Asi <mark>[TODO: X tisíc lidí po nové várce dat od IDEA]</mark> z nich topí v rodinném domě uhlím nebo plynem. Zhruba <mark>[TODO: Y tisíc důchodců]</mark> jsou důchodci a skoro polovina nemá rezervu ani na nečekaný výdaj 16 800 Kč.
+- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy. Asi 260 tisíc z nich topí v rodinném domě uhlím nebo plynem. Zhruba třetina, asi 130 tisíc, jsou důchodci. Skoro polovina jejich domácností nemá rezervu ani na nečekaný výdaj 16 800 Kč.
 - **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu a příští zdražení paliv domácnost tolik nezasáhne. Zateplením nejvíc ušetří rodinné domy, které spotřebují zhruba o dvě třetiny víc energie než byty. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj. **Peníze pak zůstanou doma**, místo aby odcházely za dovážený plyn.
 - **Peníze, které by stát získal ze zpoplatnění emisí, je potřeba použít cíleně, jinak se rozmělní.** Dodavatelé paliv by museli kupovat emisní povolenky a stát by z jejich prodeje za pět let získal zhruba **155 miliard korun**. Z nich by šlo pomoci potřebným domácnostem zateplit a pořídit účinnější zdroj, a ušetřit tak energii i peníze. Domácnosti s vyššími příjmy zvládnou přechod samy. Bez cílené a dostatečné pomoci hrozí, že chudší domácnosti zůstanou v nezateplených domech a z fosilní pasti se nedostanou.
 - **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok. Na přechod by proto pomohla přechodná platba pro zranitelné, se kterou státní plán nepočítá.** Upozorňuje na to veřejný ochránce práv i analýza Centra pro dopravu a energetiku. Přechodná platba by zranitelným domácnostem dala čas najít dlouhodobé řešení a požádat o pomoc s renovací.
-- **Platba by zmírnila zdražení hned od roku 2028 a po roce 2032 skončila.** Domácnosti by dostávaly 290–570 Kč měsíčně podle toho, čím topí. Celou by dostal třeba důchodcovský pár s čistým příjmem do zhruba 39 tisíc korun měsíčně v dnešních cenách. Od roku 2030 by postupně klesala.
+- **Platba by zmírnila zdražení hned od roku 2028 a po roce 2032 skončila.** Domácnosti by dostávaly 290–560 Kč měsíčně podle toho, čím topí. Celou by dostal třeba důchodcovský pár s čistým příjmem do zhruba 39 tisíc korun měsíčně v dnešních cenách. Od roku 2030 by postupně klesala.
 - **Modelovaná cílená platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH.** Zranitelným domácnostem by v prvních dvou letech vrátila asi dvě třetiny zdražení topení, za celých pět let zhruba polovinu.
 " %}
 
@@ -40,7 +40,7 @@ perex: |
 
 ## Drahé topení nejvíc ohrožuje chudé v rodinných domech
 
-**Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy, převážně v rodinných domech na uhlí a plyn.** Žijí v asi 190 tisících domácností s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí).[^vytopny] Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku, Frýdlantsku nebo Sedlčansku. Jejich domácnosti mají čistý příjem v průměru asi 27 tisíc korun měsíčně v dnešních cenách. Patří sem třeba důchodcovský pár s příjmem do zhruba 39 tisíc nebo samoživitelka s malým dítětem do zhruba 35 tisíc. <mark>[TODO: kolik z nich jsou důchodci, po nové várce dat od IDEA]</mark>
+**Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy, převážně v rodinných domech na uhlí a plyn.** Žijí v asi 190 tisících domácností s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí).[^vytopny] Nejvíc jich bydlí v rodinných domech na plyn a uhlí, často v odlehlých venkovských oblastech, například na Broumovsku, Frýdlantsku nebo Sedlčansku. Jejich domácnosti mají čistý příjem v průměru asi 27 tisíc korun měsíčně v dnešních cenách. Patří sem třeba důchodcovský pár s příjmem do zhruba 39 tisíc nebo samoživitelka s malým dítětem do zhruba 35 tisíc. Zhruba třetinu z nich, asi 130 tisíc lidí, tvoří důchodci.
 
 **Bez státní pomoci chudé domácnosti investice ve výši stovek tisíc korun nezvládnou.** Skoro polovina ze 190 tisíc ohrožených domácností si nemůže dovolit ani neočekávaný výdaj 16 800 Kč.[^silc] Zateplení nebo nový kotel na biomasu přitom stojí stovky tisíc korun. Zatímco domácnosti s vyššími příjmy si investice do energetických úspor dokážou pořídit bez státní pomoci, zranitelným domácnostem bez dostatečné pomoci hrozí, že budou muset volit mezi teplem a jinými nezbytnými výdaji. Zvlášť pokud ceny energie znovu náhle vyskočí, jako v letech 2022–2023 nebo v roce 2026.
 
@@ -102,7 +102,7 @@ Centrum pro dopravu a energetiku[^cde]
 
 ## Státnímu plánu chybí platba na přechod
 
-**ETS2 by ale zdražilo topení hned.** Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba 290–570 Kč podle toho, čím topí.
+**ETS2 by ale zdražilo topení hned.** Do té doby by domácnostem s nízkými příjmy pomohla měsíční platba 290–560 Kč podle toho, čím topí.
 
 Návrh plánu přitom s dočasnou přímou podporou vůbec nepočítá.
 
