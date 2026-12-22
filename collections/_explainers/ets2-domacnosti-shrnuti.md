@@ -28,7 +28,7 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy. Asi 260 tisíc z nich topí v rodinném domě uhlím nebo plynem. Zhruba třetina, asi 130 tisíc, jsou důchodci. Skoro polovina jejich domácností nemá rezervu ani na nečekaný výdaj 16 800 Kč.
+- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy. Skoro polovina jejich domácností nemá rezervu ani na nečekaný výdaj 16 800 Kč. Asi 260 tisíc z nich topí v rodinném domě uhlím nebo plynem. Zhruba třetina, asi 130 tisíc, jsou důchodci.
 - **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu a příští zdražení paliv domácnost tolik nezasáhne. Zateplením nejvíc ušetří rodinné domy, které spotřebují zhruba o dvě třetiny víc energie než byty. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj. **Peníze pak zůstanou doma**, místo aby odcházely za dovážený plyn.
 - **Peníze, které by stát získal ze zpoplatnění emisí, je potřeba použít cíleně, jinak se rozmělní.** Dodavatelé paliv by museli kupovat emisní povolenky a stát by z jejich prodeje za pět let získal zhruba **155 miliard korun**. Z nich by šlo pomoci potřebným domácnostem zateplit a pořídit účinnější zdroj, a ušetřit tak energii i peníze. Domácnosti s vyššími příjmy zvládnou přechod samy. Bez cílené a dostatečné pomoci hrozí, že chudší domácnosti zůstanou v nezateplených domech a z fosilní pasti se nedostanou.
 - **Zateplit a vyměnit kotle v tolika domech ale nejde za jeden rok. Na přechod by proto pomohla přechodná platba pro zranitelné, se kterou státní plán nepočítá.** Upozorňuje na to veřejný ochránce práv i analýza Centra pro dopravu a energetiku. Přechodná platba by zranitelným domácnostem dala čas najít dlouhodobé řešení a požádat o pomoc s renovací.
@@ -46,9 +46,9 @@ perex: |
 
 **Nejzranitelnější skupinou je zhruba 60–65 tisíc domácností s nízkými příjmy v rodinných domech na uhlí.** Zpoplatnění emisí z uhlí by jim zdražilo topení v průměru asi o 960 Kč měsíčně, víc než komukoli jinému. Zranitelná je zhruba každá třetí domácnost, která topí uhlím.
 
-**Hnědé uhlí navíc brzy nebude.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Hnědé uhlí se v dole Bílina má podle rozhodnutí Českého báňského úřadu těžit nejpozději do roku 2033.[^bilina] Zda a za kolik pak bude tříděné hnědé uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva. Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
+**Hnědé uhlí navíc brzy nebude.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Hnědé uhlí se v dole Bílina má těžit nejpozději do roku 2033.[^bilina] Zda a za kolik pak bude tříděné hnědé uhlí k dostání, je nejisté. Kdo do té doby kotel nevymění, může zůstat bez paliva. Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
 
-**Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Kompenzovat jim zdražení uhlí by nedávalo smysl. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
+**Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Kompenzovat jim zdražení uhlí by bylo v rozporu se zákazem. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
 
 
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
@@ -60,9 +60,9 @@ perex: |
     source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; byty na teple rozdělené na asi 380 tis. domácností napojených na zdroj v ETS2 a zbytek na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
 %}
 
-## Z pasti vyvede hlavně zateplení
+## Pomůže hlavně zateplení
 
-**Trvale pomůže hlavně snížit spotřebu.** Základem je zateplení: zateplený dům spotřebuje méně, ať topí čímkoli, a příští fosilní krize ho tolik nezasáhne. Stačí i zateplení půdy nebo nová okna. Rodinný dům na plyn spotřebuje asi o 70 % víc plynu než byt s plynovým kotlem,[^plyn] zateplení tu proto ušetří nejvíc. Kdo vymění kotel za tepelné čerpadlo nebo kotel na dřevo či pelety, toho by ETS2 u topení vůbec nezasáhlo. Teplo z tepelného čerpadla je už dnes levnější než z plynu a s povolenkou by bylo levnější i než z uhlí. **Peníze pak zůstanou doma**: skoro všechen plyn i ropu Česko dováží, kdežto izolace i tepelná čerpadla vyrábí řada českých firem.
+**Zateplení znamená nízkou spotřebu, nízká spotřeba nízké účty za energie.** Zateplený dům spotřebuje méně, ať topí čímkoli, a příští energetická krize ho tolik nezasáhne. Pomůže i zateplení půdy nebo nová okna. Rodinné domy spotřebují zhruba o dvě třetiny víc energie než byty,[^plyn] zateplení tu proto ušetří nejvíc. Kdo vymění kotel za tepelné čerpadlo nebo kotel na dřevo či pelety, toho by ETS2 u topení vůbec nezasáhlo. Teplo z tepelného čerpadla je už dnes levnější než z plynu a s povolenkou by bylo levnější i než z uhlí. **Peníze pak zůstanou doma**: skoro všechen plyn i ropu Česko dováží, kdežto izolace i tepelná čerpadla vyrábí řada českých firem.
 
 <script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
 {% include includes-local/chart-panel.html
