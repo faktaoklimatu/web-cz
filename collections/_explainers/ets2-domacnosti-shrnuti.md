@@ -53,7 +53,7 @@ perex: |
 {% include includes-local/chart-panel.html
     id="graf-zatepleni"
     class="narrow-figure"
-    title="Zateplený dům by i s ETS2 platil za topení zhruba o polovinu méně než nezateplený dnes"
+    title="Zateplený dům by i s ETS2 platil za topení méně než nezateplený dnes, u plynu skoro o polovinu, u uhlí asi o čtvrtinu"
     caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²), Kč (provoz, bez ceny pořízení); světlejší část pruhu je rozpětí"
     alt="Nezateplený dům dnes: tepelné čerpadlo 40–63 tisíc Kč ročně, plynový kotel 72 tisíc, kotel na uhlí 54–63 tisíc. Zateplený dům s povolenkou ETS2: tepelné čerpadlo 20–32 tisíc, plynový kotel 41 tisíc, kotel na uhlí 39–46 tisíc."
     source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením (25 MWh) a po něm (12,6 MWh) podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">textu o tom, kdo pomoc potřebuje</a>.'
