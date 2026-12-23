@@ -124,4 +124,17 @@ subtopics:
   - taxonomie-eu
   - 20-financni-sektor
   - klimaticke-finance
+
+- id:          "serie-dekarbonizace-domacnosti"
+  series:      True
+  title:       "Dekarbonizace domácností"
+  title-short: "Dekarbonizace domácností"
+  series-short-lead: |
+    Tento text je součástí série o dekarbonizaci domácností: kdo je v pasti drahého fosilního topení, jak z ní domácnostem pomoci a jak to zaplatit.
+  lead: |
+    Statisíce domácností s nízkými příjmy topí uhlím nebo plynem a na výměnu topení nemají. Série ukazuje, kdo to je, co by pro ně znamenalo ETS2 a jak jim pomoci tak, aby to zvládly.
+  content:
+  - ets2-domacnosti-shrnuti
+  - ets2-zranitelne-domacnosti
+  - ets2-socialni-klimaticka-politika
 ---
