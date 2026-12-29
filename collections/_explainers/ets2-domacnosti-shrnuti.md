@@ -74,6 +74,14 @@ Centrum pro dopravu a energetiku[^cde]
 
 **Zateplení a výměna kotlů v tolika domech potrvají roky. Na přechod by proto pomohla přechodná platba pro zranitelné, se kterou první verze Sociálního klimatického plánu z prosince 2025 nepočítá.**[^skp-verze] Dala by jim čas najít dlouhodobé řešení a požádat o pomoc s renovací. Upozorňují na to veřejný ochránce práv i Centrum pro dopravu a energetiku.
 
+<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec plánu"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
+{% include includes-local/chart-panel.html
+    id="graf-osa"
+    title="Co by domácnosti čekalo"
+    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec plánu, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
+    source='Fakta o klimatu; podrobnosti a zdroje v textu.'
+%}
+
 „…chybí kompenzace pro toto kritické přechodné období.“
 {: .citace}
 

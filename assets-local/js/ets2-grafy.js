@@ -344,6 +344,44 @@
 
     // Shrnutí: zateplení jako hlavní sdělení. Stejná data jako cena-tepla (cena_tepla_rd), skupiny podle stavu domu:
     // nezateplený dům dnes proti zateplenému s povolenkou ETS2; zdroje vytápění až uvnitř skupiny.
+    // Časová osa milníků (data jsou jen roky a popisky přímo v .md, ne výstup modelu)
+    mount('osa', function (svg, w, data) {
+        var body = data.filter(function (d) { return d.rok; }), obdobi = data.filter(function (d) { return d.od; });
+        var top = caption(svg, svg.node().dataset.caption, w) + 8;
+        var roky = body.map(function (d) { return +d.rok; });
+        var pad = w < 480 ? 50 : 70, lineY = top + 62, barva = fuel('uhli').color;
+        var x = d3.scaleLinear().domain([d3.min(roky) - 0.5, d3.max(roky) + 0.5]).range([pad, w - pad]);
+        // přechodné období: pás na ose, nejsytější na začátku (renovace teprve začínají), k konci slábne
+        var g = svg.append('defs').append('linearGradient').attr('id', 'osa-gradient');
+        g.append('stop').attr('offset', '0%').attr('stop-color', barva).attr('stop-opacity', 0.55);
+        g.append('stop').attr('offset', '25%').attr('stop-color', barva).attr('stop-opacity', 0.45);
+        g.append('stop').attr('offset', '100%').attr('stop-color', barva).attr('stop-opacity', 0.08);
+        var hlavni = obdobi.filter(function (o) { return !o.silne; })[0];
+        if (hlavni) svg.append('rect').attr('x', x(+hlavni.od)).attr('width', x(+hlavni.do) - x(+hlavni.od))
+            .attr('y', lineY - 9).attr('height', 18).attr('rx', 9).attr('fill', 'url(#osa-gradient)');
+        svg.append('line').attr('x1', pad - 20).attr('x2', w - pad + 20).attr('y1', lineY).attr('y2', lineY)
+            .attr('stroke', C.axis).attr('stroke-width', 2);
+        body.forEach(function (d, i) {
+            var cx = x(+d.rok), nahoru = i % 2 === 0, y0 = nahoru ? lineY - 14 : lineY + 14;
+            svg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', lineY).attr('y2', y0).attr('stroke', C.axis);
+            svg.append('circle').attr('cx', cx).attr('cy', lineY).attr('r', 6).attr('fill', barva);
+            var t = svg.append('text').attr('x', cx).attr('text-anchor', 'middle').attr('fill', C.title);
+            t.append('tspan').attr('x', cx).attr('y', nahoru ? y0 - 22 : y0 + 16).attr('font-weight', 700).attr('font-size', 15).text(d.popis_roku || d.rok);
+            t.append('tspan').attr('x', cx).attr('y', nahoru ? y0 - 5 : y0 + 33).attr('font-size', w < 480 ? 12 : 14).text(d.text);
+        });
+        // závorky pod osou: nejdřív kratší (sytější), pod ní celé přechodné období
+        var y = lineY + 66;
+        obdobi.slice().sort(function (a, b) { return (b.silne ? 1 : 0) - (a.silne ? 1 : 0); }).forEach(function (o) {
+            var x0 = x(+o.od), x1 = x(+o.do), op = o.silne ? 1 : 0.45;
+            svg.append('path').attr('d', 'M' + x0 + ',' + (y - 6) + 'V' + y + 'H' + x1 + 'V' + (y - 6))
+                .attr('fill', 'none').attr('stroke', barva).attr('stroke-opacity', op).attr('stroke-width', 2);
+            svg.append('text').attr('x', x0).attr('y', y + 17).attr('font-size', w < 480 ? 12 : 13)
+                .attr('font-weight', o.silne ? 700 : 400).attr('fill', C.title).text(o.text);
+            y += 34;
+        });
+        return y + 4;
+    }, 'osa');
+
     mount('zatepleni', function (svg, w, data) {
         var BARVA = { 'Tepelné čerpadlo': fuel('tc').color, 'Plynový kotel': fuel('plyn').color, 'Kotel na uhlí': fuel('uhli').color };
         var SKUPINY = [{ dum: 'Nezateplený dům', k: 'dnes', label: 'Nezateplený dům, dnes' },
