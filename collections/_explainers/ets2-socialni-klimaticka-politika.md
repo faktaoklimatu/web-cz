@@ -372,6 +372,7 @@ Zdroj: [EU-SILC 2025](https://ec.europa.eu/eurostat/web/microdata/european-union
 
 
 ## Poznámky a zdroje
+{: .js-toc-ignore}
 
 [^skp-navrh]: Ministerstvo životního prostředí, [první verze Sociálního klimatického plánu](https://mzp.gov.cz/system/files/2026-01/OFDE-prvni_verze_SKP_pro_MPR-20251218.docx) (18. 12. 2025).
 [^zakaz-kotlu]: Zákon č. 201/2012 Sb., o ochraně ovzduší; pokuta až 50 tisíc Kč, i opakovaně. Počet podle [MŽP (květen 2024)](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf), ke kontrolám [sdělení MŽP (listopad 2025)](https://mzp.gov.cz/system/files/2025-11/OOO-Sdeleni_kontrola_kotlu-20251107.pdf).

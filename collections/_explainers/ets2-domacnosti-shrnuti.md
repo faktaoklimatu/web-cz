@@ -115,6 +115,7 @@ Centrum pro dopravu a energetiku[^cde]
 **Alternativou je plošná kompenzace. Nevyžaduje náročné dokazování, byla by však dražší a zranitelným by pomohla méně.** Návrh PAQ Research a CVF by za stejné období stál asi 38 miliard korun a zranitelným by v prvních dvou letech vrátil jen čtvrtinu až polovinu zdražení topení.[^typ] Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika).
 
 ## Poznámky a zdroje
+{: .js-toc-ignore}
 
 
 [^zakaz-kotlu]: Zákon č. 201/2012 Sb., o ochraně ovzduší. Odhady počtu: asi 150 tisíc těsně před zákazem ([MŽP, květen 2024](https://mzp.gov.cz/sites/mzp.cz/files/tiskove-zpravy/TK_20.05.2024_Kotle.pdf)), v roce 2026 podle výrobců a asociací 100–150 tisíc ([oEnergetice](https://oenergetice.cz/teplarenstvi/k-vymene-stale-zbyva-az-150-tisic-kotlu-firmy-cekaji-napor-po-lete)).

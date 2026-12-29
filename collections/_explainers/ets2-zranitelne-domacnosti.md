@@ -214,6 +214,7 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 {% include expander.html name="metodika" label="Na okraj: Jak jsme počítali?" content=ex_metodika %}
 
 ## Poznámky a zdroje
+{: .js-toc-ignore}
 
 [^dovoz]: Eurostat, [závislost na dovozu energie nrg_ind_id](https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table).
 [^hormuz]: [IEA, Strait of Hormuz](https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz).
