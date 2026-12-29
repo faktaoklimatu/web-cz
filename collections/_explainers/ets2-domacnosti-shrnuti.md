@@ -38,7 +38,7 @@ perex: |
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-skupiny"
-    title="Kolik domácností topí uhlím a plynem a kolik z nich na změnu nemá"
+    title="Zranitelná je zhruba každá třetí domácnost na uhlí"
     caption="Jeden čtvereček = 10 tisíc domácností (základní scénář)"
     alt="Velikost skupin domácností podle typu bydlení a vytápění a počet zranitelných domácností v nich"
     source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; byty na teple rozdělené na ty, které berou teplo ze zdroje v ETS2, a ty na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
