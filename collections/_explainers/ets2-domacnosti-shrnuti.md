@@ -74,19 +74,18 @@ Centrum pro dopravu a energetiku[^cde]
 
 **Zateplení a výměna kotlů v tolika domech potrvají roky. Na přechod by proto pomohla přechodná platba pro zranitelné, se kterou první verze Sociálního klimatického plánu z prosince 2025 nepočítá.**[^skp-verze] Dala by jim čas najít dlouhodobé řešení a požádat o pomoc s renovací. Upozorňují na to veřejný ochránce práv i Centrum pro dopravu a energetiku.
 
-<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec plánu"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
-{% include includes-local/chart-panel.html
-    id="graf-osa"
-    title="Co by domácnosti čekalo"
-    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec plánu, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
-    source='Fakta o klimatu; podrobnosti a zdroje v textu.'
-%}
-
 „…chybí kompenzace pro toto kritické přechodné období.“
 {: .citace}
 
 veřejný ochránce práv[^ochrance]
 {: .citace-autor}
+
+<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec investičního období"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
+{% include includes-local/chart-panel.html
+    id="graf-osa"
+    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec investičního období, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
+    source='Fakta o klimatu; podrobnosti a zdroje v textu.'
+%}
 
 „Okamžitý negativní dopad na domácnosti, které nejsou schopny pružně reagovat na výkyvy cen tak český SKP nijak neřeší.“
 {: .citace}
@@ -94,13 +93,15 @@ veřejný ochránce práv[^ochrance]
 Centrum pro dopravu a energetiku[^cde]
 {: .citace-autor}
 
-**Platba by od roku 2028 dávala 290–560 Kč měsíčně podle toho, čím domácnost topí.** Nárok by měla polovina domácností s nejnižšími příjmy, které topí tuhými palivy, plynem nebo teplem z menší výtopny: asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce. Je jich víc než zranitelných, protože stát neumí ověřit, komu by ETS2 topení zdražilo nejvíc. Pozná jen příjem a čím se topí.
+{% include tldr.html title="Jak by mohla přechodná platba vypadat" content="
+**Platba by mohla od roku 2028 dávat 290–560 Kč měsíčně podle toho, čím domácnost topí.** Nárok by měla polovina domácností s nejnižšími příjmy, které topí tuhými palivy, plynem nebo teplem z menší výtopny: asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce. Je jich víc než zranitelných, protože stát neumí ověřit, komu by ETS2 topení zdražilo nejvíc. Pozná jen příjem a čím se topí.
 
 **Kdo si přivydělá, o platbu skokem nepřijde.** Celou částku by dostalo nejchudších 30 %, s vyšším příjmem by plynule klesala. Domácnostem s důchodcem by od roku 2029 část platby nahradila automatická valorizace důchodu, u domácností s plným nárokem asi 250–290 Kč měsíčně. Do roku 2029 by tak dostaly stejně jako ostatní, později víc: valorizace jim zůstane i po skončení platby.
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
-- **Modelovaná cílená platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH.** Zranitelným domácnostem by v prvních dvou letech vrátila asi dvě třetiny zdražení topení, za celých pět let zhruba polovinu.[^typ]
+- **Modelovaná cílená platba by za roky 2028–2032 stála 8–11 miliard korun, 5–7 % příjmů z povolenek a příslušné DPH.** Zranitelným domácnostem by v prvních dvou letech vrátila asi dvě třetiny zdražení topení, za celých pět let zhruba polovinu.
+" %}
 
 <script type="application/json" id="graf-vynos-data">{{ site.data.ets2.tok_penez | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -111,7 +112,7 @@ Centrum pro dopravu a energetiku[^cde]
     source='výpočet Fakt o klimatu; povolenka 61 € za tunu CO₂, kurz 24,2 Kč/€. Sociální klimatický plán jen z povolenek ETS2 (fond a národní spoluúčast), bez příspěvku z ETS1 v roce 2026; DPH krajů a obcí (asi 5 mld.) není zahrnuta; podrobně v <a href="/explainery/ets2-socialni-klimaticka-politika#kde-na-to-vzít">textu o tom, jak pomoc zaplatit</a>.'
 %}
 
-**Alternativou je plošná kompenzace. Nevyžaduje náročné dokazování, byla by však dražší a zranitelným by pomohla méně.** Návrh PAQ Research a CVF by za stejné období stál asi 38 miliard korun a zranitelným by v prvních dvou letech vrátil jen čtvrtinu až polovinu zdražení topení. Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika).
+**Alternativou je plošná kompenzace. Nevyžaduje náročné dokazování, byla by však dražší a zranitelným by pomohla méně.** Návrh PAQ Research a CVF by za stejné období stál asi 38 miliard korun a zranitelným by v prvních dvou letech vrátil jen čtvrtinu až polovinu zdražení topení.[^typ] Jak pomoc nastavit, doručit a zaplatit, rozebíráme v [druhém dílu](/explainery/ets2-socialni-klimaticka-politika).
 
 ## Poznámky a zdroje
 
