@@ -70,7 +70,7 @@ Centrum pro dopravu a energetiku[^cde]
 
 **Peníze z plánu by měly jít nejdřív na zakázané kotle a domy na uhlí.** Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.[^zakaz-kotlu]
 
-## Státnímu plánu chybí dočasná platba na přechod. Stála by zlomek výnosu
+## V první verzi státního plánu chybí dočasná platba na přechod. Stála by zlomek výnosu
 
 **Zateplení a výměna kotlů v tolika domech potrvají roky. Na přechod by proto pomohla přechodná platba pro zranitelné, se kterou první verze Sociálního klimatického plánu z prosince 2025 nepočítá.**[^skp-verze] Dala by jim čas najít dlouhodobé řešení a požádat o pomoc s renovací. Upozorňují na to veřejný ochránce práv i Centrum pro dopravu a energetiku.
 
@@ -80,10 +80,10 @@ Centrum pro dopravu a energetiku[^cde]
 veřejný ochránce práv[^ochrance]
 {: .citace-autor}
 
-<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec investičního období"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
+<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec Sociálního klimatického fondu"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
 {% include includes-local/chart-panel.html
     id="graf-osa"
-    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec investičního období, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
+    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec Sociálního klimatického fondu, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
     source='Fakta o klimatu; podrobnosti a zdroje v textu.'
 %}
 
@@ -94,9 +94,9 @@ Centrum pro dopravu a energetiku[^cde]
 {: .citace-autor}
 
 {% include tldr.html title="Jak by mohla přechodná platba vypadat" content="
-**Platba by mohla od roku 2028 dávat 290–560 Kč měsíčně podle toho, čím domácnost topí.** Nárok by měla polovina domácností s nejnižšími příjmy, které topí tuhými palivy, plynem nebo teplem z menší výtopny: asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce. Je jich víc než zranitelných, protože stát neumí ověřit, komu by ETS2 topení zdražilo nejvíc. Pozná jen příjem a čím se topí.
+**Modelovali jsme platbu, která by od roku 2028 dávala 290–560 Kč měsíčně podle toho, čím domácnost topí.** Nárok by měla polovina domácností s nejnižšími příjmy, které topí tuhými palivy, plynem nebo teplem z menší výtopny: asi 1,1 milionu domácností s 2,7 milionu lidí. V polovině z nich, asi 570 tisících, žije starobní důchodce. Je jich víc než zranitelných, protože stát neumí ověřit, komu by ETS2 topení zdražilo nejvíc. Pozná jen příjem a čím se topí.
 
-**Kdo si přivydělá, o platbu skokem nepřijde.** Celou částku by dostalo nejchudších 30 %, s vyšším příjmem by plynule klesala. Domácnostem s důchodcem by od roku 2029 část platby nahradila automatická valorizace důchodu, u domácností s plným nárokem asi 250–290 Kč měsíčně. Do roku 2029 by tak dostaly stejně jako ostatní, později víc: valorizace jim zůstane i po skončení platby.
+**Kdo si přivydělá, o platbu skokem nepřijde.** Celou částku by dostalo nejchudších 30 %, s vyšším příjmem by plynule klesala. Od roku 2029 by domácnostem s důchodcem část zdražení vyrovnala už valorizace důchodu, u domácností s plným nárokem asi 250–290 Kč měsíčně. Platba by jim proto byla nižší, valorizace jim ale zůstane i po roce 2032.
 
 - **Je to most, ne trvalá dávka.** V letech 2028 a 2029 by byla plná, pak by každý rok klesala o čtvrtinu plné výše a po roce 2032 skončila.
 - **Motivaci k přechodu nebere.** Je to pevná částka, takže každá ušetřená tuna uhlí se domácnosti vyplatí stejně jako bez ní. A kdo vymění kotel, platbu neztratí.
