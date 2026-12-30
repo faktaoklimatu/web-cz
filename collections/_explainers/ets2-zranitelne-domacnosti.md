@@ -28,9 +28,11 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy. Skoro polovina jejich domácností nemá rezervu ani na větší nečekaný výdaj. Většina z nich topí v rodinném domě uhlím nebo plynem. Víc než polovina domácností má důchodce (57 %).
-- **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu a příští zdražení paliv domácnost tolik nezasáhne. Zateplením nejvíc ušetří rodinné domy, které spotřebují zhruba o dvě třetiny víc energie než byty. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj. Peníze pak zůstanou doma, místo aby odcházely za dovážený plyn.
-- **Zhruba 190 tisíc domácností ze spodních tří desetin podle příjmu by ETS2 bez pomoci zdražilo topení aspoň o 1 % příjmu.** Většina z nich (asi 74 %, 141 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než běžný dům: u prostřední poloviny z nich by topení v rodinných domech na uhlí podražilo o 620 až 1 160 Kč měsíčně, v domech na plyn o 350 až 550 Kč.
+- **Statisíce domácností už dnes dávají za energie neúměrně moc a na levnější topení nemají.** Asi 250 tisíc domácností ze spodních dvou pětin podle příjmu, které topí uhlím, plynem nebo teplem z menší výtopny, dává za energie víc než dvojnásobek toho, co typická domácnost. Víc než dvě pětiny z nich nemá rezervu ani na nečekaný výdaj. Bez pomoci zůstanou ve fosilní pasti, zatímco bohatší domácnosti od uhlí a plynu odejdou.
+- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo: uhlí o 33–42 %, plyn o 12–13 %. Plynová krize je ale stála víc, než by stálo ETS2, a výnos z povolenek by na rozdíl od plateb za dovoz zůstal v Česku.
+- **Zranitelným domácnostem trvale pomůže hlavně zateplení.** Zateplený dům by i s ETS2 platil za topení méně než nezateplený dnes. Zateplením nejvíc ušetří rodinné domy, které spotřebují zhruba o dvě třetiny víc energie než byty. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj.
+- **Zdražení by citelně zasáhlo asi 190 tisíc domácností s 380 tisíci lidí.** Jsou to domácnosti ze spodních tří desetin podle příjmu, kterým by ETS2 zdražilo topení aspoň o 1 % příjmu. Nejtvrději by to dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost a topení by jí podražilo asi o 960 Kč měsíčně. Víc než polovina zranitelných domácností má důchodce (57 %) a skoro polovina nemá rezervu na nečekaný výdaj.
+- **Nejvíc jsou ohrožené periferie s rodinnými domy ve špatném stavu,** například Frýdlantsko, Broumovsko nebo Sedlčansko. Tam by pomoc dávala největší smysl.
 - **Peníze na pomoc by byly.** Jak pomoc nastavit, doručit a zaplatit, popisujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), celý příběh stručně shrnuje [manažerské shrnutí](/explainery/ets2-domacnosti-shrnuti).
 " %}
 
@@ -72,6 +74,14 @@ Rozdíl je v tom, kam peníze odtečou. Za dražší ropu a plyn platíme do zah
 {: .callout}
 
 ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok později, než se původně plánovalo.[^odklad] [V našem základním scénáři](#metodika) počítáme s cenou povolenky 61 eur za tunu CO₂ v roce 2028. Pravidla ETS2 mají cenu držet kolem 45 eur v cenách roku 2020; po přepočtu inflací je to v roce 2028 právě asi 61 eur. Pevný strop to ale není: když cena přesáhne tuto hranici, EU uvolní další povolenky, a cena ji tak může i překročit. Dopady na domácnosti rostou s cenou zhruba úměrně: při o pětinu vyšší ceně povolenky by byly zhruba o pětinu vyšší. Při 61 eurech by vytápění rodinného domu hnědým uhlím zdražilo o 33–42 % a vytápění plynem o 12–13 %. U uhlí zdražení záleží i na tom, zda domácnost přitápí dřevem, které ETS2 nepodléhá.
+
+<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec Sociálního klimatického fondu"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
+{% include includes-local/chart-panel.html
+    id="graf-osa"
+    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec Sociálního klimatického fondu, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
+    source='Fakta o klimatu; podrobnosti a zdroje v textu.'
+%}
+
 
 {% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
 
