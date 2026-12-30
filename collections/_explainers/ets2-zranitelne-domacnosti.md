@@ -28,11 +28,9 @@ perex: |
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
-- **Statisíce domácností dávají za energie neúměrně moc.** Asi 250 tisíc domácností ze spodních dvou pětin podle příjmu, které topí uhlím, plynem nebo teplem z menší výtopny, už dnes dává za energie neúměrně velkou část příjmu. Víc než dvě pětiny z nich nemá rezervu ani na nečekaný výdaj, takže každé zdražení je zasáhne naplno.
-- **Před zdražením by je ochránila pomoc s účty, odolnost jim dá až změna topení a zateplení.** Domácnost se zatepleným domem a tepelným čerpadlem nebo moderním kotlem na dřevo či pelety příští cenový šok s uhlím a plynem nezasáhne. Výměna kotle a zateplení ale stojí desítky až stovky tisíc korun a bez pomoci s penězi i se zařizováním na ni tyto domácnosti nedosáhnou.
-- **Od roku 2028 by k tomu mohla přibýt evropská povolenka ETS2, která by uhlí, plyn, benzín i naftu zdražila.** U běžných rodinných domů na uhlí by topení podražilo o 600 až 1 100 Kč měsíčně, na plyn o 230 až 450 Kč. Litr benzínu by byl dražší asi o 4 Kč.
+- **Konec hnědého uhlí a drahý plyn ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí s nízkými příjmy. Skoro polovina jejich domácností nemá rezervu ani na větší nečekaný výdaj. Většina z nich topí v rodinném domě uhlím nebo plynem. Víc než polovina domácností má důchodce (57 %).
+- **Zranitelným domácnostem trvale pomůže hlavně zateplení.** I zateplení půdy nebo nová okna sníží spotřebu a příští zdražení paliv domácnost tolik nezasáhne. Zateplením nejvíc ušetří rodinné domy, které spotřebují zhruba o dvě třetiny víc energie než byty. Kde dosluhuje starý kotel, pomůže jeho výměna za úspornější zdroj. Peníze pak zůstanou doma, místo aby odcházely za dovážený plyn.
 - **Zhruba 190 tisíc domácností ze spodních tří desetin podle příjmu by ETS2 bez pomoci zdražilo topení aspoň o 1 % příjmu.** Většina z nich (asi 74 %, 141 tisíc) už dnes dává za energie víc než dvojnásobek toho, co typická domácnost. Zranitelné domácnosti mají často vyšší spotřebu než běžný dům: u prostřední poloviny z nich by topení v rodinných domech na uhlí podražilo o 620 až 1 160 Kč měsíčně, v domech na plyn o 350 až 550 Kč.
-- **Nejvíc zranitelných domácností bydlí v rodinných domech na plyn a uhlí**, často na periferiích. Byty napojené na velké teplárny platí povolenky v ceně tepla už dnes ve stávajícím systému, ETS2 by jim topení nezdražilo.
 - **Peníze na pomoc by byly.** Jak pomoc nastavit, doručit a zaplatit, popisujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), celý příběh stručně shrnuje [manažerské shrnutí](/explainery/ets2-domacnosti-shrnuti).
 " %}
 
