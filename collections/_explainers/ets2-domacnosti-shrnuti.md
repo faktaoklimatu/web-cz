@@ -33,7 +33,7 @@ perex: |
 
 **Drahý plyn a ubývání hnědého uhlí ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Zdražení topení by citelně zasáhlo asi 380 tisíc lidí v asi 190 tisících domácností s nejnižšími příjmy,[^prijem] které topí uhlím, plynem nebo teplem z menší výtopny (velké teplárny už povolenky platí).[^vytopny] Mezi „chudé“ domácnosti řadíme například jednotlivce s čistým příjmem do zhruba 30 tisíc korun měsíčně nebo důchodcovský pár do zhruba 50 tisíc (v příjmech roku 2028). Většina z nich bydlí v rodinných domech na uhlí nebo plyn, často v odlehlých venkovských oblastech, například na Frýdlantsku nebo Sedlčansku.
 
-**Nejzranitelnější skupinou je zhruba 60–65 tisíc domácností s nízkými příjmy v rodinných domech na uhlí.** Zpoplatnění emisí z uhlí by jim zdražilo topení v průměru asi o 960 Kč měsíčně, víc než komukoli jinému. Zranitelná je zhruba každá třetí domácnost, která topí uhlím. Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Nabídka hnědého uhlí bude po roce 2033 omezená, v dole Bílina se má těžit nejpozději do té doby.[^bilina]
+**Nejzranitelnější skupinou je asi 63 tisíc domácností s nízkými příjmy v rodinných domech na uhlí.** Zpoplatnění emisí z uhlí by jim zdražilo topení v průměru asi o 960 Kč měsíčně, víc než komukoli jinému. Zranitelná je zhruba každá třetí domácnost, která topí uhlím. Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Nabídka hnědého uhlí bude po roce 2033 omezená, v dole Bílina se má těžit nejpozději do té doby.[^bilina]
 
 <script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -52,7 +52,7 @@ perex: |
     class="narrow-figure"
     title="Zateplení by topení zlevnilo víc, než by ho ETS2 zdražilo"
     caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²), Kč (provoz, bez ceny pořízení); světlejší část pruhu je rozpětí"
-    alt="Nezateplený dům dnes: tepelné čerpadlo 40–63 tisíc Kč ročně, plynový kotel 72 tisíc, kotel na uhlí 54–63 tisíc. Zateplený dům s povolenkou ETS2: tepelné čerpadlo 20–32 tisíc, plynový kotel 41 tisíc, kotel na uhlí 39–46 tisíc."
+    alt="Nezateplený dům dnes: tepelné čerpadlo 40–63 tisíc Kč ročně, plynový kotel 58–72 tisíc, kotel na uhlí 54–63 tisíc. Zateplený dům s povolenkou ETS2: tepelné čerpadlo 20–32 tisíc, plynový kotel 33–41 tisíc, kotel na uhlí 39–46 tisíc."
     source='výpočet Fakt o klimatu z cen ČSÚ (1. pololetí 2026), povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením (25 MWh) a po něm (12,6 MWh) podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>; předpoklady výpočtu v <a href="/explainery/ets2-zranitelne-domacnosti">textu o tom, kdo pomoc potřebuje</a>.'
 %}
 

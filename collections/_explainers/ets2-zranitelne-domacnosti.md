@@ -48,7 +48,7 @@ Podle šetření EU-SILC 2025 (výdaje za rok 2025, příjmy za rok 2024) je tak
 
 Nejde jen o peníze. Část domácností se nechce vázat na zdroj, který jim může někdo vypnout. Výjimečně chybí i rozvody tepla: asi 2 % rodinných domů na uhlí topí jen kamny, a tam výměna znamená celou otopnou soustavu, kterou kotlíkové dotace nepodporovaly.[^kamna] Pomoc s přechodem proto musí počítat i s tím, nejen s penězi.
 
-**Hnědé uhlí navíc brzy nebude.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Hnědé uhlí se v dole Bílina má těžit nejpozději do roku 2033.[^bilina] Nabídka hnědého uhlí bude po roce 2033 omezená. Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
+**Hnědého uhlí navíc ubývá.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Nabídka hnědého uhlí bude po roce 2033 omezená, v dole Bílina se má těžit nejpozději do té doby.[^bilina] Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
 
 **Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Kompenzovat jim zdražení uhlí by bylo v rozporu se zákazem. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
 
@@ -77,16 +77,16 @@ ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok pozd�
 
 {% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
 
-Rodinné domy spotřebují zhruba o dvě třetiny víc energie než byty,[^plyn] zateplení tu proto ušetří nejvíc. ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Pořízení je ale drahé a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné radiátory nebo podlahové topení. Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
+**Zranitelným domácnostem trvale pomůže hlavně zateplení.** Zateplený dům spotřebuje méně, ať topí čímkoli, a příští zdražení paliv ho tolik nezasáhne. Pomůže i zateplení půdy nebo nová okna. Rodinné domy spotřebují zhruba o dvě třetiny víc energie než byty,[^plyn] zateplení tu proto ušetří nejvíc. ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Pořízení je ale drahé a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné radiátory nebo podlahové topení. Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
 
 <script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
 {% include includes-local/chart-panel.html
     id="graf-cena-tepla"
     class="narrow-figure"
-    title="Nezateplený dům na uhlí by s ETS2 platil za topení o 24–29 tisíc ročně víc, zateplený o polovinu méně"
-    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²) před zateplením a po něm, Kč (provoz, bez ceny pořízení)"
-    alt="Roční náklad na teplo pro rodinný dům, nezateplený (25 MWh tepla) a po zateplení (12,6 MWh): tepelné čerpadlo 40–63 tisíc Kč, po zateplení 20–32 tisíc, dnes i s ETS2; plynový kotel 72 tisíc dnes a 81 tisíc s ETS2, po zateplení 36 a 41 tisíc; kotel na uhlí 54–63 tisíc dnes a 78–92 tisíc s ETS2, po zateplení 27–32 a 39–46 tisíc."
-    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, starší plynový kotel s účinností 85 %, starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením a po něm podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>.'
+    title="Zateplení by topení zlevnilo víc, než by ho ETS2 zdražilo"
+    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²) před zateplením a po něm, Kč (provoz, bez ceny pořízení); světlejší část pruhu je rozpětí"
+    alt="Roční náklad na teplo pro rodinný dům, nezateplený (25 MWh tepla) a po zateplení (12,6 MWh): tepelné čerpadlo 40–63 tisíc Kč, po zateplení 20–32 tisíc, dnes i s ETS2; plynový kotel 58–72 tisíc dnes a 66–81 tisíc s ETS2, po zateplení 29–36 a 33–41 tisíc; kotel na uhlí 54–63 tisíc dnes a 78–92 tisíc s ETS2, po zateplení 27–32 a 39–46 tisíc."
+    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, plynový kotel s účinností 85 % (starší) až 105 % (kondenzační), starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením a po něm podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>.'
 %}
 
 **Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti, které na čerpadlo nebo zateplení mají, by dostaly další důvod přejít. Ty, kterým na výměnu chybějí peníze, jak jsme popsali [výše](#kdo-si-dnes-nemůže-dovolit-levnější-topení), by jen platily víc.
@@ -112,7 +112,7 @@ Elektroauto by ETS2 nezatížilo, protože elektřina spadá pod stávající sy
 
 ## Kdo by potřeboval pomoc s vytápěním?
 
-Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 190 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 60 tisíc), rodinné domy na uhlí (asi 65 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (57 %) jsou domácnosti s důchodcem.**
+Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 190 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 60 tisíc), rodinné domy na uhlí (asi 63 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (57 %) jsou domácnosti s důchodcem.**
 
 **Zranitelnost posuzujeme podle vytápění, ne podle dopravy.** Topit se musí a domácnost je v krátké době odkázaná na kotel, který má. Výměna stojí desítky až stovky tisíc korun. Doprava zatěžuje rozpočty méně a nerovnoměrně: auto má jen asi 53 % zranitelných domácností, ale tři pětiny všech domácností, a zdražení tankování se dá zčásti omezit tím, že člověk jezdí méně. Dopravní chudoba je skutečná, hlavně na venkově, potřebuje ale jiné nástroje (veřejnou dopravu, sdílení, příspěvky na dojíždění). Proto ji rozebíráme zvlášť v rámečku o dopravě výše.
 
@@ -125,7 +125,13 @@ Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platb
 
 Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 170–210 tisíc, asi 4,2 % všech. Většina z nich (asi 74 %, 141 tisíc) má už dnes zároveň vysoké výdaje na energie (nad dvojnásobkem mediánu, ukazatel 2M), u dalších asi 9 tisíc by je nad tuto hranici posunulo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 590 Kč měsíčně, 1,7 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z těchto 190 tisíc (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 16 800 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
 
-Nejvíc jich bydlí v rodinných domech vytápěných plynem. Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost a zdražení vytápění by jí vzalo 2,3 % příjmu. Energetická chudoba v uhelných domech by stoupla ze 17 na 23 %.
+**Drahý plyn a ubývání hnědého uhlí ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Nejvíc zranitelných bydlí v rodinných domech vytápěných plynem. **Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost** a zdražení vytápění by jí vzalo 2,3 % příjmu. Energetická chudoba v uhelných domech by stoupla ze 17 na 23 %.
+
+„…ti nejzasaženější, tedy příjmově chudé domácnosti a domácnosti topící uhlím, budou zasaženy významně.“
+{: .citace}
+
+Centrum pro dopravu a energetiku[^cde]
+{: .citace-autor}
 
 <script type="application/json" id="graf-rezerva-data">{{ site.data.ets2.rezerva | jsonify }}</script>
 {% include includes-local/chart-panel.html
@@ -215,6 +221,8 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 
 ## Poznámky a zdroje
 {: .js-toc-ignore}
+
+[^cde]: Centrum pro dopravu a energetiku, [Sociální klimatický plán. Co obsahuje a co v něm chybí?](https://www.cde-org.cz/media/object/2884/skf_analyza_04_2026.docx.pdf) (duben 2026).
 
 [^dovoz]: Eurostat, [závislost na dovozu energie nrg_ind_id](https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table).
 [^hormuz]: [IEA, Strait of Hormuz](https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz).
