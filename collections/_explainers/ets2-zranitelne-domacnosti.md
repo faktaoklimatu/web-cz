@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 380 tisíc lidí v 190 tisících domácností s nízkými příjmy topí plynem, uhlím nebo teplem z menší výtopny. Často to jsou důchodci. Na zateplení či nový účinnější kotel většinou nemají. Cena dováženého plynu kolísá a hnědého uhlí ubývá. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Kdo to je, kde bydlí a co by jim pomohlo?
+  Asi 380 tisíc lidí s nízkými příjmy topí plynem, uhlím nebo teplem z menší výtopny. Často to jsou důchodci. Na zateplení či nový účinnější kotel většinou nemají. Cena dováženého plynu kolísá a hnědé uhlí brzy nebude. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Ohrožené jsou především chudé domácnosti v nezateplených rodinných domech topících uhlím nebo plynem.
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
@@ -48,7 +48,7 @@ Podle šetření EU-SILC 2025 (výdaje za rok 2025, příjmy za rok 2024) je tak
 
 Nejde jen o peníze. Část domácností se nechce vázat na zdroj, který jim může někdo vypnout. Výjimečně chybí i rozvody tepla: asi 2 % rodinných domů na uhlí topí jen kamny, a tam výměna znamená celou otopnou soustavu, kterou kotlíkové dotace nepodporovaly.[^kamna] Pomoc s přechodem proto musí počítat i s tím, nejen s penězi.
 
-**Hnědého uhlí navíc ubývá.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Nabídka hnědého uhlí bude po roce 2033 omezená, v dole Bílina se má těžit nejpozději do té doby.[^bilina] Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
+**Hnědé uhlí navíc brzy nebude.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Nabídka hnědého uhlí bude po roce 2033 omezená, v dole Bílina se má těžit nejpozději do té doby.[^bilina] Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
 
 **Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Kompenzovat jim zdražení uhlí by bylo v rozporu se zákazem. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
 
@@ -133,7 +133,7 @@ Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platb
 
 Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 170–210 tisíc, asi 4,2 % všech. Většina z nich (asi 74 %, 141 tisíc) má už dnes zároveň vysoké výdaje na energie (nad dvojnásobkem mediánu, ukazatel 2M), u dalších asi 9 tisíc by je nad tuto hranici posunulo až zavedení ETS2. Zdražení vytápění by je stálo v průměru kolem 590 Kč měsíčně, 1,7 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z těchto 190 tisíc (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 16 800 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
 
-**Drahý plyn a ubývání hnědého uhlí ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Nejvíc zranitelných bydlí v rodinných domech vytápěných plynem. **Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost** a zdražení vytápění by jí vzalo 2,3 % příjmu. Energetická chudoba v uhelných domech by stoupla ze 17 na 23 %.
+**Drahý plyn a konec hnědého uhlí ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Nejvíc zranitelných bydlí v rodinných domech vytápěných plynem. **Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost** a zdražení vytápění by jí vzalo 2,3 % příjmu. Energetická chudoba v uhelných domech by stoupla ze 17 na 23 %.
 
 „…ti nejzasaženější, tedy příjmově chudé domácnosti a domácnosti topící uhlím, budou zasaženy významně.“
 {: .citace}
