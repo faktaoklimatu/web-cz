@@ -196,7 +196,7 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 - **Neznáme energetický stav domu.** Data neříkají, zda je dům zateplený, jaká má okna nebo jak starý je kotel. Dvě domácnosti se stejnými příjmy, které topí uhlím, tak mohou mít podle stavu domu velmi odlišný účet i dopad ETS2.
 - **Nevíme, zda domácnost nedotápí, nebo přetápí.** Vycházíme ze skutečné spotřeby, takže domácnost, která šetří na úkor tepla a zdraví, se může jevit méně zasažená, než by odpovídalo potřebě. Skutečnou energetickou chudobu tak spíš podceňujeme.
 - **Nezohledňujeme reakci domácností.** Výpočet předpokládá stejnou spotřebu před a po zavedení ETS2. Ve skutečnosti část domácností začne šetřit nebo vymění zdroj.
-- **Zdroj dálkového tepla neznáme.** U bytů na teple počítáme s asi 380 tisíci byty napojenými na menší zdroje spadající pod ETS2 podle [dashboardu tepláren](https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli).
+- **Zdroj dálkového tepla u jednotlivých bytů neznáme.** Kolik bytů bere teplo ze zdroje v ETS2, odhadujeme z cenových lokalit ERÚ a sčítání 2021 (viz [metodika](#metodika)). Odhad je nejistý, protože data ERÚ neoddělují domácnosti od ostatních odběratelů tepla.
 - **Výsledky stojí na výběrovém šetření.** Počty zranitelných domácností mají 95% interval spolehlivosti zhruba ±10 %. Nejistotu v prazích a v počtu bytů na teple z menších zdrojů interval nezahrnuje.
 - **Cena povolenky je nejistá.** Základní scénář počítá s 61 € za tunu v roce 2028, trh na konci roku 2026 čekal víc. Dopady rostou s cenou zhruba úměrně.
 {% endcapture %}
