@@ -1,0 +1,12 @@
+archetyp,popisek,domacnosti_tis,zranitelne_tis,podil_zranitelnych_pct,maly_vzorek
+byt teplo (zdroj v ETS1),Byty na teple ze zdroje v ETS1,1528,NA,NA,TRUE
+RD plyn,Rodinné domy na plyn,966,60,6,FALSE
+byt plyn,Byty s plynovým kotlem,481,24,5,FALSE
+ostatní: RD dřevo a biomasa,Rodinné domy na dřevo,446,NA,NA,TRUE
+byt teplo (zdroj v ETS2),Byty na teple ze zdroje v ETS2,380,32,8,FALSE
+RD uhlí,Rodinné domy na uhlí,203,63,31,FALSE
+ostatní: RD elektřina,Rodinné domy na elektřinu,188,NA,NA,TRUE
+ostatní: RD tepelné čerpadlo,Rodinné domy na TČ,155,NA,NA,TRUE
+ostatní: byt elektřina,Byty na elektřinu,131,NA,NA,TRUE
+"ostatní: ostatní (solární a FVE, byty na dřevo nebo uhlí, dálkové teplo v RD, jiné)",Ostatní,114,NA,NA,TRUE
+ostatní (souhrn),Ostatní celkem,NA,9,NA,NA

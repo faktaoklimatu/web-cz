@@ -1,0 +1,4 @@
+archetyp,popisek,pozn,domacnosti_tis,zranitelne_tis,podil_zranitelnych_pct
+duchodci,Domácnosti důchodců,"(nikdo nepracuje, aspoň jeden člen pobírá důchod)",93,35,38
+pracujici,Domácnosti pracujících,(aspoň jeden člen pracuje),67,27,40
+nezamestnani,Domácnosti nezaměstnaných,"(nikdo nepracuje, aspoň jeden člen je nezaměstnaný)",25,21,84
