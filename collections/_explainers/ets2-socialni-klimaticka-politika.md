@@ -25,7 +25,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Statisíce domácností dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Dočasná měsíční platba by je ochránila, dokud se k nim nedostane výměna kotle nebo zateplení, které jim dají trvalou odolnost. Za roky 2028–2032 by stála asi 11 miliard korun. Zaplatit ji jde z výnosu evropské povolenky ETS2, který by za stejné období dosáhl zhruba 154 miliard. Jak platbu nastavit, jak ji doručit a v čem se liší od jiných návrhů?
+  Zpoplatnění emisí z topení a dopravy (ETS2) by státu za pět let přineslo asi 154 miliard. Část by šla na úsporná opatření pro zranitelné domácnosti, ta ale budou trvat roky. Státní plán pomoci nepočítá s přechodnou podporou, než pomoc dorazí. Na problém upozorňují veřejný ochránce práv i další odborníci. Jak by mohla přechodná platba vypadat, komu by pomohla a kolik by stála?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="

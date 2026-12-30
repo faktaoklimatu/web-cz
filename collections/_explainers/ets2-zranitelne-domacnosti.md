@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Statisíce domácností s nízkými příjmy dávají za energie neúměrně velkou část příjmu a na výměnu topení nemají. Domácnost, která přejde na levnější a stabilnější zdroj, příští cenový šok už tolik nezatíží. Pomoct jí může stát spolu s obcemi. Peníze by mohly přijít z evropské povolenky ETS2, která by od roku 2028 uhlí a plyn zdražila. Zhruba 190 tisícům domácností by bez pomoci ještě přitížila. Kdo to je a kde bydlí?
+  Asi 380 tisíc lidí v 190 tisících domácností s nízkými příjmy topí plynem, uhlím nebo teplem z menší výtopny. Často to jsou důchodci. Na zateplení či nový účinnější kotel většinou nemají. Cena dováženého plynu kolísá a hnědého uhlí ubývá. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Kdo to je, kde bydlí a co by jim pomohlo?
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
