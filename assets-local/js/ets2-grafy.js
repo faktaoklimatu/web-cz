@@ -382,10 +382,9 @@
         return y + 4;
     }, 'osa');
 
-    mount('zatepleni', function (svg, w, data) {
+    // Varianta bez ETS2 (zatepleni-dnes): nezateplený proti zateplenému, obojí za dnešních cen.
+    var zatepleni = function (SKUPINY) { return function (svg, w, data) {
         var BARVA = { 'Tepelné čerpadlo': fuel('tc').color, 'Plynový kotel': fuel('plyn').color, 'Kotel na uhlí': fuel('uhli').color };
-        var SKUPINY = [{ dum: 'Nezateplený dům', k: 'dnes', label: 'Nezateplený dům, dnes' },
-                       { dum: 'Po zateplení', k: 'ets2', label: 'Zateplený dům, s povolenkou ETS2' }];
         var rows = data.map(function (d) { return { zdroj: d.zdroj, dum: d.dum, dnes: [+d.dnes_od, +d.dnes_do], ets2: [+d.ets2_od, +d.ets2_do] }; });
         var zdroje = rows.map(function (d) { return d.zdroj; }).filter(function (z, i, a) { return a.indexOf(z) === i; });
         var top = caption(svg, svg.node().dataset.caption, w) + 8;
@@ -409,7 +408,11 @@
         var bottom = top + SKUPINY.length * grpH;
         osaX(svg.append('g').attr('transform', 'translate(0,' + (bottom - 8) + ')'), x, x.ticks(w < 480 ? 3 : 5), function (v) { return cz(v / 1000, 0) + ' tis.'; });
         return bottom + 26;
-    });
+    }; };
+    mount('zatepleni', zatepleni([{ dum: 'Nezateplený dům', k: 'dnes', label: 'Nezateplený dům, dnes' },
+                                  { dum: 'Po zateplení', k: 'ets2', label: 'Zateplený dům, s povolenkou ETS2' }]));
+    mount('zatepleni-dnes', zatepleni([{ dum: 'Nezateplený dům', k: 'dnes', label: 'Nezateplený dům' },
+                                       { dum: 'Po zateplení', k: 'dnes', label: 'Zateplený dům' }]));
 
     // Shrnutí: kam by šel výnos z povolenek ETS2 (český podíl, bez DPH), jeden pruh; za ním světleji DPH, která
     // připadne státu. Počítá se z tok_penez.csv (stejná data jako sankey v dílu II): plán z povolenek (fond + spoluúčast

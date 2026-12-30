@@ -1,6 +1,6 @@
 ---
 layout:      explainer
-title:       "Statisíce domácností dávají za energie neúměrně moc. Na levnější topení nemají"
+title:       "Statisíce lidí jsou v pasti drahého topení. Pomůže jim zateplení, na které sami nemají"
 slug:        "ets2-zranitelne-domacnosti"
 series-id:   "serie-dekarbonizace-domacnosti"
 series-order: "I"
@@ -24,7 +24,7 @@ extra-scripts:
 - /assets-local/js/chart-download.js
 - /assets-local/js/ets2-grafy.js
 perex: |
-  Asi 380 tisíc lidí s nízkými příjmy topí plynem, uhlím nebo teplem z menší výtopny. Často to jsou důchodci. Na zateplení či nový účinnější kotel většinou nemají. Cena dováženého plynu kolísá a hnědé uhlí brzy nebude. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Ohrožené jsou především chudé domácnosti v nezateplených rodinných domech topících uhlím nebo plynem.
+  Asi 380 tisíc lidí s nízkými příjmy topí plynem, uhlím nebo teplem z menší výtopny. Často to jsou důchodci. Na zateplení či nový účinnější kotel většinou nemají. Cena dováženého plynu kolísá a hnědé uhlí brzy nebude. Zpoplatnění emisí z topení a dopravy (ETS2) by jim od roku 2028 topení dál zdražilo. Ohrožené jsou především chudé domácnosti v nezateplených rodinných domech topících uhlím nebo plynem. Problém se koncentruje do několika mikroregionů ….
 ---
 
 {% include tldr.html title="Hlavní zjištění" content="
@@ -37,23 +37,117 @@ perex: |
 
 {% include includes-local/ets2-blog/partner-idea.html %}
 
-## Kdo si dnes nemůže dovolit levnější topení?
+## Drahé energie trápí hlavně nezateplené domy
 
-**Zdražení energií nejvíc dopadá na domácnosti s nízkými příjmy, které topí uhlím, plynem nebo teplem z menší výtopny.** Často nemají rezervu: skoro polovina těch, kterým by ETS2 topení citelně zdražilo, si nemůže dovolit ani neočekávaný výdaj 16 800 Kč.[^silc-rezerva]
+**Energetická chudoba může mít mnoho podob.** Účty za energie spolknou velkou část příjmu. Ze strachu z nedoplatků některé domácnosti raději žijí v chladu. Nájemníkům táhne okny, ale s cizím domem sami nic nenadělají. Často je ale spojuje **nedostatečné zateplení** a **zastaralé topení**.
 
-**Takové domácnosti nejsou odolné.** Každé zdražení, ať přijde ze světových trhů jako v letech 2022–2023 nebo v roce 2026, nebo z nových pravidel, jim vezme peníze na jiné nezbytnosti. Trvalou odolnost jim dá až změna topení: zateplení, tepelné čerpadlo nebo moderní kotel na dřevo či pelety, kterých se ceny uhlí a plynu ani povolenky netýkají. Domácnosti se středními a vyššími příjmy si takovou investici spíš mohou dovolit. Chudším častěji chybějí úspory i přístup k úvěru. Hrozí proto, že od uhlí a plynu odejdou dřív bohatší domácnosti a chudší zůstanou u dražších paliv, v takzvané fosilní pasti. Ven jim může pomoct stát spolu s obcí, která své lidi zná nejlíp.
+**Trvale pomohou až úsporná opatření, zateplení a efektivnější zdroje tepla.** Zateplený dům spotřebuje méně energie, ať topí čímkoli, a další zdražení ho tolik nezasáhne. Výměna starého kotle za úspornější sníží účty ještě víc. Takové investice ale stojí desítky až stovky tisíc korun. Domácnosti se středními a vyššími příjmy si je spíš mohou dovolit. Chudším častěji chybějí úspory i přístup k úvěru. Hrozí proto, že od uhlí a plynu odejdou dřív bohatší domácnosti a chudší zůstanou u dražších paliv, v takzvané fosilní pasti. Ven jim může pomoct stát spolu s obcí, která své lidi zná nejlíp.
 
 Nejde jen o peníze. Část domácností se nechce vázat na zdroj, který jim může někdo vypnout. Výjimečně chybí i rozvody tepla: asi 2 % rodinných domů na uhlí topí jen kamny, a tam výměna znamená celou otopnou soustavu, kterou kotlíkové dotace nepodporovaly.[^kamna] Pomoc s přechodem proto musí počítat i s tím, nejen s penězi.
 
+{% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
+
+**Zranitelným domácnostem trvale pomůže hlavně zateplení.** Zateplený dům spotřebuje méně, ať topí čímkoli, a příští zdražení paliv ho tolik nezasáhne. Pomůže i zateplení půdy nebo nová okna. Rodinné domy spotřebují zhruba o dvě třetiny víc energie než byty,[^plyn] zateplení tu proto ušetří nejvíc. ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Pořízení je ale drahé a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné radiátory nebo podlahové topení. Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
+
+<script type="application/json" id="graf-zatepleni-dnes-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-zatepleni-dnes"
+    class="narrow-figure"
+    title="Zateplení sníží náklady na topení zhruba na polovinu"
+    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²) před zateplením a po něm, dnešní ceny, Kč (provoz, bez ceny pořízení); světlejší část pruhu je rozpětí"
+    alt="Nezateplený dům: tepelné čerpadlo 40–63 tisíc Kč ročně, plynový kotel 58–72 tisíc, kotel na uhlí 54–63 tisíc. Zateplený dům: tepelné čerpadlo 20–32 tisíc, plynový kotel 29–36 tisíc, kotel na uhlí 27–32 tisíc."
+    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, plynový kotel s účinností 85 % (starší) až 105 % (kondenzační), starý kotel na uhlí 55–65 %. Dům třídy E a jeho potřeba tepla před zateplením (25 MWh) a po něm (12,6 MWh) podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>.'
+%}
+
+## Koho ohrožuje konec uhlí a drahý plyn?
+
+**Zdražení uhlí a plynu by citelně prodražilo topení asi 190 tisícům domácností s nízkými příjmy,[^zranitelne] většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 60 tisíc), rodinné domy na uhlí (asi 63 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (57 %) jsou domácnosti s důchodcem.**
+
+**Drahý plyn a konec hnědého uhlí ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Nejvíc zranitelných bydlí v rodinných domech vytápěných plynem. **Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost** a zdražení vytápění kvůli zpoplatnění emisí by jí vzalo 2,3 % příjmu. Energetická chudoba v uhelných domech by stoupla ze 17 na 23 %.
+
 **Hnědé uhlí navíc brzy nebude.** Uhlím dnes topí asi 200 tisíc rodinných domů, 90 % z nich hnědým. Nabídka hnědého uhlí bude po roce 2033 omezená, v dole Bílina se má těžit nejpozději do té doby.[^bilina] Černým uhlím dnes topí jen zhruba 15–25 tisíc domácností a dováží se převážně z Polska.[^cerne-dovoz]
 
-**Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Kompenzovat jim zdražení uhlí by bylo v rozporu se zákazem. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
+**Zakázanými kotli dnes podle odhadů stále topí 100–150 tisíc domácností, odhadem 5–16 tisíc z nich jsou zranitelné.**[^zakaz-kotlu] Kotle 1. a 2. emisní třídy jsou zakázané od září 2024. Zranitelným domácnostem by ale měl stát přednostně pomoci přejít na úspornější kotel nebo biomasu, aby v roce 2028 nezůstaly bez pomoci a s volbou mezi pokutou a zimou.
 
-## Co by k tomu přidalo ETS2?
+„…ti nejzasaženější, tedy příjmově chudé domácnosti a domácnosti topící uhlím, budou zasaženy významně.“
+{: .citace}
+
+Centrum pro dopravu a energetiku[^cde]
+{: .citace-autor}
+
+Zdražení vytápění by zranitelné domácnosti stálo v průměru kolem 590 Kč měsíčně, 1,7 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z nich (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 16 800 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
+
+<script type="application/json" id="graf-rezerva-data">{{ site.data.ets2.rezerva | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-rezerva"
+    title="Skoro polovina zranitelných domácností nemá rezervu ani na nečekaný výdaj"
+    caption="Zranitelné domácnosti podle pracovní aktivity, jeden čtvereček = 10 tisíc domácností; červeně domácnosti, které si nemohou dovolit zaplatit neočekávaný výdaj 16 800 Kč"
+    alt="Zranitelné domácnosti důchodců, pracujících a nezaměstnaných a podíl těch, které si nemohou dovolit neočekávaný výdaj"
+    source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; druh domácnosti podle pracovní aktivity podle ČSÚ (proměnná DOM_EA). Nezobrazeny ostatní ekonomicky neaktivní domácnosti, ve vzorku jich je méně než 30.'
+%}
+
+U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] v němž jsou od roku 2005. Reálně za ně platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily; část jich dostávají zdarma dodnes.[^ets1-teplo] Pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
+
+{% include includes-local/ets2-blog/typove-domacnosti.html %}
+
+Kartičky výše ukazují tři typické zranitelné domácnosti; byty na teple z menší výtopny rozebíráme v odstavci o dálkovém teple výše. Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 200 tisíc, zranitelný je ale zhruba každý třetí. Domů na plyn je skoro pětkrát víc a zranitelných je mezi nimi jen asi 6 %, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen velmi málo, ve vzorku méně než 30 domácností, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
+
+<script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-skupiny"
+    title="Nejvíc zranitelných topí plynem, nejhůř jsou na tom ale domy na uhlí"
+    caption="Jeden čtvereček = 10 tisíc domácností (základní scénář)"
+    alt="Velikost skupin domácností podle typu bydlení a vytápění a počet zranitelných domácností v nich"
+    source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; byty na teple rozdělené na ty, které berou teplo ze zdroje v ETS2, a ty na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
+%}
+
+## Kde žijí?
+
+Kde ohrožené domácnosti žijí, záleží na tom, čím se v regionu topí. Uhlím topí podle sčítání 2021,[^sldb] které na rozdíl od výběrových šetření zahrnuje všechny domácnosti (od té doby domů na uhlí ubývá), zhruba každý desátý rodinný dům, nejčastěji v [Ústeckém](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ042"}, [Libereckém](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ051"}, [Plzeňském](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ032"} a [Karlovarském](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ041"} kraji a na periferiích: na [Broumovsku](#graf-mapy){: data-mapa="rd_uhli-orp-broumov"}, [Frýdlantsku](#graf-mapy){: data-mapa="rd_uhli-orp-frydlant"} nebo [Sedlčansku](#graf-mapy){: data-mapa="rd_uhli-orp-sedlcany"} je to přes čtvrtinu domů.
+
+Plyn převažuje v rodinných domech na [jižní Moravě](#graf-mapy){: data-mapa="rd_plyn-kraj-CZ064"} a v [Praze](#graf-mapy){: data-mapa="rd_plyn-orp-praha"}, v bytových domech hlavně v [Libereckém](#graf-mapy){: data-mapa="bj_plyn-kraj-CZ051"}, [Jihomoravském](#graf-mapy){: data-mapa="bj_plyn-kraj-CZ064"} kraji a na [Vysočině](#graf-mapy){: data-mapa="bj_plyn-kraj-CZ063"}.
+
+Dálkové teplo ze zdrojů, které by spadaly pod ETS2, je hlavně v menších městech s vlastní plynovou nebo uhelnou výtopnou, například v [Rýmařově](#graf-mapy){: data-mapa="teplo_ets2-orp-rymarov"}, [Varnsdorfu](#graf-mapy){: data-mapa="teplo_ets2-orp-varnsdorf"} nebo [Aši](#graf-mapy){: data-mapa="teplo_ets2-orp-as"}.[^eru]
+
+<script type="application/json" id="graf-mapy-data">{{ site.data.ets2.orp_mapa.features | jsonify }}</script>
+<script type="application/json" id="graf-kraje-data">{{ site.data.ets2.kraje_mapa | jsonify }}</script>
+{% include includes-local/chart-panel.html
+    id="graf-mapy"
+    class="wide-figure-desktop"
+    title="Na periferiích se dodnes často topí uhlím, tam by konec uhlí dopadl nejvíc"
+    caption="Podíl obydlených bytů podle paliva, správní obvody obcí s rozšířenou působností (2021), tmavě hranice krajů"
+    alt="Čtyři mapy správních obvodů ORP: podíl rodinných domů na plyn a na uhlí, bytů v bytových domech na plyn a odhad bytů na teple ze zdroje v ETS2."
+    source='<a href="https://vdb.czso.cz">ČSÚ, Sčítání lidu, domů a bytů 2021</a>, <a href="https://eru.gov.cz/vysledne-ceny-tepelne-energie-v-cr-2024">ERÚ, Výsledné ceny tepelné energie 2024</a>, výpočet Fakt o klimatu. Hranice SO ORP: <a href="https://vdp.cuzk.cz/">ČÚZK</a> přes balík <a href="https://github.com/jlacko/RCzechia">RCzechia</a>.'
+%}
+
+Samotné palivo ale nerozhoduje. Stejné zdražení dopadne jinak na domácnost s vysokým a s nízkým příjmem a jinak na zateplený a nezateplený dům. Ministerstvo financí proto pro každý správní obvod obce s rozšířenou působností spočítalo, jakou část příjmů domácnosti v průměru dávají za vytápění. Nejvyšší podíl vychází na periferiích s rodinnými domy ve špatném energetickém stavu, často tam, kde se topí uhlím: v [Broumově](#graf-mapa-mf){: data-mapa="mf-orp-broumov"}, [Podbořanech](#graf-mapa-mf){: data-mapa="mf-orp-podborany"} nebo [Frýdlantu](#graf-mapa-mf){: data-mapa="mf-orp-frydlant"} je to přes 16 % příjmů, v [Praze](#graf-mapa-mf){: data-mapa="mf-orp-praha"} necelých 6 % (2026).[^mf-mikroregiony] Energetická chudoba je ale vlastnost konkrétní domácnosti, ne území. **Kolik energeticky chudých domácností v daném obvodu přesně žije, se z dostupných dat určit nedá.** Ukazatel Ministerstva je odhad z průměrů: říká, kde je energetická chudoba pravděpodobně nejvíc soustředěná. Tam by zavedení ETS2 nejspíš dopadlo nejcitelněji a tam by se vyplatilo nejvíc posílit podporu výměny zdrojů a zateplení.
+{: #mapa-chudoby}
+
+{% include includes-local/chart-panel.html
+    id="graf-mapa-mf"
+    title="Na periferiích dávají domácnosti za topení až trojnásobek toho, co v Praze"
+    caption="SO ORP podle podílu předpokládaných výdajů na vytápění na disponibilních příjmech domácností, rozdělené jako v reportu MF do kvartilů, tmavě hranice krajů"
+    alt="Mapa správních obvodů ORP podle ohrožení energetickou chudobou podle Ministerstva financí: nejvíc ohrožené jsou periferie s rodinnými domy."
+    source='<a href="https://mpo.gov.cz/assets/cz/energetika/uspory-energie/aktuality/2026/11/Tematicky-report_Mikroregionalni_ukazatel_energeticke_chudoby_MF.pdf">Ministerstvo financí, Mikroregionální ukazatel energetické chudoby</a> (2026). Hranice SO ORP: <a href="https://vdp.cuzk.cz/">ČÚZK</a> přes balík <a href="https://github.com/jlacko/RCzechia">RCzechia</a>, zjednodušené. Ukazatel popisuje průměr území, ne jednotlivé domácnosti.'
+%}
+
+Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší smysl. Hned by domácnostem pomohla s účty, natrvalo by jim pomohlo až nové topení.
+
+## Co by změnilo zpoplatnění emisí (ETS2)?
 
 {% include preview-box.html title="Související explainer" slug="emisni-povolenky-ets-2" %}
 
 Druhý systém emisních povolenek (ETS2) by se týkal paliv pro vytápění budov, silniční dopravu a menší provozy. Povolenky by kupovali dodavatelé uhlí, plynu, benzínu a nafty a jejich cenu by promítli do cen paliv. Velké elektrárny, teplárny a průmysl platí povolenky už od roku 2005.
+
+ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok později, než se původně plánovalo.[^odklad] [V našem základním scénáři](#metodika) počítáme s cenou povolenky 61 eur za tunu CO₂ v roce 2028. Pravidla ETS2 mají cenu držet kolem 45 eur v cenách roku 2020; po přepočtu inflací je to v roce 2028 právě asi 61 eur. Pevný strop to ale není: když cena přesáhne tuto hranici, EU uvolní další povolenky, a cena ji tak může i překročit. Dopady na domácnosti rostou s cenou zhruba úměrně: při o pětinu vyšší ceně povolenky by byly zhruba o pětinu vyšší. Při 61 eurech by vytápění rodinného domu hnědým uhlím zdražilo o 33–42 % a vytápění plynem o 12–13 %. U uhlí zdražení záleží i na tom, zda domácnost přitápí dřevem, které ETS2 nepodléhá.
+
+<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec Sociálního klimatického fondu"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
+{% include includes-local/chart-panel.html
+    id="graf-osa"
+    title="Nejnaléhavější jsou první roky, kdy renovace teprve začínají"
+    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec Sociálního klimatického fondu, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
+    source='Fakta o klimatu; podrobnosti a zdroje v textu.'
+%}
 
 Ropu a plyn Česko téměř celé dováží,[^dovoz] takže domácnosti na plynu a s autem zasahují cenové šoky ze zahraničí. Plynová krize v letech 2022–2023 i uzavření Hormuzského průlivu v roce 2026[^hormuz] je stály víc, než by stálo ETS2. U uhlí je to jinak: těží se doma a ETS2 by ho zdražilo nejvíc ze všech paliv.
 
@@ -68,33 +162,18 @@ Ropu a plyn Česko téměř celé dováží,[^dovoz] takže domácnosti na plynu
 %}
 
 Rozdíl je v tom, kam peníze odtečou. Za dražší ropu a plyn platíme do zahraničí. Většina výnosu z povolenek ETS2 by zůstala v Česku. Stát by z něj, ne z daní, mohl zaplatit dočasnou pomoc domácnostem, které zdražení zasáhne nejvíc, a výměnu zdroje, která je ochrání natrvalo: domácnost, která topí tepelným čerpadlem nebo dřevem a spotřebuje méně, už světové ceny uhlí a plynu tolik netrápí.
-{: .callout}
 
-ETS2 by podle evropských pravidel mělo začít platit v roce 2028, o rok později, než se původně plánovalo.[^odklad] [V našem základním scénáři](#metodika) počítáme s cenou povolenky 61 eur za tunu CO₂ v roce 2028. Pravidla ETS2 mají cenu držet kolem 45 eur v cenách roku 2020; po přepočtu inflací je to v roce 2028 právě asi 61 eur. Pevný strop to ale není: když cena přesáhne tuto hranici, EU uvolní další povolenky, a cena ji tak může i překročit. Dopady na domácnosti rostou s cenou zhruba úměrně: při o pětinu vyšší ceně povolenky by byly zhruba o pětinu vyšší. Při 61 eurech by vytápění rodinného domu hnědým uhlím zdražilo o 33–42 % a vytápění plynem o 12–13 %. U uhlí zdražení záleží i na tom, zda domácnost přitápí dřevem, které ETS2 nepodléhá.
-
-<script type="application/json" id="graf-osa-data">[{"rok": 2028, "text": "zpoplatnění emisí"}, {"rok": 2029, "text": "valorizace důchodů"}, {"rok": 2032, "text": "konec Sociálního klimatického fondu"}, {"rok": 2033, "popis_roku": "zhruba 2033", "text": "konec hnědého uhlí"}, {"od": 2028, "do": 2029, "silne": true, "text": "nejnaléhavější: renovace teprve začínají"}, {"od": 2028, "do": 2032, "text": "přechodné kritické období"}]</script>
+<script type="application/json" id="graf-zatepleni-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
 {% include includes-local/chart-panel.html
-    id="graf-osa"
-    alt="Časová osa: 2028 zpoplatnění emisí, 2029 valorizace důchodů, 2032 konec Sociálního klimatického fondu, zhruba 2033 konec hnědého uhlí. Roky 2028–2032 jsou přechodné kritické období, nejnaléhavější jsou roky 2028–2029, kdy renovace teprve začínají."
-    source='Fakta o klimatu; podrobnosti a zdroje v textu.'
-%}
-
-
-{% include preview-box.html title="Související studie" slug="2026-analyza-opatreni-domacnosti" %}
-
-**Zranitelným domácnostem trvale pomůže hlavně zateplení.** Zateplený dům spotřebuje méně, ať topí čímkoli, a příští zdražení paliv ho tolik nezasáhne. Pomůže i zateplení půdy nebo nová okna. Rodinné domy spotřebují zhruba o dvě třetiny víc energie než byty,[^plyn] zateplení tu proto ušetří nejvíc. ETS2 by zdražilo uhlí víc než plyn. Přechod na tepelné čerpadlo by se tak vyplatil ještě víc než dnes. Už teď, bez povolenek, je teplo z tepelného čerpadla se sazbou pro tepelná čerpadla levnější než ze staršího plynového kotle a zhruba stejně drahé jako ze starého kotle na uhlí. S povolenkou by bylo levnější než z obou. Počítáme jen provoz, bez ceny pořízení.[^cena-tepla] Pořízení je ale drahé a jeho návratnost závisí na domě: čerpadlo potřebuje rozumně zateplený dům a vhodné radiátory nebo podlahové topení. Kde přesně se přechod vyplatí, záleží na ceně povolenky a elektřiny i na spotřebě a stavu domu. Naše [Analýza opatření pro dekarbonizaci domácností](/studie/2026-analyza-opatreni-domacnosti) ukazuje, že tepelné čerpadlo i zateplení se za dobu životnosti často vyplatí už dnes (záleží na energetické třídě domu a cenách energií) a zároveň snižují závislost na dovozu plynu a ropy.
-
-<script type="application/json" id="graf-cena-tepla-data">{{ site.data.ets2.cena_tepla_rd | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-cena-tepla"
+    id="graf-zatepleni"
     class="narrow-figure"
     title="Zateplení by topení zlevnilo víc, než by ho ETS2 zdražilo"
-    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²) před zateplením a po něm, Kč (provoz, bez ceny pořízení); světlejší část pruhu je rozpětí"
-    alt="Roční náklad na teplo pro rodinný dům, nezateplený (25 MWh tepla) a po zateplení (12,6 MWh): tepelné čerpadlo 40–63 tisíc Kč, po zateplení 20–32 tisíc, dnes i s ETS2; plynový kotel 58–72 tisíc dnes a 66–81 tisíc s ETS2, po zateplení 29–36 a 33–41 tisíc; kotel na uhlí 54–63 tisíc dnes a 78–92 tisíc s ETS2, po zateplení 27–32 a 39–46 tisíc."
-    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, plynový kotel s účinností 85 % (starší) až 105 % (kondenzační), starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením a po něm podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>.'
+    caption="Roční náklad na vytápění rodinného domu z roku 1980 (120 m²), Kč (provoz, bez ceny pořízení); světlejší část pruhu je rozpětí"
+    alt="Nezateplený dům dnes: tepelné čerpadlo 40–63 tisíc Kč ročně, plynový kotel 58–72 tisíc, kotel na uhlí 54–63 tisíc. Zateplený dům s povolenkou ETS2: tepelné čerpadlo 20–32 tisíc, plynový kotel 33–41 tisíc, kotel na uhlí 39–46 tisíc."
+    source='výpočet Fakt o klimatu; ceny paliv a elektřiny ČSÚ (1. pololetí 2026), tepelné čerpadlo s cenou elektřiny v pásmech spotřeby DD a DE jako náhradou za sazbu pro tepelná čerpadla, topný faktor 2,5–3, plynový kotel s účinností 85 % (starší) až 105 % (kondenzační), starý kotel na uhlí 55–65 %, povolenka ETS2 61 € za tunu CO₂. Dům třídy E a jeho potřeba tepla před zateplením (25 MWh) a po něm (12,6 MWh) podle <a href="/studie/2026-analyza-opatreni-domacnosti">Analýzy opatření pro dekarbonizaci domácností</a>.'
 %}
 
-**Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti, které na čerpadlo nebo zateplení mají, by dostaly další důvod přejít. Ty, kterým na výměnu chybějí peníze, jak jsme popsali [výše](#kdo-si-dnes-nemůže-dovolit-levnější-topení), by jen platily víc.
+**Na tuto pobídku ale nemohou reagovat všichni stejně.** Domácnosti, které na čerpadlo nebo zateplení mají, by dostaly další důvod přejít. Ty, kterým na výměnu chybějí peníze, jak jsme popsali [výše](#drahé-energie-trápí-hlavně-nezateplené-domy), by jen platily víc.
 
 Kolik by zdražení stálo právě vaši domácnost a jak by si vedlo tepelné čerpadlo, si můžete spočítat v kalkulačce.
 
@@ -115,84 +194,7 @@ Elektroauto by ETS2 nezatížilo, protože elektřina spadá pod stávající sy
 {% endcapture %}
 {% include expander.html name="doprava" label="Na okraj: Jak ETS2 dopadne na dopravu?" content=ex_doprava %}
 
-## Kdo by potřeboval pomoc s vytápěním?
-
-Pro většinu domácností by zavedení ETS2 znamenalo stokoruny měsíčně. U části z nich by ale prohloubilo chudobu, ve které už jsou. **Podle našeho výpočtu jde o zhruba 190 tisíc domácností, většinou ve čtyřech skupinách:** rodinné domy na plyn (asi 60 tisíc), rodinné domy na uhlí (asi 63 tisíc), byty na teple z menší výtopny (asi 30 tisíc) a byty s plynovým kotlem (asi 25 tisíc). **Víc než polovina z nich (57 %) jsou domácnosti s důchodcem.**
-
-**Zranitelnost posuzujeme podle vytápění, ne podle dopravy.** Topit se musí a domácnost je v krátké době odkázaná na kotel, který má. Výměna stojí desítky až stovky tisíc korun. Doprava zatěžuje rozpočty méně a nerovnoměrně: auto má jen asi 53 % zranitelných domácností, ale tři pětiny všech domácností, a zdražení tankování se dá zčásti omezit tím, že člověk jezdí méně. Dopravní chudoba je skutečná, hlavně na venkově, potřebuje ale jiné nástroje (veřejnou dopravu, sdílení, příspěvky na dojíždění). Proto ji rozebíráme zvlášť v rámečku o dopravě výše.
-
-Za zranitelné považujeme domácnosti, které splňují dvě podmínky současně:
-
-- patří do **spodních tří desetin podle příjmu přepočteného na velikost domácnosti**;
-- zdražení vytápění kvůli ETS2 by jim **vzalo aspoň 1 % čistého příjmu**.[^podminka-1]
-
-Tato hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platbě, kterou navrhujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), i programu Nová zelená úsporám Light, který také míří do 3. decilu. Vymezení se liší od energetické chudoby, jak ji pro Sociální klimatický fond vymezuje Ministerstvo průmyslu a obchodu.[^energeticka-chudoba]
-
-Takových domácností je podle [našeho výpočtu](#metodika) z šetření EU-SILC zhruba 170–210 tisíc, asi 4,2 % všech. Zdražení vytápění by je stálo v průměru kolem 590 Kč měsíčně, 1,7 % příjmu. Vážné je to i proto, že rezervu nemají: skoro polovina z těchto 190 tisíc (45 %) si podle šetření nemůže dovolit zaplatit neočekávaný výdaj 16 800 Kč, mezi všemi domácnostmi je to pětina.[^silc-rezerva] Kdo jezdí autem, připlatil by navíc i za benzín nebo naftu.
-
-**Drahý plyn a konec hnědého uhlí ohrožují především chudé, kteří žijí v rodinných domech ve špatném stavu.** Nejvíc zranitelných bydlí v rodinných domech vytápěných plynem. **Nejtvrději by to ale dopadlo na rodinné domy na uhlí: zranitelná je tam zhruba každá třetí domácnost** a zdražení vytápění by jí vzalo 2,3 % příjmu. Energetická chudoba v uhelných domech by stoupla ze 17 na 23 %.
-
-„…ti nejzasaženější, tedy příjmově chudé domácnosti a domácnosti topící uhlím, budou zasaženy významně.“
-{: .citace}
-
-Centrum pro dopravu a energetiku[^cde]
-{: .citace-autor}
-
-<script type="application/json" id="graf-rezerva-data">{{ site.data.ets2.rezerva | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-rezerva"
-    title="Rezervu na nečekaný výdaj nemá skoro polovina zranitelných domácností, u nezaměstnaných skoro žádná"
-    caption="Zranitelné domácnosti podle pracovní aktivity, jeden čtvereček = 10 tisíc domácností; červeně domácnosti, které si nemohou dovolit zaplatit neočekávaný výdaj 16 800 Kč"
-    alt="Zranitelné domácnosti důchodců, pracujících a nezaměstnaných a podíl těch, které si nemohou dovolit neočekávaný výdaj"
-    source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; druh domácnosti podle pracovní aktivity podle ČSÚ (proměnná DOM_EA). Nezobrazeny ostatní ekonomicky neaktivní domácnosti, ve vzorku jich je méně než 30.'
-%}
-
-U dálkového tepla by zdražení nebylo plošné. Velké teplárny nad 20 MW už povolenky platí ve stávajícím systému ETS1,[^ets1-teplarny] v němž jsou od roku 2005. Reálně za ně platí až od roku 2013, kdy začalo ubývat povolenek zdarma, a citelně od roku 2018, kdy povolenky zdražily; část jich dostávají zdarma dodnes.[^ets1-teplo] Pod ETS2 by spadly jen menší výtopny na plyn a uhlí. Dražší teplo by se tak týkalo hlavně bytů napojených na menší výtopnu, typicky v menších městech nebo na jednotlivých sídlištích s vlastní kotelnou.
-
-{% include includes-local/ets2-blog/typove-domacnosti.html %}
-
-Kartičky výše ukazují tři typické zranitelné domácnosti; byty na teple z menší výtopny rozebíráme v odstavci o dálkovém teple výše. Graf níže ukazuje, proč na palivu tolik záleží. Rodinných domů na uhlí je jen asi 200 tisíc, zranitelný je ale zhruba každý třetí. Domů na plyn je skoro pětkrát víc a zranitelných je mezi nimi jen asi 6 %, v absolutních číslech je jich proto nejvíc. Z 1,5 milionu bytů na teple z velkých tepláren je zranitelných jen velmi málo, ve vzorku méně než 30 domácností, a to kvůli plynu na vaření nebo ohřev vody. Povolenky ETS1 tyto domácnosti platí v ceně tepla už dnes.
-
-<script type="application/json" id="graf-skupiny-data">{{ site.data.ets2.skupiny | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-skupiny"
-    title="Zranitelná je zhruba každá třetí domácnost na uhlí"
-    caption="Jeden čtvereček = 10 tisíc domácností (základní scénář)"
-    alt="Velikost skupin domácností podle typu bydlení a vytápění a počet zranitelných domácností v nich"
-    source='výpočet IDEA při CERGE-EI z <a href="https://csu.gov.cz/zivotni-podminky">ČSÚ EU-SILC 2025</a>; byty na teple rozdělené na ty, které berou teplo ze zdroje v ETS2, a ty na zdrojích v ETS1, kterým by ETS2 topení nezdražilo (<a href="https://faktaoklimatu.cz/studie/2026-odchod-teplaren-od-uhli">Fakta o klimatu</a>).'
-%}
-
-## Proč hodně záleží na mikroregionu?
-
-Kde by zavedení ETS2 dopadlo nejvíc, záleží na tom, čím se v regionu topí. Uhlím topí podle sčítání 2021,[^sldb] které na rozdíl od výběrových šetření zahrnuje všechny domácnosti (od té doby domů na uhlí ubývá), zhruba každý desátý rodinný dům, nejčastěji v [Ústeckém](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ042"}, [Libereckém](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ051"}, [Plzeňském](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ032"} a [Karlovarském](#graf-mapy){: data-mapa="rd_uhli-kraj-CZ041"} kraji a na periferiích: na [Broumovsku](#graf-mapy){: data-mapa="rd_uhli-orp-broumov"}, [Frýdlantsku](#graf-mapy){: data-mapa="rd_uhli-orp-frydlant"} nebo [Sedlčansku](#graf-mapy){: data-mapa="rd_uhli-orp-sedlcany"} je to přes čtvrtinu domů.
-
-Plyn převažuje v rodinných domech na [jižní Moravě](#graf-mapy){: data-mapa="rd_plyn-kraj-CZ064"} a v [Praze](#graf-mapy){: data-mapa="rd_plyn-orp-praha"}, v bytových domech hlavně v [Libereckém](#graf-mapy){: data-mapa="bj_plyn-kraj-CZ051"}, [Jihomoravském](#graf-mapy){: data-mapa="bj_plyn-kraj-CZ064"} kraji a na [Vysočině](#graf-mapy){: data-mapa="bj_plyn-kraj-CZ063"}.
-
-Dálkové teplo ze zdrojů, které by spadaly pod ETS2, je hlavně v menších městech s vlastní plynovou nebo uhelnou výtopnou, například v [Rýmařově](#graf-mapy){: data-mapa="teplo_ets2-orp-rymarov"}, [Varnsdorfu](#graf-mapy){: data-mapa="teplo_ets2-orp-varnsdorf"} nebo [Aši](#graf-mapy){: data-mapa="teplo_ets2-orp-as"}.[^eru]
-
-<script type="application/json" id="graf-mapy-data">{{ site.data.ets2.orp_mapa.features | jsonify }}</script>
-<script type="application/json" id="graf-kraje-data">{{ site.data.ets2.kraje_mapa | jsonify }}</script>
-{% include includes-local/chart-panel.html
-    id="graf-mapy"
-    class="wide-figure-desktop"
-    title="Kde se topí uhlím a kde plynem"
-    caption="Podíl obydlených bytů podle paliva, správní obvody obcí s rozšířenou působností (2021), tmavě hranice krajů"
-    alt="Čtyři mapy správních obvodů ORP: podíl rodinných domů na plyn a na uhlí, bytů v bytových domech na plyn a odhad bytů na teple ze zdroje v ETS2."
-    source='<a href="https://vdb.czso.cz">ČSÚ, Sčítání lidu, domů a bytů 2021</a>, <a href="https://eru.gov.cz/vysledne-ceny-tepelne-energie-v-cr-2024">ERÚ, Výsledné ceny tepelné energie 2024</a>, výpočet Fakt o klimatu. Hranice SO ORP: <a href="https://vdp.cuzk.cz/">ČÚZK</a> přes balík <a href="https://github.com/jlacko/RCzechia">RCzechia</a>.'
-%}
-
-Samotné palivo ale nerozhoduje. Stejné zdražení dopadne jinak na domácnost s vysokým a s nízkým příjmem a jinak na zateplený a nezateplený dům. Ministerstvo financí proto pro každý správní obvod obce s rozšířenou působností spočítalo, jakou část příjmů domácnosti v průměru dávají za vytápění. Nejvyšší podíl vychází na periferiích s rodinnými domy ve špatném energetickém stavu, často tam, kde se topí uhlím: v [Broumově](#graf-mapa-mf){: data-mapa="mf-orp-broumov"}, [Podbořanech](#graf-mapa-mf){: data-mapa="mf-orp-podborany"} nebo [Frýdlantu](#graf-mapa-mf){: data-mapa="mf-orp-frydlant"} je to přes 16 % příjmů, v [Praze](#graf-mapa-mf){: data-mapa="mf-orp-praha"} necelých 6 % (2026).[^mf-mikroregiony] Energetická chudoba je ale vlastnost konkrétní domácnosti, ne území. **Kolik energeticky chudých domácností v daném obvodu přesně žije, se z dostupných dat určit nedá.** Ukazatel Ministerstva je odhad z průměrů: říká, kde je energetická chudoba pravděpodobně nejvíc soustředěná. Tam by zavedení ETS2 nejspíš dopadlo nejcitelněji a tam by se vyplatilo nejvíc posílit podporu výměny zdrojů a zateplení.
-{: #mapa-chudoby}
-
-{% include includes-local/chart-panel.html
-    id="graf-mapa-mf"
-    title="Energetickou chudobou jsou nejvíc ohrožené periferie s rodinnými domy ve špatném energetickém stavu"
-    caption="SO ORP podle podílu předpokládaných výdajů na vytápění na disponibilních příjmech domácností, rozdělené jako v reportu MF do kvartilů, tmavě hranice krajů"
-    alt="Mapa správních obvodů ORP podle ohrožení energetickou chudobou podle Ministerstva financí: nejvíc ohrožené jsou periferie s rodinnými domy."
-    source='<a href="https://mpo.gov.cz/assets/cz/energetika/uspory-energie/aktuality/2026/11/Tematicky-report_Mikroregionalni_ukazatel_energeticke_chudoby_MF.pdf">Ministerstvo financí, Mikroregionální ukazatel energetické chudoby</a> (2026). Hranice SO ORP: <a href="https://vdp.cuzk.cz/">ČÚZK</a> přes balík <a href="https://github.com/jlacko/RCzechia">RCzechia</a>, zjednodušené. Ukazatel popisuje průměr území, ne jednotlivé domácnosti.'
-%}
-
-Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší smysl. Hned by domácnostem pomohla s účty, natrvalo by jim pomohlo až nové topení. Jak takovou pomoc nastavit, doručit a zaplatit, ukazuje [navazující text](/explainery/ets2-socialni-klimaticka-politika).
+Jak pomoc nastavit, doručit a zaplatit, ukazuje [navazující text](/explainery/ets2-socialni-klimaticka-politika).
 
 {% include preview-box.html title="Pokračování série" slug="ets2-socialni-klimaticka-politika" %}
 
@@ -233,11 +235,10 @@ Kde je energetická chudoba nejvíc soustředěná, tam pomoc dává největší
 [^hormuz]: [IEA, Strait of Hormuz](https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz).
 [^odklad]: [Nařízení (EU) 2026/667](https://eur-lex.europa.eu/eli/reg/2026/667/oj/ces).
 [^cena-tepla]: Výpočet Fakt o klimatu: cena elektřiny [ČSÚ](https://csu.gov.cz/ceny-energii) v pásmu spotřeby 5–15 a nad 15 MWh (1. pololetí 2026) jako přiblížení sazby pro tepelná čerpadla, sezónní topný faktor 2,5–3, plynový kotel s účinností 85 %, uhelný 55–65 %. Dřevo, kterého se ETS2 netýká, zůstává nejlevnější.
-[^podminka-1]: Bez této podmínky by mezi zranitelné spadaly i chudé domácnosti, kterým by zavedení ETS2 skoro nic nevzalo, například byty na elektřinu nebo na teple z velké teplárny v ETS1. Ty jsou chudé už dnes a potřebují pomoc z jiných důvodů. Podmínka vybírá ty, kterým by chudobu prohloubilo právě ETS2, a podporu ze Sociálního klimatického fondu lze proto zacílit na dopad ETS2. Benzín a naftu do této podmínky nezapočítáváme: podpora ze Sociálního klimatického fondu by měla mířit hlavně na vytápění, kde domácnost nemá snadnou náhradu. Hranice 1 % je naše volba: odpovídá zhruba 250 Kč měsíčně u domácnosti s čistým příjmem 25 tisíc Kč.
+[^zranitelne]: Za zranitelné považujeme domácnosti, které splňují dvě podmínky současně: patří do spodních tří desetin podle příjmu přepočteného na velikost domácnosti a zdražení vytápění kvůli zpoplatnění emisí (ETS2) by jim vzalo aspoň 1 % čistého příjmu. Podle [našeho výpočtu](#metodika) z šetření EU-SILC jich je zhruba 170–210 tisíc, asi 4,2 % všech domácností. Hranice příjmu (horní hranice 3. decilu) odpovídá plné přímé platbě, kterou navrhujeme v [navazujícím textu](/explainery/ets2-socialni-klimaticka-politika), i programu Nová zelená úsporám Light. Bez této podmínky by mezi zranitelné spadaly i chudé domácnosti, kterým by zavedení ETS2 skoro nic nevzalo, například byty na elektřinu nebo na teple z velké teplárny v ETS1. Ty jsou chudé už dnes a potřebují pomoc z jiných důvodů. Podmínka vybírá ty, kterým by chudobu prohloubilo právě ETS2, a podporu ze Sociálního klimatického fondu lze proto zacílit na dopad ETS2. Benzín a naftu do této podmínky nezapočítáváme: podpora ze Sociálního klimatického fondu by měla mířit hlavně na vytápění, kde domácnost nemá snadnou náhradu. Hranice 1 % je naše volba: odpovídá zhruba 250 Kč měsíčně u domácnosti s čistým příjmem 25 tisíc Kč. Podle [Ministerstva průmyslu a obchodu](https://mpo.gov.cz/cz/energetika/uspory-energie/dotace-a-setreni-energie/energeticka-chudoba/energeticka-chudoba--283379/) je domácnost energeticky chudá, když dává za energie na bydlení víc než dvojnásobek mediánu, tedy asi 17 % příjmu (ukazatel 2M; definice má i další kritéria, například vlhkost v bytě). Takto je ohrožená zhruba každá sedmá domácnost (14 %, EU-SILC 2025). Ve spodních dvou pětinách podle příjmu jde asi o 510 tisíc domácností, z nich asi 250 tisíc topí uhlím, plynem nebo teplem z menší výtopny. Naše vymezení zranitelnosti se od něj liší ve dvou věcech. Díváme se na to, o kolik by ETS2 domácnosti topení zdražilo, ne na to, kolik za energie dává dnes. A nepožadujeme vysoké výdaje už dnes. Domácnosti na uhlí totiž kvůli levnému palivu dávají za energie menší část příjmu, ETS2 by jim ale topení zdražilo nejvíc. S podmínkou 2M by zranitelných rodinných domů na uhlí bylo jen asi 30 tisíc, bez ní asi 63 tisíc. Asi 74 % zranitelných (141 tisíc) je zároveň energeticky chudých podle 2M, u dalších asi 9 tisíc by je nad tuto hranici posunulo až zavedení ETS2.
 [^silc-rezerva]: Výpočet IDEA při CERGE-EI z [EU-SILC 2025](https://csu.gov.cz/zivotni-podminky), otázka na schopnost zaplatit neočekávaný výdaj.
 [^ets1-teplo]: [Směrnice 2009/29/ES](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32009L0029), čl. 10a odst. 11: od roku 2013 bezplatné povolenky ve výši 80 % srovnávací hodnoty, v roce 2020 už jen 30 %; dálkové vytápění dostává 30 % i po roce 2020. Vývoj ceny povolenky: [Ember, Carbon Price Viewer](https://ember-energy.org/data/carbon-price-viewer/).
 [^kamna]: Výpočet IDEA při CERGE-EI z [EU-SILC 2025](https://csu.gov.cz/zivotni-podminky), převažující způsob vytápění: vlastní ústřední nebo etážové topení (kotel) proti lokálním topidlům (kamna).
-[^energeticka-chudoba]: Podle [Ministerstva průmyslu a obchodu](https://mpo.gov.cz/cz/energetika/uspory-energie/dotace-a-setreni-energie/energeticka-chudoba/energeticka-chudoba--283379/) je domácnost energeticky chudá, když dává za energie na bydlení víc než dvojnásobek mediánu, tedy asi 17 % příjmu (ukazatel 2M; definice má i další kritéria, například vlhkost v bytě). Takto je ohrožená zhruba každá sedmá domácnost (14 %, EU-SILC 2025). Ve spodních dvou pětinách podle příjmu jde asi o 510 tisíc domácností, z nich asi 250 tisíc topí uhlím, plynem nebo teplem z menší výtopny. Naše vymezení zranitelnosti se od něj liší ve dvou věcech. Díváme se na to, o kolik by ETS2 domácnosti topení zdražilo, ne na to, kolik za energie dává dnes. A nepožadujeme vysoké výdaje už dnes. Domácnosti na uhlí totiž kvůli levnému palivu dávají za energie menší část příjmu, ETS2 by jim ale topení zdražilo nejvíc. S podmínkou 2M by zranitelných rodinných domů na uhlí bylo jen asi 30 tisíc, bez ní asi 63 tisíc. Asi 74 % zranitelných (141 tisíc) je zároveň energeticky chudých podle 2M, u dalších asi 9 tisíc by je nad tuto hranici posunulo až zavedení ETS2.
 [^ets1-teplarny]: [Směrnice (EU) 2023/959](https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023L0959) o systému pro obchodování s povolenkami na emise skleníkových plynů.
 [^sldb]: ČSÚ, [Sčítání lidu, domů a bytů 2021](https://vdb.czso.cz).
 [^eru]: [ERÚ, Výsledné ceny tepelné energie 2024](https://eru.gov.cz/vysledne-ceny-tepelne-energie-v-cr-2024), výpočet Fakt o klimatu.
